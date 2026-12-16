@@ -1,9 +1,8 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import Image from 'next/image';
-import homepageFrames from '@/lib/project-assets/homepage-frame.json';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
-import { HomeShowcase } from '@/components/home-showcase';
+import { HeroName } from '@/components/home/hero-name';
 import { LagosClock } from '@/components/lagos-clock';
 
 export const metadata = {
@@ -41,15 +40,15 @@ export default function Home() {
     <main id="main" className="hx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
 
-      {/* The name is the brand. One line underneath, then the work starts moving. */}
-      <section className="hx-hero" aria-labelledby="hx-name">
-        <h1 id="hx-name" className="hx-name"><span className="sr-only">{founder.name}, designer. </span><span aria-hidden="true">Oluwaseyi David</span></h1>
+      {/* The name is the brand: quiet until the cursor finds it. */}
+      <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
           <p className="hx-line">I design brands, objects and experiences, and help businesses decide what to keep when they change.</p>
           <p className="meta hx-where"><LagosClock /></p>
           <a className="meta hx-count" href="#work">{pad(ordered.length)} projects <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="hx-reel"><HomeShowcase slides={homepageFrames} /></div>
+        <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
+        <HeroName name={founder.name} />
       </section>
 
       {/* Each project: a part number, one line of credit, one sentence, one image. */}
