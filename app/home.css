@@ -159,7 +159,7 @@
 .hx-hero{min-height:calc(100svh - 100px);display:flex;flex-direction:column;justify-content:space-between;padding-top:var(--sp-4)}
 .hx-hero-row{align-items:start;row-gap:var(--sp-2)}
 .hx-stage{position:relative;padding:var(--sp-5) var(--grid-margin) var(--sp-4);cursor:crosshair;overflow:hidden}
-.hx-name{display:block;font-family:var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .146);line-height:.9;letter-spacing:-.055em;white-space:nowrap;margin-left:-.04em}
+.hx-name{display:block;font-family:'Grenze Gotisch',var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .171);line-height:.9;letter-spacing:-.01em;white-space:nowrap;margin-left:-.02em}
 .hx-name>[data-l]{--p:0;display:inline-block;font-variation-settings:"wght" calc(520 - 140 * var(--p)),"wdth" calc(100 - 14 * var(--p));color:color-mix(in srgb,var(--foreground) calc(100% - 35% * var(--p)),var(--accent));transition:font-variation-settings var(--dur-long) var(--ease),color var(--dur-long) var(--ease)}
 .hx-cross{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity var(--dur-medium) var(--ease)}
 .hx-stage[data-pointer=on] .hx-cross{opacity:1}.hx-stage[data-pointer=on]{cursor:none}
@@ -212,7 +212,7 @@
 
 @media(max-width:700px){
   .hx-hero{min-height:calc(100svh - 80px)}
-  .hx-name{font-size:calc((100vw - 2 * var(--grid-margin)) * .152)}
+  .hx-name{font-size:calc((100vw - 2 * var(--grid-margin)) * .168)}
   .hx-stage{cursor:auto}
   .hx-line{grid-column:1/-1}
   .hx-where{grid-column:1/3}.hx-count{grid-column:3/5}
