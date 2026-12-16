@@ -154,3 +154,83 @@ export function RollDetent() {
     </div>
   );
 }
+
+export type ReelItem = { src: string; srcSet: string; alt: string };
+
+/**
+ * The posters as a pinned reel: scrolling down moves them sideways. Hover tilts a
+ * poster toward the pointer and quiets the rest. On phones, and under reduced
+ * motion, it is a plain swipeable row with snap points.
+ */
+export function RollReel({ items }: { items: ReelItem[] }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const wrap = outer.current;
+    const strip = track.current;
+    if (!wrap || !strip) return;
+    const query = window.matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    let overflow = 0;
+    const measure = () => {
+      if (!query.matches) {
+        setPinned(false);
+        wrap.style.height = '';
+        strip.style.transform = '';
+        return;
+      }
+      setPinned(true);
+      overflow = Math.max(0, strip.scrollWidth - window.innerWidth);
+      wrap.style.height = `${window.innerHeight + overflow}px`;
+      update();
+    };
+    const update = () => {
+      frame = 0;
+      if (!query.matches) return;
+      const top = wrap.getBoundingClientRect().top;
+      const progress = Math.min(1, Math.max(0, -top / Math.max(1, overflow)));
+      strip.style.transform = `translate3d(${(-progress * overflow).toFixed(1)}px,0,0)`;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    query.addEventListener('change', measure);
+    const images = Array.from(strip.querySelectorAll('img'));
+    images.forEach((image) => image.addEventListener('load', measure));
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      query.removeEventListener('change', measure);
+      images.forEach((image) => image.removeEventListener('load', measure));
+    };
+  }, []);
+
+  const tilt = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse' || reduceMotion()) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--rx', `${(((event.clientY - box.top) / box.height) - 0.5) * -8}deg`);
+    event.currentTarget.style.setProperty('--ry', `${(((event.clientX - box.left) / box.width) - 0.5) * 10}deg`);
+  };
+  const rest = (event: PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.removeProperty('--rx');
+    event.currentTarget.style.removeProperty('--ry');
+  };
+
+  return (
+    <div ref={outer} className="roll-reel" data-pinned={pinned}>
+      <div className="roll-reel-stage">
+        <div ref={track} className="roll-reel-track">
+          {items.map((item) => (
+            <figure key={item.src} className="roll-reel-item" onPointerMove={tilt} onPointerLeave={rest}>
+              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 70vw, 40vh" alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

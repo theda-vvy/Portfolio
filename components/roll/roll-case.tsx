@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
-import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, type RollPart } from '@/components/roll/roll-interactive';
+import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, type RollPart } from '@/components/roll/roll-interactive';
 
 const base = '/projects/roll/';
 const v3 = `${base}v3/`;
@@ -202,9 +202,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       </Section>
 
       <section className="roll-chapter roll-graphite roll-brandwork" aria-label="Brand applications">
-        <div className="grid-12 roll-posts">
-          {posts.map(([no, alt]) => <Pic key={no} name={`v3/post-${no}`} width={1080} height={1350} small={640} alt={`ROLL poster: ${alt.toLowerCase()}.`} sizes="(max-width: 700px) 50vw, 25vw" />)}
-        </div>
+        <RollReel items={posts.map(([no, alt]) => ({ src: `${v3}post-${no}-640.webp`, srcSet: `${v3}post-${no}-640.webp 640w, ${v3}post-${no}.webp 1080w`, alt: `ROLL poster: ${alt.toLowerCase()}.` }))} />
         <div className="grid-12 roll-mocks">
           <div className="roll-mock-full"><Pic name="v3/mock-billboard-dark" width={1600} height={1200} alt="A billboard in a hedge: ROLL on Graphite with the line Ribs you can feel in the dark." /></div>
           <div className="roll-mock-half"><Pic name="v3/mock-billboard-orange" width={1600} height={1200} alt="A billboard: the line drawing on orange with The details stay with you." sizes="(max-width: 700px) 100vw, 50vw" /></div>

@@ -47,16 +47,15 @@
 .roll-intro{grid-column:1/8;font-size:var(--fs-lead);line-height:1.55;color:var(--muted);max-width:54ch}
 
 /* Rows: one ratio per row, one gap everywhere. */
-.roll-wide,.roll-films,.roll-posts,.roll-pack,.roll-scenes,.roll-mocks,.roll-inside,.roll-pair,.roll-gesture-clips{row-gap:var(--grid-gap)}
+.roll-wide,.roll-films,.roll-pack,.roll-scenes,.roll-mocks,.roll-inside,.roll-pair,.roll-gesture-clips{row-gap:var(--grid-gap)}
 .roll-wide{margin-bottom:var(--grid-gap)}
 .roll-wide>*,.roll-mock-full{grid-column:1/-1}
 .roll-films>*,.roll-pack>*,.roll-scenes>*{grid-column:span 4}
-.roll-posts>*{grid-column:span 3}
 .roll-mock-half,.roll-pair>*{grid-column:span 6}
 .roll-gesture-clips>*{grid-column:span 3}
 .roll-inside>*{grid-column:span 3}
 .roll-inside video{aspect-ratio:1;object-fit:cover}
-.roll-posts img,.roll-pack img,.roll-scenes img{aspect-ratio:4/5;object-fit:cover}
+.roll-pack img,.roll-scenes img{aspect-ratio:4/5;object-fit:cover}
 .roll-mock-half img{aspect-ratio:3/2;object-fit:cover}
 
 /* Brand */
@@ -68,6 +67,27 @@
 .roll-bar span[data-name=Cloud]{box-shadow:inset 0 0 0 1px rgba(28,28,30,.16)}
 .roll-wordmark{grid-column:11/13;justify-self:end;width:46px!important}
 .roll-mocks{margin:var(--sp-5) 0}
+
+/* Poster reel: pinned while vertical scroll walks it sideways. Sizes and heights vary like pinned prints. */
+.roll-brandwork{padding-top:0}
+.roll-reel{position:relative}
+.roll-reel-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.roll-reel-track{display:flex;align-items:center;gap:clamp(20px,2.4vw,40px);padding:72px var(--grid-margin) 0;height:84svh;will-change:transform}
+.roll-reel-item{margin:0;flex:none;height:62%;aspect-ratio:4/5;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s ease,filter .4s ease}
+.roll-reel-item img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.roll-reel-item:nth-child(4n+1){height:78%;align-self:flex-start}
+.roll-reel-item:nth-child(4n+2){height:56%;align-self:flex-end}
+.roll-reel-item:nth-child(4n+3){height:70%;align-self:center}
+.roll-reel-item:nth-child(4n){height:50%;align-self:flex-start;margin-top:8%}
+.roll-reel-item:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04);z-index:1}
+.roll-reel-track:has(.roll-reel-item:hover) .roll-reel-item:not(:hover){opacity:.35;filter:saturate(.4)}
+/* Not pinned (phones, reduced motion): a plain row you swipe, with snap points. */
+.roll-reel[data-pinned=false] .roll-reel-stage{position:static;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:var(--section-space)}
+.roll-reel[data-pinned=false] .roll-reel-stage::-webkit-scrollbar{display:none}
+.roll-reel[data-pinned=false] .roll-reel-track{height:auto;padding-top:0;align-items:flex-start}
+.roll-reel[data-pinned=false] .roll-reel-item{height:auto!important;width:min(64vw,360px);margin-top:0!important;align-self:auto!important;scroll-snap-align:center}
+@media (prefers-reduced-motion:reduce){.roll-reel-item{transition:opacity .2s}}
+
 
 /* The object */
 .roll-gesture-clips{margin-bottom:var(--sp-6)}
@@ -177,14 +197,14 @@
   .roll-table{grid-column:1/-1;margin-top:var(--sp-3)}
   .roll-wordmark{grid-column:1/-1;justify-self:start}
   .roll-talk{justify-self:start}
-  .roll-films>*,.roll-pack>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*,.roll-posts>*{grid-column:span 6}
+  .roll-films>*,.roll-pack>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*{grid-column:span 6}
 }
 /* Phone: 4 columns */
 @media(max-width:700px){
   .roll-gallery-row{grid-template-columns:1fr!important}
   .roll-pillars{grid-template-columns:1fr}
   .roll-mock-half,.roll-pair>*,.roll-site>*{grid-column:1/-1}
-  .roll-films>*,.roll-scenes>*,.roll-posts>*,.roll-inside>*,.roll-gesture-clips>*,.roll-pack>*{grid-column:span 2}
+  .roll-films>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*,.roll-pack>*{grid-column:span 2}
   .roll-drawing img{grid-column:1/-1}
   .roll-block{grid-template-columns:1fr 1fr}
   .roll-block>div:first-child{grid-column:1/-1}
@@ -199,3 +219,6 @@
 }
 /* Soft edges: renders with a baked shadow never show the edge of their canvas. */
 .roll-colours-stage img{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+/* Mockups: the one you point at stays, the rest step back. */
+.roll-mocks>*{transition:opacity .4s ease}
+@media (hover:hover){.roll-mocks:has(>*:hover)>*:not(:hover){opacity:.45}}
