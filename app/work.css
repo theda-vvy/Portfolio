@@ -1,0 +1,70 @@
+/* Work page: the same drawing-set language as the homepage. The covers are laid out
+   on a board in depth layers; the cursor moves the layers and a crosshair tracks it. */
+.wk{padding-bottom:var(--section-space)}
+.wk-hero{align-items:end;row-gap:var(--sp-3);padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
+.wk-title{grid-column:1/8;margin:0;font-family:'Grenze Gotisch',var(--display);font-weight:600;font-size:clamp(96px,17vw,280px);line-height:.85;letter-spacing:-.01em}
+.wk-line{grid-column:9/13;margin:0;font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
+
+.wb{margin-inline:var(--grid-margin)}
+.wb-head{position:sticky;top:87px;z-index:5;background:var(--background)}
+.wb-filters{grid-column:3/10;display:flex;flex-wrap:wrap;gap:6px}
+.wb-views{grid-column:10/13;justify-self:end;display:flex;gap:6px}
+.wb-chip{font:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--muted-foreground);background:none;border:1px solid var(--stone);border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;transition:background var(--dur-short) var(--ease),color var(--dur-short) var(--ease),border-color var(--dur-short) var(--ease)}
+.wb-chip:hover{color:var(--foreground);border-color:var(--foreground)}
+.wb-chip[aria-pressed=true]{background:var(--foreground);border-color:var(--foreground);color:var(--background)}
+.wb-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wb-count{opacity:.6;margin-left:4px}
+.wb-head .dw-title{grid-column:auto;display:none}
+
+/* The board: a dotted drafting grid. Its height follows its width so the layout holds at every desktop size. */
+.wb-board{position:relative;aspect-ratio:calc(1.26 / var(--rows,1));margin-top:var(--sp-4);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px);background-size:24px 24px;background-position:center;cursor:crosshair;overflow:hidden}
+.wb-sheets{list-style:none;margin:0;padding:0}
+.wb-sheet{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r));transition:opacity var(--dur-medium) var(--ease),filter var(--dur-medium) var(--ease)}
+.wb-link{display:block;color:inherit;cursor:pointer}
+.wb-frame{display:block;overflow:hidden;background:var(--soft-grey);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px -30px rgba(0,0,0,.45);transition:transform var(--dur-long) var(--ease),box-shadow var(--dur-long) var(--ease)}
+.wb-frame img{display:block;width:100%;height:auto;transition:transform var(--dur-long) var(--ease)}
+/* Title block tag, pinned to the sheet's lower edge. */
+.wb-tag{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;margin-top:8px;padding:6px 8px;border:1px solid var(--stone);background:var(--background);color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.06em;transition:background var(--dur-short) var(--ease),color var(--dur-short) var(--ease),border-color var(--dur-short) var(--ease)}
+.wb-name{font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:var(--fs-body);color:var(--foreground)}
+.wb-go{display:inline-flex;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-short) var(--ease),transform var(--dur-short) var(--ease)}
+
+/* Hover: the sheet straightens and comes forward, the rest step back. */
+.wb-sheet[data-on=true]{z-index:20}
+.wb-sheet[data-on=true] .wb-frame{transform:rotate(calc(var(--r) * -1)) scale(1.035);box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.wb-sheet[data-on=true] .wb-frame img{transform:scale(1.04)}
+.wb-sheet[data-on=true] .wb-tag{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wb-sheet[data-on=true] .wb-name{color:var(--accent-ink)}
+.wb-sheet[data-on=true] .wb-go{opacity:1;transform:none}
+.wb-board[data-hover=true] .wb-sheet:not([data-on=true]){opacity:.4;filter:grayscale(.6)}
+.wb-sheet[data-dim=true]{opacity:.12!important;filter:grayscale(1)!important;pointer-events:none}
+.wb-link:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+
+/* Crosshair: two hairlines and a coordinate readout that follow the pointer. */
+.wb-cross{position:absolute;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none;opacity:0;transition:opacity var(--dur-short) var(--ease)}
+.wb-board:hover .wb-cross{opacity:1}
+.wb-cross::before,.wb-cross::after{content:'';position:absolute;background:var(--accent);opacity:.55}
+.wb-cross::before{left:-200vw;width:400vw;top:0;height:1px}
+.wb-cross::after{top:-200vh;height:400vh;left:0;width:1px}
+.wb-read{position:absolute;left:10px;top:8px;white-space:pre;color:var(--accent)!important;font-size:10px;letter-spacing:.06em}
+.wb-board[data-hover=true] .wb-read{opacity:0}
+
+.wb-index{margin-top:var(--sp-4)}
+
+/* No fine pointer, or reduced motion: a still board. Phones get a plain column. */
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.wb-cross{display:none}.wb-board{cursor:auto}}
+@media (prefers-reduced-motion:reduce){.wb-sheet,.wb-frame,.wb-frame img{transition:none}}
+@media (max-width:900px){
+  .wk-title,.wk-line{grid-column:1/-1}
+  .wb-filters{grid-column:1/-1;order:3;margin-top:8px}
+  .wb-views{grid-column:3/-1}
+  .wb-head{top:78px}
+  .wb-board{aspect-ratio:auto;background-size:20px 20px;padding:var(--sp-3) 0}
+  .wb-sheets{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--grid-gap)}
+  .wb-sheet{position:relative;left:auto;top:auto;width:auto;transform:rotate(var(--r))}
+  .wb-sheet:nth-child(even){margin-top:var(--sp-5)}
+}
+@media (max-width:600px){
+  .wb-sheets{grid-template-columns:1fr}
+  .wb-sheet:nth-child(even){margin-top:0}
+  .wb-sheet{transform:none}
+}
