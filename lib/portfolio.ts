@@ -8,6 +8,8 @@ import schleppProcess from '@/lib/project-assets/schlepp-process.json';
 import evoqueAssets from '@/lib/project-assets/evoque-updated.json';
 import afriforgeAssets from '@/lib/project-assets/afriforge-updated.json';
 
+export type WorkCategory = 'brand' | 'object' | 'experience';
+
 export type ProjectMedia = {
   src: string;
   alt: string;
@@ -42,7 +44,16 @@ export type Project = {
   title: string;
   summary: string;
   category: string;
-  workCategory?: 'brand' | 'website' | 'motion';
+  /** Brand, Object or Experience. Defaults to brand. */
+  workCategory?: WorkCategory;
+  /** Self-initiated work, shown with a Concept tag. */
+  concept?: boolean;
+  /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
+  placeholder?: { slot: WorkCategory; note: string };
+  /** Per-project heading for the outcome section. */
+  outcomeTitle?: string;
+  /** Only real, permitted quotes. */
+  testimonial?: { quote: string; name: string; role: string };
   disciplines: string[];
   theme: 'lime' | 'blue' | 'pink';
   status: 'draft' | 'published';
@@ -433,6 +444,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wattflex',
+    placeholder: { slot: 'object', note: 'Stands in for Object work (ROLL, Aplomb 400) until those case studies are ready.' },
     title: 'WATTFLEX',
     category: 'Lifestyle & appliances',
     theme: 'blue',
@@ -598,7 +610,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, status: 'draft', slug: 'woma', aliases: [], number: '08', title: 'WOMA', workCategory: 'website',
+    ...shared, status: 'draft', slug: 'woma', aliases: [], number: '08', title: 'WOMA', workCategory: 'experience',
     summary: 'A considered home for interiors, furniture and art.', category: 'Interiors, furniture & art', theme: 'pink',
     role: 'Website design', collaboration: '', credits: ['Oluwaseyi David'],
     disciplines: ['Website design', 'UI design'], projectStatus: 'Website design presentation. Screens show proposed layouts; launch status is unconfirmed.',
@@ -644,6 +656,18 @@ export function isProjectReady(project: Project): boolean {
   );
 }
 export const publishedProjects = projects.filter(isProjectReady);
+
+/** Preview builds show placeholder slots; the public build never files a project under a discipline it doesn't belong to. */
+export const isPreviewBuild = process.env.PORTFOLIO_PUBLIC_BUILD !== 'true';
+
+export function displayCategory(project: Project): WorkCategory {
+  if (isPreviewBuild && project.placeholder) return project.placeholder.slot;
+  return project.workCategory ?? 'brand';
+}
+
+export function isWebsiteCase(project: Project) {
+  return project.disciplines.includes('Website design');
+}
 export function findProject(slug: string) {
   return projects.find(
     (project) => project.slug === slug || project.aliases.includes(slug),

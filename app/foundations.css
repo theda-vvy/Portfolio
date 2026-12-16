@@ -1,0 +1,163 @@
+/* Redesign foundations (Stage 1): tokens, type, grid and the shared motion
+   building blocks. Loaded after globals.css so these values win.
+   Provisional choices (accent, fonts, charcoal) are flagged in the launch plan. */
+
+@font-face{font-family:'Newsreader';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:italic;font-display:swap;font-weight:200 800;src:url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-display:swap;font-weight:100 900;src:url('/fonts/inter-tight-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500;src:url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+
+:root{
+  /* Colour */
+  --paper:#f6f5f1;--ink:#211b17;--soft-grey:#e8e6e1;--stone:#b9b5ad;--charcoal:#1c1b19;
+  --accent:#2a3bd1;--accent-ink:#ffffff;
+  --highlight:#d5ee55; /* legacy lime: retired section by section in Stage 2 */
+  --background:var(--paper);--foreground:var(--ink);--muted:var(--soft-grey);
+  /* Type */
+  --display:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter Tight',Arial,Helvetica,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --size-statement:clamp(44px,6.2vw,96px);
+  --size-meta:12px;
+  /* Grid */
+  --grid-columns:12;--grid-margin:clamp(20px,6vw,104px);--grid-gap:clamp(14px,1.8vw,28px);
+  --hairline:1px solid var(--stone);
+  /* Motion */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-short:300ms;--dur-medium:600ms;--dur-long:900ms;
+  --stagger:80ms;
+}
+
+body{font-family:var(--sans)}
+h1,h2{font-optical-sizing:auto}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+
+/* Small mono meta: index numbers, years, disciplines, the clock. */
+.meta{font-family:var(--mono);font-size:var(--size-meta);line-height:1.4;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.meta-upper{text-transform:uppercase;letter-spacing:.06em}
+.statement{font-family:var(--display);font-weight:400;font-size:var(--size-statement);line-height:1.04;letter-spacing:-.035em}
+
+/* 12-column grid. Statements start on column 1 or 4, never centred. */
+.grid-12{display:grid;grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr));column-gap:var(--grid-gap);padding-inline:var(--grid-margin)}
+.span-1-9{grid-column:1/10}.span-4-12{grid-column:4/13}.span-full{grid-column:1/-1}
+.rule{border:0;border-top:var(--hairline);margin:0}
+@media(max-width:700px){.grid-12{grid-template-columns:repeat(4,minmax(0,1fr))}.span-1-9,.span-4-12{grid-column:1/-1}}
+
+/* Concept and placeholder tags */
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;line-height:1.6}
+.tag-placeholder{border-style:dashed;color:var(--accent)}
+
+/* ---------------------------------------------------------------------------
+   Motion building blocks. Content is visible without JavaScript; the hidden
+   start states apply only once MotionRoot marks the page ready.
+   data-motion="wipe | rise | hairline | fade | assemble", data-inview="true".
+   Stagger children with style="--i:0..n".
+--------------------------------------------------------------------------- */
+html[data-motion='ready'] [data-motion]{--delay:calc(var(--i,0) * var(--stagger))}
+
+/* Wipe: an image is revealed upward into its frame and settles from a slight zoom. */
+/* The clip sits on the children so the observed frame itself stays measurable. */
+html[data-motion='ready'] [data-motion='wipe']{overflow:hidden}
+html[data-motion='ready'] [data-motion='wipe']>*{clip-path:inset(100% 0 0 0);transition:clip-path var(--dur-long) var(--ease) var(--delay)}
+html[data-motion='ready'] [data-motion='wipe'] img{transform:scale(1.06);transition:clip-path var(--dur-long) var(--ease) var(--delay),transform calc(var(--dur-long) * 1.4) var(--ease) var(--delay)}
+html[data-motion='ready'] [data-motion='wipe'][data-inview='true']>*{clip-path:inset(0 0 0 0)}
+html[data-motion='ready'] [data-motion='wipe'][data-inview='true'] img{transform:none}
+
+/* Rise: text rises line by line. Each direct child is a line. */
+html[data-motion='ready'] [data-motion='rise']>*{opacity:0;transform:translateY(.55em);transition:opacity var(--dur-medium) var(--ease),transform var(--dur-long) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
+html[data-motion='ready'] [data-motion='rise'][data-inview='true']>*{opacity:1;transform:none}
+
+/* Hairline: a 1px rule draws across. Used for progress and connection. */
+[data-motion='hairline']{display:block;height:0;border-top:var(--hairline);transform-origin:left center}
+html[data-motion='ready'] [data-motion='hairline']{transform:scaleX(0);transition:transform calc(var(--dur-long) * 1.6) var(--ease) var(--delay)}
+html[data-motion='ready'] [data-motion='hairline'][data-inview='true']{transform:scaleX(1)}
+
+/* Fade: the quiet option, for reference content. */
+html[data-motion='ready'] [data-motion='fade']{opacity:0;transition:opacity var(--dur-medium) var(--ease) var(--delay)}
+html[data-motion='ready'] [data-motion='fade'][data-inview='true']{opacity:1}
+
+/* Assemble: parts start apart (--from-x, --from-y, --from-r) and move together.
+   The signature move for "how things work". */
+html[data-motion='ready'] [data-motion='assemble']>*{transform:translate(var(--from-x,0),var(--from-y,0)) rotate(var(--from-r,0deg));opacity:.0;transition:transform calc(var(--dur-long) * 1.3) var(--ease),opacity var(--dur-medium) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
+html[data-motion='ready'] [data-motion='assemble'][data-inview='true']>*{transform:none;opacity:1}
+
+/* Drift: an image moves slightly slower than its container while scrolling. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    [data-drift]{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes drift{from{transform:translateY(calc(var(--drift,6%) * -1))}to{transform:translateY(var(--drift,6%))}}
+  }
+}
+
+/* Counter: mono position marker (01 / 06) that ticks when it changes. */
+.counter{display:inline-flex;gap:.5ch;font-family:var(--mono);font-size:var(--size-meta);font-variant-numeric:tabular-nums}
+.counter-value{display:inline-block;overflow:hidden;height:1.4em;line-height:1.4}
+.counter-value>span{display:block;animation:counter-tick var(--dur-medium) var(--ease) both}
+@keyframes counter-tick{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+
+/* Reduced motion: every building block becomes a simple fade. */
+@media(prefers-reduced-motion:reduce){
+  html[data-motion='ready'] [data-motion],html[data-motion='ready'] [data-motion]>*{clip-path:none!important}
+  html[data-motion='ready'] [data-motion] img,html[data-motion='ready'] [data-motion]>*{transform:none!important}
+  html[data-motion='ready'] [data-motion='hairline']{transform:none!important}
+}
+
+/* Cross-page transitions between full page loads (works with native anchors). */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vt-out var(--dur-short) var(--ease) both}
+  ::view-transition-new(root){animation:vt-in var(--dur-medium) var(--ease) both}
+  @keyframes vt-out{to{opacity:0}}
+  @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+  /* The page-wide entrance from globals.css would double up with the transition. */
+  main{animation:none}
+}
+
+/* ---------------------------------------------------------------------------
+   Site chrome
+--------------------------------------------------------------------------- */
+.site-header{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;column-gap:clamp(14px,2.2vw,36px)}
+.header-note{font-family:var(--mono);font-size:var(--size-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
+.lagos-clock{font-family:var(--mono);font-size:var(--size-meta);color:var(--muted-foreground);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
+.lagos-clock .clock-seconds{display:inline-block;transition:opacity var(--dur-short) var(--ease)}
+.lagos-clock[data-tick='odd'] .clock-seconds{opacity:.55}
+.lets-talk{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;line-height:1.2;white-space:nowrap;transition:transform var(--dur-short) var(--ease),background-color var(--dur-short) var(--ease)}
+.lets-talk>span{display:inline-block;transition:transform var(--dur-short) var(--ease)}
+.lets-talk:hover,.lets-talk:focus-visible{background:var(--ink)}
+.lets-talk:hover>span,.lets-talk:focus-visible>span{transform:translate(3px,-3px)}
+.lets-talk:focus-visible{outline-color:var(--ink)}
+@media(max-width:1000px){.lagos-clock{display:none}}
+@media(max-width:700px){.site-header{grid-template-columns:1fr auto auto}.lets-talk{padding:8px 14px;font-size:13px;min-height:40px}}
+@media(max-width:380px){.lets-talk{display:none}}
+
+/* Case-study additions */
+.case-tags,.card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.case-testimonial{margin:40px 0 0;padding-top:30px;border-top:var(--hairline)}
+.case-testimonial blockquote{margin:0 0 16px;font-family:var(--display);font-size:clamp(24px,2.4vw,34px);line-height:1.3;letter-spacing:-.02em}
+
+/* Preview-only foundations review page */
+.foundations-page{padding-block:40px 120px}
+.fd-intro{row-gap:28px;padding-block:40px 80px}
+.fd-intro h1>span{display:block}
+.fd-section{row-gap:24px;padding-block:56px;border-top:var(--hairline)}
+.fd-swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.fd-swatches li{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.fd-chip{display:block;height:96px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.fd-type{display:flex;flex-direction:column;gap:10px}
+.fd-type .statement{font-size:clamp(40px,5vw,80px)}
+.fd-type .meta:not(.meta-upper){color:var(--muted-foreground);margin-bottom:22px}
+.fd-body{font-size:18px;line-height:1.6;max-width:640px}
+.fd-grid-demo{margin-top:20px}
+.fd-grid-demo>span{background:var(--soft-grey);height:120px;padding:8px;color:var(--muted-foreground)}
+.fd-demo{display:flex;flex-direction:column;gap:18px;padding-block:28px}
+.fd-demo>.meta{color:var(--muted-foreground)}
+.fd-figure{margin:0;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:var(--soft-grey)}
+.fd-figure img{width:100%;height:100%;object-fit:cover;display:block}
+.fd-drift img{height:116%;margin-top:-8%;--drift:6%}
+.fd-rise{font-family:var(--display);font-size:clamp(34px,4vw,60px);line-height:1.1;letter-spacing:-.03em}
+.fd-rise>span{display:block}
+.fd-assemble{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}
+.fd-assemble>img{width:100%;height:auto;border-radius:6px;background:var(--paper)}
+@media(max-width:700px){.fd-grid-demo>span:nth-child(n+5){display:none}}

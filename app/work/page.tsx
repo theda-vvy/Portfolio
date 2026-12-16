@@ -1,4 +1,4 @@
-import { publishedProjects } from '@/lib/portfolio';
+import { publishedProjects, displayCategory, isPreviewBuild } from '@/lib/portfolio';
 import { WorkCollection } from '@/components/work-collection';
 import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata(
@@ -22,7 +22,13 @@ export default function WorkPage() {
           <br />A considered answer for each.
         </p>
       </header>
-      <WorkCollection projects={publishedProjects} />
+      <WorkCollection
+        projects={publishedProjects.map((project) => ({
+          ...project,
+          displayCategory: displayCategory(project),
+          showPlaceholder: isPreviewBuild && !!project.placeholder,
+        }))}
+      />
     </main>
   );
 }

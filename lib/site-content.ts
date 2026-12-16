@@ -6,8 +6,8 @@ export const founder = {
   bookingUrl: 'https://calendly.com/hello-oluwaseyidavid/30min',
   city: 'Lagos',
   country: 'Nigeria',
-  role: 'Independent Designer and Strategist',
-  // Verified URL of the existing Sites deployment. This revision remains local.
+  role: 'Independent Designer and Creative Director',
+  shortRole: 'Independent designer & creative director',
   siteUrl: 'https://oluwaseyidavid.com',
   portrait: { src: '/images/oluwaseyi-david.jpg', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 2581, height: 3936 },
   portraitPlaceholder: '[PORTRAIT]',
@@ -17,16 +17,22 @@ export const founder = {
 export const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Approach', href: '/about#approach' },
-  { label: 'Musings', href: '/musings' },
   { label: 'Contact', href: '/contact' },
 ];
+
+// Quieter routes, kept in the footer.
+export const secondaryNavigation = [
+  { label: 'For hiring teams', href: '/hire' },
+  { label: 'Musings', href: '/musings' },
+];
+
+export const letsTalk = { label: 'Let’s talk', href: '/contact' };
 
 export const content = {
   positioning:
     'I help growing businesses become easier to understand, trust and choose.',
   description:
-    'Independent designer and strategist based in Lagos, working across brand strategy, identity, illustration, motion and digital experiences.',
+    'Independent designer and creative director in Lagos. Brand strategy and identity, product design and visualisation, and digital experiences.',
   hero: {
     headline: 'You’ve put a lot into this.',
     emphasis: 'Let’s help people see it.',
@@ -42,26 +48,46 @@ export const content = {
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
       'We work together to find a direction, then I turn it into an identity, website or experience that feels right for your business and the people you want to reach. I lead the work and bring in trusted specialists when we need them.',
     ],
-    mien: 'Mien is the independent studio I’m building around the kind of work I want to do more of: thoughtful strategy, distinctive identity and digital experiences that help good businesses communicate with greater clarity.',
     personal:
       'Away from the screen, I value good conversations, community, family, time alone and the kind of observation that usually becomes useful later.',
   },
+  // The three disciplines of the practice.
   capabilities: [
     {
-      title: 'Strategy',
-      body: 'Positioning, research, brand direction and verbal identity.',
+      title: 'Brand',
+      body: 'Strategy, positioning, naming, verbal identity, visual identity and guidelines.',
     },
     {
-      title: 'Identity',
-      body: 'Visual identity, art direction and brand systems.',
+      title: 'Object',
+      body: 'Product concepts, industrial design explorations, furniture, 3D and product visualisation.',
     },
     {
-      title: 'Digital',
-      body: 'Web design, interactive direction and development.',
+      title: 'Experience',
+      body: 'Websites, digital experiences, campaigns, motion and art direction.',
+    },
+  ],
+  // Three ways to work together. Typical lengths are still to be confirmed; no prices on the site.
+  offers: [
+    {
+      id: 'brand-development',
+      title: 'Brand development',
+      for: 'For businesses finding or redefining who they are.',
+      includes: 'Strategy, positioning, identity and rollout.',
+      discipline: 'brand',
     },
     {
-      title: 'Expression',
-      body: 'Illustration, motion, campaign thinking and launch applications.',
+      id: 'product-storytelling',
+      title: 'Product storytelling',
+      for: 'For businesses bringing physical products to market.',
+      includes: 'Art direction, 3D visualisation, product films and launch imagery.',
+      discipline: 'object',
+    },
+    {
+      id: 'creative-partnership',
+      title: 'Creative partnership',
+      for: 'For teams that need ongoing creative leadership.',
+      includes: 'Campaigns, digital design, motion and brand development.',
+      discipline: 'experience',
     },
   ],
   capabilityNote:

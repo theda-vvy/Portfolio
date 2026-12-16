@@ -13,6 +13,5 @@ export default function About() {
     <section id="approach" className="approach-section" aria-labelledby="approach-heading"><div><p className="eyebrow">How I work</p><h2 id="approach-heading">A question.<br /><em>Then a direction.</em></h2></div><ol className="approach-list">{content.approach.map(({ title, body }, i) => <li key={title}><span className="step-number">0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></section>
     <section className="relationship-section"><p className="eyebrow">Working together</p><div><h2>Serious about the work.<br /><em>Easy to work with.</em></h2><ul>{content.relationship.map(line => <li key={line}>{line}</li>)}</ul></div></section>
     <section className="relationship-section"><p className="eyebrow">For hiring teams</p><div><h2>Looking for someone<br /><em>to join your team?</em></h2><p>I’m open to full-time brand design roles, alongside freelance work.</p><a className="text-link" href="/hire">Experience, approach and CV <span aria-hidden="true"><LinkArrow /></span></a></div></section>
-    <section id="mien" className="mien-section"><p className="eyebrow">The studio I’m building</p><div><h2>Mien.</h2><p>{content.about.mien}</p><p className="mien-note">I lead the work, with collaboration shaped around what each project needs.</p></div></section>
   </main>;
 }
