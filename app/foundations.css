@@ -231,7 +231,7 @@ html[data-family=geist]{--family:'Geist'}
 html[data-family=host]{--family:'Host Grotesk'}
 html[data-family=inter]{--family:'Inter Tight'}
 h1,h2,h3,.statement,[class*=title],.hm-headline,.xv-sentence,.hm-offer-situation,.case-testimonial blockquote{font-weight:var(--display-weight)}
-:is(h1,h2,h3,.statement,.hm-headline,.portrait-label) em{font-style:normal!important;color:var(--muted-foreground)}
+:is(h1,h2,h3,.statement,.hm-headline,.portrait-label,.contact-title) em{font-style:normal!important;color:var(--muted-foreground)}
 .cover-number{font-style:normal}
 html[data-family=instrument]{--family:'Instrument Sans'}
 

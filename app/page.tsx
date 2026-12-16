@@ -1,16 +1,10 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
-import { LinkArrow } from '@/components/link-arrow';
+import Image from 'next/image';
 import homepageFrames from '@/lib/project-assets/homepage-frame.json';
-import wattflex from '@/lib/project-assets/wattflex.json';
-import evoque from '@/lib/project-assets/evoque-updated.json';
-import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
-import { findProject, publishedProjects } from '@/lib/portfolio';
-import { ProjectCover } from '@/components/project-cover';
+import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
 import { HomeShowcase } from '@/components/home-showcase';
-import { HomeOffers, type OfferView } from '@/components/home/home-offers';
-import { ExplodedView } from '@/components/exploded-view';
-import { HomeOpening, openingStrip } from '@/components/home/home-opening';
+import { LagosClock } from '@/components/lagos-clock';
 
 export const metadata = {
   alternates: { canonical: founder.siteUrl },
@@ -22,12 +16,15 @@ export const metadata = {
   },
 };
 
-const offerImages: Record<string, OfferView['image']> = {
-  'brand-development': { ...schleppAssets['19-logo-on-grounds'], alt: 'The Schlepp logo on evergreen, midnight blue and brick.' },
-  // Placeholder until a labelled ROLL study is ready.
-  'product-launches': { ...wattflex.packaging, alt: 'WATTFLEX packaging.' },
-  'creative-direction': { ...evoque['18660'], alt: 'Purple EVOQUE billboard campaign.' },
-};
+// Lead with the three strongest stories, then the rest in published order.
+const lead = ['schlepp', 'evoque', 'punchin'];
+const ordered: Project[] = [
+  ...lead.map((slug) => publishedProjects.find((project) => project.slug === slug)).filter((project): project is Project => !!project),
+  ...publishedProjects.filter((project) => !lead.includes(project.slug)),
+];
+const pad = (value: number) => String(value).padStart(2, '0');
+// Schlepp's billboard is its strongest single frame; the others lead with their cover.
+const poster = (project: Project) => (project.slug === 'schlepp' ? project.hero : project.cover);
 
 export default function Home() {
   const person = {
@@ -40,59 +37,43 @@ export default function Home() {
     address: { '@type': 'PostalAddress', addressLocality: founder.city, addressCountry: 'NG' },
     knowsAbout: content.capabilities.map((item) => item.title),
   };
-  const offers: OfferView[] = content.offers.map((offer) => ({ ...offer, image: offerImages[offer.id] }));
-  const schlepp = findProject('schlepp');
-  const selected = publishedProjects.filter((project) => !openingStrip.includes(project));
   return (
-    <main id="main" className="home">
+    <main id="main" className="hx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
 
-      <HomeOpening variant="a" />
-
-      {/* Selected work: image tops align, each project keeps its own proportions. */}
-      <section className="hm-work" aria-labelledby="hm-work-title">
-        <div className="hm-index grid-12">
-          <h2 id="hm-work-title" className="meta meta-upper hm-label">Selected work</h2>
-          <a href="/work" className="text-link hm-index-link">All work <span aria-hidden="true"><LinkArrow /></span></a>
+      {/* The name is the brand. One line underneath, then the work starts moving. */}
+      <section className="hx-hero" aria-labelledby="hx-name">
+        <h1 id="hx-name" className="hx-name"><span className="sr-only">{founder.name}, designer. </span><span aria-hidden="true">Oluwaseyi David</span></h1>
+        <div className="grid-12 hx-hero-row">
+          <p className="hx-line">I design brands, objects and experiences, and help businesses decide what to keep when they change.</p>
+          <p className="meta hx-where"><LagosClock /></p>
+          <a className="meta hx-count" href="#work">{pad(ordered.length)} projects <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="hm-grid grid-12">
-          {selected.map((project, index) => (
-            <a key={project.slug} href={`/work/${project.slug}`} className="hm-card" data-slot={index} aria-label={`View ${project.title} case study`}>
-              <div className="hm-card-cover" data-motion="wipe"><ProjectCover project={project} natural /></div>
-              <div className="hm-card-caption">
-                <h3>{project.title}</h3>
-                <p className="meta">{project.role}</p>
-                <p className="meta">{project.collaboration || 'Independent work'}</p>
+        <div className="hx-reel"><HomeShowcase slides={homepageFrames} /></div>
+      </section>
+
+      {/* Each project: a part number, one line of credit, one sentence, one image. */}
+      <ol id="work" className="hx-projects" aria-label="Selected work">
+        {ordered.map((project, index) => (
+          <li key={project.slug} className="hx-project">
+            <a href={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}>
+              <div className="grid-12 hx-meta meta meta-upper">
+                <span className="hx-no">{pad(index + 1)}</span>
+                <span className="hx-client">{project.title}</span>
+                <span className="hx-kind">{categoryLabels[displayCategory(project)]} · {project.role}</span>
+                <span className="hx-with">{project.collaboration || 'Independent'}</span>
               </div>
+              <p className="grid-12 hx-sentence"><span>{project.question ?? project.summary}</span></p>
+              <figure className="hx-media" data-part={`Fig. ${pad(index + 1)}`}>
+                <div className="hx-frame">
+                  <Image unoptimized src={poster(project).src} alt={poster(project).alt} width={poster(project).width} height={poster(project).height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="100vw" />
+                </div>
+              </figure>
             </a>
-          ))}
-        </div>
-        <div className="hm-reel grid-12">
-          <div className="span-full"><HomeShowcase slides={homepageFrames} /></div>
-        </div>
-      </section>
+          </li>
+        ))}
+      </ol>
 
-      {/* Perspective: the exploded view, legible one layer at a time. */}
-      <section className="hm-perspective" aria-labelledby="hm-perspective-title">
-        <div className="grid-12 hm-perspective-head">
-          <h2 className="meta meta-upper span-full hm-label">Perspective</h2>
-          <p id="hm-perspective-title" className="hm-perspective-title">Good design begins with understanding.</p>
-          <div className="hm-perspective-copy">
-            <p>I studied marine and offshore engineering. It taught me to take things apart, ask how they work and how they could work better. Design gave me another way to ask the same questions.</p>
-            <a className="text-link" href="/about">More about my practice <span aria-hidden="true"><LinkArrow /></span></a>
-          </div>
-        </div>
-        {schlepp?.breakdown && <div className="grid-12"><div className="span-full"><ExplodedView layers={schlepp.breakdown} caption="Schlepp identity, taken apart." /></div></div>}
-      </section>
-
-      {/* Offers, written as situations a founder recognises. */}
-      <section className="hm-help grid-12" aria-labelledby="hm-help-title">
-        <div className="hm-section-head span-full">
-          <p className="meta meta-upper hm-label">How I can help</p>
-          <h2 id="hm-help-title">What are you working on?</h2>
-        </div>
-        <div className="span-full"><HomeOffers offers={offers} /></div>
-      </section>
     </main>
   );
 }
