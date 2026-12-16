@@ -29,9 +29,8 @@ SOFTWARE.
 Self-hosted from the Fontsource packages (latin subsets), each under the SIL Open Font License 1.1. License texts are in `public/fonts/`.
 
 - Instrument Sans, The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
-- Manrope, The Manrope Project Authors (https://github.com/googlefonts/manrope)
-- Instrument Serif, The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
-- Grenze Gotisch, The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
-- Fraunces, The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+- Schibsted Grotesk, The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+- Geist, The Geist Project Authors (https://github.com/vercel/geist-font)
+- Host Grotesk, The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)
 - Inter Tight, The Inter Project Authors (https://github.com/rsms/inter-tight)
 - JetBrains Mono, The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)

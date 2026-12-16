@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
 import { HeroName } from '@/components/home/hero-name';
-import { heroStack } from '@/lib/hero-stack';
 import { LagosClock } from '@/components/lagos-clock';
 
 export const metadata = {
@@ -41,15 +40,15 @@ export default function Home() {
     <main id="main" className="hx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
 
-      {/* The name in the centre, held by a fixed frame of small details. */}
+      {/* The name is the brand: quiet until the cursor finds it. */}
       <section className="hx-hero" aria-labelledby="hx-title">
-        <h1 id="hx-title" className="sr-only">{founder.name}, designer and creative director</h1>
-        <p className="meta meta-upper hx-tl">Designer &amp; creative director</p>
-        <p className="meta meta-upper hx-tr"><LagosClock /></p>
-        <HeroName name={founder.name} images={heroStack} />
-        <p className="hx-line">I design brands, objects and experiences.</p>
-        <p className="meta meta-upper hx-bl">Brand · Object · Experience</p>
-        <a className="meta meta-upper hx-br" href="#work">{pad(ordered.length)} projects <span aria-hidden="true">↓</span></a>
+        <div className="grid-12 hx-hero-row">
+          <p className="hx-line">I design brands, objects and experiences, and help businesses decide what to keep when they change.</p>
+          <p className="meta hx-where"><LagosClock /></p>
+          <a className="meta hx-count" href="#work">{pad(ordered.length)} projects <span aria-hidden="true">↓</span></a>
+        </div>
+        <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
+        <HeroName name={founder.name} />
       </section>
 
       {/* Each project: a part number, one line of credit, one sentence, one image. */}

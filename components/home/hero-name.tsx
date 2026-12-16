@@ -1,64 +1,71 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import type { StackImage } from '@/lib/hero-stack';
-
-const restAfter = 380; // ms without movement before the stack appears
-const step = 650; // ms between images in the stack
+import { useEffect, useRef } from 'react';
 
 /**
- * The name, centred. When the cursor comes to rest, a 4:5 image eases in at
- * that spot and the stack begins to deal itself, one image over the last.
- * Moving again clears it. Touch input and reduced motion get the still name.
+ * The name as a wordmark that answers the cursor. Letters near the pointer
+ * narrow and lighten, as if the name were being measured; a small drawing
+ * crosshair reads out the position. Nothing moves on touch screens or when
+ * reduced motion is on.
  */
-export function HeroName({ name, images }: { name: string; images: StackImage[] }) {
+export function HeroName({ name }: { name: string }) {
   const stage = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
-  const [shown, setShown] = useState(0);
+  const word = useRef<HTMLSpanElement>(null);
+  const cross = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const area = stage.current;
-    if (!area || !images.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let rest = 0;
-    let deal = 0;
-    const clear = () => {
-      window.clearTimeout(rest);
-      window.clearInterval(deal);
-      setSpot(null);
-      setShown(0);
+    const letters = Array.from(word.current?.querySelectorAll<HTMLSpanElement>('[data-l]') ?? []);
+    const mark = cross.current;
+    if (!area || !mark || !letters.length) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (still.matches) return;
+
+    let frame = 0;
+    let point: { x: number; y: number } | null = null;
+    const render = () => {
+      frame = 0;
+      const box = area.getBoundingClientRect();
+      if (!point) {
+        letters.forEach((letter) => letter.style.setProperty('--p', '0'));
+        area.dataset.pointer = 'off';
+        return;
+      }
+      area.dataset.pointer = 'on';
+      const radius = Math.max(box.width * 0.16, 160);
+      letters.forEach((letter) => {
+        const r = letter.getBoundingClientRect();
+        const dx = r.left + r.width / 2 - point!.x;
+        const dy = r.top + r.height / 2 - point!.y;
+        const p = Math.max(0, 1 - Math.hypot(dx, dy * 0.6) / radius);
+        letter.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(3));
+      });
+      const x = point.x - box.left;
+      const y = point.y - box.top;
+      mark.style.transform = `translate(${x}px, ${y}px)`;
+      mark.dataset.read = `x ${String(Math.round(x)).padStart(4, '0')}  y ${String(Math.round(y)).padStart(4, '0')}`;
     };
+    const queue = () => { if (!frame) frame = window.requestAnimationFrame(render); };
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return;
-      clear();
-      const box = area.getBoundingClientRect();
-      const x = event.clientX - box.left;
-      const y = event.clientY - box.top;
-      rest = window.setTimeout(() => {
-        setSpot({ x, y });
-        setShown(1);
-        deal = window.setInterval(() => setShown((count) => (count >= images.length ? 1 : count + 1)), step);
-      }, restAfter);
-    };
+      point = { x: event.clientX, y: event.clientY }; queue(); };
+    const leave = () => { point = null; queue(); };
     area.addEventListener('pointermove', move);
-    area.addEventListener('pointerleave', clear);
+    area.addEventListener('pointerleave', leave);
     return () => {
       area.removeEventListener('pointermove', move);
-      area.removeEventListener('pointerleave', clear);
-      window.clearTimeout(rest);
-      window.clearInterval(deal);
+      area.removeEventListener('pointerleave', leave);
+      if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [images.length]);
+  }, []);
 
   return (
-    <div ref={stage} className="hx-stage">
-      <span className="hx-name" aria-hidden="true">{name}</span>
-      <div className="hx-stack" aria-hidden="true" data-open={spot ? 'true' : 'false'} style={spot ? { left: spot.x, top: spot.y } : undefined}>
-        {images.map((image, index) => (
-          // eslint-disable-next-line @next/next/no-img-element -- small decorative stack, sources are static files
-          <img key={image.src} src={image.src.replace('.webp', '-960.webp')} alt="" loading="lazy" decoding="async" data-on={index < shown ? 'true' : 'false'} style={{ zIndex: index }} />
+    <div ref={stage} className="hx-stage" data-pointer="off">
+      <span ref={word} className="hx-name" aria-hidden="true">
+        {Array.from(name).map((char, index) => (
+          <span key={index} data-l className={char === ' ' ? 'hx-space' : undefined}>{char === ' ' ? ' ' : char}</span>
         ))}
-        {spot && shown > 0 && <span className="hx-stack-label meta">{images[shown - 1]?.project}</span>}
-      </div>
+      </span>
+      <div ref={cross} className="hx-cross" aria-hidden="true" data-read="" />
     </div>
   );
 }
