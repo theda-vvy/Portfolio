@@ -31,7 +31,7 @@ export function HeroName({ name }: { name: string }) {
         return;
       }
       area.dataset.pointer = 'on';
-      const radius = Math.max(box.width * 0.16, 160);
+      const radius = Math.max(box.width * 0.2, 200);
       letters.forEach((letter) => {
         const r = letter.getBoundingClientRect();
         const dx = r.left + r.width / 2 - point!.x;

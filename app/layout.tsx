@@ -5,7 +5,6 @@ import './home.css';
 import { SiteHeader, SiteFooter } from '@/components/portfolio-shell';
 import { content, founder } from '@/lib/site-content';
 import { MotionRoot } from '@/components/motion/motion-root';
-import { GridOverlay } from '@/components/grid-overlay';
 
 const title = `${founder.name} — ${founder.role}`;
 export const metadata: Metadata = {
@@ -21,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><MotionRoot /><GridOverlay /></body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><MotionRoot /></body></html>;
 }

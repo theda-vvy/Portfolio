@@ -46,7 +46,7 @@ export type Project = {
   title: string;
   summary: string;
   category: string;
-  /** Brand, Object or Experience. Defaults to brand. */
+  /** Brand, Product or Experience (stored as 'object'). Defaults to brand. */
   workCategory?: WorkCategory;
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
@@ -698,4 +698,4 @@ export function findProject(slug: string) {
   );
 }
 
-export const categoryLabels: Record<WorkCategory, string> = { brand: 'Brand', object: 'Object', experience: 'Experience' };
+export const categoryLabels: Record<WorkCategory, string> = { brand: 'Brand', object: 'Product', experience: 'Experience' };

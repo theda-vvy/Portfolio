@@ -13,7 +13,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 const categories = [
   { id: 'all', label: 'All', icon: LayoutGrid },
   { id: 'brand', label: 'Brand', icon: Shapes },
-  { id: 'object', label: 'Object', icon: Box },
+  { id: 'object', label: 'Product', icon: Box },
   { id: 'experience', label: 'Experience', icon: PanelsTopLeft },
 ] as const;
 

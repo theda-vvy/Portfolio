@@ -6,7 +6,7 @@ import { findProject, type Project } from '@/lib/portfolio';
 // a: clear line + creative director (recommended). b and c: from the external review.
 export const openings = {
   a: {
-    headline: 'I design brands, objects and experiences.',
+    headline: 'I design brands, products and experiences.',
     context: 'I’m Oluwaseyi David, an independent designer and creative director. When a business changes, I help decide what to keep, what to change and how to carry it through to launch.',
   },
   b: {

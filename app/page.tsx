@@ -43,7 +43,7 @@ export default function Home() {
       {/* The name is the brand: quiet until the cursor finds it. */}
       <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
-          <p className="hx-line">I design brands, objects and experiences, and help businesses decide what to keep when they change.</p>
+          <p className="hx-line">I design brands, products and experiences, and help businesses decide what to keep when they change.</p>
           <p className="meta hx-where"><LagosClock /></p>
           <a className="meta hx-count" href="#work">{pad(ordered.length)} projects <span aria-hidden="true">↓</span></a>
         </div>

@@ -58,7 +58,7 @@ export const content = {
       body: 'Strategy, positioning, naming, verbal identity, visual identity and guidelines.',
     },
     {
-      title: 'Object',
+      title: 'Product',
       body: 'Product concepts, industrial design explorations, furniture, 3D and product visualisation.',
     },
     {

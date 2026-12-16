@@ -15,6 +15,9 @@ export function SiteHeader() {
     <a href="/" className="wordmark" aria-label={`${founder.name} home`}>{founder.name}<span className="name-dot" aria-hidden="true">·</span></a>
     <span className="header-note">{founder.shortRole}</span>
     <LagosClock />
+    <nav className="header-nav" aria-label="Main navigation">
+      {navigation.map(({ label, href }) => <a key={label} href={href}>{label}</a>)}
+    </nav>
     <a className="lets-talk" href={letsTalk.href}>{letsTalk.label} <span aria-hidden="true"><LinkArrow /></span></a>
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger className="menu-trigger">Menu <Menu size={18} aria-hidden="true" /></SheetTrigger>
@@ -22,7 +25,7 @@ export function SiteHeader() {
         <div className="menu-top"><span className="wordmark">{founder.name}</span><SheetClose className="menu-trigger">Close <X size={20} aria-hidden="true" /></SheetClose></div>
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <SheetDescription className="sr-only">Explore my work, read about my practice, or get in touch.</SheetDescription>
-        <nav className="menu-links" aria-label="Main navigation">
+        <nav className="menu-links" aria-label="Menu navigation">
           {navigation.map(({ label, href }, i) => <a key={label} href={href} onClick={() => setOpen(false)}><span className="menu-index">0{i + 1}</span>{label}<span className="menu-arrow" aria-hidden="true"><LinkArrow /></span></a>)}
         </nav>
         <div className="menu-bottom"><p>Lagos, Nigeria.<br />Working internationally.</p><a className="text-link" href={`mailto:${founder.email}`}>{founder.email}<span aria-hidden="true"><LinkArrow /></span></a></div>
