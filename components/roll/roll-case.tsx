@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
-import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, type RollPart } from '@/components/roll/roll-interactive';
+import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, RollShowreel, type RollPart } from '@/components/roll/roll-interactive';
 
 const base = '/projects/roll/';
 const v3 = `${base}v3/`;
@@ -222,8 +222,8 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       </section>
 
       <Section title="Hold, snap, hold." id="roll-motion" tone="graphite" intro="The films move the way the roller does. One beat is 12 frames, the length of a detent, and every cut lands on the beat.">
-        <div className="grid-12 roll-films">
-          {films.map(([name, label]) => <Film key={name} name={name} label={label} />)}
+        <div className="grid-12">
+          <RollShowreel films={films.map(([name, label]) => ({ src: `${v3}${name}.mp4`, poster: `${v3}${name}-poster.jpg`, label }))} />
         </div>
       </Section>
 

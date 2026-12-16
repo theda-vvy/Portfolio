@@ -234,3 +234,73 @@ export function RollReel({ items }: { items: ReelItem[] }) {
     </div>
   );
 }
+
+export type ReelFilm = { src: string; poster: string; label: string };
+
+/**
+ * The After Effects films as one showreel: a large stage plays the chosen film,
+ * then moves on to the next when it ends. The grid beside it picks a film.
+ * Under reduced motion nothing plays on its own; the stage gets native controls.
+ */
+export function RollShowreel({ films }: { films: ReelFilm[] }) {
+  const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const stage = useRef<HTMLVideoElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+    if (reduceMotion()) node.controls = true;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+    node.load();
+    if (bar.current) bar.current.style.transform = 'scaleX(0)';
+  }, [active]);
+
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+    if (visible && !reduceMotion()) void node.play().catch(() => {});
+    else node.pause();
+  }, [active, visible]);
+
+  const film = films[active];
+  return (
+    <div className="roll-showreel">
+      <div className="roll-showreel-stage">
+        <video
+          ref={stage}
+          muted
+          playsInline
+          preload="metadata"
+          poster={film.poster}
+          aria-label={film.label}
+          width={720}
+          height={900}
+          onEnded={() => setActive((active + 1) % films.length)}
+          onTimeUpdate={(event) => {
+            const node = event.currentTarget;
+            if (bar.current && node.duration) bar.current.style.transform = `scaleX(${node.currentTime / node.duration})`;
+          }}
+        >
+          <source src={film.src} type="video/mp4" />
+        </video>
+        <span className="roll-showreel-bar" aria-hidden="true"><span ref={bar} /></span>
+      </div>
+      <div className="roll-showreel-picks">
+        {films.map((item, index) => (
+          <button key={item.src} type="button" aria-pressed={index === active} aria-label={item.label} onClick={() => setActive(index)}>
+            <img src={item.poster} alt="" width={720} height={900} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

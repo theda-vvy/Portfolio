@@ -47,10 +47,10 @@
 .roll-intro{grid-column:1/8;font-size:var(--fs-lead);line-height:1.55;color:var(--muted);max-width:54ch}
 
 /* Rows: one ratio per row, one gap everywhere. */
-.roll-wide,.roll-films,.roll-pack,.roll-scenes,.roll-mocks,.roll-inside,.roll-pair,.roll-gesture-clips{row-gap:var(--grid-gap)}
+.roll-wide,.roll-pack,.roll-scenes,.roll-mocks,.roll-inside,.roll-pair,.roll-gesture-clips{row-gap:var(--grid-gap)}
 .roll-wide{margin-bottom:var(--grid-gap)}
 .roll-wide>*,.roll-mock-full{grid-column:1/-1}
-.roll-films>*,.roll-pack>*,.roll-scenes>*{grid-column:span 4}
+.roll-pack>*,.roll-scenes>*{grid-column:span 4}
 .roll-mock-half,.roll-pair>*{grid-column:span 6}
 .roll-gesture-clips>*{grid-column:span 3}
 .roll-inside>*{grid-column:span 3}
@@ -136,6 +136,20 @@
 .roll-drawing{margin:var(--sp-6) 0 0}
 .roll-drawing img{grid-column:2/12}
 
+/* Showreel: one stage, fifteen picks. */
+.roll-showreel{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--grid-gap);align-items:start}
+.roll-showreel-stage{grid-column:1/6;position:relative}
+.roll-showreel-stage video{aspect-ratio:4/5;object-fit:cover;max-height:82svh;margin-inline:auto}
+.roll-showreel-bar{display:block;height:2px;margin-top:10px;background:rgba(255,255,255,.12)}
+.roll-showreel-bar>span{display:block;height:100%;background:var(--signal);transform:scaleX(0);transform-origin:0 50%}
+.roll-showreel-picks{grid-column:7/13;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.roll-showreel-picks button{padding:0;border:0;background:none;cursor:pointer;position:relative;opacity:.5;transition:opacity .3s ease,transform .3s ease}
+.roll-showreel-picks button:hover{opacity:.85}
+.roll-showreel-picks button[aria-pressed=true]{opacity:1}
+.roll-showreel-picks button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--signal)}
+.roll-showreel-picks button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.roll-showreel-picks img{aspect-ratio:4/5;object-fit:cover}
+
 /* Brand strategy */
 .roll-strategy{row-gap:var(--sp-3);margin-bottom:var(--sp-5);align-items:start}
 .roll-pillars{grid-column:1/8;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--grid-gap)}
@@ -197,14 +211,16 @@
   .roll-table{grid-column:1/-1;margin-top:var(--sp-3)}
   .roll-wordmark{grid-column:1/-1;justify-self:start}
   .roll-talk{justify-self:start}
-  .roll-films>*,.roll-pack>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*{grid-column:span 6}
+  .roll-pack>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*{grid-column:span 6}
 }
 /* Phone: 4 columns */
 @media(max-width:700px){
   .roll-gallery-row{grid-template-columns:1fr!important}
+  .roll-showreel-stage,.roll-showreel-picks{grid-column:1/-1}
+  .roll-showreel-picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .roll-pillars{grid-template-columns:1fr}
   .roll-mock-half,.roll-pair>*,.roll-site>*{grid-column:1/-1}
-  .roll-films>*,.roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*,.roll-pack>*{grid-column:span 2}
+  .roll-scenes>*,.roll-inside>*,.roll-gesture-clips>*,.roll-pack>*{grid-column:span 2}
   .roll-drawing img{grid-column:1/-1}
   .roll-block{grid-template-columns:1fr 1fr}
   .roll-block>div:first-child{grid-column:1/-1}
