@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll';
+  custom?: 'roll' | 'aplomb';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -673,6 +673,43 @@ export const projects: Project[] = [
     },
     chapters: [
       { label: 'Product design', title: 'Read by a finger or by light.', body: 'ROLL is 160 × 64 × 37 mm, about the size of a glasses case.', layout: 'wide', media: [{ src: '/projects/roll/cut-hero.webp', width: 2000, height: 1032, alt: 'ROLL in three-quarter view.' }] },
+    ],
+  },
+  {
+    slug: 'aplomb',
+    aliases: [],
+    number: '10',
+    title: 'APLOMB',
+    status: 'published',
+    concept: true,
+    workCategory: 'object',
+    custom: 'aplomb',
+    category: 'Lifting drones',
+    theme: 'blue',
+    year: '2026',
+    summary: 'A family of three lifting drones, each designed around a cargo pod that hangs on a line beneath it.',
+    role: 'Industrial design, CG build, brand & motion',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Self-initiated concept'],
+    disciplines: ['Concept & sketching', 'Industrial design', 'Detail & mechanism design', 'CG build & look-dev', 'Brand expression', 'Motion'],
+    projectStatus: 'Self-initiated concept. Payloads, sizes and battery figures are design intent, not engineered or certified.',
+    cover: { src: '/projects/aplomb/product_design/aplomb-02-airborne-lift.webp', width: 1600, height: 2000, alt: 'The APLOMB 150 in the air, lowering its cargo pod on an orange line.' },
+    hero: { src: '/projects/aplomb/product_design/aplomb-06-400-editorial.webp', width: 1600, height: 1067, alt: 'The APLOMB 400 standing on a cool blue editorial ground.' },
+    identity: { src: '/projects/aplomb/origin/r3-aplomb-lineup-with-person.webp', width: 1600, height: 600, alt: 'The three APLOMB aircraft in a row beside a person for scale.' },
+    situationTitle: 'Start with the load.',
+    decisionTitle: 'Unify through the interface.',
+    identityTitle: 'Orange means touch here.',
+    story: {
+      situation: 'APLOMB started from a question about cargo drones: what if the cargo were the main character?',
+      problem: 'Six concepts each held the load in a different way, and they needed to become one family without looking styled alike.',
+      question: 'What if the cargo were the main character?',
+      learning: 'The concepts that differed most were the ones that differed in how they held the load.',
+      decision: 'Halo, Crane and Tandem became a small, medium and large family, unified by a shared hitch, dock ring and fan module.',
+      creativeIdea: 'Orange is reserved for what a person touches or must notice, and the brand uses the same orange, so the accent always points at something real.',
+      outcome: 'Three fully detailed 1:1 aircraft with pods, line drawings, studio and editorial photography, marketing cutouts, motion clips and seamless loops.',
+    },
+    chapters: [
+      { label: 'Product design', title: 'Three sizes, one language.', body: 'Three aircraft at real 1:1 scale, drawn from one set of rules.', layout: 'wide', media: [{ src: '/projects/aplomb/product_design/aplomb-02-airborne-lift.webp', width: 1600, height: 2000, alt: 'The 150 lowering its pod on the line.' }] },
     ],
   },
   {

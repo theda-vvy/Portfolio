@@ -24,14 +24,15 @@ export type BoardProject = {
  * The slots repeat for longer lists, one board-height further down.
  */
 const slots = [
-  { x: 3, y: 4, w: 22, d: 0.9, r: -1.5 },
-  { x: 30, y: 0, w: 30, d: 0.5, r: 1 },
-  { x: 66, y: 6, w: 30, d: 1.1, r: -0.5 },
-  { x: 30, y: 33, w: 24, d: 0.6, r: 1.5 },
-  { x: 58, y: 40, w: 28, d: 1, r: -1 },
-  { x: 3, y: 54, w: 24, d: 0.4, r: 1 },
-  { x: 33, y: 66, w: 26, d: 0.8, r: 0.5 },
-  { x: 66, y: 72, w: 28, d: 0.7, r: -1.5 },
+  { x: 3, y: 3, w: 20, d: 0.9, r: -1.5 },
+  { x: 27, y: 12, w: 18, d: 0.5, r: 1 },
+  { x: 50, y: 2, w: 26, d: 1.1, r: -0.5 },
+  { x: 80, y: 10, w: 17, d: 0.6, r: 1.5 },
+  { x: 52, y: 36, w: 25, d: 1, r: -1 },
+  { x: 3, y: 50, w: 23, d: 0.4, r: 1 },
+  { x: 29, y: 60, w: 20, d: 0.8, r: 0.5 },
+  { x: 80, y: 42, w: 17, d: 0.7, r: -1.5 },
+  { x: 58, y: 70, w: 26, d: 0.9, r: 1 },
 ]
 
 export function WorkBoard({ projects, filters }: { projects: BoardProject[]; filters: { id: string; label: string; count: number }[] }) {

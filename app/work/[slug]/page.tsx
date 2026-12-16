@@ -8,6 +8,7 @@ import { ProcessPanel } from '@/components/process-panel';
 import { pageMetadata } from '@/lib/metadata';
 import { ExplodedView } from '@/components/exploded-view';
 import { RollCase } from '@/components/roll/roll-case';
+import { AplombCase } from '@/components/aplomb/aplomb-case';
 
 export function generateStaticParams() {
   return projects.flatMap(project => [project.slug, ...project.aliases].map(slug => ({ slug })));
@@ -28,6 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const story = project.story;
   const next = publishedProjects[(publishedProjects.findIndex(item => item.slug === project.slug) + 1) % publishedProjects.length];
   if (project.custom === 'roll') return <RollCase project={project} next={next} />;
+  if (project.custom === 'aplomb') return <AplombCase project={project} next={next} />;
   return <main id="main" className={`case-page ${isWebsiteCase(project) ? 'website-case' : ''}`}>
     <section className="case-intro">
       <div className="case-label"><a href="/work" className="text-link">← All work</a><span className="eyebrow">Case study / {project.number}</span></div>

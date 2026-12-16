@@ -8,10 +8,11 @@ export const metadata = pageMetadata(
   'Brands, products and experiences. A collection of work by Oluwaseyi David.',
 );
 
-// ROLL leads, as on the homepage; then the rest in published order.
+// ROLL and APLOMB lead; then the rest in published order.
+const lead = ['roll', 'aplomb'];
 const ordered = [
-  ...publishedProjects.filter((project) => project.slug === 'roll'),
-  ...publishedProjects.filter((project) => project.slug !== 'roll'),
+  ...lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug)),
+  ...publishedProjects.filter((project) => !lead.includes(project.slug)),
 ];
 const pad = (value: number) => String(value).padStart(2, '0');
 
