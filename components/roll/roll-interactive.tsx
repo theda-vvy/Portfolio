@@ -9,7 +9,7 @@ const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(
  * A silent loop that plays only while it is on screen. Under reduced motion it
  * stays on its first frame, which is also the poster.
  */
-export function RollLoop({ name, label, note }: { name: string; label: string; note: string }) {
+export function RollLoop({ name, label, note }: { name: string; label: string; note?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const node = video.current;
@@ -23,10 +23,10 @@ export function RollLoop({ name, label, note }: { name: string; label: string; n
   }, []);
   return (
     <figure className="roll-loop">
-      <video ref={video} muted loop playsInline preload="none" poster={`/projects/roll/${name}-poster.webp`} aria-label={`${label}: ${note}`} width={900} height={900}>
+      <video ref={video} muted loop playsInline preload="none" poster={`/projects/roll/${name}-poster.webp`} aria-label={note ? `${label}: ${note}` : `${label} loop`} width={900} height={900}>
         <source src={`/projects/roll/${name}.mp4`} type="video/mp4" />
       </video>
-      <figcaption className="meta"><span>{label}</span><span>{note}</span></figcaption>
+      <figcaption className="meta"><span>{label}</span>{note && <span>{note}</span>}</figcaption>
     </figure>
   );
 }
@@ -146,7 +146,7 @@ export function RollDetent() {
         <span>{String(step * 15).padStart(3, '0')}°</span>
         <span>Level {Math.round((step / 24) * 100)}%</span>
       </p>
-      <p className="meta roll-detent-hint">Drag the roller, or focus it and use the arrow keys.</p>
+      <p className="meta roll-detent-hint">Drag the roller, or use the arrow keys.</p>
     </div>
   );
 }
