@@ -8,6 +8,7 @@ import { Menu, X } from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { founder, content, navigation, secondaryNavigation, letsTalk } from '@/lib/site-content';
 import { LagosClock } from '@/components/lagos-clock';
+import { CaliperNav } from '@/components/caliper-nav';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -15,9 +16,7 @@ export function SiteHeader() {
     <a href="/" className="wordmark" aria-label={`${founder.name} home`}>{founder.name}<span className="name-dot" aria-hidden="true">·</span></a>
     <span className="header-note">{founder.shortRole}</span>
     <LagosClock />
-    <nav className="header-nav" aria-label="Main navigation">
-      {navigation.map(({ label, href }) => <a key={label} href={href}>{label}</a>)}
-    </nav>
+    <CaliperNav items={navigation} />
     <a className="lets-talk" href={letsTalk.href}>{letsTalk.label} <span aria-hidden="true"><LinkArrow /></span></a>
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger className="menu-trigger">Menu <Menu size={18} aria-hidden="true" /></SheetTrigger>
