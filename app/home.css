@@ -155,20 +155,31 @@
 =========================================================================== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hx{padding-bottom:0}
-/* Hero: paper, one line, and the name resting at the bottom of the screen. */
-.hx-hero{min-height:calc(100svh - 100px);display:flex;flex-direction:column;justify-content:space-between;padding-top:var(--sp-4)}
-.hx-hero-row{align-items:start;row-gap:var(--sp-2)}
-.hx-stage{position:relative;padding:var(--sp-5) var(--grid-margin) var(--sp-4);cursor:crosshair;overflow:hidden}
-.hx-name{display:block;font-family:var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .146);line-height:.9;letter-spacing:-.055em;white-space:nowrap;margin-left:-.04em}
-.hx-name>[data-l]{--p:0;display:inline-block;font-variation-settings:"wght" calc(520 - 140 * var(--p)),"wdth" calc(100 - 14 * var(--p));color:color-mix(in srgb,var(--foreground) calc(100% - 35% * var(--p)),var(--accent));transition:font-variation-settings var(--dur-long) var(--ease),color var(--dur-long) var(--ease)}
-.hx-cross{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity var(--dur-medium) var(--ease)}
-.hx-stage[data-pointer=on] .hx-cross{opacity:1}.hx-stage[data-pointer=on]{cursor:none}
-.hx-cross::before{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;background:linear-gradient(var(--accent),var(--accent)) center/1px 100% no-repeat,linear-gradient(var(--accent),var(--accent)) center/100% 1px no-repeat}
-.hx-cross::after{content:attr(data-read);position:absolute;left:16px;top:-30px;padding:2px 6px;background:var(--background);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--accent);white-space:pre}
-.hx-line{grid-column:1/6;margin:0;font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
-.hx-where{grid-column:9/11;color:var(--muted-foreground)}
-.hx-count{grid-column:11/13;justify-self:end;color:var(--muted-foreground)}
-.hx-count:hover{color:var(--accent)}
+/* Hero: the name centred, four small details pinned to the corners of a frame. */
+.hx-hero{position:relative;height:calc(100svh - 100px);min-height:520px;margin-inline:var(--grid-margin);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;border-top:var(--hairline);border-bottom:var(--hairline)}
+.hx-tl,.hx-tr,.hx-bl,.hx-br{margin:0;padding-block:var(--sp-2);color:var(--muted-foreground)}
+.hx-tl{grid-area:1/1}.hx-tr{grid-area:1/2;justify-self:end}
+.hx-bl{grid-area:4/1}.hx-br{grid-area:4/2;justify-self:end}
+.hx-br:hover{color:var(--accent)}
+.hx-stage{grid-area:2/1/3/3;position:relative;display:grid;place-items:center;cursor:default}
+.hx-name{font-family:var(--name-face);font-style:var(--name-style);font-weight:var(--name-weight);font-size:clamp(64px,14.5vw,232px);line-height:.9;letter-spacing:var(--name-tracking);white-space:nowrap;text-align:center;user-select:none}
+.hx-line{grid-area:3/1/4/3;justify-self:center;margin:0 0 var(--sp-4);font-size:var(--fs-body);color:var(--muted-foreground)}
+/* Corner ticks: the frame reads as a drawing sheet. */
+.hx-hero::before,.hx-hero::after{content:"";position:absolute;top:-5px;bottom:-5px;width:1px;background:linear-gradient(var(--stone),var(--stone)) top/1px 10px no-repeat,linear-gradient(var(--stone),var(--stone)) bottom/1px 10px no-repeat}
+.hx-hero::before{left:0}.hx-hero::after{right:0}
+
+/* The stack: 4:5, centred on the resting cursor, dealt one image over the last. */
+.hx-stack{position:absolute;width:clamp(160px,17vw,260px);aspect-ratio:4/5;transform:translate(-50%,-50%) scale(.94);opacity:0;pointer-events:none;transition:opacity var(--dur-short) var(--ease),transform var(--dur-medium) var(--ease);z-index:2}
+.hx-stack[data-open=true]{opacity:1;transform:translate(-50%,-50%) scale(1);transition-duration:var(--dur-long)}
+.hx-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path var(--dur-long) var(--ease)}
+.hx-stack img[data-on=true]{clip-path:inset(0 0 0 0)}
+.hx-stack-label{position:absolute;left:0;top:calc(100% + 8px);color:var(--foreground);white-space:nowrap}
+@media(max-width:700px){
+  .hx-hero{height:calc(100svh - 80px);min-height:440px}
+  .hx-name{font-size:clamp(44px,20vw,140px);white-space:normal;line-height:.9}
+  .hx-bl{display:none}.hx-br{grid-area:4/1/5/3;justify-self:center}
+  .hx-stack{display:none}
+}
 
 .hx-projects{list-style:none;margin:0;padding:var(--sp-6) 0 0;counter-reset:part}
 .hx-project{padding-bottom:var(--sp-6)}
@@ -202,20 +213,15 @@
     .hx-frame{animation:hx-open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
     .hx-frame img{animation:hx-settle linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
     .hx-sentence>span{animation:hx-rise linear both;animation-timeline:view();animation-range:entry 5% entry 90%}
-    .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+    .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 70svh}
   }
 }
 @keyframes hx-open{from{clip-path:inset(0 14% 0 14%)}to{clip-path:inset(0 0 0 0)}}
 @keyframes hx-settle{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1) translateY(3%)}}
 @keyframes hx-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-@keyframes hx-name{to{letter-spacing:-.075em;opacity:.15}}
+@keyframes hx-name{to{opacity:.12;transform:scale(.96)}}
 
 @media(max-width:700px){
-  .hx-hero{min-height:calc(100svh - 80px)}
-  .hx-name{font-size:calc((100vw - 2 * var(--grid-margin)) * .152)}
-  .hx-stage{cursor:auto}
-  .hx-line{grid-column:1/-1}
-  .hx-where{grid-column:1/3}.hx-count{grid-column:3/5}
   .hx-meta{row-gap:2px}
   .hx-no{grid-column:1/2}.hx-client{grid-column:2/5}.hx-kind{grid-column:2/5}.hx-with{grid-column:2/5;justify-self:start}
   .hx-sentence>span{grid-column:1/-1}
@@ -227,3 +233,4 @@ body:has(.hx) .site-header .wordmark{opacity:0;pointer-events:none}
 @media(min-width:701px){.site-header{grid-template-columns:auto 1fr auto auto}}
 .site-header>.lagos-clock,.site-header>.lets-talk{justify-self:end}
 @media(min-width:701px){.site-header>.lagos-clock{grid-column:2}.site-header>.lets-talk{grid-column:3}.site-header>.menu-trigger{grid-column:4}}
+.hx-tr .lagos-clock{display:inline;color:inherit}

@@ -2,27 +2,27 @@
 import { useEffect, useState } from 'react';
 
 const families = [
-  { id: 'instrument', label: 'Instrument Sans' },
-  { id: 'schibsted', label: 'Schibsted Grotesk' },
-  { id: 'geist', label: 'Geist' },
-  { id: 'host', label: 'Host Grotesk' },
+  { id: 'serif', label: 'Instrument Serif', style: { fontFamily: "'Instrument Serif'" } },
+  { id: 'serif-italic', label: 'Instrument Serif Italic', style: { fontFamily: "'Instrument Serif'", fontStyle: 'italic' } },
+  { id: 'gothic', label: 'Grenze Gotisch', style: { fontFamily: "'Grenze Gotisch'", fontWeight: 500 } },
+  { id: 'fraunces', label: 'Fraunces', style: { fontFamily: "'Fraunces'", fontWeight: 300 } },
 ] as const;
 
 type FamilyId = (typeof families)[number]['id'];
-const storageKey = 'design-review';
+const storageKey = 'design-review-name';
 
 function readSaved(): { family: FamilyId; grid: boolean } {
   try {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? '{}');
-    const family = families.some((item) => item.id === saved.family) ? saved.family : 'instrument';
+    const family = families.some((item) => item.id === saved.family) ? saved.family : 'serif';
     return { family, grid: new URLSearchParams(window.location.search).has('grid') || saved.grid === true };
   } catch {
-    return { family: 'instrument', grid: false };
+    return { family: 'serif', grid: false };
   }
 }
 
 /**
- * Design review panel: switch the typeface across the whole site and show the
+ * Design review panel: switch the typeface of the homepage name and show the
  * 12-column grid (Shift+G). Choices persist per browser. It appears on local
  * development and on Cloudflare branch previews (*.workers.dev), never on the
  * production domain.
@@ -54,7 +54,7 @@ export function GridOverlay() {
   useEffect(() => {
     if (!state) return;
     const root = document.documentElement;
-    root.dataset.family = state.family;
+    root.dataset.name = state.family;
     root.dataset.grid = state.grid ? 'on' : 'off';
     window.localStorage.setItem(storageKey, JSON.stringify(state));
   }, [state]);
@@ -68,9 +68,9 @@ export function GridOverlay() {
       {open && (
         <div className="design-panel-body">
           <fieldset>
-            <legend className="meta">Typeface</legend>
+            <legend className="meta">Name typeface</legend>
             {families.map((item) => (
-              <label key={item.id} style={{ fontFamily: `'${item.label}'` }}>
+              <label key={item.id} style={item.style}>
                 <input type="radio" name="design-family" checked={state.family === item.id} onChange={() => setState({ ...state, family: item.id })} />
                 {item.label}
               </label>
