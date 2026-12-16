@@ -28,7 +28,8 @@
 .roll-hero-label{grid-column:1/-1}
 .roll-back{display:inline-flex;align-items:center;gap:8px;color:#EDECE8;text-transform:uppercase;letter-spacing:.06em}
 .roll-back-arrow{display:inline-flex;transform:rotate(-135deg)}
-.roll-title{grid-column:1/7;font-family:var(--display);font-weight:600;font-size:clamp(88px,15vw,240px);line-height:.82;letter-spacing:-.06em}
+.roll-title{grid-column:1/7;margin:0;line-height:0}
+.roll-title img{width:min(100%,560px);height:auto}
 .roll-hero-copy{grid-column:8/13;display:flex;flex-direction:column;gap:var(--sp-3)}
 .roll-deck{font-size:var(--fs-lead);line-height:1.5;max-width:34ch;color:#EDECE8}
 .roll-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--grid-gap);margin:0}
@@ -110,16 +111,6 @@
 .roll-colours-switch button[aria-pressed=true]{border-color:var(--graphite)}
 .roll-swatch{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 
-/* What changed: one problem per row, the picture beside the fix. */
-.roll-fixes{list-style:none;margin:0;padding:0}
-.roll-fix{align-items:center;row-gap:var(--sp-3);padding-block:var(--sp-4);border-top:1px solid var(--rule)}
-.roll-fix:last-child{border-bottom:1px solid var(--rule)}
-.roll-fix-img{grid-column:1/7;background:#cfcfcc;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.roll-fix-img img{height:100%;object-fit:cover}
-.roll-fix-img img[src*="cut-end"]{height:auto;width:78%;object-fit:contain}
-.roll-fix-copy{grid-column:8/13;display:flex;flex-direction:column;gap:var(--sp-2)}
-.roll-fix-copy p{font-size:var(--fs-lead);line-height:1.55;color:var(--muted);max-width:44ch}
-
 /* Inside */
 .roll-inside{margin-top:var(--grid-gap)}
 .roll-drawing{margin:var(--sp-6) 0 0}
@@ -181,7 +172,7 @@
 
 /* Tablet */
 @media(max-width:900px){
-  .roll-title,.roll-hero-copy,.roll-pillars,.roll-strategy-note,.roll-sub .roll-h3,.roll-sub p,.roll-chapter .roll-h2,.roll-intro,.roll-colours,.roll-bar,.roll-web-demo,.roll-web-note,.roll-credit,.roll-talk,.roll-fix-img,.roll-fix-copy{grid-column:1/-1}
+  .roll-title,.roll-hero-copy,.roll-pillars,.roll-strategy-note,.roll-sub .roll-h3,.roll-sub p,.roll-chapter .roll-h2,.roll-intro,.roll-colours,.roll-bar,.roll-web-demo,.roll-web-note,.roll-credit,.roll-talk{grid-column:1/-1}
   .roll-parts-frame{grid-column:1/-1;position:relative;top:0}
   .roll-table{grid-column:1/-1;margin-top:var(--sp-3)}
   .roll-wordmark{grid-column:1/-1;justify-self:start}

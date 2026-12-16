@@ -113,23 +113,6 @@ const parts: RollPart[] = [
   { part: 'Status', decision: 'Two small LED clusters on the deck', why: 'State at a glance', image: { src: `${base}d-led.webp`, alt: 'Two LED clusters on the deck.' } },
 ];
 
-const fixes = [
-  {
-    title: 'The roller would have gone through the desk.',
-    body: 'My sketches drew a 20 mm-radius roller in an 18 mm base. It looked right on paper, but the roller reached below the bottom of the base, which means through the desk. I moved to a 22 mm base and a 16 mm-radius roller on an axis 21 mm up. Every other proportion follows from that.',
-    image: { name: 'cut-end', width: 1200, height: 719, alt: 'ROLL from the end: the roller sits above the base on its raised axis.' },
-  },
-  {
-    title: 'The ribs read as plastic.',
-    body: 'The first renders looked like grooved plastic, not machined metal. I made the ribs shallower and the glow line wider, and the roller started to read as aluminium.',
-    image: { name: 'v3/macro-ribs', width: 1600, height: 1200, alt: 'A close view of the shallow ribs and the glow line along the roller.' },
-  },
-  {
-    title: 'You couldn’t see it turn.',
-    body: 'In the first motion test a turning roller looked still, because every land is the same. I added an orange dot to each end face so a turn always reads.',
-    image: { name: 'v3/macro-end', width: 1600, height: 1200, alt: 'The end face of the roller with its orange index dot.' },
-  },
-];
 
 const gallery: [string, number, number, string][][] = [
   [['scene-night', 1600, 2000, 'ROLL at night, lit only by its glow.'], ['macro-seam', 1600, 1200, 'The body, its seam and the etched wordmark.'], ['scene-blinds', 1600, 2000, 'ROLL in light falling through blinds.']],
@@ -149,7 +132,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       <section className="roll-hero roll-graphite" aria-labelledby="roll-title">
         <div className="grid-12 roll-hero-top">
           <p className="meta roll-hero-label"><a href="/work" className="roll-back"><span aria-hidden="true" className="roll-back-arrow"><LinkArrow /></span>All work</a></p>
-          <h1 id="roll-title" className="roll-title">ROLL</h1>
+          <h1 id="roll-title" className="roll-title"><img src={`${base}logo-white.svg`} alt="ROLL" width={175} height={46} /></h1>
           <div className="roll-hero-copy">
             <p className="roll-deck">A desk controller for music and light, with no screen. One aluminium roller you can find without looking.</p>
             <dl className="roll-block meta">
@@ -187,20 +170,6 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         <div className="grid-12 roll-evolve">
           <RollColourways />
         </div>
-      </Section>
-
-      <Section title="What changed along the way." id="roll-fixes" intro="Three problems I found by building the product rather than drawing it, and how I fixed each one.">
-        <ol className="roll-fixes">
-          {fixes.map((fix) => (
-            <li key={fix.title} className="grid-12 roll-fix">
-              <div className="roll-fix-img"><Pic name={fix.image.name} width={fix.image.width} height={fix.image.height} alt={fix.image.alt} sizes="(max-width: 900px) 100vw, 50vw" /></div>
-              <div className="roll-fix-copy">
-                <h3 className="roll-h3">{fix.title}</h3>
-                <p>{fix.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </Section>
 
       <Section title="Inside." id="roll-inside" tone="graphite" intro="An encoder board and a hall-effect sensor sit under the roller, with the battery behind it. The whole product is one scripted 3D model, so every image, film and drawing comes from the same source.">
