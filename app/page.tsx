@@ -17,8 +17,8 @@ export const metadata = {
   },
 };
 
-// Lead with the three strongest stories, then the rest in published order.
-const lead = ['schlepp', 'evoque', 'punchin'];
+// Lead with ROLL and the two strongest client stories, then the rest in published order.
+const lead = ['roll', 'schlepp', 'evoque'];
 const ordered: Project[] = [
   ...lead.map((slug) => publishedProjects.find((project) => project.slug === slug)).filter((project): project is Project => !!project),
   ...publishedProjects.filter((project) => !lead.includes(project.slug)),

@@ -50,6 +50,8 @@ export type Project = {
   workCategory?: WorkCategory;
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
+  /** A case study with its own bespoke page instead of the shared template. */
+  custom?: 'roll';
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
   placeholder?: { slot: WorkCategory; note: string };
   /** Per-project heading for the outcome section. */
@@ -631,6 +633,44 @@ export const projects: Project[] = [
           ),
         ],
       },
+    ],
+  },
+  {
+    slug: 'roll',
+    aliases: [],
+    number: '09',
+    title: 'ROLL',
+    status: 'published',
+    concept: true,
+    workCategory: 'object',
+    custom: 'roll',
+    category: 'Desk objects',
+    theme: 'blue',
+    year: '2026',
+    question: 'What if every small change at a desk went back under your hand?',
+    summary: 'A screenless desk controller: one ribbed aluminium roller for music and light, built so you never leave your work to adjust the room.',
+    role: 'Concept, industrial design, brand & motion',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Self-initiated concept'],
+    disciplines: ['Product concept & CMF', '3D build & look-dev', 'Brand', 'Packaging', 'Motion', 'Website UX'],
+    projectStatus: 'Self-initiated concept, designed 16 to 22 November 2026. Price and launch are open questions.',
+    cover: { src: '/projects/roll/scene-night.webp', width: 1080, height: 1350, alt: 'ROLL on a dark desk at night, lit only by the orange glow along its roller.' },
+    hero: { src: '/projects/roll/cut-hero.webp', width: 2000, height: 1032, alt: 'ROLL in three-quarter view: a ribbed aluminium roller in a pale stadium-shaped base with an orange glow line.' },
+    identity: { src: '/projects/roll/cut-top.webp', width: 1600, height: 683, alt: 'ROLL from above, the roller sitting in its well.' },
+    situationTitle: 'Every small change goes through glass.',
+    decisionTitle: 'The interaction is the form.',
+    identityTitle: 'The roll, the glow and the line.',
+    story: {
+      situation: 'ROLL started as a family, Tactile Objects, not as a product. I collected six reference objects and decoded what they shared into eight rules.',
+      problem: 'Every small change at a desk now goes through glass: unlock, find the app, drag, lose the thought.',
+      question: 'What if every small change at a desk went back under your hand?',
+      learning: 'A roller explains itself the moment you touch it, and it carries the texture rule better than anything else on the list.',
+      decision: 'Roll for volume or brightness, click to pause, hold 2 seconds to switch between music and light, flick to skip.',
+      creativeIdea: 'The detent became the motion beat and the website’s scroll. The glow became the only colour in the brand. The line, traced from the 3D model, became the packaging, the posters and the x-ray animations.',
+      outcome: 'A fully rendered product, a brand, a motion system and a landing page in about a week, all grown from three features of the object.',
+    },
+    chapters: [
+      { label: 'Product design', title: 'Read by a finger or by light.', body: 'ROLL is 160 × 64 × 37 mm, about the size of a glasses case.', layout: 'wide', media: [{ src: '/projects/roll/cut-hero.webp', width: 2000, height: 1032, alt: 'ROLL in three-quarter view.' }] },
     ],
   },
   {
