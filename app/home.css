@@ -1,7 +1,7 @@
 /* Homepage. One signature interaction (the exploded view); everything else stays quiet. */
 
-.home{padding-bottom:var(--section-space,120px)}
-.home h2:not(.meta){font-family:var(--display);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.08;letter-spacing:-.025em}
+.home{padding-bottom:var(--section-space)}
+.home h2:not(.meta){font-family:var(--display);font-weight:400;font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
 .hm-label{color:var(--muted-foreground)}
 .hm-section-head{row-gap:14px;margin-bottom:clamp(32px,4vw,56px)}
 
@@ -9,27 +9,27 @@
    Opening: a clear line in the first person, then Schlepp, named and credited.
    The first sentence is never delayed.
 --------------------------------------------------------------------------- */
-.hm-opening{padding-top:clamp(32px,5vw,72px)}
+.hm-opening{padding-top:var(--sp-5)}
 .hm-intro{row-gap:24px;align-items:end}
-.hm-headline{grid-column:1/8;margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.hm-headline{grid-column:1/8;margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);text-wrap:balance}
 .hm-context{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.hm-context>p:first-child{font-size:clamp(17px,1.35vw,20px);line-height:1.55}
+.hm-context>p:first-child{font-size:var(--fs-lead);line-height:1.55}
 .hm-context>.meta{color:var(--muted-foreground)}
-.hm-lead{margin-top:clamp(32px,4vw,56px);row-gap:20px}
+.hm-lead{margin-top:var(--sp-5);row-gap:var(--sp-3)}
 .hm-lead-image{display:block;border-radius:8px;overflow:hidden;background:var(--soft-grey)}
 .hm-lead-image .project-cover{height:auto;border-radius:0;padding:0}
 .hm-lead-image img{display:block;width:100%;height:auto;transition:transform var(--dur-long) var(--ease)}
 .hm-lead-image:hover img{transform:scale(1.01)}
 .hm-lead-caption{grid-column:1/8;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.hm-lead-title{font-family:var(--display);font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.015em}
+.hm-lead-title{font-family:var(--display);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
 .hm-lead-title>span{font-family:var(--sans);font-size:.6em;letter-spacing:0;margin-right:.6em;vertical-align:.25em;color:var(--muted-foreground)}
-.hm-lead-note{font-size:17px;line-height:1.6;max-width:560px}
+.hm-lead-note{font-size:var(--fs-body);line-height:1.6;max-width:560px}
 .hm-lead-caption>.meta{color:var(--muted-foreground)}
 
 /* ---------------------------------------------------------------------------
    More work: an unequal pair, then the archive reel as a link to all work.
 --------------------------------------------------------------------------- */
-.hm-work{padding-top:var(--section-space,120px)}
+.hm-work{padding-top:var(--section-space)}
 .hm-pair{row-gap:48px;align-items:start}
 .hm-card{display:block}
 .hm-card-wide{grid-column:1/8}
@@ -42,10 +42,11 @@
 .hm-card-cover .project-artwork img{object-fit:cover;transition:transform var(--dur-long) var(--ease)}
 .hm-card:hover .hm-card-cover .project-artwork img,.hm-card:focus-visible .hm-card-cover .project-artwork img{transform:scale(1.02)}
 .hm-card-caption{padding-top:16px}
-.hm-card-caption h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.2vw,34px);letter-spacing:-.02em;line-height:1.1}
-.hm-card-summary{margin-top:6px;font-size:17px;line-height:1.5;max-width:520px}
-.hm-card-meta{margin-top:10px;color:var(--muted-foreground);font-size:13px}
-.hm-reel{margin-top:clamp(64px,8vw,120px);row-gap:16px}
+.hm-card-caption h3{font-family:var(--display);font-weight:400;font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:var(--lh-h3)}
+.hm-card-summary{margin-top:6px;font-size:var(--fs-body);line-height:1.5;max-width:520px}
+.hm-card-meta{margin-top:10px;color:var(--muted-foreground);font-size:var(--fs-caption)}
+.hm-reel{margin-top:var(--sp-6);row-gap:var(--sp-2)}
+.hm-reel .snapshot{object-fit:cover}.hm-reel .snapshot-reel,.hm-reel .home-showcase{background:var(--soft-grey)}
 .hm-reel .home-showcase{border-radius:8px}
 .hm-reel-link{grid-column:1/-1;justify-self:start}
 
@@ -53,13 +54,13 @@
    Perspective: the exploded view. The stage stays in view while sentences
    scroll past; the layer each sentence describes comes forward, face-on.
 --------------------------------------------------------------------------- */
-.hm-perspective{padding-top:var(--section-space,120px)}
+.hm-perspective{padding-top:var(--section-space)}
 .hm-perspective-head{row-gap:18px;margin-bottom:clamp(32px,4vw,56px)}
-.hm-perspective-title{grid-column:1/8;font-family:var(--display);font-size:clamp(34px,3.6vw,56px);line-height:1.08;letter-spacing:-.025em}
+.hm-perspective-title{grid-column:1/8;font-family:var(--display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
 .hm-perspective-copy{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.hm-perspective-copy p{font-size:17px;line-height:1.6;color:var(--muted-foreground)}
+.hm-perspective-copy p{font-size:var(--fs-body);line-height:1.6;color:var(--muted-foreground)}
 
-.xv{display:grid;grid-template-columns:7fr 5fr;column-gap:var(--grid-gap)}
+.xv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap)}.xv-stage{grid-column:1/8}.xv-steps{grid-column:9/13}
 .xv-stage{position:sticky;top:12vh;height:76vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .xv-stack{position:relative;flex:1;perspective:1800px;perspective-origin:50% 35%}
 .xv-layer{position:absolute;left:10%;top:48%;width:72%;aspect-ratio:16/9;transform:translateY(-50%) rotateX(56deg) rotateZ(-32deg) translateZ(calc(var(--layer) * 64px));transition:transform var(--dur-long) var(--ease),opacity var(--dur-long) var(--ease)}
@@ -70,8 +71,8 @@
 .xv-steps{list-style:none;margin:0;padding:12vh 0 30vh}
 .xv-step{min-height:52vh;display:flex;flex-direction:column;justify-content:center;gap:12px;border-top:var(--hairline);padding-top:20px;opacity:.35;transition:opacity var(--dur-medium) var(--ease)}
 .xv-step[data-active='true']{opacity:1}
-.xv-step>.meta{color:var(--accent)}
-.xv-sentence{font-family:var(--display);font-size:clamp(24px,2.2vw,32px);line-height:1.25;letter-spacing:-.015em;max-width:440px}
+.xv-step>.meta{color:var(--muted-foreground)}.xv-step[data-active=true]>.meta{color:var(--accent)}
+.xv-sentence{font-family:var(--display);font-size:var(--fs-h3);line-height:1.25;letter-spacing:var(--ls-h3);max-width:440px}
 .xv-still{display:none;margin:8px 0 0}
 .xv-still img{display:block;width:100%;height:auto;border-radius:6px;background:var(--paper)}
 
@@ -87,7 +88,7 @@
 /* ---------------------------------------------------------------------------
    Offers: all three situations visible; one shared preview changes on focus.
 --------------------------------------------------------------------------- */
-.hm-help{padding-top:var(--section-space,120px)}
+.hm-help{padding-top:var(--section-space)}
 .hm-help .hm-section-head{display:flex;flex-direction:column;gap:14px}
 .hm-offers{display:grid;grid-template-columns:7fr 5fr;column-gap:calc(var(--grid-gap) * 2);align-items:start}
 .hm-offer-list{list-style:none;margin:0;padding:0;border-bottom:var(--hairline)}
@@ -95,9 +96,9 @@
 .hm-offer::before{content:'';position:absolute;left:0;top:28px;bottom:30px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform var(--dur-medium) var(--ease)}
 .hm-offer[data-active='true']::before{transform:scaleY(1)}
 .hm-offer-service{color:var(--muted-foreground)}
-.hm-offer-service>span{color:var(--accent);margin-right:8px}
-.hm-offer-situation{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,42px);line-height:1.1;letter-spacing:-.02em}
-.hm-offer-body{font-size:17px;line-height:1.6;max-width:520px;color:var(--muted-foreground)}
+.hm-offer-service>span{color:var(--muted-foreground);margin-right:8px}
+.hm-offer-situation{margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
+.hm-offer-body{font-size:var(--fs-body);line-height:1.6;max-width:520px;color:var(--muted-foreground)}
 .hm-offer-inline{display:none;margin:12px 0 0;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
 .hm-offer-inline img{display:block;width:100%;height:100%;object-fit:cover}
 .hm-offer-preview{position:sticky;top:15vh;display:grid;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--soft-grey)}
@@ -120,7 +121,7 @@
   .hm-card-narrow .hm-card-cover .project-cover{aspect-ratio:16/10}
 }
 @media(max-width:700px){
-  .hm-headline{font-size:clamp(38px,10.5vw,44px)}
+  
 }
 @media(prefers-reduced-motion:reduce){
   .xv-layer,.hm-offer-preview img,.hm-offer::before,.xv-step{transition:none}
