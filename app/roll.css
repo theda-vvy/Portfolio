@@ -195,3 +195,5 @@
   .roll-ortho figcaption{flex-direction:column;gap:2px}
   .roll-bar span{padding:8px 4px}.roll-bar span i{writing-mode:vertical-rl;transform:rotate(180deg)}
 }
+/* Soft edges: renders with a baked shadow never show the edge of their canvas. */
+.roll-colours-stage img,.roll .xv-layer>img,.roll .xv-still img{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
