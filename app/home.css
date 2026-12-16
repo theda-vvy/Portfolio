@@ -202,6 +202,7 @@
 .dw-fig{position:relative;margin:0;padding:28px 34px 0 0}
 .dw-frame{overflow:hidden;background:var(--soft-grey)}
 .dw-frame img{display:block;width:100%;height:auto;max-height:80svh;object-fit:cover;transition:transform var(--dur-long) var(--ease)}
+.dw-frame .roll-film{margin:0}.dw-frame video{display:block;width:100%;height:auto;max-height:80svh;object-fit:cover;background:#1C1C1E}
 .dw-link:hover .dw-frame img{transform:scale(1.015)}
 .dw-dim{position:absolute;color:var(--muted-foreground);--line:var(--stone)}
 .dw-dim i{font-style:normal;background:var(--background);padding:0 8px;position:relative;font-size:11px}

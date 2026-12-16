@@ -6,6 +6,7 @@ import { HeroName } from '@/components/home/hero-name';
 import { PartsList, type Part } from '@/components/home/parts-list';
 import { LinkArrow } from '@/components/link-arrow';
 import { LagosClock } from '@/components/lagos-clock';
+import { RollFilm } from '@/components/roll/roll-interactive';
 
 export const metadata = {
   alternates: { canonical: founder.siteUrl },
@@ -90,7 +91,9 @@ export default function Home() {
                     <figure className="dw-fig">
                       <span className="dw-dim dw-dim-x meta" aria-hidden="true"><i>{image.width} px</i></span>
                       <div className="dw-frame">
-                        <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />
+                        {project.coverVideo
+                          ? <RollFilm src={project.coverVideo} poster={image.src} width={image.width} height={image.height} label={image.alt} eager={index === 0} />
+                          : <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />}
                       </div>
                       <span className="dw-dim dw-dim-y meta" aria-hidden="true"><i>{image.height} px</i></span>
                       <figcaption className="meta dw-figno">Fig. {pad(index + 1)}</figcaption>

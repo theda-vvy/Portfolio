@@ -6,10 +6,10 @@ import type { CSSProperties, PointerEvent } from 'react';
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * A silent loop that plays only while it is on screen. Under reduced motion it
- * stays on its first frame, which is also the poster.
+ * A silent film that plays only while it is on screen. Under reduced motion it
+ * stays on its poster.
  */
-export function RollLoop({ name, label, note }: { name: string; label: string; note?: string }) {
+export function RollFilm({ src, poster, width, height, label, caption, className = '', eager = false }: { src: string; poster: string; width: number; height: number; label: string; caption?: string; className?: string; eager?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const node = video.current;
@@ -17,18 +17,23 @@ export function RollLoop({ name, label, note }: { name: string; label: string; n
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) void node.play().catch(() => {});
       else node.pause();
-    }, { threshold: 0.25 });
+    }, { threshold: 0.2 });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
   return (
-    <figure className="roll-loop">
-      <video ref={video} muted loop playsInline preload="none" poster={`/projects/roll/${name}-poster.webp`} aria-label={note ? `${label}: ${note}` : `${label} loop`} width={900} height={900}>
-        <source src={`/projects/roll/${name}.mp4`} type="video/mp4" />
+    <figure className={`roll-film ${className}`}>
+      <video ref={video} muted loop playsInline preload={eager ? 'auto' : 'none'} poster={poster} aria-label={label} width={width} height={height}>
+        <source src={src} type="video/mp4" />
       </video>
-      <figcaption className="meta"><span>{label}</span>{note && <span>{note}</span>}</figcaption>
+      {caption && <figcaption className="meta">{caption}</figcaption>}
     </figure>
   );
+}
+
+/** The web loops and gesture clips, square, with their webp posters. */
+export function RollLoop({ name, label, note }: { name: string; label: string; note?: string }) {
+  return <RollFilm src={`/projects/roll/${name}.mp4`} poster={`/projects/roll/${name}-poster.webp`} width={900} height={900} label={note ? `${label}: ${note}` : `${label} loop`} caption={note ? `${label}. ${note}` : label} className="roll-loop" />;
 }
 
 export type RollPart = { part: string; decision: string; why: string; image: { src: string; alt: string } };
@@ -42,15 +47,14 @@ export function RollParts({ parts }: { parts: RollPart[] }) {
         {parts.map((item, index) => (
           <img key={item.part} src={item.image.src} alt="" width={1000} height={750} loading="lazy" decoding="async" data-on={index === active} />
         ))}
-        <span className="meta roll-parts-readout">{String(active + 1).padStart(2, '0')} / {String(parts.length).padStart(2, '0')} · {parts[active].part}</span>
+        <span className="meta roll-parts-readout">{parts[active].part}</span>
       </div>
       <table className="roll-table">
         <caption className="sr-only">ROLL parts, the decision on each and why</caption>
-        <thead className="meta meta-upper"><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+        <thead className="meta meta-upper"><tr><th scope="col">Part</th><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
         <tbody>
           {parts.map((item, index) => (
             <tr key={item.part} tabIndex={0} data-on={index === active} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)}>
-              <td className="meta">{String(index + 1).padStart(2, '0')}</td>
               <th scope="row">{item.part}</th>
               <td>{item.decision}</td>
               <td>{item.why}</td>
@@ -142,8 +146,8 @@ export function RollDetent() {
       </div>
       <div className="roll-detent-glow" aria-hidden="true"><span /></div>
       <p className="meta roll-detent-readout" aria-hidden="true">
-        <span>Detent {String(step).padStart(2, '0')} / 24</span>
-        <span>{String(step * 15).padStart(3, '0')}°</span>
+        <span>Detent {step} of 24</span>
+        <span>{step * 15}°</span>
         <span>Level {Math.round((step / 24) * 100)}%</span>
       </p>
       <p className="meta roll-detent-hint">Drag the roller, or use the arrow keys.</p>
