@@ -35,13 +35,12 @@
 .roll-block>div{padding-top:12px;border-top:1px solid var(--rule)}
 .roll-block dt{text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .roll-block dd{margin:0;color:#EDECE8}
-.roll-hero-films{margin-top:var(--sp-5);row-gap:var(--grid-gap)}
-.roll-hero-film{grid-column:span 6}
+.roll-hero-film{margin-top:var(--sp-5)}
+.roll-hero-film>*{grid-column:1/-1}
 
 /* Sections */
 .roll-chapter{padding:var(--section-space) 0}
-.roll-chapter+.roll-graphite,.roll-graphite+.roll-graphite{padding-top:calc(var(--section-space) * .5)}
-.roll-hero+.roll-graphite{padding-top:var(--sp-5)}
+.roll-graphite+.roll-graphite{padding-top:0}
 .roll-chapter-head{row-gap:var(--sp-2);margin-bottom:var(--sp-5)}
 .roll-chapter .roll-h2{grid-column:1/9}
 .roll-intro{grid-column:1/8;font-size:var(--fs-lead);line-height:1.55;color:var(--muted);max-width:54ch}
@@ -54,7 +53,8 @@
 .roll-posts>*{grid-column:span 3}
 .roll-mock-half,.roll-pair>*{grid-column:span 6}
 .roll-gesture-clips>*{grid-column:span 3}
-.roll-inside>*{grid-column:span 6}
+.roll-inside>*{grid-column:span 3}
+.roll-inside video{aspect-ratio:1;object-fit:cover}
 .roll-posts img,.roll-pack img,.roll-scenes img{aspect-ratio:4/5;object-fit:cover}
 .roll-mock-half img{aspect-ratio:3/2;object-fit:cover}
 
@@ -64,7 +64,7 @@
 .roll-bar span{flex:var(--share) 1 0;display:flex;align-items:flex-end;padding:10px;min-width:0}
 .roll-bar span i{font-style:normal;color:rgba(255,255,255,.75)!important;white-space:nowrap}
 .roll-bar span[data-name=Cloud] i,.roll-bar span[data-name=Fog] i,.roll-bar span[data-name=Alu] i{color:rgba(28,28,30,.7)!important}
-.roll-bar span[data-name=Graphite]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.roll-bar span[data-name=Cloud]{box-shadow:inset 0 0 0 1px rgba(28,28,30,.16)}
 .roll-wordmark{grid-column:11/13;justify-self:end;width:46px!important}
 .roll-mocks{margin:var(--sp-5) 0}
 
@@ -125,6 +125,21 @@
 .roll-drawing{margin:var(--sp-6) 0 0}
 .roll-drawing img{grid-column:2/12}
 
+/* Brand strategy */
+.roll-strategy{row-gap:var(--sp-3);margin-bottom:var(--sp-5);align-items:start}
+.roll-pillars{grid-column:1/8;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--grid-gap)}
+.roll-pillars li{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);line-height:1.2;padding:var(--sp-2) 0;border-top:1px solid var(--rule)}
+.roll-strategy-note{grid-column:9/13;font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
+.roll-brandwork{padding-top:var(--section-space)}
+.roll-sub{row-gap:var(--sp-2);margin:var(--sp-6) 0 var(--sp-4)}
+.roll-sub .roll-h3{grid-column:1/5}
+.roll-sub p{grid-column:5/11;font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
+
+/* Gallery: each row's columns follow the images' own ratios, so nothing is cropped and every row is level. */
+.roll-gallery{display:flex;flex-direction:column;gap:var(--grid-gap);padding:0 var(--grid-margin)}
+.roll-gallery-row{display:grid;gap:var(--grid-gap)}
+.roll-gallery-row img{min-width:0}
+
 /* Website */
 .roll-web{row-gap:var(--grid-gap);align-items:stretch}
 .roll-web-demo{grid-column:1/7;background:var(--graphite);color:#EDECE8;--muted:#9a9a96;--rule:rgba(255,255,255,.14);padding:var(--sp-4);display:flex;align-items:center}
@@ -159,32 +174,14 @@
 .roll .next-project{background:var(--graphite);color:#EDECE8}
 .roll .next-title>span{color:var(--signal)}
 
-/* Motion: hold, snap, hold. Reveals ride the scroll; everything is still under reduced motion. */
-@media (prefers-reduced-motion:no-preference){
-  .roll-title{animation:roll-up calc(var(--beat) * 2) var(--snap) both}
-  .roll-hero-film video{animation:roll-settle 1.4s var(--snap) both}
-  .roll-hero-film+.roll-hero-film video{animation-delay:var(--beat)}
-  @supports (animation-timeline:view()){
-    .roll-h2,.roll-intro,.roll-fix-copy{animation:roll-up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-    .roll-chapter img:not(.roll-wordmark),.roll-chapter .roll-film video{animation:roll-open linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-    .roll-dim-x{animation:roll-draw-x linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
-    .roll-dim-y{animation:roll-draw-y linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
-    .roll-bar span{animation:roll-grow linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-  }
-}
-@keyframes roll-settle{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-@keyframes roll-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes roll-open{from{clip-path:inset(6%);opacity:.3}to{clip-path:inset(0);opacity:1}}
-@keyframes roll-draw-x{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
-@keyframes roll-draw-y{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0)}}
-@keyframes roll-grow{from{flex-grow:0}}
+/* No reveal animation on the work itself: the films carry their own motion. */
 @media (prefers-reduced-motion:reduce){
   .roll-detent-turn,.roll-detent-glow span,.roll-parts-frame img,.roll-colours-stage img{transition:none}
 }
 
 /* Tablet */
 @media(max-width:900px){
-  .roll-title,.roll-hero-copy,.roll-chapter .roll-h2,.roll-intro,.roll-colours,.roll-bar,.roll-web-demo,.roll-web-note,.roll-credit,.roll-talk,.roll-fix-img,.roll-fix-copy{grid-column:1/-1}
+  .roll-title,.roll-hero-copy,.roll-pillars,.roll-strategy-note,.roll-sub .roll-h3,.roll-sub p,.roll-chapter .roll-h2,.roll-intro,.roll-colours,.roll-bar,.roll-web-demo,.roll-web-note,.roll-credit,.roll-talk,.roll-fix-img,.roll-fix-copy{grid-column:1/-1}
   .roll-parts-frame{grid-column:1/-1;position:relative;top:0}
   .roll-table{grid-column:1/-1;margin-top:var(--sp-3)}
   .roll-wordmark{grid-column:1/-1;justify-self:start}
@@ -193,7 +190,9 @@
 }
 /* Phone: 4 columns */
 @media(max-width:700px){
-  .roll-hero-film,.roll-mock-half,.roll-pair>*,.roll-site>*{grid-column:1/-1}
+  .roll-gallery-row{grid-template-columns:1fr!important}
+  .roll-pillars{grid-template-columns:1fr}
+  .roll-mock-half,.roll-pair>*,.roll-site>*{grid-column:1/-1}
   .roll-films>*,.roll-scenes>*,.roll-posts>*,.roll-inside>*,.roll-gesture-clips>*,.roll-pack>*{grid-column:span 2}
   .roll-drawing img{grid-column:1/-1}
   .roll-block{grid-template-columns:1fr 1fr}
