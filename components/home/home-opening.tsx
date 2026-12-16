@@ -1,7 +1,6 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
-import { LinkArrow } from '@/components/link-arrow';
 import { ProjectCover } from '@/components/project-cover';
-import { findProject } from '@/lib/portfolio';
+import { findProject, type Project } from '@/lib/portfolio';
 
 // Three openings to test against the same lead project.
 // a: clear line + creative director (recommended). b and c: from the external review.
@@ -22,10 +21,13 @@ export const openings = {
 
 export type OpeningVariant = keyof typeof openings;
 
-/** Opening: who I am, then one substantial project that shows the thinking. */
+// The opening strip: three flush images, the first starting above the fold.
+const stripOrder = ['schlepp', 'evoque', 'punchin'];
+export const openingStrip = stripOrder.map((slug) => findProject(slug)).filter((project): project is Project => !!project);
+
+/** Opening: a first-person line upper left, a broad pause, then a narrow row of three flush images. */
 export function HomeOpening({ variant, headingLevel = 1 }: { variant: OpeningVariant; headingLevel?: 1 | 2 }) {
   const copy = openings[variant];
-  const schlepp = findProject('schlepp');
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
     <section className="hm-opening" aria-label="Introduction">
@@ -34,22 +36,22 @@ export function HomeOpening({ variant, headingLevel = 1 }: { variant: OpeningVar
         <div className="hm-context">
           <p>{copy.context}</p>
           <p className="meta">Based in Lagos, Nigeria</p>
-          <a className="text-link" href="/work">Explore the work <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
       </div>
-      {schlepp && (
-        <div className="grid-12 hm-lead">
-          <a href="/work/schlepp" className="hm-lead-image span-full" aria-label="View the Schlepp case study">
-            <ProjectCover project={schlepp} large />
-          </a>
-          <div className="hm-lead-caption">
-            <p className="hm-lead-title"><span>Schlepp</span> {schlepp.comparison?.title}</p>
-            <p className="hm-lead-note">{schlepp.comparison?.intro}</p>
-            <p className="meta">Visual identity and guidelines by Oluwaseyi David · Verbal identity by Boxless Studio</p>
-            <a className="text-link" href="/work/schlepp">See the Schlepp rebrand <span aria-hidden="true"><LinkArrow /></span></a>
-          </div>
-        </div>
-      )}
+      <ul className="hm-strip" aria-label="Recent work">
+        {openingStrip.map((project) => (
+          <li key={project.slug}>
+            <a href={`/work/${project.slug}`} className="hm-strip-item" aria-label={`View ${project.title} case study`}>
+              <div className="hm-strip-image"><ProjectCover project={project} /></div>
+              <div className="hm-strip-credit">
+                <span className="hm-strip-title">{project.title}</span>
+                <span className="meta">{project.role}</span>
+                <span className="meta">{project.collaboration || 'Independent work'}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

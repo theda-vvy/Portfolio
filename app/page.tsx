@@ -4,13 +4,13 @@ import homepageFrames from '@/lib/project-assets/homepage-frame.json';
 import wattflex from '@/lib/project-assets/wattflex.json';
 import evoque from '@/lib/project-assets/evoque-updated.json';
 import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
-import { featuredProjects, findProject } from '@/lib/portfolio';
+import { findProject, publishedProjects } from '@/lib/portfolio';
 import { ProjectCover } from '@/components/project-cover';
 import { founder, content } from '@/lib/site-content';
 import { HomeShowcase } from '@/components/home-showcase';
 import { HomeOffers, type OfferView } from '@/components/home/home-offers';
 import { ExplodedView } from '@/components/exploded-view';
-import { HomeOpening } from '@/components/home/home-opening';
+import { HomeOpening, openingStrip } from '@/components/home/home-opening';
 
 export const metadata = {
   alternates: { canonical: founder.siteUrl },
@@ -42,32 +42,33 @@ export default function Home() {
   };
   const offers: OfferView[] = content.offers.map((offer) => ({ ...offer, image: offerImages[offer.id] }));
   const schlepp = findProject('schlepp');
+  const selected = publishedProjects.filter((project) => !openingStrip.includes(project));
   return (
     <main id="main" className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
 
       <HomeOpening variant="a" />
 
-      {/* Two more stories, at unequal sizes, then the archive reel. */}
+      {/* Selected work: image tops align, each project keeps its own proportions. */}
       <section className="hm-work" aria-labelledby="hm-work-title">
-        <div className="hm-section-head grid-12">
-          <h2 id="hm-work-title" className="meta meta-upper span-full hm-label">More work</h2>
+        <div className="hm-index grid-12">
+          <h2 id="hm-work-title" className="meta meta-upper hm-label">Selected work</h2>
+          <a href="/work" className="text-link hm-index-link">All work <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
-        <div className="hm-pair grid-12">
-          {featuredProjects.map((project, index) => (
-            <a key={project.slug} href={`/work/${project.slug}`} className={`hm-card ${index === 0 ? 'hm-card-wide' : 'hm-card-narrow'}`} aria-label={`View ${project.title} case study`}>
-              <div className="hm-card-cover" data-motion="wipe"><ProjectCover project={project} /></div>
+        <div className="hm-grid grid-12">
+          {selected.map((project, index) => (
+            <a key={project.slug} href={`/work/${project.slug}`} className="hm-card" data-slot={index} aria-label={`View ${project.title} case study`}>
+              <div className="hm-card-cover" data-motion="wipe"><ProjectCover project={project} natural /></div>
               <div className="hm-card-caption">
                 <h3>{project.title}</h3>
-                <p className="hm-card-summary">{project.question ?? project.summary}</p>
-                <p className="meta hm-card-meta">{project.role} · {project.collaboration || 'Independent work'}</p>
+                <p className="meta">{project.role}</p>
+                <p className="meta">{project.collaboration || 'Independent work'}</p>
               </div>
             </a>
           ))}
         </div>
         <div className="hm-reel grid-12">
           <div className="span-full"><HomeShowcase slides={homepageFrames} /></div>
-          <a href="/work" className="text-link hm-reel-link">See all work <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
       </section>
 

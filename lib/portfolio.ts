@@ -698,11 +698,4 @@ export function findProject(slug: string) {
   );
 }
 
-// Homepage: Schlepp leads in the opening, then an unequal pair.
-// EVOQUE holds ROLL's place until the concept exports and credits are ready.
-const homeOrder = ['evoque', 'punchin'];
-export const featuredProjects = homeOrder
-  .map((slug) => publishedProjects.find((project) => project.slug === slug))
-  .filter((project): project is Project => !!project);
-
 export const categoryLabels: Record<WorkCategory, string> = { brand: 'Brand', object: 'Object', experience: 'Experience' };

@@ -2,8 +2,10 @@
    building blocks. Loaded after globals.css so these values win.
    Provisional choices (accent, fonts, charcoal) are flagged in the launch plan. */
 
-@font-face{font-family:'Newsreader';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Newsreader';font-style:italic;font-display:swap;font-weight:200 800;src:url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url('/fonts/instrument-sans-latin-standard-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-display:swap;font-weight:400 900;src:url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Geist';font-style:normal;font-display:swap;font-weight:100 900;src:url('/fonts/geist-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Host Grotesk';font-style:normal;font-display:swap;font-weight:300 800;src:url('/fonts/host-grotesk-latin-wght-normal.woff2') format('woff2-variations')}
 @font-face{font-family:'Inter Tight';font-style:normal;font-display:swap;font-weight:100 900;src:url('/fonts/inter-tight-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500;src:url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
@@ -15,8 +17,11 @@
   --highlight:#d5ee55; /* legacy lime: retired section by section in Stage 2 */
   --background:var(--paper);--foreground:var(--ink);--muted:var(--soft-grey);
   /* Type */
-  --display:'Newsreader',Georgia,'Times New Roman',serif;
-  --sans:'Inter Tight',Arial,Helvetica,sans-serif;
+  /* One sans family for headings and text. Candidates switch in preview builds. */
+  --family:'Instrument Sans';
+  --display:var(--family),'Inter Tight',Arial,Helvetica,sans-serif;
+  --sans:var(--family),'Inter Tight',Arial,Helvetica,sans-serif;
+  --display-weight:500;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   /* Type scale: six sizes, fluid between 390px and 1440px. Use only these. */
   --fs-display:clamp(40px,calc(3.81vw + 25.14px),80px);
@@ -26,7 +31,7 @@
   --fs-body:17px;
   --fs-caption:13px;
   --lh-display:1.02;--lh-h2:1.08;--lh-h3:1.2;--lh-body:1.6;
-  --ls-display:-.03em;--ls-h2:-.025em;--ls-h3:-.015em;
+  --ls-display:-.045em;--ls-h2:-.035em;--ls-h3:-.02em;
   --size-statement:var(--fs-display);
   --size-meta:var(--fs-caption);
   /* Spacing scale */
@@ -219,3 +224,51 @@ html[data-grid=on] body::after{content:"";position:fixed;inset:0;z-index:9999;po
   --col:calc((100% - (var(--grid-columns) - 1) * var(--grid-gap)) / var(--grid-columns));
   background:repeating-linear-gradient(90deg,rgba(214,64,64,.1) 0 var(--col),transparent var(--col) calc(var(--col) + var(--grid-gap)))}
 @media(max-width:700px){:root{--grid-columns:4}}
+
+/* Sans headings: one weight, tight tracking, no italic accents. */
+html[data-family=schibsted]{--family:'Schibsted Grotesk'}
+html[data-family=geist]{--family:'Geist'}
+html[data-family=host]{--family:'Host Grotesk'}
+html[data-family=inter]{--family:'Inter Tight'}
+h1,h2,h3,.statement,[class*=title],.hm-headline,.xv-sentence,.hm-offer-situation,.case-testimonial blockquote{font-weight:var(--display-weight)}
+:is(h1,h2,h3,.statement,.hm-headline,.portrait-label) em{font-style:normal!important;color:var(--muted-foreground)}
+.cover-number{font-style:normal}
+html[data-family=instrument]{--family:'Instrument Sans'}
+
+/* Design review panel (preview builds only). */
+.design-panel{position:fixed;left:16px;bottom:16px;z-index:10000;background:var(--ink);color:var(--paper);border-radius:12px;font-size:14px;line-height:1.3;box-shadow:0 12px 40px rgba(0,0,0,.25);max-width:240px}
+.design-panel-toggle{display:block;width:100%;text-align:left;padding:12px 16px;background:none;border:0;color:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.design-panel-body{padding:0 16px 16px;display:grid;gap:14px}
+.design-panel fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.design-panel legend{margin-bottom:6px;color:var(--stone)}
+.design-panel label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:28px;font-size:16px}
+.design-panel input{accent-color:var(--accent);margin:0}
+.design-panel-grid{border-top:1px solid #4c443b;padding-top:12px}
+.design-panel-grid .meta{margin-left:auto;color:var(--stone)}
+@media print{.design-panel{display:none}}
+
+/* ---------------------------------------------------------------------------
+   Work index: image tops align, each project keeps its own proportions, and
+   the credit band (name, contribution, collaborator) repeats in one place.
+--------------------------------------------------------------------------- */
+.collection-page{padding-inline:var(--grid-margin)}
+.archive-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-5);align-items:start}
+.archive-grid>.project-card:nth-child(4n+1){grid-column:1/8}
+.archive-grid>.project-card:nth-child(4n+2){grid-column:9/13}
+.archive-grid>.project-card:nth-child(4n+3){grid-column:1/6}
+.archive-grid>.project-card:nth-child(4n+4){grid-column:7/13}
+.archive-image{overflow:hidden;background:var(--soft-grey)}
+.archive-grid .project-cover{border-radius:0}
+.archive-grid .project-card:hover .project-cover{transform:none}
+.archive-caption{padding-top:var(--sp-2)}
+.archive-caption>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--grid-gap);align-items:baseline}
+.archive-grid .archive-caption h2{margin:0;font-family:var(--display);font-size:var(--fs-body);letter-spacing:-.01em;line-height:1.3}
+.archive-caption .work-credit{margin-top:0}
+.archive-caption .project-summary{grid-column:1/-1;margin-top:var(--sp-1);max-width:46ch;color:var(--muted-foreground)}
+.archive-caption .card-tags{grid-column:1/-1}
+.archive-caption .round-arrow{display:none}
+@media(max-width:700px){
+  .archive-grid{grid-template-columns:1fr}
+  .archive-grid>.project-card:nth-child(n){grid-column:1/-1}
+  .archive-caption>div{grid-template-columns:1fr;row-gap:2px}
+}
