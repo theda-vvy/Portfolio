@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './foundations.css';
+import './home.css';
 import { SiteHeader, SiteFooter } from '@/components/portfolio-shell';
 import { content, founder } from '@/lib/site-content';
 import { MotionRoot } from '@/components/motion/motion-root';

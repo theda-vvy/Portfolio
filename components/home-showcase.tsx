@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 
 type Snapshot = { src: string; width: number; height: number };
 
-export function HomeShowcase({ slides }: { slides: Snapshot[] }) {
+export function HomeShowcase({ slides, startDelay = 0 }: { slides: Snapshot[]; startDelay?: number }) {
   const [active, setActive] = useState(0);
+  // The reel waits for the opening statement to finish before it starts moving.
+  const [started, setStarted] = useState(startDelay === 0);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(true);
   const [focused, setFocused] = useState(false);
@@ -38,7 +40,12 @@ export function HomeShowcase({ slides }: { slides: Snapshot[] }) {
     };
   }, []);
   useEffect(() => {
-    if (!visible || reduced || focused || !foreground || slides.length < 2) return;
+    if (started || !visible) return;
+    const timer = setTimeout(() => setStarted(true), startDelay);
+    return () => clearTimeout(timer);
+  }, [started, visible, startDelay]);
+  useEffect(() => {
+    if (!started || !visible || reduced || focused || !foreground || slides.length < 2) return;
     const timer = setInterval(() => setActive(index => {
       // A slow or unavailable image must not hold up the entire reel.
       for (let offset = 1; offset < slides.length; offset++) {
@@ -48,9 +55,9 @@ export function HomeShowcase({ slides }: { slides: Snapshot[] }) {
       return index;
     }), 1000 / 3);
     return () => clearInterval(timer);
-  }, [visible, reduced, focused, foreground, slides.length]);
+  }, [started, visible, reduced, focused, foreground, slides.length]);
   if (!slides.length) return null;
-  return <div ref={root} className="showcase-wrap">
+  return <div ref={root} className="showcase-wrap" data-started={started}>
     <a href="/work" className="home-showcase snapshot-reel" aria-label="View all work" onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setFocused(false)}>
       <div className="snapshot-stage" aria-hidden="true">
         {slides.map((slide, index) => <img ref={(image) => { if (image?.complete && image.naturalWidth > 0) loaded.current.add(index); }} key={slide.src} src={slide.src} alt="" width={slide.width} height={slide.height} loading="eager" decoding="async" fetchPriority={index === 0 ? 'high' : 'low'} onLoad={() => loaded.current.add(index)} className={active === index ? 'snapshot is-active' : 'snapshot'} />)}

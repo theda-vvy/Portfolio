@@ -364,6 +364,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gidigroove',
+    placeholder: { slot: 'experience', note: 'Stands in for Experience work (House of Woma) until that case study is cleared.' },
     title: 'Gidigroove',
     category: 'Culture & experiences',
     theme: 'pink',
@@ -674,6 +675,11 @@ export function findProject(slug: string) {
   );
 }
 
-export const featuredProjects = publishedProjects.filter((project) =>
-  ['schlepp', 'evoque', 'afriforge'].includes(project.slug),
-);
+// Homepage selection, interleaved Brand / Object / Brand / Experience / Brand / Brand.
+// Object and Experience slots are placeholders until the real case studies land.
+const homeOrder = ['schlepp', 'wattflex', 'evoque', 'gidigroove', 'afriforge', 'punchin'];
+export const featuredProjects = homeOrder
+  .map((slug) => publishedProjects.find((project) => project.slug === slug))
+  .filter((project): project is Project => !!project);
+
+export const categoryLabels: Record<WorkCategory, string> = { brand: 'Brand', object: 'Object', experience: 'Experience' };

@@ -45,6 +45,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .rule{border:0;border-top:var(--hairline);margin:0}
 @media(max-width:700px){.grid-12{grid-template-columns:repeat(4,minmax(0,1fr))}.span-1-9,.span-4-12{grid-column:1/-1}}
 
+/* Retire the lime highlight on shared controls: the accent marks interaction. */
+.pill-link:hover,.pill-link:focus-visible{background:var(--accent);color:var(--accent-ink)}
+
 /* Concept and placeholder tags */
 .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;line-height:1.6}
 .tag-placeholder{border-style:dashed;color:var(--accent)}

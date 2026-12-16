@@ -1,0 +1,163 @@
+/* Stage 2 homepage. Each section's motion acts out what the section says. */
+
+.home{padding-bottom:var(--section-space,120px)}
+.home h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4.2vw,64px);line-height:1.06;letter-spacing:-.03em}
+.hm-section-head{row-gap:14px;margin-bottom:clamp(40px,5vw,72px)}
+.hm-section-meta{grid-column:10/13;align-self:end;justify-self:end;color:var(--muted-foreground)}
+
+/* ---------------------------------------------------------------------------
+   2.1 Opening: from idea to thing. The sentence moves from words, to an image
+   you see, to an object you hold, to the moving reel of experience.
+--------------------------------------------------------------------------- */
+.hm-opening{row-gap:28px;padding-top:clamp(40px,7vw,110px)}
+.hm-kicker{color:var(--muted-foreground)}
+.hm-statement{font-family:var(--display);font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:1.04;letter-spacing:-.035em;margin:0}
+.hm-word{display:inline}
+.hm-nowrap{white-space:nowrap}
+.hm-inline-see img{object-position:30% 30%}
+.hm-inline{display:inline-block;vertical-align:-.04em;height:.78em;width:1.5em;margin:0 .04em 0 .2em;border-radius:.12em;overflow:hidden;background:var(--soft-grey)}
+.hm-inline img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-inline-hold{width:1.05em;border-radius:50%;background:#e6f6f4}
+.hm-inline-hold img{object-position:78% 50%}
+.hm-opening-foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:14px;align-items:end;margin-top:clamp(10px,2vw,30px)}
+.hm-lede{grid-column:1/7;font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:560px}
+.hm-opening-foot>.meta{grid-column:1/7;color:var(--muted-foreground)}
+.hm-actions{grid-column:8/13;grid-row:1/3;display:flex;justify-content:flex-end;align-items:center;gap:28px;flex-wrap:wrap}
+.hm-filmstrip{margin-top:clamp(28px,4vw,56px)}
+.hm-filmstrip .home-showcase{border-radius:8px}
+
+html[data-motion='ready'] [data-motion='opening'] .hm-word{display:inline-block;white-space:pre;opacity:0;transform:translateY(.4em);transition:opacity var(--dur-medium) var(--ease),transform var(--dur-long) var(--ease);transition-delay:calc(var(--i) * 160ms)}
+html[data-motion='ready'] [data-motion='opening'] .hm-inline-see img{clip-path:inset(100% 0 0 0);transform:scale(1.15);transition:clip-path var(--dur-long) var(--ease) 640ms,transform 1.3s var(--ease) 640ms}
+html[data-motion='ready'] [data-motion='opening'] .hm-inline-hold{opacity:0;transform:translateY(-.45em) rotate(-14deg) scale(1.12);transition:opacity var(--dur-short) var(--ease) 980ms,transform 1.1s cubic-bezier(.34,1.3,.5,1) 980ms}
+html[data-motion='ready'] [data-motion='opening'][data-inview='true'] .hm-word{opacity:1;transform:none}
+html[data-motion='ready'] [data-motion='opening'][data-inview='true'] .hm-inline-see img{clip-path:inset(0);transform:none}
+html[data-motion='ready'] [data-motion='opening'][data-inview='true'] .hm-inline-hold{opacity:1;transform:none}
+/* The reel joins last: experience is the thing in motion. */
+html[data-motion='ready'] .hm-filmstrip .showcase-wrap{opacity:.001;transform:translateY(28px);transition:opacity var(--dur-long) var(--ease),transform 1.2s var(--ease)}
+html[data-motion='ready'] .hm-filmstrip .showcase-wrap[data-started='true']{opacity:1;transform:none}
+
+/* ---------------------------------------------------------------------------
+   2.2 Selected work: one continuous line. A spine draws down the grid and
+   every project branches from it. Different projects, one thread.
+--------------------------------------------------------------------------- */
+.hm-work{padding-top:var(--section-space,120px)}
+.hm-work .hm-section-head h2{grid-column:1/10}
+.hm-work-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--grid-gap) * 4);row-gap:clamp(56px,7vw,110px);padding-inline:var(--grid-margin);align-items:start}
+.hm-spine{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:var(--hairline);transform-origin:top center}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .hm-spine{animation:hm-spine linear both;animation-timeline:view();animation-range:entry 10% exit 40%}
+    @keyframes hm-spine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+}
+.hm-card{position:relative;display:block}
+.hm-card:nth-of-type(even){margin-top:clamp(80px,12vw,200px)}
+.hm-card-branch{position:absolute;top:28px;width:calc(var(--grid-gap) * 2)}
+.hm-card-left .hm-card-branch{right:calc(var(--grid-gap) * -2);transform-origin:right center}
+.hm-card-right .hm-card-branch{left:calc(var(--grid-gap) * -2);transform-origin:left center}
+.hm-card-cover{border-radius:8px;overflow:hidden}
+.hm-card-cover .project-cover{height:auto;aspect-ratio:4/3;border-radius:0;transition:none}
+.hm-card:hover .hm-card-cover .project-cover{transform:none}
+.hm-card-cover .project-artwork img{object-fit:cover;transform:scale(1.04);transition:transform var(--dur-long) var(--ease)}
+.hm-card:hover .hm-card-cover .project-artwork img,.hm-card:focus-visible .hm-card-cover .project-artwork img{transform:scale(1)}
+.hm-card-caption{padding-top:18px}
+.hm-card-caption h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.1}
+.hm-card-summary{margin-top:8px;font-size:16px;line-height:1.5;max-width:480px;color:var(--muted-foreground)}
+.hm-card-meta{position:relative;display:block;height:1.4em;overflow:hidden;margin-top:14px}
+.hm-card-meta>span{display:block;transition:transform var(--dur-medium) var(--ease)}
+.hm-card-label-hover{color:var(--accent)}
+.hm-card:hover .hm-card-meta>span,.hm-card:focus-visible .hm-card-meta>span{transform:translateY(-100%)}
+.hm-work-action{margin-top:clamp(56px,6vw,90px)}
+.hm-work-action .text-link{justify-self:start}
+
+/* ---------------------------------------------------------------------------
+   2.3 Perspective: the exploded view. A finished identity separates into its
+   layers as it scrolls through, labelled like an engineering drawing, then
+   goes back together.
+--------------------------------------------------------------------------- */
+@property --explode{syntax:'<number>';inherits:true;initial-value:.65}
+.hm-perspective{padding-top:var(--section-space,120px);row-gap:48px;align-items:center}
+.hm-perspective-copy{grid-column:1/6;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.hm-perspective-copy p:not(.meta){font-size:18px;line-height:1.65;color:var(--muted-foreground);max-width:480px}
+.hm-perspective-copy h2{margin-bottom:8px}
+.hm-exploded{grid-column:6/13;margin:0;display:flex;flex-direction:column;gap:14px}
+.hm-exploded>figcaption{color:var(--muted-foreground);align-self:flex-end}
+.hm-exploded-stage{position:relative;height:clamp(380px,44vw,640px);perspective:1800px;perspective-origin:50% 30%;--gap:calc(var(--explode) * 72px + 8px)}
+.hm-layer{position:absolute;left:14%;top:44%;width:66%;aspect-ratio:16/9;transform-style:preserve-3d;transform:translateY(-50%) rotateX(56deg) rotateZ(-34deg) translateZ(calc(var(--layer) * var(--gap)))}
+.hm-layer>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 40px -28px rgba(33,27,23,.45);background:var(--paper)}
+.hm-layer-label{position:absolute;left:100%;top:50%;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink);opacity:var(--explode);transform-origin:left center;transform:rotateZ(34deg) rotateX(-56deg)}
+.hm-leader{display:inline-block;width:56px;border-top:1px solid var(--stone)}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .hm-exploded-stage{animation:hm-explode linear both;animation-timeline:view();animation-range:cover 5% cover 95%}
+    @keyframes hm-explode{0%{--explode:0}38%,62%{--explode:1}100%{--explode:0}}
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   2.4 How I can help: opening a drawer. One offer opens at a time; the number
+   ticks, a hairline extends and the work slides into view.
+--------------------------------------------------------------------------- */
+.hm-help{padding-top:var(--section-space,120px)}
+.hm-help .hm-section-head{display:flex;flex-direction:column;gap:14px}
+.hm-help .hm-section-head>.meta{color:var(--muted-foreground)}
+.hm-offers{list-style:none;margin:0;padding:0;border-bottom:var(--hairline)}
+.hm-offer{border-top:var(--hairline)}
+.hm-offer h3{margin:0;font:inherit}
+.hm-offer-trigger{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px auto 1fr;align-items:baseline;column-gap:24px;padding:26px 0}
+.hm-offer-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hm-offer-number{color:var(--muted-foreground)}
+.hm-offer[data-open='true'] .hm-offer-number{color:var(--accent);animation:counter-tick var(--dur-medium) var(--ease) both}
+.hm-offer-title{font-family:var(--display);font-size:clamp(30px,3.8vw,58px);line-height:1.08;letter-spacing:-.03em;transition:transform var(--dur-medium) var(--ease)}
+.hm-offer[data-open='true'] .hm-offer-title{transform:translateX(8px)}
+.hm-offer-line{align-self:center;height:0;border-top:1px solid var(--accent);transform:scaleX(0);transform-origin:left center;transition:transform var(--dur-long) var(--ease)}
+.hm-offer[data-open='true'] .hm-offer-line{transform:scaleX(1)}
+.hm-offer-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-long) var(--ease)}
+.hm-offer[data-open='true'] .hm-offer-panel{grid-template-rows:1fr}
+.hm-offer-inner{overflow:hidden;min-height:0;display:grid;grid-template-columns:64px 1fr 1fr;column-gap:24px}
+.hm-offer-copy{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:34px}
+.hm-offer-for{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:440px}
+.hm-offer-includes{color:var(--muted-foreground);max-width:420px;line-height:1.6}
+.hm-offer-image{grid-column:3;margin:0 0 34px;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--soft-grey)}
+.hm-offer-image img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.06);transition:clip-path var(--dur-long) var(--ease) 120ms,transform 1.2s var(--ease) 120ms}
+.hm-offer[data-open='true'] .hm-offer-image img{clip-path:inset(0);transform:none}
+@media(hover:none){
+  .hm-offer .hm-offer-panel{grid-template-rows:1fr}
+  .hm-offer .hm-offer-image img{clip-path:none;transform:none}
+  .hm-offer .hm-offer-line{transform:scaleX(1)}
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive and reduced motion
+--------------------------------------------------------------------------- */
+@media(max-width:900px){
+  .hm-actions{grid-column:1/-1;grid-row:auto;justify-content:flex-start}
+  .hm-lede,.hm-opening-foot>.meta{grid-column:1/-1}
+  .hm-perspective-copy,.hm-exploded{grid-column:1/-1}
+  .hm-offer-inner{grid-template-columns:1fr}
+  .hm-offer-copy,.hm-offer-image{grid-column:1}
+}
+@media(max-width:700px){
+  .hm-statement{font-size:clamp(38px,10.4vw,56px)}
+  .hm-opening-foot{grid-template-columns:1fr}
+  .hm-section-meta{display:none}
+  .hm-work-grid{grid-template-columns:1fr;row-gap:56px}
+  .hm-spine{left:calc(var(--grid-margin) - 10px)}
+  .hm-card:nth-of-type(even){margin-top:0}
+  .hm-card-branch{display:none}
+  .hm-exploded-stage{height:360px;margin-top:48px}
+  .hm-layer{top:58%}
+  .hm-layer{left:6%;width:72%}
+  .hm-layer-label{display:none}
+  .hm-offer-trigger{grid-template-columns:40px 1fr;padding:20px 0}
+  .hm-offer-line{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  /* The exploded view becomes its parts laid out side by side. */
+  .hm-exploded-stage{height:auto;perspective:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hm-layer{position:relative;left:auto;top:auto;width:100%;aspect-ratio:auto;transform:none}
+  .hm-layer>img{height:auto;aspect-ratio:16/9}
+  .hm-layer-label{position:static;transform:none;opacity:1;margin-top:6px}
+  .hm-leader{display:none}
+  .hm-offer-panel,.hm-offer-image img,.hm-offer-title,.hm-offer-line{transition:none}
+}
