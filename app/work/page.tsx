@@ -10,17 +10,10 @@ export default function WorkPage() {
   return (
     <main id="main" className="collection-page">
       <header className="collection-intro">
-        <p className="eyebrow">
-          The collection / {String(publishedProjects.length).padStart(2, '0')}{' '}
-          projects
+        <p className="meta meta-upper">
+          {publishedProjects.length} published projects
         </p>
-        <h1>
-          All work<span>.</span>
-        </h1>
-        <p>
-          Different businesses. Different questions.
-          <br />A considered answer for each.
-        </p>
+        <h1>Work</h1>
       </header>
       <WorkCollection
         projects={publishedProjects.map((project) => ({

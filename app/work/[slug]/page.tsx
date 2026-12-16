@@ -6,6 +6,7 @@ import { ProjectCover, ProjectFigure } from '@/components/project-cover';
 import { ProjectGallery } from '@/components/project-gallery';
 import { ProcessPanel } from '@/components/process-panel';
 import { pageMetadata } from '@/lib/metadata';
+import { ExplodedView } from '@/components/exploded-view';
 
 export function generateStaticParams() {
   return projects.flatMap(project => [project.slug, ...project.aliases].map(slug => ({ slug })));
@@ -50,8 +51,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     </section>
     <section className="identity-section">
       <div className="case-chapter-heading"><p className="eyebrow">{isWebsiteCase(project) ? '03 / The website' : '03 / The identity'}</p><div><h2>{project.identityTitle}</h2><p className="creative-idea">{story.creativeIdea}</p></div></div>
-      <ProjectFigure media={project.identity} className="identity-figure" />
-      {project.chapters.map(chapter => <section className={`case-chapter ${chapter.presentation ? `chapter-${chapter.presentation}` : ''}`} key={chapter.label}>
+      {project.comparison ? (
+        <section className="case-comparison" aria-labelledby="comparison-title">
+          <div className="case-chapter-heading"><p className="eyebrow">Evidence</p><div><h3 id="comparison-title">{project.comparison.title}</h3><p className="case-copy">{project.comparison.intro}</p></div></div>
+          <ol className="comparison-steps">
+            {project.comparison.steps.map((step, index) => (
+              <li key={step.label}>
+                <ProjectFigure media={step.media} className="comparison-figure" />
+                <p className="meta meta-upper comparison-label">0{index + 1} · {step.label}</p>
+                <p className="comparison-note">{step.note}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : <ProjectFigure media={project.identity} className="identity-figure" />}
+      {project.breakdown && (
+        <section className="case-breakdown" aria-labelledby="breakdown-title">
+          <div className="case-chapter-heading"><p className="eyebrow">The system, taken apart</p><div><h3 id="breakdown-title">What each part does.</h3></div></div>
+          <ExplodedView layers={project.breakdown} />
+        </section>
+      )}
+      {project.chapters.filter(chapter => !(project.comparison && chapter.label === 'The exploration')).map(chapter => <section className={`case-chapter ${chapter.presentation ? `chapter-${chapter.presentation}` : ''}`} key={chapter.label}>
         <div className="case-chapter-heading"><p className="eyebrow">{chapter.label}</p><div><h3>{chapter.title}</h3><p className="case-copy">{chapter.body}</p></div></div>
         <div className={chapter.layout === 'pair' ? 'media-pair' : 'media-stack'}>{chapter.media.map(media => <ProjectFigure key={media.src} media={media} className={chapter.layout === 'pair' ? 'paired-figure' : ''} />)}</div>
       </section>)}

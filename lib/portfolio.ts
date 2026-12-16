@@ -10,6 +10,8 @@ import afriforgeAssets from '@/lib/project-assets/afriforge-updated.json';
 
 export type WorkCategory = 'brand' | 'object' | 'experience';
 
+export type BreakdownLayer = { label: string; sentence: string; media: ProjectMedia };
+
 export type ProjectMedia = {
   src: string;
   alt: string;
@@ -72,6 +74,12 @@ export type Project = {
   identityTitle: string;
   chapters: ProjectChapter[];
   gallery?: ProjectMedia[];
+  /** A short editorial question shown on cards, e.g. on the Work index. */
+  question?: string;
+  /** Chronological comparison, e.g. old mark → proposal → final. */
+  comparison?: { title: string; intro: string; steps: { label: string; media: ProjectMedia; note: string }[] };
+  /** The finished system taken apart, one layer at a time. */
+  breakdown?: BreakdownLayer[];
 };
 
 type Asset = { src: string; width: number; height: number };
@@ -116,6 +124,23 @@ export const projects: Project[] = [
     cover: media(schleppAssets['application-2'], 'Schlepp billboard with a brick-red message panel and a warm architectural photograph.'),
     hero: media(schleppAssets['header'], 'Wide Schlepp billboard reading Life Looks Better Here beside a warmly lit property.'),
     identity: media(schleppProcess['previous-logo'], 'Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent.', 'The previous identity · The starting point for the rebrand.'),
+    question: 'What could a property brand keep as it moved into hospitality?',
+    outcomeTitle: 'One promise across property, hospitality and care.',
+    comparison: {
+      title: 'What was worth keeping?',
+      intro: 'The roof accent in the old wordmark was the thread. It connected the new identity to the one customers already knew.',
+      steps: [
+        { label: 'Existing wordmark', media: media(schleppProcess['previous-logo'], 'Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent.'), note: 'The roof sat inside the name.' },
+        { label: 'Proposal study', media: media(schleppProcess['roof-exploration'], 'Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges.'), note: 'One route took it out of the name and explored it as a symbol in its own right.' },
+        { label: 'Final lockups', media: media(schleppAssets['17-logo-lockups'], 'Final Schlepp symbol and wordmark shown in five lockup arrangements.'), note: 'The final mark, an opened mountain with a path through it, stands alone or beside the name.' },
+      ],
+    },
+    breakdown: [
+      { label: 'Mark', sentence: 'The symbol works alone or beside the name, so one identity fits a small sign and a billboard.', media: media(schleppAssets['17-logo-lockups'], 'Final Schlepp symbol and wordmark lockups.') },
+      { label: 'Recognition', sentence: 'The same mark holds on evergreen, midnight and brick, so it stays recognisable in every setting.', media: media(schleppAssets['19-logo-on-grounds'], 'Schlepp logo on evergreen, midnight blue and brick backgrounds.') },
+      { label: 'Colour', sentence: 'Evergreen anchors the brand. Orange marks actions across every service.', media: media(schleppAssets['23-colour-palette'], 'Schlepp colour palette with evergreen, midnight slate, brick, clay, orange and warm neutrals.') },
+      { label: 'Application', sentence: 'Warm photography and short messages carry the same promise into campaigns.', media: media(schleppAssets['header'], 'Schlepp billboard reading Focus on Life above a lit rooftop pool.') },
+    ],
     situationTitle: 'A new audience. A more premium expression.',
     decisionTitle: 'From choosing a place to focusing on life.',
     identityTitle: 'Start with something familiar.',
@@ -195,7 +220,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'evoque', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
+    ...shared, slug: 'evoque', question: 'How can an experience agency change the mood without losing its identity?', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
     summary: 'An identity for an experience agency that starts with what people should feel.',
     category: 'Experiential agency', theme: 'pink',
     role: 'Brand identity & guidelines', collaboration: 'Independent work', credits: ['Oluwaseyi David · Independent work'],
@@ -364,7 +389,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'gidigroove',
-    placeholder: { slot: 'experience', note: 'Stands in for Experience work (House of Woma) until that case study is cleared.' },
     title: 'Gidigroove',
     category: 'Culture & experiences',
     theme: 'pink',
@@ -445,7 +469,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'wattflex',
-    placeholder: { slot: 'object', note: 'Stands in for Object work (ROLL, Aplomb 400) until those case studies are ready.' },
     title: 'WATTFLEX',
     category: 'Lifestyle & appliances',
     theme: 'blue',
@@ -675,9 +698,9 @@ export function findProject(slug: string) {
   );
 }
 
-// Homepage selection, interleaved Brand / Object / Brand / Experience / Brand / Brand.
-// Object and Experience slots are placeholders until the real case studies land.
-const homeOrder = ['schlepp', 'wattflex', 'evoque', 'gidigroove', 'afriforge', 'punchin'];
+// Homepage: Schlepp leads in the opening, then an unequal pair.
+// EVOQUE holds ROLL's place until the concept exports and credits are ready.
+const homeOrder = ['evoque', 'punchin'];
 export const featuredProjects = homeOrder
   .map((slug) => publishedProjects.find((project) => project.slug === slug))
   .filter((project): project is Project => !!project);

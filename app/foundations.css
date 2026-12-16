@@ -25,8 +25,8 @@
   --hairline:1px solid var(--stone);
   /* Motion */
   --ease:cubic-bezier(.22,1,.36,1);
-  --dur-short:300ms;--dur-medium:600ms;--dur-long:900ms;
-  --stagger:80ms;
+  --dur-short:200ms;--dur-medium:320ms;--dur-long:500ms;
+  --stagger:60ms;
 }
 
 body{font-family:var(--sans)}
@@ -124,8 +124,6 @@ html[data-motion='ready'] [data-motion='assemble'][data-inview='true']>*{transfo
 .site-header{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;column-gap:clamp(14px,2.2vw,36px)}
 .header-note{font-family:var(--mono);font-size:var(--size-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
 .lagos-clock{font-family:var(--mono);font-size:var(--size-meta);color:var(--muted-foreground);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
-.lagos-clock .clock-seconds{display:inline-block;transition:opacity var(--dur-short) var(--ease)}
-.lagos-clock[data-tick='odd'] .clock-seconds{opacity:.55}
 .lets-talk{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;line-height:1.2;white-space:nowrap;transition:transform var(--dur-short) var(--ease),background-color var(--dur-short) var(--ease)}
 .lets-talk>span{display:inline-block;transition:transform var(--dur-short) var(--ease)}
 .lets-talk:hover,.lets-talk:focus-visible{background:var(--ink)}
@@ -164,3 +162,21 @@ html[data-motion='ready'] [data-motion='assemble'][data-inview='true']>*{transfo
 .fd-assemble{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}
 .fd-assemble>img{width:100%;height:auto;border-radius:6px;background:var(--paper)}
 @media(max-width:700px){.fd-grid-demo>span:nth-child(n+5){display:none}}
+
+/* Work index: controls, title and first image share one edge. */
+.collection-page{padding-inline:var(--grid-margin)}
+.collection-intro{margin-bottom:40px}
+.collection-intro>.meta{color:var(--muted-foreground)}
+.collection-intro h1 span{color:inherit}
+.work-category-list{margin-inline:0!important}
+.work-credit{margin-top:8px;color:var(--muted-foreground)!important;font-size:13px!important}
+.work-category-list .work-category-tab[data-active]{background:var(--ink);color:var(--paper)}
+
+/* Case study: chronological comparison and the system taken apart. */
+.case-comparison,.case-breakdown{padding-top:55px;margin-top:35px;border-top:1px solid #cbc6bb}
+.comparison-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.comparison-steps .project-figure img{aspect-ratio:4/3;object-fit:contain;background:var(--paper)}
+.comparison-label{margin-top:14px;color:var(--accent)}
+.comparison-note{margin-top:6px;font-size:16px;line-height:1.55;max-width:34ch}
+.case-breakdown .xv-steps{padding-bottom:20vh}
+@media(max-width:700px){.comparison-steps{grid-template-columns:1fr;gap:32px}}
