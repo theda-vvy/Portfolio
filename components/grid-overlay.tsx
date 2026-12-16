@@ -22,14 +22,19 @@ function readSaved(): { family: FamilyId; grid: boolean } {
 }
 
 /**
- * Design review panel for preview builds only: switch the typeface across the
- * whole site and show the 12-column grid (Shift+G). Choices persist per browser.
+ * Design review panel: switch the typeface across the whole site and show the
+ * 12-column grid (Shift+G). Choices persist per browser. It appears on local
+ * development and on Cloudflare branch previews (*.workers.dev), never on the
+ * production domain.
  */
+const reviewHost = (host: string) => host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev');
+
 export function GridOverlay() {
   const [state, setState] = useState<{ family: FamilyId; grid: boolean } | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (!reviewHost(window.location.hostname)) return;
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.closest('input, textarea, [contenteditable="true"]')) return;
