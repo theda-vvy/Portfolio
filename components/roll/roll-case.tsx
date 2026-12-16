@@ -215,6 +215,9 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
 
       <Section title="Read by a finger, or by light." id="roll-details" intro="Each part had one job. This is what I chose and why.">
         <RollParts parts={parts} />
+        <figure className="grid-12 roll-drawing">
+          <Pic name="v3/exploded-labelled" width={1584} height={1200} alt="An exploded line drawing of ROLL in five layers, labelled: top shell, aluminium roller, light line, main board and LED strip, 1200 mAh cell, magnet and sensor, bottom shell, USB-C port and two LED state dots." />
+        </figure>
         <div className="grid-12 roll-evolve">
           <RollColourways />
         </div>
@@ -245,9 +248,6 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
           <Film name="tr-assemble" label="The parts stacking together: base, board, roller and top." width={1080} height={1080} />
           <Film name="tr-tumble" label="ROLL tumbling slowly." width={1080} height={1080} />
         </div>
-        <figure className="grid-12 roll-skeleton">
-          <img src={`${base}skel-exploded.svg`} alt="An exploded line drawing of ROLL traced from the 3D model." width={1600} height={2000} loading="lazy" decoding="async" />
-        </figure>
       </Section>
 
       <Section title="On the desk." id="roll-desk" intro="Hard light, deep shadow and almost no colour, so the glow is the one thing that stays orange.">
@@ -257,19 +257,15 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       </Section>
 
       <Section title="The landing page." id="roll-web" intro="The page moves like the product. Scroll turns the roller and a line of orange light fills as you go. Drag the roller and it steps in 15° detents, 24 to a turn.">
-        <div className="grid-12 roll-wide roll-browser">
-          <div className="roll-browser-frame">
-            <span className="roll-browser-bar" aria-hidden="true"><i /><i /><i /></span>
-            <Film name="web-rundown" label="A scroll through the ROLL landing page, from the hero to the build story." width={1600} height={900} />
-          </div>
-        </div>
-        <div className="grid-12 roll-web-stills">
+        <div className="grid-12 roll-site">
           {[
-            ['web-14', 'The four gestures, one at a time beside the product.'],
-            ['web-20', 'Scroll takes ROLL apart, layer by layer.'],
-            ['web-47', 'Desk scenes in a dark band.'],
-            ['web-54', 'How it came to be: the builds in order.'],
-          ].map(([name, alt]) => <Pic key={name} name={`v3/${name}`} width={1600} height={900} alt={`ROLL landing page: ${alt.toLowerCase()}`} sizes="(max-width: 700px) 100vw, 50vw" />)}
+            ['01-hero', 'the hero, with the product set into the ROLL wordmark.'],
+            ['02-statement', 'Stay in it, with the product between the words.'],
+            ['03-gestures', 'the four gestures, one at a time beside the product.'],
+            ['04-inside', 'charging, with the product taken apart.'],
+            ['05-detail', 'a close view of the light strip.'],
+            ['06-desk', 'desk scenes in a dark carousel.'],
+          ].map(([name, alt]) => <Pic key={name} name={`v3/site-${name}`} width={1600} height={1000} alt={`ROLL landing page: ${alt}`} sizes="(max-width: 700px) 100vw, 50vw" />)}
         </div>
         <div className="grid-12 roll-web">
           <div className="roll-web-demo"><RollDetent /></div>
