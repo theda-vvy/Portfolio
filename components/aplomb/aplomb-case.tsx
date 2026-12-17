@@ -64,10 +64,10 @@ const progression: [string, string][] = [
   ['v31', 'build/insp-hero31-hero31'],
 ];
 
-const sizes: [string, string, string][] = [
-  ['400', '6.76 m rotor tip to tip × 2.97 m × 2.48 m tall', '2.81 × 0.68 × 0.96 m'],
-  ['150', '3.54 m × 4.80 m across the duct guards × about 1.6 m tall', '1.93 × 1.31 × 0.83 m'],
-  ['30', '3.34 m × 3.28 m ring × 0.94 m tall', '1.23 × 1.17 × 0.54 m'],
+const sizes: [string, string][] = [
+  ['400', '6.76 × 2.97 × 2.48 m'],
+  ['150', '3.54 × 4.80 × 1.6 m'],
+  ['30', '3.34 × 3.28 × 0.94 m'],
 ];
 
 const worlds: { name: string; render: string; sketch: [string, number, number]; alt: string }[] = [
@@ -105,11 +105,11 @@ const clips = [
 ];
 
 const threads: [string, string, string, string][] = [
-  ['The hanging load', 'In the first sketches the pod is the hero. It comes back as the line termination in the product, as Airborne Lift in the photography and as the pod drop in the motion.', 'product_design/aplomb-02-airborne-lift', 'The 150 lowering its pod on the line.'],
-  ['One family', 'Round 2 fixed a shared hitch, dock ring and fan module. The build kept three fastener sizes and one mounting base. The brand turned it into a wordmark and a class numeral.', 'origin/r3-aplomb-tandem3-hero', 'The branded Round 3 Tandem with its pod on the line.'],
-  ['Orange means touch here', 'Orange marks only what a person touches or must notice, so the brand accent always points at something real.', 'details/aplomb400-bm1-4-removal', 'A battery pack lifted by its orange handle.'],
-  ['Show the machine', 'The frosted shell shows the frame and the equipment inside. That honesty became the look of the stills and the assemble loop.', 'details/tr4-2-junction', 'The frame and orange runs seen through the frosted panel.'],
-  ['Lights off by default', 'The product reads with every light off. The brand follows: neutral greys, one accent, calm camera geometry.', 'product_design/aplomb400-standard-04-in-transit-dark', 'The 400 in transit, in the dark.'],
+  ['The hanging load', 'The pod is the hero, from the first sketch to the last film.', 'product_design/aplomb-02-airborne-lift', 'The 150 lowering its pod on the line.'],
+  ['One family', 'Three different aircraft, one shared way of holding the load.', 'origin/r3-aplomb-tandem3-hero', 'The branded Round 3 Tandem with its pod on the line.'],
+  ['Orange means touch here', 'Orange only marks what a person touches, so the accent always means something.', 'details/aplomb400-bm1-4-removal', 'A battery pack lifted by its orange handle.'],
+  ['Show the machine', 'The frosted shell shows the machine instead of hiding it.', 'details/tr4-2-junction', 'The frame and orange runs seen through the frosted panel.'],
+  ['Lights off by default', 'It reads with every light off, and the brand stays just as quiet.', 'product_design/aplomb400-standard-04-in-transit-dark', 'The 400 in transit, in the dark.'],
 ];
 
 export function AplombCase({ project, next }: { project: Project; next?: Project }) {
@@ -149,7 +149,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </section>
 
-      <Section title="Six ways to hold a load." id="ap-origin" intro="The brief started with a question: what if the cargo were the main character? Six drone-and-pod systems, drawn as quick line studies. Hover or tap one to see it docked.">
+      <Section title="Six ways to hold a load." id="ap-origin" intro="It started with one question: what if the cargo were the main character? Six ideas, each holding the load a different way. Hover or tap one to see it docked.">
         <ul className="grid-12 ap-concepts">
           {concepts.map(([name, line]) => (
             <li key={name}>
@@ -159,7 +159,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           ))}
         </ul>
         <div className="grid-12 ap-family">
-          <p className="ap-side">Halo, Crane and Tandem became a size family. Round 2 gave them a shared hitch, dock ring and fan module. Round 3 gave them tone, with light shells, graphite parts and orange bumpers, and the first APLOMB wordmark and class numerals.</p>
+          <p className="ap-side">Halo, Crane and Tandem went forward as a small, medium and large family. Next they got the parts they share: a hitch, a dock ring and a fan. Last came the colour and the name.</p>
           <AplombCompare
             className="ap-family-compare"
             before={still('origin/r2-family-lineup', 'The Round 2 family lineup, all white.')}
@@ -170,10 +170,10 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           />
         </div>
         <figure className="ap-wide"><Pic name="origin/r3-aplomb-lineup-with-person" alt="The three branded APLOMB aircraft in a row, small to large, beside a standing person for scale." /></figure>
-        <Decision>Pick concepts that differ in how they hold the load. Then unify the family through the interface, the hitch and the eye, not through styling.</Decision>
+        <Decision>Each one holds the load differently. All of them connect to it the same way. The family comes from that shared connection, not from styling.</Decision>
       </Section>
 
-      <Section title="What survived." id="ap-sketches" intro="Two sets of line drawings from the same six viewpoints: the final concept sketches, and drawings taken straight from the finished 3D models. Drag across to see what changed, view for view.">
+      <Section title="What survived." id="ap-sketches" intro="The last concept sketches against drawings of the finished models, from the same six views. Drag across to see what held and what changed.">
         <div className="grid-12">
           <AplombSketches
             aircraft={['30', '150', '400']}
@@ -186,7 +186,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </Section>
 
-      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="The concepts became believable through the parts an operator would actually touch. Each mechanism was rigged to a single control and checked for interference before it was approved.">
+      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="The idea became believable in the parts a person would actually touch.">
         <div className="grid-12 ap-grip">
           <AplombScrub
             label="Grip on the pod"
@@ -195,18 +195,18 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           />
           <div className="ap-grip-copy">
             <h3 className="ap-h3">The legs are the gripper.</h3>
-            <p>On the 150 the straddle legs close on the pod. Drag to run the grip from open to locked.</p>
+            <p>On the 150, the legs do two jobs: they stand it on the ground, and they close around the pod. Drag to close them.</p>
           </div>
         </div>
         <div className="grid-12 ap-plates">
-          <figure className="ap-plate-tall"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /><figcaption className="meta">The lift line: jacket, bend restrictor and socket on the pod top</figcaption></figure>
-          <figure><Pic name="details/aplomb-03-rotor-detail" alt="A rotor hub in the dark, its carbon blades fading to plain moulded roots." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">Carbon blades, weave from colour and sheen only</figcaption></figure>
-          <figure><Pic name="details/aplomb-05-service-access" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The 30’s batteries moved from the hub out to the ring, under hinged lips</figcaption></figure>
+          <figure className="ap-plate-tall"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /><figcaption className="meta">The lift line, reinforced where it bends</figcaption></figure>
+          <figure><Pic name="details/aplomb-03-rotor-detail" alt="A rotor hub in the dark, its carbon blades fading to plain moulded roots." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
+          <figure><Pic name="details/aplomb-05-service-access" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">On the 30, the batteries moved from the hub to the ring, where a hand can reach them</figcaption></figure>
         </div>
         <div className="grid-12 ap-battery">
           <div className="ap-battery-copy">
             <h3 className="ap-h3">Covers that wait for the blades.</h3>
-            <p>On the 400, packs B1 to B4 sit under moulded covers and lift straight off a blind-mate connector by an orange handle. The covers swing up through the rotor disc, so the blades park first. Indexed, they leave at least 110 mm of clearance around every rotor part.</p>
+            <p>The battery covers on the 400 open into the path of the rotors, so the blades park out of the way first. Each pack then lifts straight out by its orange handle.</p>
           </div>
           <ol className="ap-battery-steps">
             <li><Pic name="details/aplomb400-bc1-3-open34" alt="The battery cover open on the 400, packs B3 and B4 inside." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Open</span></li>
@@ -215,18 +215,18 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           </ol>
         </div>
         <div className="grid-12 ap-rotor">
-          <figure className="ap-rotor-main"><Pic name="details/aplomb150-v10-exploded-labelled" alt="The rotor station of the 150 exploded into its parts, each labelled." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The rotor station, exploded</figcaption></figure>
+          <figure className="ap-rotor-main"><Pic name="details/aplomb150-v10-exploded-labelled" alt="The rotor station of the 150 exploded into its parts, each labelled." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The rotor, taken apart</figcaption></figure>
           <div className="ap-rotor-side">
-            <figure><Pic name="details/aplomb150-v10-blade-root" alt="A blade fading into its plain moulded root." sizes="(max-width: 700px) 100vw, 40vw" /><figcaption className="meta">Blade root</figcaption></figure>
-            <figure><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /><figcaption className="meta">Material board</figcaption></figure>
+            <figure><Pic name="details/aplomb150-v10-blade-root" alt="A blade fading into its plain moulded root." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
+            <figure><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
           </div>
         </div>
         <div className="grid-12 ap-pair">
           <figure><Pic name="details/tr4-2-junction" alt="The frosted shoulder panel of the 400, with the frame and an orange run behind it." sizes="(max-width: 700px) 100vw, 50vw" /></figure>
           <figure><Pic name="details/tr4-3-connections" alt="Connectors and an orange handle seen through the frosted panel." sizes="(max-width: 700px) 100vw, 50vw" /></figure>
-          <p className="ap-pair-note meta">Where the frosted panels meet the structure, the frame, connectors and orange high-voltage runs show through.</p>
+          <p className="ap-pair-note meta">The frosted panels let the frame and the orange power runs show through.</p>
         </div>
-        <Decision>Service follows access. The body sides are not service surfaces. The panels sit on the end faces, facing the corridors where a person can stand.</Decision>
+        <Decision>Service panels go where a person can stand. On these aircraft that means the ends, not the sides.</Decision>
       </Section>
 
       <Section title="Three sizes, one language." id="ap-product" intro="Three aircraft at real 1:1 scale, drawn from one set of rules.">
@@ -236,15 +236,15 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             <Loop name="aplomb150-turntable" label="The 150 turning a full circle." className="ap-turntable" />
             <table className="ap-table">
               <caption className="sr-only">Overall sizes with the pod attached, as concept figures</caption>
-              <thead className="meta"><tr><th scope="col">Class</th><th scope="col">Aircraft</th><th scope="col">Pod</th></tr></thead>
-              <tbody>{sizes.map(([cls, craft, pod]) => <tr key={cls}><th scope="row">{cls}</th><td>{craft}</td><td>{pod}</td></tr>)}</tbody>
+              <thead className="meta"><tr><th scope="col">Class</th><th scope="col">Size with the pod</th></tr></thead>
+              <tbody>{sizes.map(([cls, craft]) => <tr key={cls}><th scope="row">{cls}</th><td>{craft}</td></tr>)}</tbody>
             </table>
-            <p className="meta">Overall sizes with the pod attached. Concept figures.</p>
+            <p className="meta">Concept figures.</p>
           </div>
         </div>
         <div className="grid-12 ap-pair">
-          <figure><Pic name="product_design/aplomb-01-grounded-hero" alt="The 30 on the ground in a soft neutral studio." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">The 30, soft neutral studio</figcaption></figure>
-          <figure><Pic name="product_design/aplomb-06-400-editorial" alt="The 400 standing on a cool blue editorial ground." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">The 400, cool editorial</figcaption></figure>
+          <figure><Pic name="product_design/aplomb-01-grounded-hero" alt="The 30 on the ground in a soft neutral studio." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">The 30</figcaption></figure>
+          <figure><Pic name="product_design/aplomb-06-400-editorial" alt="The 400 standing on a cool blue editorial ground." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">The 400</figcaption></figure>
         </div>
         <ol className="grid-12 ap-states">
           {[
@@ -256,7 +256,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </ol>
       </Section>
 
-      <Section title="Measured, not felt." id="ap-build" intro="Each aircraft was built as a 1:1 parametric model in millimetres, version by version: the 150 from v3 to v33, the 30 from v1 to v9c, the 400 from v1 to v10. Every version was judged in neutral grey under the same light and camera, so changes were measured rather than felt.">
+      <Section title="Measured, not felt." id="ap-build" intro="Each aircraft was built to scale and changed one version at a time, always under the same light and camera. That way every change could be judged side by side, not from memory.">
         <div className="grid-12">
           <AplombVersions items={progression.map(([label, name]) => ({ label, still: still(name, `The 150 at ${label}, in neutral grey.`) }))} />
         </div>
@@ -270,18 +270,16 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <div className="grid-12 ap-rules">
           <h3 className="ap-h3">One machine, one scale.</h3>
           <ul>
-            <li>Surface texture readable only at macro distance</li>
-            <li>Three fastener sizes: M3, M6, M8</li>
-            <li>One mounting-base family</li>
-            <li>Thin-wall lens domes</li>
+            <li>Three fastener sizes across all three aircraft</li>
+            <li>One shape for every mounting base</li>
+            <li>Texture you only see up close</li>
             <li>Lights off by default</li>
           </ul>
         </div>
         <div className="grid-12 ap-translucent">
           <div className="ap-translucent-copy">
             <h3 className="ap-h3">A skin you can see through.</h3>
-            <p>Part of the off-white shell became a frosted polymer over a visible graphite frame. The frost was tuned by test: roughness 0.30 hid everything and 0.16 read like glazing. The locked skin uses 0.17. Panels were first blocked out in solid blue. The 400 layout was locked first and carried to the 150 and the 30.</p>
-            <p className="meta">Dropped on the way: rail covers on the 150, which the guard rings hid in every view, and bumper ribbons.</p>
+            <p>Part of the shell became frosted, so the frame and equipment inside show through. The frost had to be just enough: too much hid everything, too little read as glass. The layout was settled on the 400 first, then carried to the other two.</p>
           </div>
           <AplombCompare
             className="ap-translucent-compare"
@@ -302,15 +300,15 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </Section>
 
-      <Section title="Same aircraft, other weather." id="ap-expressions" tone="ink" intro="With the product locked, it was pushed into different moods to find the brand’s range, without changing the product itself.">
-        <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway. A maritime pod station at dusk</span></figcaption></figure>
+      <Section title="Same aircraft, other weather." id="ap-expressions" tone="ink" intro="With the product settled, I tested how far its look could stretch without changing the product.">
+        <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
         <div className="grid-12 ap-moods">
-          <figure><Pic name="expressions/aplomb400-ice1-1-complete" alt="The 400 in a pale, luminous polymer." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Ice. A pale, luminous polymer</figcaption></figure>
-          <figure><Pic name="expressions/aplomb400-dr3-finishing-v2" alt="A close, soft-focus view of the 400’s translucent rotor tower in cool light." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Dream. Soft, shallow focus, cool light</figcaption></figure>
+          <figure><Pic name="expressions/aplomb400-ice1-1-complete" alt="The 400 in a pale, luminous polymer." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Ice</figcaption></figure>
+          <figure><Pic name="expressions/aplomb400-dr3-finishing-v2" alt="A close, soft-focus view of the 400’s translucent rotor tower in cool light." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Dream</figcaption></figure>
         </div>
         <header className="grid-12 ap-sub">
           <h3 className="ap-h3">Worlds built for it.</h3>
-          <p>Four abstract landscapes, each drawn as a camera study before it was rendered. One world made of one material, a person for scale, a visible float gap, one accent and calm camera geometry. Hover or tap to see the sketch.</p>
+          <p>Four places built for the 400, each sketched before it was rendered. Each is made of one material, with a person for scale. Hover or tap to see the sketch.</p>
         </header>
         <div className="ap-worlds">
           {[worlds.slice(0, 2), worlds.slice(2)].map((row, index) => (
@@ -334,10 +332,10 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             ['the-stack', 'The Stack', 'The 150 above a field of pods.'],
           ].map(([name, label, alt]) => <figure key={name}><Pic name={`expressions/aplomb150-${name}-45`} alt={alt} sizes="(max-width: 700px) 100vw, 33vw" /><figcaption className="meta">{label}</figcaption></figure>)}
         </div>
-        <Decision>A first set for the 150 was dropped for leaning too closely on its references. Every scene in the final set comes from something the product actually does: its four rings, its downwash, its pod system.</Decision>
+        <Decision>Every scene for the 150 comes from something it does: its four rings, its downwash, its pods.</Decision>
       </Section>
 
-      <Section title="Orange means touch here." id="ap-brand" intro="The brand is the product’s own rules made visible: the wordmark set on the body, the class numeral, off-white and graphite, and one signal orange that always marks something a person touches.">
+      <Section title="Orange means touch here." id="ap-brand" intro="The brand uses the product’s own rules: off-white and graphite, a class number, and one orange that only ever marks something a person touches.">
         <div className="grid-12 ap-palette">
           <ul className="ap-bar">
             {palette.map((colour) => (
@@ -350,7 +348,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           </ul>
         </div>
         <figure className="ap-brand-hero"><Pic name="brand/aplomb400-04-fisheye-plunge" alt="The 400 cut out on the page, plunging towards the camera through a fisheye lens." /></figure>
-        <div className="grid-12 ap-brand-note"><p className="ap-side">The marketing heroes are deliberately extreme, with fisheye, worm’s-eye, dutch and telephoto views. Every aircraft is cut out, so it can sit on any layout.</p></div>
+        <div className="grid-12 ap-brand-note"><p className="ap-side">The marketing shots push the angles. Each aircraft is cut out, so it can sit on any layout.</p></div>
         <AplombDrift>
           {['30', '150', '400'].map((cls) => (
             <ul key={cls} className="ap-drift-col" aria-label={`APLOMB ${cls}`}>
@@ -361,12 +359,12 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </AplombDrift>
       </Section>
 
-      <Section title="The pod system, moving." id="ap-motion" intro="Five clips of the 400, six seconds each at 60 frames a second, each easing out to a hold. Rotor speed was tuned down so the blades read without pulling focus.">
+      <Section title="The pod system, moving." id="ap-motion" intro="Five short films of the 400 doing its one job: lifting, carrying and lowering a pod. The rotors were slowed so the blades read as blades, not a blur.">
         <div className="grid-12">
           <AplombClips clips={clips.map(([name, title, label]) => ({ src: `${base}motion/aplomb400-${name}.mp4`, poster: `${base}motion/aplomb400-${name}.jpg`, name: title, label }))} />
         </div>
         <div className="ap-loops">
-          <figure className="ap-loop-pass"><Loop name="aplomb400-pass" frame="f0091" label="The 400 crossing the frame in flight." /><figcaption className="meta"><span>The loops return exactly to their start. Rotor speeds were set so the blades finish whole turns inside each loop.</span></figcaption></figure>
+          <figure className="ap-loop-pass"><Loop name="aplomb400-pass" frame="f0091" label="The 400 crossing the frame in flight." /></figure>
           <figure className="ap-loop-breathe"><Loop name="aplomb150-breathe" label="The 150 swaying and turning gently as a light sweeps across it." /></figure>
         </div>
       </Section>
