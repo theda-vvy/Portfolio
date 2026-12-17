@@ -9,6 +9,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { ExplodedView } from '@/components/exploded-view';
 import { RollCase } from '@/components/roll/roll-case';
 import { AplombCase } from '@/components/aplomb/aplomb-case';
+import { UmojaCase } from '@/components/umoja/umoja-case';
 import { SchleppCase } from '@/components/schlepp/schlepp-case';
 
 export function generateStaticParams() {
@@ -31,6 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const next = publishedProjects[(publishedProjects.findIndex(item => item.slug === project.slug) + 1) % publishedProjects.length];
   if (project.custom === 'roll') return <RollCase project={project} next={next} />;
   if (project.custom === 'aplomb') return <AplombCase project={project} next={next} />;
+  if (project.custom === 'umoja') return <UmojaCase project={project} next={next} />;
   if (project.custom === 'schlepp') return <SchleppCase project={project} next={next} />;
   return <main id="main" className={`case-page ${isWebsiteCase(project) ? 'website-case' : ''}`}>
     <section className="case-intro">

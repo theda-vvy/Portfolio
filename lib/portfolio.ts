@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -711,6 +711,43 @@ export const projects: Project[] = [
     },
     chapters: [
       { label: 'Product design', title: 'Three sizes, one language.', body: 'Three aircraft at real 1:1 scale, drawn from one set of rules.', layout: 'wide', media: [{ src: '/projects/aplomb/product_design/aplomb-02-airborne-lift.webp', width: 1600, height: 2000, alt: 'The 150 lowering its pod on the line.' }] },
+    ],
+  },
+  {
+    slug: 'umoja',
+    aliases: [],
+    number: '11',
+    title: 'Umoja',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'umoja',
+    category: 'Wellness consultancy & training',
+    theme: 'pink',
+    year: null,
+    summary: 'A wellness consultancy and training institute, given one identity built on a single gesture: a hand, held open.',
+    role: 'Brand identity & guidelines',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and guidelines'],
+    disciplines: ['Brand foundation', 'Visual identity', 'Graphic & 3D language', 'Guidelines'],
+    projectStatus: 'Brand guidelines. Applications shown as design presentations.',
+    cover: { src: '/projects/umoja/post-standard-glass.webp', width: 1629, height: 2000, alt: 'Umoja poster in Deep Olive reading Good care is not a luxury. It is a standard, with a glass hook shape and the Be Still badge.' },
+    hero: { src: '/projects/umoja/campaign-hands.webp', width: 2000, height: 1250, alt: 'Umoja campaign: Building knowledge into practice beside a therapist\u2019s hands at work.' },
+    identity: { src: '/projects/umoja/prospectus-sage.webp', width: 1417, height: 2000, alt: 'Umoja institute prospectus cover.' },
+    question: 'What does a spa brand look like when the room is the easy part?',
+    situationTitle: 'Wellness is installed.',
+    decisionTitle: 'Prepared, as one.',
+    identityTitle: 'One open hand, mirrored.',
+    story: {
+      situation: 'Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts, and trains the therapists who work in them.',
+      problem: 'Most spas are treated as construction. The room gets finished; the hands, standards and team are left to chance.',
+      question: 'What does a spa brand look like when the room is the easy part?',
+      learning: 'People do not come for a treatment. They come to be held.',
+      decision: 'Be Still: an instruction to the guest, the owner and the therapist, only credible because the work was done.',
+      creativeIdea: 'One open hand, mirrored, with a heart in the space between. Five open shapes carry the same care into graphics, image masks and 3D objects.',
+      outcome: 'A brand foundation, identity, colour, type, graphic and 3D language, and applications across stationery, learning, campaigns and merchandise.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'One open hand, mirrored.', body: 'The symbol begins as one gesture and turns to meet itself.', layout: 'wide', media: [{ src: '/projects/umoja/campaign-hands.webp', width: 2000, height: 1250, alt: 'Umoja campaign.' }] },
     ],
   },
   {
