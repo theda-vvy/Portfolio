@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb';
+  custom?: 'roll' | 'aplomb' | 'schlepp';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -108,6 +108,7 @@ export const projects: Project[] = [
   {
     ...shared,
     slug: 'schlepp',
+    custom: 'schlepp',
     aliases: ['project-01'],
     number: '01',
     title: 'Schlepp',
