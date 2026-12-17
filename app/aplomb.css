@@ -71,9 +71,11 @@
 
 /* Swap: one frame, two states. */
 .ap-swap{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
-.ap-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
+.ap-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease}
 .ap-swap .ap-swap-b{opacity:0}
 .ap-swap[aria-pressed=true] .ap-swap-b{opacity:1}
+.ap-swap[aria-pressed=true] img:not(.ap-swap-b){opacity:0}
+.ap-concept img{object-fit:contain}
 .ap-swap-tag{position:absolute;left:10px;bottom:10px;display:grid;text-align:left;background:rgba(243,241,237,.9);color:var(--lead)!important;padding:3px 8px}
 .ap-swap-tag span{grid-area:1/1;transition:opacity .3s ease}
 .ap-swap-tag span:last-child,.ap-swap[aria-pressed=true] .ap-swap-tag span:first-child{opacity:0}

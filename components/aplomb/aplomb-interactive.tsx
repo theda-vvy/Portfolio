@@ -111,8 +111,10 @@ export function AplombVersions({ items }: { items: { label: string; still: Still
 /** One frame with two states. Hover or focus shows the second; a tap toggles it on touch screens. */
 export function AplombSwap({ a, b, aLabel, bLabel, className = '', sizes }: { a: Still; b: Still; aLabel: string; bLabel: string; className?: string; sizes?: string }) {
   const [on, setOn] = useState(false);
+  // With a mouse, hover alone switches the state, so a click can't flip it back under the cursor.
+  const hover = useRef(false);
   return (
-    <button type="button" className={`ap-swap ${className}`} aria-pressed={on} aria-label={`${on ? bLabel : aLabel}. Show ${on ? aLabel : bLabel}.`} onClick={() => setOn(!on)} onPointerEnter={(event) => { if (event.pointerType === 'mouse') setOn(true); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') setOn(false); }} style={{ aspectRatio: `${a.width} / ${a.height}` }}>
+    <button type="button" className={`ap-swap ${className}`} aria-pressed={on} aria-label={`${on ? bLabel : aLabel}. Show ${on ? aLabel : bLabel}.`} onClick={(event) => { if (event.detail === 0 || !hover.current) setOn(!on); }} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { hover.current = true; setOn(true); } }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') { hover.current = false; setOn(false); } }} style={{ aspectRatio: `${a.width} / ${a.height}` }}>
       <Img still={{ ...a, alt: '' }} sizes={sizes} />
       <Img still={{ ...b, alt: '' }} sizes={sizes} className="ap-swap-b" />
       <span className="meta ap-swap-tag" aria-hidden="true"><span>{aLabel}</span><span>{bLabel}</span></span>
