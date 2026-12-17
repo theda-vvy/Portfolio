@@ -33,6 +33,7 @@ export function SchleppConstruction() {
   const guides = [through(1151.3, 502.2, true), through(1518.7, 502.2, false), through(1467.3, 522.1, false), through(1371.2, 424.6, true)];
   return (
     <SchleppReveal className="sc-build">
+      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An inline SVG drawing, labelled as one image. */}
       <svg viewBox={`${x0 - pad} ${y0 - pad} ${w + pad * 2} ${h + pad * 2}`} role="img" aria-label="The Schlepp mark drawn on its unit grid: a mountain with a cut through its upper right edge.">
         <g className="sc-build-grid">
           {rows.map((y) => <line key={`r${y}`} x1={x0 - pad} x2={x0 + w + pad} y1={y} y2={y} />)}

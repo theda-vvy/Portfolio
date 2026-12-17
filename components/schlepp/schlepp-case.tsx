@@ -228,11 +228,10 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <figure><div className="sc-seq-panel" style={{ '--g': c.limestone } as CSSProperties}><SchleppMarkIcon name="nook" fill={c.orange} /></div><figcaption><span className="meta">03</span> Then it takes its colour. The Nook lets Orange run across whole surfaces.</figcaption></figure>
         </SchleppReveal>
         <div className="sc-plates">
-          <Row items={[['nook-keycard', 'A hand holding an orange Nook key card in a hotel room.', 'Key card']]} />
+          <Row items={[['nook-keycard', 'Two hands holding an orange Nook key card in its sleeve, in a hotel room.', 'Key card and sleeve']]} />
+          <Row items={[['nook-poster', 'A Nook poster reading Room for one more in orange.', 'Campaign poster'], ['nook-room', 'A guest room with a small Nook card on the bed.', 'In the room'], ['nook-sticker', 'An orange Nook sticker reading quietly yours on a kitchen cabinet.', 'Sticker']]} />
           <Row items={[['nook-hanger', 'An orange door hanger reading Ready to be cleaned on a door handle.', 'Door hanger'], ['nook-wifi', 'A Nook Wi-Fi card on a marble table beside a vase.', 'Wi-Fi card']]} />
-          <Row items={[['nook-poster', 'A Nook poster reading Room for one more in orange.', 'Campaign poster'], ['nook-room', 'A guest room with a small Nook card on the bed.', 'In the room']]} />
-          <Row items={[['nook-pin', 'A small Nook enamel pin on a white collar.', 'Staff pin'], ['nook-sticker', 'A Nook sticker on a kitchen cabinet.', 'Sticker']]} />
-          <Row items={[['nook-badges', 'Nook die-cut badges and two door hangers: Please do not disturb, and Ready to be cleaned.', 'Badges and door hangers']]} />
+          <Row items={[['nook-badges', 'Six Nook die-cut badges: The Nook, quietly yours, stay a while, focus on why you are here, welcome to the Nook.', 'Badges'], ['nook-hangers', 'Two Nook door hangers: Please do not disturb, and Ready to be cleaned.', 'Door hangers'], ['nook-pin', 'A small orange Nook pin on a white collar.', 'Staff pin']]} />
         </div>
       </Chapter>
 
@@ -243,8 +242,8 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <figure><div className="sc-seq-panel" style={{ '--g': c.midnight } as CSSProperties}><SchleppMarkIcon name="loadways" fill={c.orange} /></div><figcaption><span className="meta">03</span> Orange on Midnight: the action colour at its highest contrast, because Loadways is who you call when something needs doing.</figcaption></figure>
         </SchleppReveal>
         <div className="sc-plates">
+          <Row items={[['loadways-plate', 'A Midnight Loadways asset tag with a QR code, fixed to a piece of plant equipment.', 'Asset tag'], ['loadways-sign', 'A Midnight Loadways wayfinding sign for the plant room, beside a dark door.', 'Wayfinding']]} />
           <Row items={[['loadways-mask-arch', 'A family at a table, framed in a soft-cornered Loadways mask.', 'Photography in a mask'], ['loadways-mask-poster', 'A family photo in an arch mask on a brick-red poster reading Focus on family time.', 'Campaign poster']]} />
-          <Row items={[['loadways-plate', 'A Loadways asset plate with a QR code on a piece of plant equipment.', 'Asset tag'], ['loadways-sign', 'A midnight-blue Loadways wayfinding sign for the plant room.', 'Wayfinding']]} />
         </div>
       </Chapter>
 
@@ -298,6 +297,7 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <h2 id="sc-guide" className="sc-h2">Built for screens as well as signs.</h2>
           <p className="sc-intro">The guidelines run to 94 pages. Past the logo and colour, they define the tokens, spacing, layout, buttons and status tags a developer needs, so the website follows the same rules as the hoarding. Scroll across.</p>
         </header>
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-tabindex -- A scrollable region must take keyboard focus so it can be scrolled with the arrow keys. */}
         <div className="sc-strip" role="region" aria-label="Pages from the Schlepp guidelines" tabIndex={0}>
           <ol>
             {sheets.map(([name, title]) => (
@@ -309,30 +309,32 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
 
       <Chapter id="sc-world" title="In the world." tone="cream" intro="Photography, print, campaigns and objects. These are design presentations of how the system is meant to be used, not a record of a live rollout.">
         <div className="sc-plates">
-          <h3 className="grid-12 sc-h3">Photography</h3>
+          <h3 className="sc-h3">Photography</h3>
           <Row items={[['photo-building', 'A white residential building against a deep blue sky.']]} />
           <Row items={[['photo-interior', 'A warm bedroom with a carved headboard and natural light.'], ['photo-exterior', 'A white building with a palm and a clear sky.']]} />
-          <p className="grid-12 sc-note">Architecture for openness and light. Lifestyle for the everyday rituals of living, unstyled, with no arranged props.</p>
+          <p className="sc-note">Architecture for openness and light. Lifestyle for the everyday rituals of living, unstyled, with no arranged props.</p>
 
-          <h3 className="grid-12 sc-h3">Campaign</h3>
-          <Row items={[['campaign-suite', 'Three campaign panels: an Evergreen panel, an apartment building and a cream panel reading For the way you live.', 'Campaign suite']]} />
-          <Row items={[['press-poster', 'An Evergreen poster reading Designed with everyday living in mind, beside a building photo.', 'Press and poster'], ['built-around-life', 'A Midnight poster reading Built around life. Everything else follows.', 'Built around life']]} />
+          <h3 className="sc-h3">Campaign</h3>
+          <Row items={[['suite-green', 'An Evergreen panel with the Schlepp lockup and the brand pattern.'], ['suite-building', 'A curved residential building in warm light with the Schlepp lockup.'], ['suite-cream', 'A cream panel reading For the way you live.', 'Campaign suite']]} />
+          <Row items={[['press-poster', 'An Evergreen poster reading Designed with everyday living in mind.'], ['press-building', 'A building photo with the Schlepp roundel in the sky.'], ['built-around-life', 'A Midnight poster reading Built around life. Everything else follows.'], ['built-building', 'A white building at dusk with the roundel in the corner.', 'Posters']]} />
           <Row items={[['wide-format', 'A brick-red wide-format panel reading Thoughtfully designed spaces and property experiences, beside a bedroom.', 'Wide format']]} />
-          <Row items={[['environmental', 'A brick-red billboard reading A place that feels ready for your next chapter.', 'Billboard'], ['development', 'A Midnight banner over a lit rooftop pool, reading Focus on Life.', 'Development marketing']]} />
+          <Row items={[['environmental', 'A brick-red billboard by a street reading A place that feels ready for your next chapter.', 'Billboard'], ['development', 'A Midnight banner over a lit rooftop pool, reading Focus on Life.', 'Development marketing']]} />
           <Row items={[['logo-in-context', 'A building at dusk beside a Midnight panel reading Focus on Life.', 'Logo in context'], ['digital', 'Schlepp on an app icon, a browser tab and a social profile.', 'Digital surfaces']]} />
-          <Row items={[['social', 'Three social posts: interiors with Schlepp badges.', 'Social']]} />
+          <Row items={[['social-1', 'A sunny room with a large abstract painting and a Focus on Life badge.'], ['social-2', 'A dark bathroom with a Live Well sticker.'], ['social-3', 'A bedroom with a textured stone wall and a Focus on Life badge.', 'Social']]} />
 
-          <h3 className="grid-12 sc-h3">Print and paper</h3>
-          <Row items={[['stationery', 'An Evergreen business card and a cream letterhead.', 'Stationery'], ['property-card', 'A brick-red PropertyCard and its cream sleeve.', 'PropertyCard']]} />
+          <h3 className="sc-h3">Print and paper</h3>
           <Row items={[['letterhead', 'A Schlepp letterhead in a dark presentation box.', 'Letterhead'], ['business-cards', 'A stack of Evergreen business cards on a dark surface.', 'Business cards']]} />
-          <Row items={[['identification', 'Staff identification cards on lanyards, in Evergreen and Midnight.', 'Identification'], ['posters', 'Two event posters with portraits for Schlepp webinars.', 'Event posters']]} />
-          <Row items={[['brochure', 'An open Schlepp brochure with a green welcome panel.', 'Brochure'], ['seal', 'A red wax seal pressed with the Schlepp roundel on an envelope.', 'The seal']]} />
+          <Row items={[['card-front', 'The front of the business card: the lockup on Evergreen with the pattern.'], ['letterhead-flat', 'The letterhead, flat, on cream with the roundel at the foot.', 'Stationery, flat']]} />
+          <Row items={[['property-card', 'A brick-red PropertyCard for a resident.'], ['property-card-sleeve', 'The cream PropertyCard sleeve reading Your Property Card.'], ['welcome-note', 'An Evergreen welcome note with a bedroom photograph.', 'PropertyCard and welcome note']]} />
+          <Row items={[['identification', 'Two staff identification cards on lanyards, in Evergreen and Midnight.', 'Identification'], ['seal', 'A red wax seal pressed with the Schlepp roundel on an envelope.', 'The seal']]} />
+          <Row items={[['poster-hospitality', 'An Evergreen event poster with a portrait, for a webinar on hospitality.'], ['poster-invest', 'A cream event poster with a portrait, for a webinar on investing in real estate.', 'Event posters'], ['brochure', 'An open Schlepp brochure with a green welcome panel.', 'Brochure']]} />
 
-          <h3 className="grid-12 sc-h3">Signs and objects</h3>
+          <h3 className="sc-h3">Signs and objects</h3>
           <Row items={[['signage', 'An Evergreen Schlepp sign on a black pole.', 'Signage'], ['roundel', 'A black enamel roundel pin reading Schlepp around the mark.', 'Roundel pin']]} />
-          <Row items={[['pins', 'The mark as a pin on a blue box, a green lapel and orange fabric.', 'Pins']]} />
-          <Row items={[['everyday-carry', 'An Evergreen cap, a green tote with a mountain charm and an enamel keyring.', 'Everyday carry']]} />
-          <Row items={[['apparel', 'Schlepp apparel: a cream tee, a blue shirt and a sweatshirt printed with Focus on Life.', 'Apparel'], ['tote', 'A canvas Schlepp tote bag on a chrome chair.', 'Tote']]} />
+          <Row items={[['pin-box', 'The mark as a pin in a blue box.'], ['pin-lapel', 'The mark as a gold pin on a green lapel.'], ['pin-orange', 'The mark as a cream pin on orange fabric.', 'Pins']]} />
+          <Row items={[['cap', 'An Evergreen cap with the mark.'], ['tote-charm', 'A green tote with a mountain-shaped charm.'], ['keyring', 'Enamel keyrings reading Focus on Life and Live Well.', 'Everyday carry']]} />
+          <Row items={[['tee', 'A cream tee with a small Schlepp script patch.'], ['shirt', 'A blue shirt with the roundel printed at the hem.'], ['sweatshirt', 'A sweatshirt printed with Focus on Life on the back.', 'Apparel']]} />
+          <Row items={[['tote', 'A canvas Schlepp tote bag on a chrome chair.', 'Tote']]} />
         </div>
       </Chapter>
 
