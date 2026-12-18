@@ -204,42 +204,30 @@ export function UmojaMaterials() {
   );
 }
 
-/** An index of where the identity is used. Pointing at a line shows that piece beside the cursor. */
-export function UmojaIndex({ items }: { items: { label: string; note: string; image: string; href: string }[] }) {
-  const node = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<number | null>(null);
-  useEffect(() => {
-    const element = node.current;
-    if (!element || !finePointer() || reduceMotion()) return;
-    return follow(element);
-  }, []);
-  return (
-    <div ref={node} className="um-index" onPointerLeave={() => setActive(null)}>
-      <ol>
-        {items.map((item, index) => (
-          <li key={item.label}>
-            <a href={item.href} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)} onBlur={() => setActive(null)} data-on={active === index || undefined}>
-              <span className="meta">0{index + 1}</span>
-              <span className="um-index-label">{item.label}</span>
-              <span className="meta um-index-note">{item.note}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <div className="um-index-peek" aria-hidden="true" data-on={active !== null || undefined}>
-        {items.map((item, index) => {
-          const image = umojaSource(item.image);
-          return <img key={item.label} src={image.small} width={image.width} height={image.height} alt="" data-on={active === index || undefined} loading="lazy" decoding="async" />;
-        })}
-      </div>
-    </div>
-  );
-}
-
-/** A row of work that can be dragged sideways with the mouse, or scrolled. A small label rides with the cursor. */
-export function UmojaGallery({ items }: { items: { id?: string; name: string; alt: string; caption: string }[] }) {
+/**
+ * The work in one sideways row, grouped by where it is used. Drag with the mouse, scroll, or use the keyboard.
+ * A counter and a hairline under the row say where you are; a small label rides with the cursor.
+ */
+export function UmojaGallery({ items }: { items: { group?: string; name: string; alt: string; caption: string }[] }) {
   const frame = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLElement>(null);
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    const figures = Array.from(row.querySelectorAll<HTMLElement>('figure'));
+    const update = () => {
+      const max = Math.max(1, row.scrollWidth - row.clientWidth);
+      frame.current?.style.setProperty('--seen', (row.scrollLeft / max).toFixed(4));
+      const edge = row.getBoundingClientRect().left + row.clientWidth * 0.25;
+      let index = 0;
+      figures.forEach((figure, i) => { if (figure.getBoundingClientRect().left <= edge) index = i; });
+      setAt(row.scrollLeft >= max - 2 ? figures.length - 1 : index);
+    };
+    const first = requestAnimationFrame(update);
+    row.addEventListener('scroll', update, { passive: true });
+    return () => { cancelAnimationFrame(first); row.removeEventListener('scroll', update); };
+  }, []);
   useEffect(() => {
     const element = frame.current;
     const row = track.current;
@@ -250,7 +238,7 @@ export function UmojaGallery({ items }: { items: { id?: string; name: string; al
     let last = 0;
     let glide = 0;
     const down = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !row.contains(event.target as Node)) return;
       cancelAnimationFrame(glide);
       start = { x: event.clientX, left: row.scrollLeft };
       last = event.clientX;
@@ -281,20 +269,27 @@ export function UmojaGallery({ items }: { items: { id?: string; name: string; al
     window.addEventListener('pointerup', up);
     return () => { stop(); element.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); cancelAnimationFrame(glide); };
   }, []);
+  const pad = (value: number) => String(value).padStart(2, '0');
   return (
     <div ref={frame} className="um-gallery">
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scrolling region must be reachable by keyboard. */}
       <section ref={track} className="um-gallery-track" tabIndex={0} aria-label="Applications, scrolls sideways">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const image = umojaSource(item.name);
           return (
-            <figure key={item.name} id={item.id}>
+            <figure key={item.name} data-group={item.group ? '' : undefined} data-on={index === at || undefined}>
+              <p className="um-gallery-group meta" aria-hidden={!item.group || undefined}>{item.group ?? '\u00a0'}</p>
               <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 80vw, 40vw" width={image.width} height={image.height} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
-              <figcaption className="meta">{item.caption}</figcaption>
+              <figcaption className="meta"><span>{pad(index + 1)}</span>{item.caption}</figcaption>
             </figure>
           );
         })}
       </section>
+      <div className="grid-12 um-gallery-foot" aria-hidden="true">
+        <span className="meta um-gallery-count">{pad(at + 1)} / {pad(items.length)}</span>
+        <span className="um-gallery-line"><span /></span>
+        <span className="meta um-gallery-hint">Drag or scroll</span>
+      </div>
       <span className="um-gallery-cursor" aria-hidden="true">Drag</span>
     </div>
   );

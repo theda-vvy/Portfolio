@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { umojaSource } from '@/lib/umoja-source';
 import { LinkArrow } from '@/components/link-arrow';
-import { Reveal, UmojaColour, UmojaGallery, UmojaIndex, UmojaLens, UmojaLockup, UmojaMarkParts, UmojaMaterials, UmojaVoice } from '@/components/umoja/umoja-interactive';
+import { Reveal, UmojaColour, UmojaGallery, UmojaLens, UmojaLockup, UmojaMarkParts, UmojaMaterials, UmojaVoice } from '@/components/umoja/umoja-interactive';
 
 function Pic({ name, alt, sizes = '100vw' }: { name: string; alt: string; sizes?: string }) {
   const item = umojaSource(name);
@@ -40,29 +40,20 @@ const voices = [
   { word: 'Open', who: 'The day a spa opens' },
 ];
 
-const uses = [
-  { label: 'Staff identification', note: 'Portraits inside Gather', image: 'id-clay', href: '#um-app-ids' },
-  { label: 'Institute prospectus', note: 'Learning materials', image: 'prospectus-sage', href: '#um-app-prospectus' },
-  { label: 'Presentations', note: 'One shape or none per slide', image: 'slide-title', href: '#um-app-slides' },
-  { label: 'Posters and social', note: 'A line, an object, the badge', image: 'post-standard-glass', href: '#um-app-posters' },
-  { label: 'Out of home', note: 'Billboards and street panels', image: 'billboard-statement', href: '#um-app-ooh' },
-  { label: 'Things people keep', note: 'Tote, cap, pin', image: 'tote', href: '#um-app-merch' },
-];
-
 const gallery = [
-  { id: 'um-app-ids', name: 'id-clay', alt: 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.', caption: 'Staff ID' },
+  { group: 'Staff identification', name: 'id-clay', alt: 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.', caption: 'Staff ID' },
   { name: 'id-sage', alt: 'Sage staff ID with the same portrait inside an olive shape and a Be Still badge.', caption: 'Staff ID, sage' },
-  { id: 'um-app-prospectus', name: 'prospectus-sage', alt: 'Ivory prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.', caption: 'Prospectus' },
+  { group: 'Institute prospectus', name: 'prospectus-sage', alt: 'Ivory prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.', caption: 'Prospectus' },
   { name: 'prospectus-clay', alt: 'Clay prospectus: Foundations of professional wellness practice, with stacked material slabs.', caption: 'Prospectus, clay' },
-  { id: 'um-app-slides', name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.', caption: 'Presentation, title' },
+  { group: 'Presentations', name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.', caption: 'Presentation, title' },
   { name: 'slide-content', alt: 'Ivory content slide, Building the guest experience, with a sage Gather shape.', caption: 'Presentation, content' },
-  { id: 'um-app-posters', name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.', caption: 'Poster' },
+  { group: 'Posters and social', name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.', caption: 'Poster' },
   { name: 'post-hands', alt: 'Photograph of a hand treatment with the Be Still badge.', caption: 'Social' },
   { name: 'post-question', alt: 'Rose poster asking What does it mean to prepare a space with care?, above a clay textile shape.', caption: 'Poster' },
   { name: 'post-candle', alt: 'Folded towels and a candle in low light, with the Umoja logo.', caption: 'Social' },
-  { id: 'um-app-ooh', name: 'billboard-statement', alt: 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.', caption: 'Billboard' },
+  { group: 'Out of home', name: 'billboard-statement', alt: 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.', caption: 'Billboard' },
   { name: 'poster-series', alt: 'Three posters on a ribbed wall.', caption: 'Poster series' },
-  { id: 'um-app-merch', name: 'tote', alt: 'An ivory tote reading Better care, built in, hung on a wooden chair.', caption: 'Tote' },
+  { group: 'Things people keep', name: 'tote', alt: 'An ivory tote reading Better care, built in, hung on a wooden chair.', caption: 'Tote' },
   { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.', caption: 'Caps' },
   { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.', caption: 'Pin' },
 ];
@@ -145,7 +136,6 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         <Head id="um-use" num="06" name="In use" title="Prepared for different moments of use.">
           <p>Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.</p>
         </Head>
-        <div className="grid-12"><UmojaIndex items={uses} /></div>
         <UmojaGallery items={gallery} />
       </section>
       <Reveal className="um-bleed"><Pic name="billboard-promise" alt="Olive rooftop billboard reading Better care, built in, with a ceramic ring and textile pill." /></Reveal>

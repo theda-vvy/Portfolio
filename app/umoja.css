@@ -130,24 +130,22 @@
 .um-materials-ticks span{opacity:.45;transition:opacity .3s}
 .um-materials-ticks span[data-on]{opacity:1;color:var(--plum)}
 
-/* In use: an index that previews at the cursor, then the work itself. */
-.um-index{grid-column:1/-1;position:relative;--lx:0px;--ly:0px}
-.um-index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.um-index a{display:grid;grid-template-columns:3fr 6fr 3fr;align-items:baseline;gap:var(--grid-gap);padding:clamp(18px,2vw,28px) 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;transition:color .3s,padding .45s var(--ease)}
-.um-index:hover a:not([data-on]){color:var(--muted)}
-.um-index a[data-on]{padding-left:16px}
-.um-index-label{font-family:var(--glyphic);font-size:clamp(26px,3vw,48px);line-height:1.1;letter-spacing:-.01em}
-.um-index-note{text-align:right}
-.um-index-peek{position:absolute;top:0;left:0;width:clamp(200px,18vw,280px);aspect-ratio:4/5;pointer-events:none;transform:translate3d(calc(var(--lx) + 28px),calc(var(--ly) - 50%),0);opacity:0;transition:opacity .3s var(--ease);z-index:3}
-.um-index-peek[data-on]{opacity:1}
-.um-index-peek img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:4px;opacity:0;transform:scale(1.04);transition:opacity .3s var(--ease),transform .5s var(--ease);box-shadow:0 30px 60px -30px rgb(0 0 0 / .45)}
-.um-index-peek img[data-on]{opacity:1;transform:none}
-
-.um-gallery{position:relative;margin-top:var(--um-gap);--lx:0px;--ly:0px}
+/* In use: one row of the work, grouped, with a counter and a hairline that track the scroll. */
+.um-gallery{position:relative;margin-top:var(--um-gap);--lx:0px;--ly:0px;--seen:0}
 .um-gallery-track{display:flex;gap:var(--grid-gap);overflow-x:auto;padding:0 var(--grid-margin) var(--sp-2);scrollbar-width:none;cursor:grab;user-select:none;scroll-padding-inline:var(--grid-margin)}
 .um-gallery-track::-webkit-scrollbar{display:none}
 .um-gallery[data-drag] .um-gallery-track{cursor:grabbing}
 .um-gallery figure{flex:none;display:flex;flex-direction:column;gap:12px}
+.um-gallery figure[data-group]:not(:first-child){margin-left:clamp(24px,3vw,56px);padding-left:clamp(24px,3vw,56px);border-left:1px solid var(--rule)}
+.um-gallery-group{text-transform:uppercase;letter-spacing:.08em;color:var(--plum)!important;height:1.4em;white-space:nowrap}
+.um-gallery figcaption{display:flex;gap:12px;transition:color .3s}
+.um-gallery figcaption span{opacity:.6}
+.um-gallery figure[data-on] figcaption{color:var(--plum)}
+.um-gallery-foot{margin-top:var(--sp-4);align-items:center}
+.um-gallery-count{grid-column:1/3;font-variant-numeric:tabular-nums;color:var(--plum)!important}
+.um-gallery-line{grid-column:3/11;position:relative;height:1px;background:var(--rule)}
+.um-gallery-line span{position:absolute;left:0;top:-.5px;height:2px;width:100%;background:var(--plum);transform-origin:0 50%;transform:scaleX(max(.06,var(--seen)))}
+.um-gallery-hint{grid-column:11/13;text-align:right;text-transform:uppercase;letter-spacing:.06em}
 .um-gallery img{height:clamp(320px,36vw,560px);width:auto;border-radius:4px;transition:transform .5s var(--ease)}
 .um-gallery[data-drag] img{transform:scale(.98)}
 .um-gallery-cursor{position:absolute;top:0;left:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--plum);color:var(--ivory);display:grid;place-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transform:translate3d(var(--lx),var(--ly),0) scale(0);transition:transform .35s var(--ease)}
@@ -167,7 +165,7 @@
   .um-gallery-cursor{display:none}
 }
 @media(hover:none){
-  .um-gallery-cursor,.um-index-peek{display:none}
+  .um-gallery-cursor{display:none}
 }
 @media(max-width:900px){
   .um-hero-text,.um-hero-media{grid-column:1/-1}
@@ -178,12 +176,13 @@
   .um-voice-line{font-size:clamp(64px,17vw,120px)}
   .um-type-face{grid-column:1/-1}
   .um-materials{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px}
-  .um-index a{grid-template-columns:40px 1fr}
-  .um-index-note{display:none}
   .um-close-line,.um-credit{grid-column:1/-1}
 }
 @media(max-width:700px){
   .um-colour-list button{grid-template-columns:32px 1fr auto}
   .um-colour-list button>span:nth-child(3),.um-colour-share{display:none}
   .um-gallery img{height:300px}
+  .um-gallery-count{grid-column:1/2}
+  .um-gallery-line{grid-column:2/4}
+  .um-gallery-hint{display:none}
 }
