@@ -6,6 +6,7 @@ import './roll.css';
 import './work.css';
 import './aplomb.css';
 import './schlepp.css';
+import './umoja.css';
 import { SiteHeader, SiteFooter } from '@/components/portfolio-shell';
 import { content, founder } from '@/lib/site-content';
 import { MotionRoot } from '@/components/motion/motion-root';

@@ -17,7 +17,7 @@
 .wb-head .dw-title{grid-column:auto;display:none}
 
 /* The board: a dotted drafting grid. Its height follows its width so the layout holds at every desktop size. */
-.wb-board{position:relative;aspect-ratio:calc(1.26 / var(--rows,1));margin-top:var(--sp-4);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px);background-size:24px 24px;background-position:center;cursor:crosshair;overflow:hidden}
+.wb-board{position:relative;aspect-ratio:calc(1.12 / var(--rows,1));margin-top:var(--sp-4);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px);background-size:24px 24px;background-position:center;cursor:crosshair;overflow:hidden}
 .wb-sheets{list-style:none;margin:0;padding:0}
 .wb-sheet{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r));transition:opacity var(--dur-medium) var(--ease),filter var(--dur-medium) var(--ease)}
 .wb-link{display:block;color:inherit;cursor:pointer}

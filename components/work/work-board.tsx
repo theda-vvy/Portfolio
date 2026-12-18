@@ -33,6 +33,7 @@ const slots = [
   { x: 29, y: 60, w: 20, d: 0.8, r: 0.5 },
   { x: 80, y: 42, w: 17, d: 0.7, r: -1.5 },
   { x: 58, y: 70, w: 26, d: 0.9, r: 1 },
+  { x: 9, y: 73, w: 12, d: 0.6, r: -1.5 },
 ]
 
 export function WorkBoard({ projects, filters }: { projects: BoardProject[]; filters: { id: string; label: string; count: number }[] }) {
