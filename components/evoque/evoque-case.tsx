@@ -121,7 +121,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
           </div>
           <div className="ev-hero-media"><WingStage /></div>
           <dl className="ev-facts meta">
-            <div><dt>Work</dt><dd>Brand identity and guidelines</dd></div>
+            <div><dt>Work</dt><dd>Verbal and visual identity, guidelines</dd></div>
             <div><dt>Sector</dt><dd>Experience agency, Lagos</dd></div>
             <div><dt>Scope</dt><dd>Mark, colour, type, pattern, applications</dd></div>
             <div><dt>Credit</dt><dd>Independent work</dd></div>
@@ -207,7 +207,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
 
       <section className="ev-section" aria-labelledby="ev-lines">
         <Head id="ev-lines" num="06" title="Lines that move people.">
-          <p>The tagline never changes. Around it sit a few campaign lines, each set in two beats: the feeling first, then its direction in a lighter colour from the pair.</p>
+          <p>I wrote the tagline and the voice along with the visuals. The tagline never changes; around it sit a few campaign lines, each set in two beats: the feeling first, then its direction in a lighter colour from the pair.</p>
         </Head>
         <div className="grid-12"><Expressions lines={lines} /></div>
       </section>
