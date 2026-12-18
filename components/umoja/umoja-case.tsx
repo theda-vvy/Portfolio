@@ -1,50 +1,38 @@
 /* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
-import { umojaSizes } from '@/lib/umoja-sizes';
 import { umojaSource } from '@/lib/umoja-source';
 import { LinkArrow } from '@/components/link-arrow';
-import { Settle, UmojaBadges, UmojaCursor, UmojaDeck, UmojaHeroField, UmojaHeroLockup, UmojaLivingLine, UmojaMarkBuild, UmojaModel, UmojaPalette, UmojaPosters, UmojaShapes, UmojaType } from '@/components/umoja/umoja-interactive';
+import { Reveal, UmojaColour, UmojaGallery, UmojaIndex, UmojaLens, UmojaLockup, UmojaMarkParts, UmojaMaterials, UmojaVoice } from '@/components/umoja/umoja-interactive';
 
-function Pic({ name, alt, sizes = '100vw', eager }: { name: string; alt: string; sizes?: string; eager?: boolean }) {
+function Pic({ name, alt, sizes = '100vw' }: { name: string; alt: string; sizes?: string }) {
   const item = umojaSource(name);
-  return <img src={item.src} srcSet={item.srcSet} sizes={item.srcSet ? sizes : undefined} alt={alt} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />;
+  return <img src={item.src} srcSet={item.srcSet} sizes={item.srcSet ? sizes : undefined} alt={alt} width={item.width} height={item.height} loading="lazy" decoding="async" />;
 }
 
-function Chapter({ id, title, intro, tone = 'ivory', cursor, children }: { id: string; title: ReactNode; intro?: ReactNode; tone?: 'ivory' | 'oat' | 'plum' | 'olive'; cursor: string; children: ReactNode }) {
+/** Every section opens the same way: its number and name in the margin, the headline and a short intro beside them. */
+function Head({ id, num, name, title, children }: { id: string; num: string; name: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className={`um-chapter um-${tone}`} aria-labelledby={id} data-cursor={cursor}>
-      <Settle className="grid-12 um-head">
-        <h2 id={id} className="um-h2">{title}</h2>
-        {intro && <p className="um-intro">{intro}</p>}
-      </Settle>
-      {children}
-    </section>
+    <Reveal as="header" className="grid-12 um-sh">
+      <p className="um-sh-mark meta"><span>{num}</span><span>{name}</span></p>
+      <h2 id={id} className="um-h2">{title}</h2>
+      {children && <div className="um-sh-intro">{children}</div>}
+    </Reveal>
   );
 }
 
-/** Images in a row share one height. Each opens through the Gather shape, from its centre outwards. */
-function Row({ items, caption }: { items: [string, string][]; caption?: string }) {
-  return (
-    <Settle className="um-row-wrap" threshold={0.2}>
-      <div className="um-row" style={{ gridTemplateColumns: items.map(([name]) => { const [w, h] = umojaSizes[name] ?? [1, 1]; return `${(w / h).toFixed(3)}fr`; }).join(' ') }}>
-        {items.map(([name, alt], index) => (
-          <figure key={name} style={{ '--i': index } as CSSProperties}>
-            <div className="um-plate"><Pic name={name} alt={alt} sizes={`(max-width: 700px) 100vw, ${Math.round(100 / items.length)}vw`} /></div>
-          </figure>
-        ))}
-      </div>
-      {caption && <p className="um-row-caption meta">{caption}</p>}
-    </Settle>
-  );
-}
+const colours = [
+  { name: 'Warm Ivory', hex: '#F5EDE4', role: 'Surface', share: 22, ink: '#3D2B2E' },
+  { name: 'Oat', hex: '#E8DDD1', role: 'Surface', share: 18, ink: '#3D2B2E' },
+  { name: 'Dusty Rose', hex: '#C4A5A0', role: 'Accent', share: 7, ink: '#3D2B2E' },
+  { name: 'Softened Sage', hex: '#A2B09A', role: 'Accent', share: 7, ink: '#3B4A2F' },
+  { name: 'Shared Clay', hex: '#B8866B', role: 'Accent', share: 6, ink: '#3D2B2E' },
+  { name: 'Deep Plum', hex: '#3D2B2E', role: 'Anchor', share: 22, ink: '#F5EDE4' },
+  { name: 'Deep Olive', hex: '#3B4A2F', role: 'Anchor', share: 18, ink: '#F5EDE4' },
+];
 
-function Note({ children }: { children: ReactNode }) {
-  return <Settle as="p" className="grid-12 um-note"><span>{children}</span></Settle>;
-}
-
-const living = [
+const voices = [
   { word: 'Still', who: 'The brand' },
   { word: 'Held', who: 'The treatment room' },
   { word: 'Sure', who: 'The boardroom' },
@@ -52,187 +40,126 @@ const living = [
   { word: 'Open', who: 'The day a spa opens' },
 ];
 
-const palette: { name: string; hex: string; family: string; share: number; light?: boolean }[] = [
-  { name: 'Warm Ivory', hex: '#F5EDE4', family: 'Surface', share: 22, light: true },
-  { name: 'Oat', hex: '#E8DDD1', family: 'Surface', share: 18, light: true },
-  { name: 'Dusty Rose', hex: '#C4A5A0', family: 'Accent', share: 7, light: true },
-  { name: 'Softened Sage', hex: '#A2B09A', family: 'Accent', share: 7, light: true },
-  { name: 'Shared Clay', hex: '#B8866B', family: 'Accent', share: 6 },
-  { name: 'Deep Plum', hex: '#3D2B2E', family: 'Anchor', share: 22 },
-  { name: 'Deep Olive', hex: '#3B4A2F', family: 'Anchor', share: 18 },
+const uses = [
+  { label: 'Staff identification', note: 'Portraits inside Gather', image: 'id-clay', href: '#um-app-ids' },
+  { label: 'Institute prospectus', note: 'Learning materials', image: 'prospectus-sage', href: '#um-app-prospectus' },
+  { label: 'Presentations', note: 'One shape or none per slide', image: 'slide-title', href: '#um-app-slides' },
+  { label: 'Posters and social', note: 'A line, an object, the badge', image: 'post-standard-glass', href: '#um-app-posters' },
+  { label: 'Out of home', note: 'Billboards and street panels', image: 'billboard-statement', href: '#um-app-ooh' },
+  { label: 'Things people keep', note: 'Tote, cap, pin', image: 'tote', href: '#um-app-merch' },
 ];
 
-const pairs: { word: string; fg: string; bg: string; ratio: string; use: string }[] = [
-  { word: 'Be Still.', fg: '#3D2B2E', bg: '#F5EDE4', ratio: '11.4:1', use: 'Plum on Ivory · body' },
-  { word: 'Be Held.', fg: '#3B4A2F', bg: '#F5EDE4', ratio: '8.2:1', use: 'Olive on Ivory · body' },
-  { word: 'Be Ready.', fg: '#3D2B2E', bg: '#C4A5A0', ratio: '5.9:1', use: 'Plum on Rose · body' },
-  { word: 'Be Open.', fg: '#3B4A2F', bg: '#A2B09A', ratio: '4.2:1', use: 'Olive on Sage · headlines only' },
-  { word: 'Be Well.', fg: '#F5EDE4', bg: '#3B4A2F', ratio: '8.2:1', use: 'Ivory on Olive · body' },
+const gallery = [
+  { id: 'um-app-ids', name: 'id-clay', alt: 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.', caption: 'Staff ID' },
+  { name: 'id-sage', alt: 'Sage staff ID with the same portrait inside an olive shape and a Be Still badge.', caption: 'Staff ID, sage' },
+  { id: 'um-app-prospectus', name: 'prospectus-sage', alt: 'Ivory prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.', caption: 'Prospectus' },
+  { name: 'prospectus-clay', alt: 'Clay prospectus: Foundations of professional wellness practice, with stacked material slabs.', caption: 'Prospectus, clay' },
+  { id: 'um-app-slides', name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.', caption: 'Presentation, title' },
+  { name: 'slide-content', alt: 'Ivory content slide, Building the guest experience, with a sage Gather shape.', caption: 'Presentation, content' },
+  { id: 'um-app-posters', name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.', caption: 'Poster' },
+  { name: 'post-hands', alt: 'Photograph of a hand treatment with the Be Still badge.', caption: 'Social' },
+  { name: 'post-question', alt: 'Rose poster asking What does it mean to prepare a space with care?, above a clay textile shape.', caption: 'Poster' },
+  { name: 'post-candle', alt: 'Folded towels and a candle in low light, with the Umoja logo.', caption: 'Social' },
+  { id: 'um-app-ooh', name: 'billboard-statement', alt: 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.', caption: 'Billboard' },
+  { name: 'poster-series', alt: 'Three posters on a ribbed wall.', caption: 'Poster series' },
+  { id: 'um-app-merch', name: 'tote', alt: 'An ivory tote reading Better care, built in, hung on a wooden chair.', caption: 'Tote' },
+  { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.', caption: 'Caps' },
+  { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.', caption: 'Pin' },
 ];
-
-const posts: { name: string; alt: string }[] = [
-  { name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.' },
-  { name: 'post-hands', alt: 'Photograph of a hand treatment with the Be Still badge.' },
-  { name: 'post-delivery-sage', alt: 'Ivory poster: From early development to everyday delivery, with a sage textile shape.' },
-  { name: 'post-towels', alt: 'Rolled towels and a candle, with a small Be Still badge.' },
-  { name: 'post-standard-ring', alt: 'Plum poster with a speckled ceramic ring holding a dark textile pill.' },
-  { name: 'post-programme', alt: 'Plum social post announcing Team leadership in wellness, with a rose glass crescent.' },
-  { name: 'post-delivery-oil', alt: 'Plum poster with oil poured into a hand, inside the Gather shape.' },
-  { name: 'post-question', alt: 'Rose poster asking What does it mean to prepare a space with care?, above a clay textile shape.' },
-  { name: 'post-candle', alt: 'Folded towels and a candle in low light, with the Umoja logo.' },
-  { name: 'post-standard-ceramic', alt: 'Ivory social post with a speckled olive Gather shape and a Be Still badge.' },
-  { name: 'post-knowledge', alt: 'Ivory poster reading Building knowledge into practice, under a band of the pattern.' },
-];
-
-const heroShapes = [
-  { name: '3d/shelter-ceramic', x: 15, y: 26, w: 8, r: -8 },
-  { name: '3d/hold-glass', x: 31, y: 6, w: 9, r: 10 },
-  { name: '3d/gather-textile', x: 47, y: 30, w: 6.5, r: -6 },
-  { name: '3d/guide-glass', x: 67, y: 0, w: 5, r: 14 },
-  { name: '3d/connect-ceramic', x: 86, y: 6, w: 7, r: 4 },
-]
 
 export function UmojaCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="um">
-      <UmojaCursor />
-
-      <section className="um-hero" aria-labelledby="um-title" data-cursor="Gather">
-        <UmojaHeroField items={heroShapes}>
-        <div className="grid-12 um-hero-top">
-          <p className="meta um-hero-label"><a href="/work" className="um-back"><span aria-hidden="true" className="um-back-arrow"><LinkArrow /></span>All work</a></p>
-          <h1 id="um-title" className="um-title"><UmojaHeroLockup /></h1>
-          <div className="um-hero-copy">
-            <p className="um-lede"><strong>Be Still.</strong> A wellness consultancy and training institute. I built its identity on a single gesture: a hand, held open.</p>
-            <dl className="um-block meta">
-              <div><dt>Work</dt><dd>Brand identity and guidelines</dd></div>
-              <div><dt>Verbal identity</dt><dd>Boxless Studio</dd></div>
-              <div><dt>Sector</dt><dd>Wellness consultancy and training</dd></div>
-            </dl>
+      <section className="um-hero" aria-labelledby="um-title">
+        <div className="grid-12 um-hero-grid">
+          <p className="meta um-hero-back"><a href="/work" className="um-back"><span aria-hidden="true" className="um-back-arrow"><LinkArrow /></span>All work</a></p>
+          <div className="um-hero-text">
+            <h1 id="um-title" className="um-title"><UmojaLockup /></h1>
+            <p className="um-hero-line">A hand, held open.</p>
+            <p className="um-lede">Identity for a wellness consultancy and training institute that designs, staffs and runs spas. I built it on a single gesture and the idea that good care is prepared, not installed.</p>
           </div>
-        </div>
-        </UmojaHeroField>
-        <div className="um-hero-image">
-          <div className="um-plate um-hero-plate"><Pic name="campaign-hands" eager alt="Umoja campaign: an olive panel reading Building knowledge into practice beside a photograph of a therapist's hands at work, joined by the Be Still badge." /></div>
+          <div className="um-hero-media">
+            <UmojaLens base={{ name: 'ring-sage', alt: 'A speckled ceramic ring holding a sage textile pill, beside a small brass disc.' }} alt={{ name: 'ring-plum' }} label="Sage / Plum" />
+          </div>
+          <dl className="um-facts meta">
+            <div><dt>Work</dt><dd>Brand identity and guidelines</dd></div>
+            <div><dt>Verbal identity</dt><dd>Boxless Studio</dd></div>
+            <div><dt>Sector</dt><dd>Wellness consultancy and training</dd></div>
+            <div><dt>Scope</dt><dd>Mark, colour, type, shapes, 3D, applications</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section className="um-chapter um-plum um-truth" aria-labelledby="um-truth" data-cursor="Shelter">
+      <section className="um-section um-plum" aria-labelledby="um-idea">
+        <Head id="um-idea" num="01" name="Idea" title={<>People do not come for a treatment. <em>They come to be held.</em></>}>
+          <p>Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts, and its institute trains the therapists who work in them.</p>
+          <p>Most of the industry treats a spa as construction: finish the room and the spa is done. Umoja knows the room is the easy part. The hands, the standards and the team are the whole thing, so I built the brand around one line: wellness isn’t installed, it’s prepared.</p>
+        </Head>
+      </section>
+      <Reveal className="um-bleed"><Pic name="campaign-hands" alt="Umoja campaign: an olive panel reading Building knowledge into practice beside a photograph of a therapist's hands at work." /></Reveal>
+
+      <section className="um-section" aria-labelledby="um-mark">
+        <Head id="um-mark" num="02" name="Mark" title="One open hand, mirrored.">
+          <p>Umoja means unity in Swahili. I started with one gesture, a hand held open with room inside it, and turned it to meet itself. The two hands are deliberately unequal; a perfect mirror looked mechanical.</p>
+        </Head>
         <div className="grid-12">
-          <Settle className="um-statement-wrap">
-            <h2 id="um-truth" className="um-statement"><span>People do not come for a treatment.</span> <span>They come to be held.</span></h2>
-          </Settle>
-          <Settle className="um-truth-copy">
-            <p>Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts. Its institute trains the therapists who work in them. The founders opened a hotel spa themselves before they advised anyone on one.</p>
-            <p>Most of the industry treats a spa as construction: stone, tables, candles. Finish the room and the spa is done. Umoja knows the room is the easy part. The hands, the standards and the team are the whole thing. So I built the brand around one idea: wellness isn’t installed, it’s prepared, as one.</p>
-          </Settle>
-        </div>
-        <div className="grid-12 um-model-wrap"><UmojaModel /></div>
-      </section>
-
-      <Chapter id="um-line" cursor="Connect" title="An instruction, not a description." intro="To the guest: be still, you are held. To the owner: be still, it is handled. “Be” never changes. The second word changes with who is listening. Verbal identity by Boxless Studio.">
-        <div className="grid-12"><UmojaLivingLine states={living} /></div>
-      </Chapter>
-
-      <section className="um-chapter um-oat um-mark" aria-labelledby="um-mark" data-cursor="Hold">
-        <Settle className="grid-12 um-head">
-          <h2 id="um-mark" className="um-h2">One open hand, mirrored.</h2>
-          <p className="um-intro">Umoja means unity in Swahili. I started with one gesture, a hand held open with room inside it, and turned it to meet itself.</p>
-        </Settle>
-        <div className="grid-12"><UmojaMarkBuild steps={[
-          { title: 'One open hand.', body: 'A single gesture with room inside it. Nothing added yet.' },
-          { title: 'Mirrored, it meets itself.', body: 'Skill on one side, support on the other. The relationship is the mark.' },
-          { title: 'Held. The heart in the middle.', body: 'Where the hands meet, the space between them becomes a heart.' },
-        ]} /></div>
-        <Note>The two hands are deliberately unequal. A perfect mirror looked mechanical; the small difference balances the weight and keeps the mark human.</Note>
-      </section>
-
-      <Chapter id="um-colour" cursor="Gather" title="Warmth and depth, held in balance." intro="Seven colours. Warm surfaces carry most of the page, three soft accents punctuate it, and two deep anchors hold the type. I measured every text pairing before allowing it.">
-        <Settle className="grid-12 um-palette-wrap">
-          <UmojaPalette colours={palette} />
-          <p className="um-bar-key meta"><span>40% Surfaces</span><span>20% Accents</span><span>40% Anchors</span></p>
-        </Settle>
-        <Settle className="grid-12 um-pairs">
-          {pairs.map((pair, index) => (
-            <div key={pair.word} style={{ '--fg': pair.fg, '--bg': pair.bg, '--i': index } as CSSProperties}>
-              <p className="um-pair-word">{pair.word}</p>
-              <p className="um-pair-meta"><span>{pair.ratio}</span><span>{pair.use}</span></p>
-            </div>
-          ))}
-        </Settle>
-      </Chapter>
-
-      <Chapter id="um-type" cursor="Guide" tone="oat" title="Character for expression. Clarity for understanding." intro="Faculty Glyphic gives Umoja its voice, in short statements with deliberate line breaks. Manrope carries everything that has to be read and used.">
-        <Settle className="grid-12 um-type">
-          <div className="um-type-display">
-            <p className="meta">Faculty Glyphic · Display</p>
-            <UmojaType words={['Prepared', 'for better', 'care.']} />
-            <p className="um-type-glyphs" aria-hidden="true">Aa Bb Gg Jj Qq Rr &amp; 0123456789</p>
-          </div>
-          <div className="um-type-text">
-            <p className="meta">Manrope · Supporting</p>
-            <p className="um-type-sub">Preparing teams for confident practice</p>
-            <p>Clear preparation helps people understand the standards expected of them. Training should connect knowledge with practical experience, and give teams the confidence to apply both.</p>
-            <ul className="meta"><li>Review the treatment sequence.</li><li>Confirm equipment and room readiness.</li><li>Identify where supervised practice is needed.</li></ul>
-          </div>
-        </Settle>
-      </Chapter>
-
-      <Chapter id="um-shapes" cursor="Shelter" tone="olive" title="Care takes shape." intro="I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects, but never as letters or in place of the logo.">
-        <div className="grid-12"><UmojaShapes /></div>
-        <Note>Each composition keeps to two main materials, with a third only where it helps, so every object reads as something you could hold.</Note>
-      </Chapter>
-
-      <Chapter id="um-people" cursor="Gather" title="The shape gives recognition. The photograph gives meaning." intro="The same forms crop the people. A face sits inside Gather, never squeezed or outlined, with one badge to sign it off.">
-        <div className="um-plates">
-          <Row items={[['id-clay', 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.'], ['id-lanyard', 'The staff ID in a dark holder on an orange lanyard.'], ['id-sage', 'Sage staff ID with the same portrait cropped inside an olive shape and a Be Still badge.']]} caption="Staff identification" />
-        </div>
-        <UmojaBadges caption="Three badges, used one at a time to sign off a layout." items={[
-          { name: 'badge-still', alt: 'The Be Still badge: clay, with the words circling the mark.' },
-          { name: 'badge-be-still', alt: 'Be Still set inside a rose badge.' },
-          { name: 'badge-mark', alt: 'The mark on an olive badge inside a sage form.' },
-        ]} />
-      </Chapter>
-
-      <Chapter id="um-world" cursor="Hold" tone="oat" title="Prepared for different moments of use." intro="Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.">
-        <div className="um-plates">
-          <Row items={[['prospectus-sage', 'Ivory programme prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.'], ['prospectus-clay', 'Clay programme prospectus: Foundations of professional wellness practice, with three stacked material slabs.']]} caption="Institute prospectus" />
-        </div>
-        <Settle className="grid-12 um-deck-wrap">
-          <div className="um-deck-copy">
-            <p className="um-h3">A deck that knows when to be quiet.</p>
-            <p className="meta">Title, section, content and data slides, with one shape or none on each. Click to deal the next.</p>
-          </div>
-          <UmojaDeck slides={[
-            { name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.' },
-            { name: 'slide-section', alt: 'Clay section divider reading Concept and experience.' },
-            { name: 'slide-content', alt: 'Ivory content slide, Building the guest experience, with a sage Gather shape.' },
-            { name: 'slide-data', alt: 'Process slide: Discovery, Concept, Planning, Training, Launch.' },
+          <UmojaMarkParts parts={[
+            { id: 'left', title: 'One open hand.', body: 'A single gesture with room inside it.' },
+            { id: 'right', title: 'Mirrored, it meets itself.', body: 'Skill on one side, support on the other.' },
+            { id: 'heart', title: 'The heart between.', body: 'Where the hands meet, the space becomes a heart.' },
           ]} />
-        </Settle>
-        <Settle className="um-posts">
-          <p className="grid-12 um-posts-head"><span className="um-h3">Posters and social.</span><span className="meta">A short line, one object or one photograph, and the badge.</span></p>
-          <UmojaPosters items={posts} />
-        </Settle>
-        <div className="um-plates um-plates-after">
-          <Row items={[['billboard-statement', 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.']]} caption="Out of home" />
-          <Row items={[['billboard-promise', 'Olive rooftop billboard reading Better care, built in, with a ceramic ring and textile pill.'], ['billboard-material', 'Clay street panel reading The future of wellness in Africa, beside a sage textile cylinder.']]} />
-          <Row items={[['poster-series', 'Three posters on a ribbed wall: two olive glass-hook posters and an ivory poster with a clay textile shape.']]} caption="Poster series" />
-          <Row items={[['tote', 'An ivory tote reading Better care, built in, with a sage badge, hung on a wooden chair.'], ['cap', 'Stacked plum caps embroidered with the shapes and the mark.']]} />
-          <Row items={[['pin', 'The mark as an ivory enamel pin on a green jacket.'], ['tee', 'A grey tee with a small sage badge on the chest.']]} caption="Things people keep" />
         </div>
-      </Chapter>
+      </section>
 
-      <section className="um-chapter um-plum um-close" aria-labelledby="um-close" data-cursor="Hold">
-        <Settle className="um-head um-close-head">
-            <h2 id="um-close" className="um-close-title">Be Still.</h2>
-            <p className="um-intro">Only credible because the work was done.</p>
-          </Settle>
-        <div className="grid-12 um-credit">
-          <p className="meta">{project.credits.join(' · ')}</p>
-          <p className="meta">Applications are design presentations, not evidence of a live rollout.</p>
-          <a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
-        </div>
+      <UmojaColour colours={colours}>
+        <Head id="um-colour" num="03" name="Colour" title="Warmth and depth, held in balance.">
+          <p>Warm surfaces carry most of the page, three soft accents punctuate it, and two deep anchors hold the type. I measured every text pairing before allowing it.</p>
+        </Head>
+      </UmojaColour>
+
+      <section className="um-section um-oat" aria-labelledby="um-voice">
+        <Head id="um-voice" num="04" name="Voice and type" title="An instruction, not a description.">
+          <p>“Be” never changes; the second word follows whoever is listening. Verbal identity by Boxless Studio.</p>
+        </Head>
+        <div className="grid-12"><UmojaVoice states={voices} /></div>
+        <Reveal className="grid-12 um-type">
+          <div className="um-type-face">
+            <p className="meta">Faculty Glyphic · Display</p>
+            <p className="um-type-big">Prepared for better care.</p>
+          </div>
+          <div className="um-type-face">
+            <p className="meta">Manrope · Text</p>
+            <p className="um-type-text">Clear preparation helps people understand the standards expected of them, and gives teams the confidence to apply them.</p>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="um-section" aria-labelledby="um-shapes">
+        <Head id="um-shapes" num="05" name="Shapes" title="Care takes shape.">
+          <p>I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects in three materials. Move across each one to change it.</p>
+        </Head>
+        <div className="grid-12"><UmojaMaterials /></div>
+      </section>
+
+      <section className="um-section um-oat um-use" aria-labelledby="um-use">
+        <Head id="um-use" num="06" name="In use" title="Prepared for different moments of use.">
+          <p>Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.</p>
+        </Head>
+        <div className="grid-12"><UmojaIndex items={uses} /></div>
+        <UmojaGallery items={gallery} />
+      </section>
+      <Reveal className="um-bleed"><Pic name="billboard-promise" alt="Olive rooftop billboard reading Better care, built in, with a ceramic ring and textile pill." /></Reveal>
+
+      <section className="um-section um-close" aria-labelledby="um-close">
+        <Reveal className="grid-12 um-close-grid">
+          <h2 id="um-close" className="um-close-title">Be Still.</h2>
+          <p className="um-close-line">Only credible because the work was done.</p>
+          <div className="um-credit">
+            <p className="meta">{project.credits.join(' · ')}</p>
+            <p className="meta">Applications are design presentations, not evidence of a live rollout.</p>
+            <a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
+          </div>
+        </Reveal>
       </section>
       {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
     </main>
