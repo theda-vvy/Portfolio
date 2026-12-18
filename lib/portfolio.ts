@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'evoque', question: 'How can an experience agency change the mood without losing its identity?', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
+    ...shared, custom: 'evoque', slug: 'evoque', question: 'How can an experience agency change the mood without losing its identity?', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
     summary: 'An identity for an experience agency that starts with what people should feel.',
     category: 'Experiential agency', theme: 'pink',
     role: 'Brand identity & guidelines', collaboration: 'Independent work', credits: ['Oluwaseyi David · Independent work'],

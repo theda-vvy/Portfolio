@@ -11,6 +11,7 @@ import { RollCase } from '@/components/roll/roll-case';
 import { AplombCase } from '@/components/aplomb/aplomb-case';
 import { UmojaCase } from '@/components/umoja/umoja-case';
 import { SchleppCase } from '@/components/schlepp/schlepp-case';
+import { EvoqueCase } from '@/components/evoque/evoque-case';
 
 export function generateStaticParams() {
   return projects.flatMap(project => [project.slug, ...project.aliases].map(slug => ({ slug })));
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (project.custom === 'roll') return <RollCase project={project} next={next} />;
   if (project.custom === 'aplomb') return <AplombCase project={project} next={next} />;
   if (project.custom === 'umoja') return <UmojaCase project={project} next={next} />;
+  if (project.custom === 'evoque') return <EvoqueCase project={project} next={next} />;
   if (project.custom === 'schlepp') return <SchleppCase project={project} next={next} />;
   return <main id="main" className={`case-page ${isWebsiteCase(project) ? 'website-case' : ''}`}>
     <section className="case-intro">
