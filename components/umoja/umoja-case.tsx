@@ -5,16 +5,16 @@ import type { Project } from '@/lib/portfolio';
 import { umojaSizes } from '@/lib/umoja-sizes';
 import { umojaSource } from '@/lib/umoja-source';
 import { LinkArrow } from '@/components/link-arrow';
-import { Settle, UmojaDeck, UmojaFloat, UmojaGlow, UmojaHeroLockup, UmojaLivingLine, UmojaMarkHeld, UmojaModel, UmojaPosters, UmojaShapes } from '@/components/umoja/umoja-interactive';
+import { Settle, UmojaBadges, UmojaCursor, UmojaDeck, UmojaHeroField, UmojaHeroLockup, UmojaLivingLine, UmojaMarkBuild, UmojaModel, UmojaPalette, UmojaPosters, UmojaShapes, UmojaType } from '@/components/umoja/umoja-interactive';
 
 function Pic({ name, alt, sizes = '100vw', eager }: { name: string; alt: string; sizes?: string; eager?: boolean }) {
   const item = umojaSource(name);
   return <img src={item.src} srcSet={item.srcSet} sizes={item.srcSet ? sizes : undefined} alt={alt} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />;
 }
 
-function Chapter({ id, title, intro, tone = 'ivory', children }: { id: string; title: ReactNode; intro?: ReactNode; tone?: 'ivory' | 'oat' | 'plum' | 'olive'; children: ReactNode }) {
+function Chapter({ id, title, intro, tone = 'ivory', cursor, children }: { id: string; title: ReactNode; intro?: ReactNode; tone?: 'ivory' | 'oat' | 'plum' | 'olive'; cursor: string; children: ReactNode }) {
   return (
-    <section className={`um-chapter um-${tone}`} aria-labelledby={id}>
+    <section className={`um-chapter um-${tone}`} aria-labelledby={id} data-cursor={cursor}>
       <Settle className="grid-12 um-head">
         <h2 id={id} className="um-h2">{title}</h2>
         {intro && <p className="um-intro">{intro}</p>}
@@ -84,20 +84,21 @@ const posts: { name: string; alt: string }[] = [
   { name: 'post-knowledge', alt: 'Ivory poster reading Building knowledge into practice, under a band of the pattern.' },
 ];
 
-const floaters = [
-  { name: '3d/shelter-ceramic', x: 6, y: 8, w: 16, r: -8 },
-  { name: '3d/hold-glass', x: 74, y: 4, w: 19, r: 10 },
-  { name: '3d/gather-textile', x: 82, y: 58, w: 13, r: 6 },
-  { name: '3d/guide-glass', x: 2, y: 60, w: 10, r: -14 },
-  { name: '3d/connect-ceramic', x: 58, y: 74, w: 12, r: 4 },
-];
+const heroShapes = [
+  { name: '3d/shelter-ceramic', x: 15, y: 26, w: 8, r: -8 },
+  { name: '3d/hold-glass', x: 31, y: 6, w: 9, r: 10 },
+  { name: '3d/gather-textile', x: 47, y: 30, w: 6.5, r: -6 },
+  { name: '3d/guide-glass', x: 67, y: 0, w: 5, r: 14 },
+  { name: '3d/connect-ceramic', x: 86, y: 6, w: 7, r: 4 },
+]
 
 export function UmojaCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="um">
-      <UmojaGlow />
+      <UmojaCursor />
 
-      <section className="um-hero" aria-labelledby="um-title">
+      <section className="um-hero" aria-labelledby="um-title" data-cursor="Gather">
+        <UmojaHeroField items={heroShapes}>
         <div className="grid-12 um-hero-top">
           <p className="meta um-hero-label"><a href="/work" className="um-back"><span aria-hidden="true" className="um-back-arrow"><LinkArrow /></span>All work</a></p>
           <h1 id="um-title" className="um-title"><UmojaHeroLockup /></h1>
@@ -110,12 +111,13 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
             </dl>
           </div>
         </div>
+        </UmojaHeroField>
         <div className="um-hero-image">
           <div className="um-plate um-hero-plate"><Pic name="campaign-hands" eager alt="Umoja campaign: an olive panel reading Building knowledge into practice beside a photograph of a therapist's hands at work, joined by the Be Still badge." /></div>
         </div>
       </section>
 
-      <section className="um-chapter um-plum um-truth" aria-labelledby="um-truth">
+      <section className="um-chapter um-plum um-truth" aria-labelledby="um-truth" data-cursor="Shelter">
         <div className="grid-12">
           <Settle className="um-statement-wrap">
             <h2 id="um-truth" className="um-statement"><span>People do not come for a treatment.</span> <span>They come to be held.</span></h2>
@@ -128,33 +130,26 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         <div className="grid-12 um-model-wrap"><UmojaModel /></div>
       </section>
 
-      <Chapter id="um-line" title="An instruction, not a description." intro="To the guest: be still, you are held. To the owner: be still, it is handled. “Be” never changes. The second word changes with who is listening. Verbal identity by Boxless Studio.">
+      <Chapter id="um-line" cursor="Connect" title="An instruction, not a description." intro="To the guest: be still, you are held. To the owner: be still, it is handled. “Be” never changes. The second word changes with who is listening. Verbal identity by Boxless Studio.">
         <div className="grid-12"><UmojaLivingLine states={living} /></div>
       </Chapter>
 
-      <section className="um-chapter um-oat um-mark" aria-labelledby="um-mark">
+      <section className="um-chapter um-oat um-mark" aria-labelledby="um-mark" data-cursor="Hold">
         <Settle className="grid-12 um-head">
           <h2 id="um-mark" className="um-h2">One open hand, mirrored.</h2>
           <p className="um-intro">Umoja means unity in Swahili. I started with one gesture, a hand held open with room inside it, and turned it to meet itself.</p>
         </Settle>
-        <UmojaMarkHeld steps={[
+        <div className="grid-12"><UmojaMarkBuild steps={[
           { title: 'One open hand.', body: 'A single gesture with room inside it. Nothing added yet.' },
           { title: 'Mirrored, it meets itself.', body: 'Skill on one side, support on the other. The relationship is the mark.' },
           { title: 'Held. The heart in the middle.', body: 'Where the hands meet, the space between them becomes a heart.' },
-        ]} />
+        ]} /></div>
         <Note>The two hands are deliberately unequal. A perfect mirror looked mechanical; the small difference balances the weight and keeps the mark human.</Note>
       </section>
 
-      <Chapter id="um-colour" title="Warmth and depth, held in balance." intro="Seven colours. Warm surfaces carry most of the page, three soft accents punctuate it, and two deep anchors hold the type. I measured every text pairing before allowing it.">
+      <Chapter id="um-colour" cursor="Gather" title="Warmth and depth, held in balance." intro="Seven colours. Warm surfaces carry most of the page, three soft accents punctuate it, and two deep anchors hold the type. I measured every text pairing before allowing it.">
         <Settle className="grid-12 um-palette-wrap">
-          <ul className="um-bar">
-            {palette.map((colour, index) => (
-              <li key={colour.name} style={{ '--c': colour.hex, '--share': colour.share, '--i': index } as CSSProperties} className={colour.light ? 'is-light' : undefined}>
-                <span className="um-bar-name">{colour.name}</span>
-                <span className="um-bar-hex meta">{colour.hex}</span>
-              </li>
-            ))}
-          </ul>
+          <UmojaPalette colours={palette} />
           <p className="um-bar-key meta"><span>40% Surfaces</span><span>20% Accents</span><span>40% Anchors</span></p>
         </Settle>
         <Settle className="grid-12 um-pairs">
@@ -167,11 +162,11 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         </Settle>
       </Chapter>
 
-      <Chapter id="um-type" tone="oat" title="Character for expression. Clarity for understanding." intro="Faculty Glyphic gives Umoja its voice, in short statements with deliberate line breaks. Manrope carries everything that has to be read and used.">
+      <Chapter id="um-type" cursor="Guide" tone="oat" title="Character for expression. Clarity for understanding." intro="Faculty Glyphic gives Umoja its voice, in short statements with deliberate line breaks. Manrope carries everything that has to be read and used.">
         <Settle className="grid-12 um-type">
           <div className="um-type-display">
             <p className="meta">Faculty Glyphic · Display</p>
-            <p className="um-type-big"><span>Prepared</span> <span>for better</span> <span>care.</span></p>
+            <UmojaType words={['Prepared', 'for better', 'care.']} />
             <p className="um-type-glyphs" aria-hidden="true">Aa Bb Gg Jj Qq Rr &amp; 0123456789</p>
           </div>
           <div className="um-type-text">
@@ -183,24 +178,23 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         </Settle>
       </Chapter>
 
-      <Chapter id="um-shapes" tone="olive" title="Care takes shape." intro="I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects, but never as letters or in place of the logo.">
+      <Chapter id="um-shapes" cursor="Shelter" tone="olive" title="Care takes shape." intro="I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects, but never as letters or in place of the logo.">
         <div className="grid-12"><UmojaShapes /></div>
         <Note>Each composition keeps to two main materials, with a third only where it helps, so every object reads as something you could hold.</Note>
       </Chapter>
 
-      <Chapter id="um-people" title="The shape gives recognition. The photograph gives meaning." intro="The same forms crop the people. A face sits inside Gather, never squeezed or outlined, with one badge to sign it off.">
+      <Chapter id="um-people" cursor="Gather" title="The shape gives recognition. The photograph gives meaning." intro="The same forms crop the people. A face sits inside Gather, never squeezed or outlined, with one badge to sign it off.">
         <div className="um-plates">
           <Row items={[['id-clay', 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.'], ['id-lanyard', 'The staff ID in a dark holder on an orange lanyard.'], ['id-sage', 'Sage staff ID with the same portrait cropped inside an olive shape and a Be Still badge.']]} caption="Staff identification" />
         </div>
-        <Settle className="grid-12 um-badges">
-          {[['badge-still', 'The Be Still badge: clay, with the words circling the mark.'], ['badge-be-still', 'Be Still set inside a rose badge.'], ['badge-mark', 'The mark on an olive badge inside a sage form.']].map(([name, alt], index) => (
-            <figure key={name} style={{ '--i': index } as CSSProperties}><Pic name={name} alt={alt} sizes="(max-width: 700px) 30vw, 14vw" /></figure>
-          ))}
-          <p className="meta">Three badges, used one at a time to sign off a layout.</p>
-        </Settle>
+        <UmojaBadges caption="Three badges, used one at a time to sign off a layout." items={[
+          { name: 'badge-still', alt: 'The Be Still badge: clay, with the words circling the mark.' },
+          { name: 'badge-be-still', alt: 'Be Still set inside a rose badge.' },
+          { name: 'badge-mark', alt: 'The mark on an olive badge inside a sage form.' },
+        ]} />
       </Chapter>
 
-      <Chapter id="um-world" tone="oat" title="Prepared for different moments of use." intro="Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.">
+      <Chapter id="um-world" cursor="Hold" tone="oat" title="Prepared for different moments of use." intro="Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.">
         <div className="um-plates">
           <Row items={[['prospectus-sage', 'Ivory programme prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.'], ['prospectus-clay', 'Clay programme prospectus: Foundations of professional wellness practice, with three stacked material slabs.']]} caption="Institute prospectus" />
         </div>
@@ -229,13 +223,11 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         </div>
       </Chapter>
 
-      <section className="um-chapter um-plum um-close" aria-labelledby="um-close">
-        <UmojaFloat items={floaters}>
-          <Settle className="um-head um-close-head">
+      <section className="um-chapter um-plum um-close" aria-labelledby="um-close" data-cursor="Hold">
+        <Settle className="um-head um-close-head">
             <h2 id="um-close" className="um-close-title">Be Still.</h2>
             <p className="um-intro">Only credible because the work was done.</p>
           </Settle>
-        </UmojaFloat>
         <div className="grid-12 um-credit">
           <p className="meta">{project.credits.join(' · ')}</p>
           <p className="meta">Applications are design presentations, not evidence of a live rollout.</p>
