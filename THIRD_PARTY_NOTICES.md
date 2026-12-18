@@ -33,3 +33,6 @@ Self-hosted from the Fontsource packages (latin subsets), each under the SIL Ope
 - Grenze Gotisch, The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
 - Inter Tight, The Inter Project Authors (https://github.com/rsms/inter-tight)
 - JetBrains Mono, The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+- Figtree, The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+Colus (Puddle & Crumb case study) by Svet Simov, published by Fontfabric as a free font: https://www.fontfabric.com/fonts/colus/
