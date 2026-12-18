@@ -17,13 +17,9 @@ export const founder = {
 export const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
-
-// Quieter routes, kept in the footer.
-export const secondaryNavigation = [
-  { label: 'For hiring teams', href: '/hire' },
   { label: 'Musings', href: '/musings' },
+  { label: 'For hiring teams', href: '/hire' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const letsTalk = { label: 'Let’s talk', href: '/contact' };

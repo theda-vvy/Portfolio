@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
 import { HeroName } from '@/components/home/hero-name';
-import { PartsList, type Part } from '@/components/home/parts-list';
 import { LinkArrow } from '@/components/link-arrow';
 import { LagosClock } from '@/components/lagos-clock';
 import { RollFilm } from '@/components/roll/roll-interactive';
@@ -18,23 +17,12 @@ export const metadata = {
   },
 };
 
-// Lead with ROLL and the two strongest client stories, then the rest in published order.
-const lead = ['roll', 'schlepp', 'evoque'];
-const ordered: Project[] = [
-  ...lead.map((slug) => publishedProjects.find((project) => project.slug === slug)).filter((project): project is Project => !!project),
-  ...publishedProjects.filter((project) => !lead.includes(project.slug)),
-];
+// The homepage carries the brand identities alone. Everything else lives on /work.
+const brands = ['schlepp', 'umoja', 'evoque'];
+const sheets: Project[] = brands
+  .map((slug) => publishedProjects.find((project) => project.slug === slug))
+  .filter((project): project is Project => !!project);
 const pad = (value: number) => String(value).padStart(2, '0');
-const sheets = ordered.slice(0, lead.length);
-const parts: Part[] = ordered.slice(lead.length).map((project, index) => ({
-  no: pad(lead.length + index + 1),
-  slug: project.slug,
-  title: project.title,
-  discipline: categoryLabels[displayCategory(project)],
-  role: project.role,
-  with: project.collaboration || 'Independent',
-  image: { src: project.cover.src, alt: project.cover.alt },
-}));
 // Schlepp's billboard is its strongest single frame; the others lead with their cover.
 const poster = (project: Project) => (project.slug === 'schlepp' ? project.hero : project.cover);
 
@@ -58,19 +46,19 @@ export default function Home() {
         <div className="grid-12 hx-hero-row">
           <p className="hx-line">I design brands, products and experiences, and help businesses decide what to keep when they change.</p>
           <p className="meta hx-where"><LagosClock /></p>
-          <a className="meta hx-count" href="#work">{pad(ordered.length)} projects <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
+          <a className="meta hx-count" href="#work">{pad(sheets.length)} brands <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
         </div>
         <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
         <HeroName name={founder.name} />
       </section>
 
-      {/* Selected work as a drawing set: three sheets, then the parts list. */}
+      {/* Selected work as a drawing set: one sheet per brand. */}
       <section id="work" className="dw" aria-labelledby="dw-title">
         <div className="dw-head meta meta-upper">
           <span>Sheet 02</span>
           <h2 id="dw-title" className="dw-title">Selected work</h2>
-          <span className="dw-head-count">Drawings 01–{pad(lead.length)} of {pad(ordered.length)}</span>
-          <span className="dw-head-scale">Scale 1:1</span>
+          <span className="dw-head-count">Drawings 01–{pad(sheets.length)}</span>
+          <a className="dw-head-scale dw-all" href="/work">All work <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
         <ol className="dw-sheets">
           {sheets.map((project, index) => {
@@ -104,15 +92,35 @@ export default function Home() {
             );
           })}
         </ol>
-        <div className="dw-parts">
-          <div className="dw-head meta meta-upper">
-            <span>Sheet 03</span>
-            <h3 className="dw-title">Parts list</h3>
-            <span className="dw-head-count">Items {pad(lead.length + 1)}–{pad(ordered.length)}</span>
-            <a className="dw-head-scale dw-all" href="/work">All work <span aria-hidden="true"><LinkArrow /></span></a>
-          </div>
-          <PartsList parts={parts} />
+        <a className="dw-more" href="/work">
+          <span className="meta dw-more-label">More work</span>
+          <span className="dw-more-line">{publishedProjects.length - sheets.length} more projects, from product concepts to earlier identities, are on the work page.</span>
+          <span className="dw-more-go" aria-hidden="true"><LinkArrow /></span>
+        </a>
+      </section>
+
+      {/* Three ways to work together, written as the situations founders arrive with. */}
+      <section className="ww" aria-labelledby="ww-title">
+        <div className="dw-head meta meta-upper">
+          <span>Sheet 03</span>
+          <h2 id="ww-title" className="dw-title">Ways to work together</h2>
+          <span className="dw-head-count">Situations 01–{pad(content.offers.length)}</span>
+          <a className="dw-head-scale dw-all" href="/about#approach">How I work <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
+        <div className="ww-intro grid-12">
+          <p className="ww-lead">Where you might be starting from.</p>
+          <p className="ww-note">{content.capabilityNote}</p>
+        </div>
+        <ol className="ww-list">
+          {content.offers.map((offer, index) => (
+            <li key={offer.id} id={offer.id} className="ww-item">
+              <p className="meta meta-upper ww-service"><span>{pad(index + 1)}</span>{offer.title}</p>
+              <h3 className="ww-situation">“{offer.situation}”</h3>
+              <p className="ww-body">{offer.body}</p>
+              <a className="text-link ww-link" href={offer.example.href}>{offer.example.label} <span aria-hidden="true"><LinkArrow /></span></a>
+            </li>
+          ))}
+        </ol>
       </section>
 
     </main>
