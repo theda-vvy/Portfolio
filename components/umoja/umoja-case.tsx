@@ -103,8 +103,8 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
             <p className="um-deck"><strong>Be Still.</strong> A wellness consultancy and training institute, given one identity built on a single gesture: a hand, held open.</p>
             <dl className="um-block meta">
               <div><dt>Work</dt><dd>Brand identity and guidelines</dd></div>
+              <div><dt>Verbal identity</dt><dd>Boxless Studio</dd></div>
               <div><dt>Sector</dt><dd>Wellness consultancy and training</dd></div>
-              <div><dt>Based</dt><dd>Lagos, working across Africa</dd></div>
             </dl>
           </div>
         </div>
@@ -126,7 +126,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
         <div className="grid-12 um-model-wrap"><UmojaModel /></div>
       </section>
 
-      <Chapter id="um-line" title="An instruction, not a description." intro="To the guest: be still, you are held. To the owner: be still, it is handled. The first word never changes. The second changes with who is listening.">
+      <Chapter id="um-line" title="An instruction, not a description." intro="To the guest: be still, you are held. To the owner: be still, it is handled. The first word never changes. The second changes with who is listening. Verbal identity by Boxless Studio.">
         <div className="grid-12"><UmojaLivingLine states={living} /></div>
       </Chapter>
 
