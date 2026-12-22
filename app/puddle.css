@@ -87,6 +87,8 @@
 .pc-poses{display:flex;flex-direction:column;gap:var(--sp-4)}
 .pc-pose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
 .pc-pose-grid li{animation:pc-hop .5s var(--settle) both;animation-delay:calc(var(--i) * 50ms)}
+.pc-pose-grid.is-leaving li{animation:pc-hop-off .32s var(--settle) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes pc-hop-off{0%{transform:none;opacity:1}40%{transform:translateY(4px) scale(1.04,.94)}100%{transform:translateY(-26px) scale(.96,1.04);opacity:0}}
 .pc-pose-grid figure{display:flex;flex-direction:column;gap:10px}
 .pc-pose-art{aspect-ratio:1/1;border-radius:var(--pc-radius);display:grid;place-items:center;background:var(--g,var(--paper));transition:transform .3s var(--settle)}
 .pc-pose-grid li.is-live .pc-pose-art{transform:translateY(-4px)}
@@ -218,6 +220,25 @@
 .pc-use-frame{overflow:hidden;border-radius:14px;transform:scale(calc(1 - var(--p) * .08));opacity:calc(1 - var(--p) * .35);transition:transform .2s linear,opacity .2s linear}
 .pc-use-frame img{transform:scale(calc(1 + var(--p) * .12));transition:transform .2s linear}
 .pc-use figcaption{font-size:var(--fs-caption);opacity:calc(1 - var(--p))}
+.pc-use-frame{position:relative}
+.pc-use-frame img{display:block;width:100%;height:auto}
+/* Billboard: the board is papered over, and the strips come away left to right as it reaches the middle. */
+.pc-paste{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scale(calc(1 + var(--p) * .12));transition:transform .2s linear}
+/* Once pasted, it stays pasted. */
+.pc-use.is-here .pc-paste polygon{--k:0!important}
+.pc-paste polygon{fill:#E9E5DC;stroke:#D8D3C8;stroke-width:.6;transform-box:fill-box;transform-origin:50% 0;--k:clamp(0, calc((var(--p) - var(--t)) * 9), 1);transform:scaleY(var(--k));opacity:calc(.35 + var(--k) * .65);transition:transform .35s var(--settle),opacity .35s linear}
+/* Shop window: you walk past it, so the scene slides against the frame. */
+.pc-use[data-kind='window'] .pc-use-frame img{transform:scale(1.14) translateX(calc(var(--p) * var(--s,1) * 5%))}
+/* Posts are dealt onto the table and straighten as they arrive. */
+.pc-use[data-kind='post'] .pc-use-frame{rotate:calc(var(--p) * var(--s,1) * 4deg);translate:0 calc(var(--p) * 30px)}
+/* The tee hangs from its hanger: it swings in, then sways and stops. */
+.pc-use[data-kind='tee'] .pc-use-frame img{transform:none;scale:1.16;transform-origin:50% 6%;rotate:calc(var(--p) * var(--s,1) * -11deg);transition:rotate .2s linear}
+.pc-use[data-kind='tee'].is-here .pc-use-frame img{animation:pc-sway 1.8s var(--settle) both}
+/* The pastry box is set down on the counter: it drops in and lands with a small squash. */
+.pc-use[data-kind='box'] .pc-use-frame{translate:0 calc(var(--p) * -80px);rotate:calc(var(--p) * var(--s,1) * -2deg);transform-origin:50% 100%}
+.pc-use[data-kind='box'].is-here .pc-use-frame{animation:pc-land .7s var(--settle) both}
+@keyframes pc-sway{0%{rotate:-7deg}30%{rotate:5deg}55%{rotate:-2.5deg}78%{rotate:1deg}100%{rotate:0deg}}
+@keyframes pc-land{0%{scale:1}35%{scale:1.035 .95}65%{scale:.99 1.02}100%{scale:1}}
 .pc-end{margin-top:var(--sp-6);row-gap:var(--sp-3);align-items:baseline}
 .pc-end p{grid-column:1/7;color:var(--muted);max-width:44ch}
 .pc-cta{grid-column:8/13;justify-self:end;display:inline-flex;gap:8px;align-items:center;color:var(--cobalt);font-weight:600;text-decoration:none}

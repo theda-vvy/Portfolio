@@ -5,7 +5,7 @@ import type { Project } from '@/lib/portfolio';
 import { pcWordmark } from '@/lib/puddle-vectors';
 import { puddleArt, puddleDefs } from '@/lib/puddle-art';
 import { LinkArrow } from '@/components/link-arrow';
-import { ClipDefs, Drip, ForecastBoard, Grounds, Land, Live, MaskWindow, OpenSign, PatternStage, PhoneStory, Pic, PoseBook, Street, WeatherMain, Wordmark } from '@/components/puddle/puddle-interactive';
+import { ClipDefs, Drip, ForecastBoard, Grounds, Land, Live, MaskWindow, OpenSign, PatternStage, PasteUp, PhoneStory, Pic, PoseBook, Street, WeatherMain, Wordmark } from '@/components/puddle/puddle-interactive';
 import type { Weather } from '@/components/puddle/puddle-interactive';
 
 /** One of the original crayon drawings, inline, so its parts can move. */
@@ -104,14 +104,14 @@ const masks = [
 ];
 
 /* The close: the mockups, passed one by one. */
-const uses: { name: string; alt: string; caption: string; shape: 'wide' | 'tall' | 'square' }[] = [
-  { name: 'mock/billboard-mockup-12-final', alt: 'Cobalt billboard on a street wall: Waiting in the rain? We’d have brought biscuits.', caption: 'Billboard', shape: 'wide' },
-  { name: 'mock/frame-34', alt: 'A shop window reading 90% chance of biscuits, with a man walking past.', caption: 'Shop window', shape: 'tall' },
-  { name: 'mock/instagram-post-17', alt: 'Two printed menus, cream and pink, with Puddle by the oven and on her swing.', caption: 'Menus', shape: 'tall' },
-  { name: 'mock/frame-33', alt: 'A croissant cropped in a pastry mask on cobalt.', caption: 'Pastry mask', shape: 'tall' },
-  { name: 'mock/03-oversize-t-shirt', alt: 'A cobalt T-shirt printed with a cream baguette shape.', caption: 'Tee', shape: 'square' },
-  { name: 'mock/instagram-post-18', alt: 'Milk poured into coffee with the wordmark and a cream plait border.', caption: 'Plait pattern', shape: 'tall' },
-  { name: 'mock/frame-35', alt: 'Sky blue post reading Cookies for bad weather, with a cream and cobalt pastry box.', caption: 'Pastry box', shape: 'tall' },
+const uses: { name: string; alt: string; caption: string; shape: 'wide' | 'tall' | 'square'; kind?: 'billboard' | 'tee' | 'box' | 'window' | 'post' }[] = [
+  { name: 'mock/billboard-mockup-12-final', alt: 'Cobalt billboard on a street wall: Waiting in the rain? We’d have brought biscuits.', caption: 'Billboard', shape: 'wide', kind: 'billboard' },
+  { name: 'mock/frame-34', alt: 'A shop window reading 90% chance of biscuits, with a man walking past.', caption: 'Shop window', shape: 'tall', kind: 'window' },
+  { name: 'mock/instagram-post-17', alt: 'Two printed menus, cream and pink, with Puddle by the oven and on her swing.', caption: 'Menus', shape: 'tall', kind: 'post' },
+  { name: 'mock/frame-33', alt: 'A croissant cropped in a pastry mask on cobalt.', caption: 'Pastry mask', shape: 'tall', kind: 'post' },
+  { name: 'mock/03-oversize-t-shirt', alt: 'A cobalt T-shirt printed with a cream baguette shape.', caption: 'Tee', shape: 'square', kind: 'tee' },
+  { name: 'mock/instagram-post-18', alt: 'Milk poured into coffee with the wordmark and a cream plait border.', caption: 'Plait pattern', shape: 'tall', kind: 'post' },
+  { name: 'mock/frame-35', alt: 'Sky blue post reading Cookies for bad weather, with a cream and cobalt pastry box.', caption: 'Pastry box', shape: 'tall', kind: 'box' },
 ];
 
 export function PuddleCase({ project, next }: { project: Project; next?: Project }) {
@@ -175,8 +175,8 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
         </Land>
         <Street>
           {uses.map(item => (
-            <figure key={item.name} className="pc-use" data-shape={item.shape}>
-              <div className="pc-use-frame"><Pic name={item.name} alt={item.alt} sizes={item.shape === 'wide' ? '(max-width: 1000px) 92vw, 70vw' : '(max-width: 1000px) 92vw, 32vw'} /></div>
+            <figure key={item.name} className="pc-use" data-shape={item.shape} data-kind={item.kind}>
+              <div className="pc-use-frame"><Pic name={item.name} alt={item.alt} sizes={item.shape === 'wide' ? '(max-width: 1000px) 92vw, 70vw' : '(max-width: 1000px) 92vw, 32vw'} />{item.kind === 'billboard' && <PasteUp />}</div>
               <figcaption className="meta">{item.caption}</figcaption>
             </figure>
           ))}

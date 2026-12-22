@@ -137,6 +137,7 @@ export function PoseBook({ sets }: { sets: { name: string; poses: Pose[] }[] }) 
   const [active, setActive] = useState(0);
   const [acting, setActing] = useState(0);
   const [held, setHeld] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const set = sets[active];
   useEffect(() => {
@@ -144,13 +145,19 @@ export function PoseBook({ sets }: { sets: { name: string; poses: Pose[] }[] }) 
     const timer = window.setInterval(() => setActing(index => (index + 1) % set.poses.length), 3200);
     return () => window.clearInterval(timer);
   }, [inView, held, set.poses.length]);
-  const pick = (index: number) => { setActive(index); setActing(0); };
+  // The ducks on show hop off, one after another, before the next set hops on.
+  const pick = (index: number) => {
+    if (index === active || leaving) return;
+    if (reduceMotion()) { setActive(index); setActing(0); return; }
+    setLeaving(true);
+    window.setTimeout(() => { setActive(index); setActing(0); setLeaving(false); }, 120 + set.poses.length * 45);
+  };
   return (
     <div ref={ref} className="pc-poses">
       <div className="pc-switch" role="group" aria-label="Pose set">
         {sets.map((item, index) => <button key={item.name} type="button" aria-pressed={index === active} onClick={() => pick(index)}>{item.name}</button>)}
       </div>
-      <ul className="pc-pose-grid" key={set.name} onPointerLeave={() => setHeld(false)}>
+      <ul className={`pc-pose-grid${leaving ? ' is-leaving' : ''}`} key={set.name} onPointerLeave={() => setHeld(false)}>
         {set.poses.map((pose, index) => (
           <li key={pose.name} style={{ '--i': index } as CSSProperties} className={index === acting && inView ? 'is-live' : undefined}
             onPointerEnter={event => { if (event.pointerType === 'mouse') { setActing(index); setHeld(true); } }}>
@@ -497,6 +504,22 @@ export function PhoneStory() {
 /* ---------- The close: a walk past the mockups ---------- */
 
 /** On wide screens the mockups pass by sideways as you scroll; each one settles as it reaches the middle. */
+/** The billboard's board, as four corners in a 800 x 450 view of the photo. It is papered over in strips that come away as the board reaches the middle. */
+const board = { tl: [224, 121], tr: [578, 75], br: [578, 296], bl: [224, 298] };
+const strips = 7;
+export function PasteUp() {
+  const at = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  return (
+    <svg className="pc-paste" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: strips }, (_, i) => {
+        const t0 = i / strips, t1 = (i + 1) / strips;
+        const points = [at(board.tl, board.tr, t0), at(board.tl, board.tr, t1 + 0.004), at(board.bl, board.br, t1 + 0.004), at(board.bl, board.br, t0)];
+        return <polygon key={i} points={points.map(pt => pt.join(',')).join(' ')} style={{ '--t': (0.22 + (strips - 1 - i) * 0.065).toFixed(3) } as CSSProperties} />;
+      })}
+    </svg>
+  );
+}
+
 export function Street({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -508,9 +531,21 @@ export function Street({ children }: { children: ReactNode }) {
     const paint = () => {
       frame = 0;
       const items = Array.from(rail.children) as HTMLElement[];
-      if (!wide.matches || reduceMotion()) {
+      if (reduceMotion()) {
         host.style.height = ''; rail.style.transform = '';
-        for (const item of items) item.style.removeProperty('--p');
+        for (const item of items) { item.style.setProperty('--p', '0'); item.classList.add('is-here'); }
+        return;
+      }
+      if (!wide.matches) {
+        // Stacked on small screens: each mockup builds as it rises into the lower half of the screen.
+        host.style.height = ''; rail.style.transform = '';
+        for (const item of items) {
+          const rect = item.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (rect.top - window.innerHeight * 0.3) / (window.innerHeight * 0.6)));
+          item.style.setProperty('--p', p.toFixed(3));
+          item.style.setProperty('--s', '1');
+          if (p < 0.08) item.classList.add('is-here');
+        }
         return;
       }
       const travel = rail.scrollWidth - window.innerWidth;
@@ -521,7 +556,12 @@ export function Street({ children }: { children: ReactNode }) {
       for (const item of items) {
         const rect = item.getBoundingClientRect();
         const centre = (rect.left + rect.width / 2 - window.innerWidth / 2) / window.innerWidth;
-        item.style.setProperty('--p', Math.min(1, Math.abs(centre) * 1.6).toFixed(3));
+        // Before the street pins, count the climb up the page too, so the first mockup builds where you can see it.
+        const p = Math.min(1, Math.max(Math.abs(centre) * 1.6, box.top / window.innerHeight));
+        item.style.setProperty('--p', p.toFixed(3));
+        item.style.setProperty('--s', centre < 0 ? '-1' : '1');
+        // Once a mockup has reached the middle it keeps its settled state; the reveal plays once.
+        if (p < 0.2) item.classList.add('is-here');
       }
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(paint); };
