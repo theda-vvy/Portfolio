@@ -1,0 +1,375 @@
+/* Puddle & Crumb case study. Cream page, Cobalt ink, Colus for titles and Figtree for everything else.
+   Each chapter: a short note on the left that stays put, one thing to look at or use on the right.
+   The bright library sits on light grounds and the on-blue library on cobalt, as the brand asks.
+   Motion: rise 8px and settle (about 450 ms); every hover and swap answers in under 240 ms. */
+@font-face{font-family:'Colus';font-style:normal;font-display:swap;font-weight:400;src:url('/fonts/colus-regular.woff2') format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url('/fonts/figtree-latin-wght-normal.woff2') format('woff2')}
+
+.pc{
+  --cobalt:#031494;--cream:#FFF7E6;--paper:#FBF0D9;--marmalade:#F26A2E;--welly:#F5C330;
+  --mint:#E6F4D4;--pink:#FDE1DA;--sky:#DCE7FC;
+  --colus:'Colus',Georgia,serif;--figtree:'Figtree',Arial,sans-serif;
+  --settle:cubic-bezier(.2,.7,.2,1);
+  --pc-section:clamp(96px,10vw,160px);--pc-radius:clamp(16px,1.6vw,24px);
+  --ink:var(--cobalt);--rule:color-mix(in srgb,currentColor 18%,transparent);--muted:color-mix(in srgb,currentColor 66%,transparent);
+  background:var(--cream);color:var(--ink);font-family:var(--figtree);
+}
+.pc .meta{color:var(--muted);font-family:var(--figtree)}
+:where(.pc) img{display:block;width:100%;height:auto}
+:where(.pc) figure{margin:0;min-width:0}
+:where(.pc) p,:where(.pc) ul,:where(.pc) ol,:where(.pc) dl,:where(.pc) dd,:where(.pc) h2{margin:0}
+:where(.pc) ul,:where(.pc) ol{padding:0;list-style:none}
+.pc button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.pc button:focus-visible,.pc a:focus-visible{outline:2px solid var(--marmalade);outline-offset:4px}
+.pc-cobalt{background:var(--cobalt);color:var(--cream)}
+.pc-paper{background:var(--paper)}
+
+/* Arrival: rise and settle, in order. */
+.pc-in{opacity:0;transform:translateY(8px);transition:opacity .45s var(--settle),transform .45s var(--settle)}
+.is-in .pc-in,.is-in.pc-in{opacity:1;transform:none}
+.is-in .pc-in:nth-child(2){transition-delay:.05s}
+.is-in .pc-in:nth-child(3){transition-delay:.1s}
+.is-in .pc-in:nth-child(n+4){transition-delay:.14s}
+
+/* Hero */
+.pc-hero{padding:clamp(28px,3vw,48px) 0 var(--pc-section)}
+.pc-hero-grid{row-gap:var(--sp-5);align-items:end}
+.pc-hero-back{grid-column:1/-1}
+.pc-back{display:inline-flex;align-items:center;gap:8px;color:inherit;text-transform:uppercase;letter-spacing:.06em}
+.pc-back-arrow{display:inline-flex;transform:rotate(-135deg)}
+.pc-hero-text{grid-column:1/8;display:flex;flex-direction:column;gap:var(--sp-3);animation:pc-rise .5s var(--settle) both}
+.pc-tags{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.08em}
+.pc-tag{padding:3px 10px;border:1px solid currentColor;border-radius:99px;color:var(--ink)}
+.pc-title{margin:var(--sp-2) 0 0;line-height:0}
+.pc-wordmark{width:min(100%,560px);height:auto;fill:var(--cobalt);overflow:visible}
+.pc-amp{fill:var(--marmalade)}
+.pc-hero-line{font-family:var(--colus);font-size:clamp(26px,2.4vw,38px);line-height:1.05;text-transform:uppercase}
+.pc-lede{font-size:var(--fs-lead);line-height:1.5;max-width:38ch;color:var(--muted)}
+.pc-hero-art{grid-column:9/13;position:relative;aspect-ratio:4/5;background:var(--welly);border-radius:var(--pc-radius);display:grid;place-items:center;overflow:hidden;animation:pc-rise .5s var(--settle) .08s both}
+.pc-hero-art .pc-art{width:78%;overflow:visible}
+.pc-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);margin-top:var(--sp-4)}
+.pc-facts>div{border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.pc-facts dt{text-transform:uppercase;letter-spacing:.08em;font-size:var(--fs-caption)}
+@keyframes pc-rise{from{opacity:0;transform:translateY(8px)}}
+
+/* Chapters */
+.pc-chapter{padding:var(--pc-section) 0}
+.pc-chapter-grid{align-items:start;row-gap:var(--sp-5)}
+.pc-side{grid-column:1/5;position:sticky;top:clamp(96px,10vh,140px);display:flex;flex-direction:column;gap:var(--sp-2);padding-right:var(--sp-3)}
+.pc-num{font-variant-numeric:tabular-nums;color:var(--marmalade)!important}
+.pc-cobalt .pc-num{color:var(--welly)!important}
+.pc-h2{font-family:var(--colus);font-weight:400;font-size:clamp(30px,2.8vw,44px);line-height:1;text-transform:uppercase}
+.pc-note{max-width:30ch;line-height:1.55;color:var(--muted)}
+.pc-main{grid-column:5/13;min-width:0;display:flex;flex-direction:column;gap:var(--sp-4)}
+
+/* Shared segmented switch */
+.pc-switch{display:inline-flex;align-self:flex-start;border:1px solid var(--rule);border-radius:99px;padding:3px}
+.pc-switch button{padding:7px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--muted);transition:background .2s var(--settle),color .2s var(--settle)}
+.pc-switch button[aria-pressed='true']{background:var(--cobalt);color:var(--cream)}
+
+/* 01 · Forecast */
+.pc-forecast{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:var(--grid-gap);align-items:center}
+.pc-forecast-list{border-top:1px solid var(--rule)}
+.pc-forecast-list li{border-bottom:1px solid var(--rule)}
+.pc-forecast-list button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;font-size:17px;font-weight:600;color:color-mix(in srgb,var(--cream) 55%,transparent);transition:color .2s var(--settle)}
+.pc-forecast-list button[aria-pressed='true']{color:var(--cream)}
+.pc-forecast-dots{flex:1;height:1px;background:currentColor;opacity:0;transform:scaleX(.4);transform-origin:left;transition:opacity .2s var(--settle),transform .24s var(--settle)}
+.pc-forecast-list button[aria-pressed='true'] .pc-forecast-dots{opacity:.4;transform:none}
+.pc-forecast-stage{display:grid}
+.pc-forecast-card{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--grid-gap);opacity:0;transition:opacity .24s var(--settle);pointer-events:none}
+.pc-forecast-card[data-on]{opacity:1;pointer-events:auto}
+.pc-forecast-art{width:min(100%,250px);justify-self:center}
+.pc-forecast-card[data-on] .pc-forecast-art{animation:pc-hop .5s var(--settle) both}
+.pc-forecast-card[data-on] .pc-forecast-line{animation:pc-rise .4s var(--settle) .08s both}
+.pc-forecast-line{font-family:var(--colus);font-size:clamp(24px,2.2vw,34px);line-height:1.08;text-transform:uppercase;color:var(--cream);text-wrap:balance}
+
+/* 02 · Puddle */
+.pc-poses{display:flex;flex-direction:column;gap:var(--sp-4)}
+.pc-pose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
+.pc-pose-grid li{animation:pc-hop .5s var(--settle) both;animation-delay:calc(var(--i) * 50ms)}
+.pc-pose-grid.is-leaving li{animation:pc-hop-off .32s var(--settle) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes pc-hop-off{0%{transform:none;opacity:1}40%{transform:translateY(4px) scale(1.04,.94)}100%{transform:translateY(-26px) scale(.96,1.04);opacity:0}}
+.pc-pose-grid figure{display:flex;flex-direction:column;gap:10px}
+.pc-pose-art{aspect-ratio:1/1;border-radius:var(--pc-radius);display:grid;place-items:center;background:var(--g,var(--paper));transition:transform .3s var(--settle)}
+.pc-pose-grid li.is-live .pc-pose-art{transform:translateY(-4px)}
+.pc-pose-grid figcaption{transition:color .2s var(--settle)}
+.pc-pose-grid li.is-live figcaption{color:var(--ink)}
+.pc-pose-grid li:nth-child(4n+1) .pc-pose-art{--g:var(--paper)}
+.pc-pose-grid li:nth-child(4n+2) .pc-pose-art{--g:var(--mint)}
+.pc-pose-grid li:nth-child(4n+3) .pc-pose-art{--g:var(--sky)}
+.pc-pose-grid li:nth-child(4n+4) .pc-pose-art{--g:var(--pink)}
+.pc-pose-art .pc-art{width:66%;overflow:visible}
+
+/* 03 · Colour */
+.pc-grounds{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:var(--grid-gap);align-items:stretch}
+.pc-swatches{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.pc-swatches li{border-bottom:1px solid var(--rule)}
+.pc-swatches button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:12px;align-items:center;width:100%;padding:11px 0;color:var(--muted);transition:color .2s var(--settle)}
+.pc-swatches button[aria-pressed='true']{color:var(--ink)}
+.pc-swatch-chip{width:20px;height:20px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.pc-swatch-name{font-weight:600}
+.pc-swatch-hex{font-variant-numeric:tabular-nums;font-size:var(--fs-caption)}
+.pc-swatch-role{display:none}
+.pc-grounds-stage{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--pc-radius);background:var(--ground);transition:background .24s var(--settle)}
+.pc-grounds-art{grid-area:1/1;width:40%;transition:opacity .2s var(--settle)}
+.pc-grounds-art .pc-art{overflow:visible}
+.pc-grounds-blue{opacity:0}
+.pc-grounds-stage[data-blue] .pc-grounds-blue{opacity:1}
+.pc-grounds-stage[data-blue] .pc-grounds-light{opacity:0}
+.pc-grounds-label{position:absolute;left:18px;bottom:14px;color:var(--ground-ink)!important;font-size:var(--fs-caption)}
+
+/* 04 · Patterns: each one moves the way its craft does */
+.pc-patterns{display:flex;flex-direction:column;gap:var(--sp-3)}
+.pc-pattern-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.pc-ways{display:flex;gap:8px}
+.pc-ways button{width:30px;height:30px;border-radius:50%;background:var(--pg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobalt) 18%,transparent);display:grid;place-items:center;transition:box-shadow .2s var(--settle)}
+.pc-ways button span{width:12px;height:12px;border-radius:50%;background:var(--pi)}
+.pc-ways button[aria-pressed='true']{box-shadow:0 0 0 2px var(--cream),0 0 0 3px var(--cobalt)}
+.pc-pattern-field{aspect-ratio:16/10;border-radius:var(--pc-radius);overflow:hidden;background:var(--pg);transition:background .5s var(--settle)}
+.pc-pattern-field svg{display:block;width:100%;height:100%}
+.pc-pattern-note{display:flex;gap:6px;flex-wrap:wrap}
+.pc-pattern-note span{color:var(--ink);font-weight:600}
+.pc-pattern-field .fi{fill:var(--pi)}.pc-pattern-field .fg{fill:var(--pg)}
+.pc-pattern-field .si{stroke:var(--pi)}.pc-pattern-field .sg{stroke:var(--pg)}
+.pc-pattern-field :is(.fi,.fg,.si,.sg){transition:fill .5s var(--settle),stroke .5s var(--settle)}
+/* Lamination: one sheet, folded into three, band by band; the sheets then slide past each other. */
+.lm-row{animation:lm-drift 9s linear infinite;animation-delay:calc(var(--b) * -1.3s)}
+.lm-row[style*='--dir: 1'],.lm-row[style*='--dir:1']{animation-direction:reverse}
+.lm-line{animation:lm-fold .7s cubic-bezier(.3,1.2,.5,1) both;animation-delay:calc(var(--b) * 90ms + var(--k) * 60ms)}
+@keyframes lm-fold{from{transform:translateY(var(--dy)) scaleX(.2);opacity:0}35%{opacity:1}}
+@keyframes lm-drift{to{transform:translateX(-60px)}}
+/* Crumb Field: crumbs fall and settle, then scatter from the cursor. */
+.cr-push{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cr-in{animation:cr-fall .8s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d)}
+@keyframes cr-fall{from{transform:translateY(var(--fy)) rotate(var(--fr));opacity:0}30%{opacity:1}}
+/* Tea Towel: the warp, then the weft, then the bands dyed in; hover shakes it out. */
+.tt-line{stroke-dasharray:1;stroke-dashoffset:1;animation:tt-draw .9s cubic-bezier(.5,0,.2,1) forwards}
+.tt-line[data-v]{animation-delay:calc(var(--o) * 80ms + var(--k) * 90ms)}
+.tt-line:not([data-v]){animation-delay:calc(.55s + var(--o) * 80ms + var(--k) * 90ms)}
+.tt-band{transform-box:fill-box;transform:scaleX(0);transform-origin:0 50%;animation:tt-dye .8s var(--settle) forwards;animation-delay:calc(1.1s + var(--o) * 80ms)}
+.tt-band[data-tall]{transform:scaleY(0);transform-origin:50% 0}
+@keyframes tt-draw{to{stroke-dashoffset:0}}
+@keyframes tt-dye{to{transform:none}}
+/* Plait: three strands, braided one after another. */
+.pl-strand{stroke-dasharray:1;stroke-dashoffset:1;animation:tt-draw 1.1s cubic-bezier(.5,0,.25,1) forwards;animation-delay:calc(var(--s) * .38s + var(--c) * 70ms + var(--r) * 50ms)}
+
+/* 05 · Masks */
+.pc-masks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:var(--grid-gap);align-items:center}
+.pc-mask-stage{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:var(--cream);border-radius:var(--pc-radius);container-type:size}
+.pc-mask-shape{grid-area:1/1;width:min(64cqw,calc(56cqh * var(--r)));background-size:130% auto;background-position:50% 82%;opacity:0;transition:opacity .22s var(--settle)}
+.pc-mask-shape{transform:scale(.92) rotate(-3deg);transition:opacity .22s var(--settle),transform .5s cubic-bezier(.3,1.3,.5,1)}
+.pc-mask-shape[data-on]{opacity:1;transform:none}
+.pc-mask-name{animation:pc-rise .35s var(--settle) both}
+.pc-mask-name{position:absolute;left:16px;bottom:14px;font-weight:600}
+.pc-mask-note{position:absolute;right:16px;bottom:14px;font-size:var(--fs-caption)}
+.pc-mask-list{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.pc-mask-list li{border-bottom:1px solid var(--rule)}
+.pc-mask-list button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;color:var(--muted);transition:color .2s var(--settle)}
+.pc-mask-list button[aria-pressed='true']{color:var(--ink)}
+.pc-mask-thumb{height:18px;width:calc(18px * var(--r));max-width:40px;background:currentColor;flex:none}
+.pc-mask-list button>span:first-child{display:grid;place-items:center;width:40px;flex:none}
+
+/* 06 · Website */
+.pc-open{display:flex;flex-direction:column;gap:var(--sp-3)}
+.pc-browser{border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 1px color-mix(in srgb,var(--cobalt) 12%,transparent)}
+.pc-browser-dots{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--cobalt) 10%,transparent)}
+.pc-browser-dots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.pc-open-shot{display:grid}
+.pc-open-shot>img{grid-area:1/1;transition:opacity .22s var(--settle)}
+.pc-open .pc-open-b{opacity:0}
+.pc-open:not([data-open]) .pc-open-a{opacity:0}
+.pc-open:not([data-open]) .pc-open-b{opacity:1}
+.pc-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);padding:0 6%}
+.pc-phones li{display:flex;flex-direction:column;gap:12px}
+.pc-phones .meta span{color:var(--marmalade);margin-right:8px;font-variant-numeric:tabular-nums}
+.pc-phone{border-radius:26px;border:5px solid var(--cobalt);background:var(--cobalt);overflow:hidden}
+.pc-screen{position:relative;aspect-ratio:390/844;overflow:hidden;border-radius:21px;background:var(--cream)}
+.pc-screen img{position:absolute;left:0;top:0;width:100%;height:auto}
+/* Phone one browses the hut, phone two fills the bag, phone three picks a time and places the order. */
+.pc-phones.is-live .pc-scroll-home{animation:ph-home 12s cubic-bezier(.6,0,.3,1) infinite}
+.pc-phones.is-live .pc-scroll-counter{animation:ph-counter 12s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes ph-home{0%,10%{transform:none}30%,38%{transform:translateY(-22%)}58%,66%{transform:translateY(-46%)}86%,92%{transform:translateY(-71%)}100%{transform:none}}
+@keyframes ph-counter{0%,14%{transform:none}38%,46%{transform:translateY(-24%)}70%,90%{transform:translateY(-52%)}100%{transform:none}}
+.pc-bar{top:auto!important;bottom:4%;left:4%!important;width:92%!important;transform:translateY(160%)}
+.pc-phones.is-live .pc-bar{animation:ph-bar 12s var(--settle) infinite}
+@keyframes ph-bar{0%,12%{transform:translateY(160%)}17%,92%{transform:none}97%,100%{transform:translateY(160%)}}
+.pc-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:color-mix(in srgb,var(--cobalt) 30%,transparent);opacity:0;pointer-events:none}
+.pc-tap-add{left:82%;top:48%}
+.pc-tap-time{left:20%;top:69.5%}
+.pc-tap-place{left:73%;top:96%}
+.pc-phones.is-live .pc-tap-add{animation:ph-tap 12s ease-out infinite;animation-delay:1.2s}
+.pc-phones.is-live .pc-tap-time{animation:ph-tap 12s ease-out infinite;animation-delay:3s}
+.pc-phones.is-live .pc-tap-place{animation:ph-tap 12s ease-out infinite;animation-delay:5s}
+@keyframes ph-tap{0%{opacity:0;transform:scale(.4)}2%{opacity:1;transform:scale(1)}5%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+.pc-done{top:auto!important;bottom:0;transform:translateY(100%)}
+.pc-phones.is-live .pc-done{animation:ph-done 12s cubic-bezier(.3,1.1,.4,1) infinite}
+@keyframes ph-done{0%,45%{transform:translateY(100%)}50%,92%{transform:none}97%,100%{transform:translateY(100%)}}
+
+/* 07 · Out in Whitby: the close */
+.pc-uses{padding:var(--pc-section) 0;border-top:1px solid color-mix(in srgb,var(--cobalt) 12%,transparent)}
+.pc-uses-head{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-5)}
+.pc-uses-head .meta:last-child{margin-left:auto}
+/* The street: mockups pass by sideways and settle as they reach the middle. */
+.pc-street{position:relative}
+.pc-street-view{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.pc-street-track{display:flex;align-items:center;gap:clamp(24px,3vw,48px);padding:0 var(--grid-margin);will-change:transform}
+.pc-use{flex:none;display:flex;flex-direction:column;gap:10px;--p:0}
+.pc-use[data-shape='wide']{width:min(70vw,calc(70vh * 1.78))}
+.pc-use[data-shape='tall']{width:min(32vw,calc(66vh * .8))}
+.pc-use[data-shape='square']{width:min(44vw,calc(66vh * 1.33))}
+.pc-use-frame{overflow:hidden;border-radius:14px;transform:scale(calc(1 - var(--p) * .08));opacity:calc(1 - var(--p) * .35);transition:transform .2s linear,opacity .2s linear}
+.pc-use-frame img{transform:scale(calc(1 + var(--p) * .12));transition:transform .2s linear}
+.pc-use figcaption{font-size:var(--fs-caption);opacity:calc(1 - var(--p))}
+.pc-use-frame{position:relative}
+.pc-use-frame img{display:block;width:100%;height:auto}
+/* Billboard: the board is papered over, and the strips come away left to right as it reaches the middle. */
+.pc-paste{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scale(calc(1 + var(--p) * .12));transition:transform .2s linear}
+/* Once pasted, it stays pasted. */
+.pc-use.is-here .pc-paste polygon{--k:0!important}
+.pc-paste polygon{fill:#E9E5DC;stroke:#D8D3C8;stroke-width:.6;transform-box:fill-box;transform-origin:50% 0;--k:clamp(0, calc((var(--p) - var(--t)) * 9), 1);transform:scaleY(var(--k));opacity:calc(.35 + var(--k) * .65);transition:transform .35s var(--settle),opacity .35s linear}
+/* Shop window: you walk past it, so the scene slides against the frame. */
+.pc-use[data-kind='window'] .pc-use-frame img{transform:scale(1.14) translateX(calc(var(--p) * var(--s,1) * 5%))}
+/* Posts are dealt onto the table and straighten as they arrive. */
+.pc-use[data-kind='post'] .pc-use-frame{rotate:calc(var(--p) * var(--s,1) * 4deg);translate:0 calc(var(--p) * 30px)}
+/* The tee hangs from its hanger: it swings in, then sways and stops. */
+.pc-use[data-kind='tee'] .pc-use-frame img{transform:none;scale:1.16;transform-origin:50% 6%;rotate:calc(var(--p) * var(--s,1) * -11deg);transition:rotate .2s linear}
+.pc-use[data-kind='tee'].is-here .pc-use-frame img{animation:pc-sway 1.8s var(--settle) both}
+/* The pastry box is set down on the counter: it drops in and lands with a small squash. */
+.pc-use[data-kind='box'] .pc-use-frame{translate:0 calc(var(--p) * -80px);rotate:calc(var(--p) * var(--s,1) * -2deg);transform-origin:50% 100%}
+.pc-use[data-kind='box'].is-here .pc-use-frame{animation:pc-land .7s var(--settle) both}
+@keyframes pc-sway{0%{rotate:-7deg}30%{rotate:5deg}55%{rotate:-2.5deg}78%{rotate:1deg}100%{rotate:0deg}}
+@keyframes pc-land{0%{scale:1}35%{scale:1.035 .95}65%{scale:.99 1.02}100%{scale:1}}
+.pc-end{margin-top:var(--sp-6);row-gap:var(--sp-3);align-items:baseline}
+.pc-end p{grid-column:1/7;color:var(--muted);max-width:44ch}
+.pc-cta{grid-column:8/13;justify-self:end;display:inline-flex;gap:8px;align-items:center;color:var(--cobalt);font-weight:600;text-decoration:none}
+.pc-cta:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Puddle's own parts. Only a drawing inside .is-live moves. ---------- */
+.pcu *{fill:#FFF7E6!important;stroke:#FFF7E6!important}.pcu [fill='none']{fill:none!important}.pcu text,.pcu [opacity],.pcu .nu{display:none}
+.pcub *{fill:#FFF7E6!important;stroke:#FFF7E6!important;stroke-width:20px!important;stroke-linejoin:round!important;stroke-linecap:round!important;opacity:1!important;filter:none!important}.pcub [opacity]{display:none}.pcub .nu,.pcub .rd,.pcub .drop{display:none}
+.pch *{fill:#FFF7E6!important;stroke:#FFF7E6!important;stroke-width:22px!important;stroke-linejoin:round!important;stroke-linecap:round!important}
+.pc-art{display:block;width:100%;height:auto}
+.pc-art [class^='fx-']{transform-box:fill-box;animation-play-state:paused}
+.is-live .pc-art [class^='fx-']{animation-play-state:running}
+.pc-art .fx-body{transform-origin:50% 100%;animation:fx-breathe 3.2s ease-in-out infinite}
+.pc-art .fx-blink{transform-origin:50% 50%;animation:fx-blink 3.6s ease-in-out infinite .4s}
+.pc-art .fx-wing{transform-origin:15% 15%;animation:fx-wing 2.4s ease-in-out infinite}
+.pc-art .fx-brolly{transform-origin:50% 100%;animation:fx-sway 3.2s ease-in-out infinite}
+.pc-art .fx-rain{animation:fx-rain 1.1s linear infinite;animation-delay:calc(var(--i) * -.29s)}
+.pc-art .fx-steam{transform-origin:50% 100%;animation:fx-steam 2.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s)}
+.pc-art .fx-heart{transform-origin:50% 100%;animation:fx-heart 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
+.pc-art .fx-zz{animation:fx-zz 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * -1.1s)}
+.pc-art .fx-flame{transform-origin:50% 100%;animation:fx-flame .5s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.17s)}
+.pc-art .fx-heat{animation:fx-steam 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.3s)}
+.pc-art .fx-splash{transform-origin:50% 100%;animation:fx-splash 1.6s ease-out infinite}
+.pc-art .fx-drop{animation:fx-hopdrop 1.6s ease-out infinite;animation-delay:calc(var(--i) * -.25s)}
+.pc-art .fx-drip{animation:fx-drip 1.4s ease-in infinite;animation-delay:calc(var(--i) * -.4s)}
+.pc-art .fx-speed{animation:fx-speed .9s ease-out infinite;animation-delay:calc(var(--i) * -.2s)}
+.pc-art .fx-quack{transform-origin:100% 100%;animation:fx-splash .9s ease-out infinite}
+.pc-art .fx-puff{transform-origin:100% 100%;animation:fx-splash 1.1s ease-out infinite}
+.pc-art .fx-bob{animation:fx-bob 1.6s ease-in-out infinite}
+.pc-art .fx-rings ellipse{transform-box:fill-box;transform-origin:center;opacity:0;animation:fx-ring 2.4s ease-out infinite paused;animation-delay:calc(var(--i) * 1.2s)}
+.is-live .pc-art .fx-rings ellipse{animation-play-state:running}
+@keyframes fx-breathe{50%{transform:scale(1.012,1.028)}}
+@keyframes fx-blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes fx-wing{50%{transform:rotate(-5deg)}}
+@keyframes fx-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes fx-rain{0%{transform:translateY(-26px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes fx-steam{0%{transform:translateY(4px) scaleY(.8);opacity:0}40%{opacity:1}100%{transform:translateY(-12px) scaleY(1.1);opacity:0}}
+@keyframes fx-heart{0%{transform:translateY(6px) scale(.7);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.08)}40%{transform:scale(.96)}100%{transform:translateY(-18px) scale(1);opacity:0}}
+@keyframes fx-zz{0%{transform:translate(-4px,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-16px);opacity:0}}
+@keyframes fx-flame{to{transform:scale(.92,1.12) skewX(-3deg)}}
+@keyframes fx-splash{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes fx-hopdrop{0%,100%{transform:none}40%{transform:translateY(-12px)}}
+@keyframes fx-drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes fx-speed{0%{transform:translateX(-10px);opacity:0}40%{opacity:1}100%{transform:translateX(12px);opacity:0}}
+@keyframes fx-bob{50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes fx-ring{0%{transform:scale(.3);opacity:0}25%{opacity:.9}100%{transform:scale(1.2);opacity:0}}
+@keyframes pc-hop{0%{opacity:0;transform:translateY(14px) scale(.96,1.04)}55%{opacity:1;transform:translateY(-6px) scale(1.02,.98)}80%{transform:translateY(1px)}100%{transform:none}}
+
+/* The hero is the website's own Puddle, mid-dash, with her walk cycle. */
+.pc-hero-art{--t:1.6s}
+.pc-hero-art .p-body{animation:hx-body var(--t) cubic-bezier(.45,.05,.55,.95) infinite paused}
+.pc-hero-art .p-hips{animation:hx-hips var(--t) cubic-bezier(.45,.05,.55,.95) infinite paused}
+.pc-hero-art .p-leg.a{animation:hx-kick var(--t) cubic-bezier(.45,.05,.55,.95) infinite paused}
+.pc-hero-art .p-leg.b{animation:hx-step var(--t) cubic-bezier(.45,.05,.55,.95) infinite paused}
+.pc-hero-art .p-eye{animation:fx-blink 4s ease-in-out infinite paused}
+.pc-hero-art .drips{opacity:0;animation:hx-drips var(--t) ease-out infinite paused}
+.pc-hero-art .ripple path{transform-box:fill-box;transform-origin:center;animation:hx-ripple var(--t) ease-out infinite paused}
+.pc-hero-art .ripple path+path{animation-delay:calc(var(--t) * .5)}
+.pc-hero-art .drop{animation:hx-rain var(--rain,1.4s) linear infinite paused}
+.pc-hero-art .d1{animation-delay:-.3s}.pc-hero-art .d2{animation-delay:-.7s}.pc-hero-art .d3{animation-delay:-.2s}.pc-hero-art .d4{animation-delay:-.9s}.pc-hero-art .d5{animation-delay:-.5s}.pc-hero-art .d6{animation-delay:-.1s}.pc-hero-art .d7{animation-delay:-.6s}
+.pc-hero-art.is-live :is(.p-body,.p-hips,.p-leg,.p-eye,.drips,.ripple path,.drop){animation-play-state:running}
+@keyframes hx-body{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-8px) rotate(-1.5deg)}40%{transform:translateY(3px) rotate(1deg)}62%{transform:translateY(-5px) rotate(-.8deg)}80%{transform:translateY(2px) rotate(.5deg)}}
+@keyframes hx-hips{0%,100%{transform:translateY(0)}18%{transform:translateY(-7px)}40%{transform:translateY(3px)}62%{transform:translateY(-4px)}80%{transform:translateY(2px)}}
+@keyframes hx-kick{0%,100%{transform:rotate(0)}18%{transform:rotate(38deg)}32%{transform:rotate(30deg)}44%{transform:rotate(0)}}
+@keyframes hx-step{0%,48%,100%{transform:translateY(0) rotate(0)}64%{transform:translateY(-12px) rotate(-14deg)}80%{transform:translateY(1px) rotate(0)}}
+@keyframes hx-drips{0%,14%{opacity:0;transform:translateY(-10px)}22%{opacity:1}44%{opacity:0;transform:translateY(16px)}100%{opacity:0}}
+@keyframes hx-ripple{0%,40%{transform:scaleX(.3);opacity:0}50%{opacity:1}100%{transform:scaleX(1.4);opacity:0}}
+@keyframes hx-rain{from{transform:rotate(18deg) translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:rotate(18deg) translateY(420px);opacity:0}}
+.pc-fog{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--cream) 55%,transparent) 55%,transparent 80%);background-size:100% 200%;transition:opacity .6s var(--settle)}
+
+/* ---------- The weather thread ---------- */
+.pc-drip{position:absolute;left:var(--grid-margin);top:-28px;width:72px;pointer-events:none;z-index:1}
+.pc-chapter,.pc-uses{position:relative}
+.pc-drip svg{display:block;width:100%;overflow:visible}
+.pc-drop{fill:var(--cobalt);opacity:0}
+.pc-cobalt .pc-drop{fill:var(--cream)}
+.pc-ring{fill:none;stroke:var(--cobalt);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.pc-cobalt .pc-ring{stroke:var(--cream)}
+.pc-mist{fill:none;stroke:color-mix(in srgb,var(--cobalt) 35%,transparent);stroke-width:3;stroke-linecap:round;opacity:0}
+.pc-drip.is-live .pc-drop{animation:dr-fall var(--fall,1.8s) cubic-bezier(.55,0,1,.45) infinite;animation-delay:calc(var(--i) * var(--gap,-.36s))}
+.pc-drip.is-live .pc-ring{animation:dr-ring var(--fall,1.8s) ease-out infinite}
+.pc-drip.is-live .pc-ring-b{animation-delay:calc(var(--fall,1.8s) * -.5)}
+.pc-drop:nth-child(n+3){display:none}
+@keyframes dr-fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}88%,100%{transform:translateY(60px);opacity:0}}
+@keyframes dr-ring{0%,80%{transform:scale(.2);opacity:0}86%{opacity:.8}100%{transform:scale(1.3);opacity:0}}
+/* Downpour: more drops, faster, heavier hero rain. Sea fret: drops give way to drifting mist. Grey all day: one slow drop. */
+.pc[data-weather='downpour'] .pc-drop:nth-child(n+3){display:block}
+.pc[data-weather='downpour']{--fall:.9s;--gap:-.18s}
+.pc[data-weather='downpour'] .pc-hero-art{--rain:.7s}
+.pc[data-weather='fret'] .pc-drop,.pc[data-weather='fret'] .pc-ring{display:none}
+.pc[data-weather='fret'] .pc-drip.is-live .pc-mist{animation:dr-mist 5s ease-in-out infinite}
+.pc[data-weather='fret'] .pc-fog{opacity:1;animation:dr-fog 6s ease-in-out infinite alternate}
+.pc[data-weather='fret'] .pc-hero-art .drop{opacity:.25}
+.pc[data-weather='grey']{--fall:3.2s}
+.pc[data-weather='grey'] .pc-drop:nth-child(n+2){display:none}
+.pc[data-weather='grey'] .pc-hero-art{--rain:2.6s}
+.pc[data-weather='grey'] .pc-hero-art :is(.d2,.d4,.d6,.d7){display:none}
+@keyframes dr-mist{0%,100%{transform:translateX(-8px);opacity:.2}50%{transform:translateX(10px);opacity:.8}}
+@keyframes dr-fog{to{background-position:0 100%}}
+
+@media (max-width:1000px){
+  .pc-side{grid-column:1/-1;position:static;padding-right:0}
+  .pc-main{grid-column:1/-1}
+  .pc-hero-text{grid-column:1/8}
+  .pc-hero-art{grid-column:8/13}
+  .pc-street-view{position:static;height:auto;display:block}
+  .pc-street-track{flex-direction:column;align-items:stretch;gap:var(--sp-5)}
+  .pc-use[data-shape]{width:auto}
+  .pc-drip{left:var(--grid-margin)}
+}
+@media (max-width:700px){
+  .pc-hero-text,.pc-hero-art{grid-column:1/-1}
+  .pc-hero-art{max-width:260px;width:100%}
+  .pc-uses-head .meta:last-child{margin-left:0;flex-basis:100%}
+  .pc-facts{grid-template-columns:1fr}
+  .pc-forecast,.pc-grounds,.pc-patterns,.pc-masks{grid-template-columns:1fr}
+  .pc-forecast-card{grid-template-columns:1fr}
+  .pc-forecast-art{width:56%}
+  .pc-forecast-list button{padding:11px 0}
+  .pc-pose-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-mask-list{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .pc-switch{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .pc-switch button{white-space:nowrap;padding:7px 12px;font-size:14px}
+  .pc-phones{padding:0;gap:10px}
+  .pc-phone{border-width:3px;border-radius:16px}.pc-screen{border-radius:13px}
+  .pc-end p,.pc-cta{grid-column:1/-1;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .pc *,.pc *::before,.pc *::after{animation:none!important;transition-duration:.01ms!important}
+  .pc-in{opacity:1;transform:none}
+  .pc .tt-line,.pc .pl-strand{stroke-dashoffset:0}
+  .pc .tt-band{transform:none}
+  .pc-drip{display:none}
+}

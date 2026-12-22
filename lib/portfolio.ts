@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -748,6 +748,45 @@ export const projects: Project[] = [
     },
     chapters: [
       { label: 'Identity', title: 'One open hand, mirrored.', body: 'The symbol begins as one gesture and turns to meet itself.', layout: 'wide', media: [{ src: '/projects/umoja/campaign-hands.webp', width: 2000, height: 1250, alt: 'Umoja campaign.' }] },
+    ],
+  },
+  {
+    ...shared,
+    slug: 'puddle-and-crumb',
+    aliases: ['puddle'],
+    number: '12',
+    title: 'Puddle & Crumb',
+    status: 'published',
+    workCategory: 'brand',
+    concept: true,
+    custom: 'puddle',
+    category: 'Bakery & coffee shop · Concept',
+    theme: 'blue',
+    year: null,
+    summary: 'A brand identity for a family bakery on the Whitby coast, built around a duck in yellow wellies and one idea: bad weather is the best reason to go to the bakery.',
+    question: 'What if rain was the best reason to go out for a pastry?',
+    role: 'Strategy, verbal and visual identity, illustration, website',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Strategy, verbal identity, logo, mascot, illustration system, patterns, image masks and website'],
+    disciplines: ['Strategy', 'Verbal identity', 'Logo', 'Mascot', 'Illustration system', 'Patterns', 'Image masks', 'Website'],
+    projectStatus: 'Self-initiated concept. Puddle & Crumb is not a real business, and the photography is placeholder.',
+    cover: { src: '/projects/puddle-and-crumb/cover.webp', width: 1600, height: 2000, alt: 'Puddle, a duck in yellow wellies, stomping through a puddle on Welly Yellow.' },
+    hero: { src: '/projects/puddle-and-crumb/il/04-website/hero-stomp.webp', width: 900, height: 900, alt: 'Puddle stomping through a puddle with a croissant under her wing.' },
+    identity: { src: '/projects/puddle-and-crumb/mock/instagram-post-17.webp', width: 1800, height: 2250, alt: 'Two Puddle & Crumb menus with Puddle by the oven and on her swing.' },
+    situationTitle: 'Every seaside bakery looks the same.',
+    decisionTitle: 'Biscuit Weather.',
+    identityTitle: 'A duck who loves the rain.',
+    story: {
+      situation: 'Puddle & Crumb is a fictional family bakery and coffee shop in Whitby, established in 1952.',
+      problem: 'Seaside bakeries tend to look the same, and in Whitby wet days empty the high street.',
+      question: 'What if rain was the best reason to go out for a pastry?',
+      learning: 'The weather is the one thing every visitor has in common.',
+      decision: 'Biscuit Weather treats a grey, drizzly day as the right moment for a pastry and a hot drink. Rain again? Brilliant.',
+      creativeIdea: 'Puddle, a duck in yellow wellies who loves rain, gives the idea a face, with patterns, masks and shapes taken from the craft of baking.',
+      outcome: 'One idea that runs through the tagline, the character, the finishes, the patterns and an order-first website.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A duck who loves the rain.', body: 'Puddle gives the idea a face and carries the tone.', layout: 'wide', media: [{ src: '/projects/puddle-and-crumb/il/04-website/hero-stomp.webp', width: 900, height: 900, alt: 'Puddle stomping through a puddle.' }] },
     ],
   },
   {
