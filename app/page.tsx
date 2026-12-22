@@ -17,8 +17,8 @@ export const metadata = {
   },
 };
 
-// The homepage carries five projects. Everything else lives on /work.
-const featured = ['aplomb', 'roll', 'schlepp', 'umoja', 'puddle-and-crumb'];
+// The homepage carries four projects. Everything else lives on /work.
+const featured = ['aplomb', 'roll', 'schlepp', 'umoja'];
 const sheets: Project[] = featured
   .map((slug) => publishedProjects.find((project) => project.slug === slug))
   .filter((project): project is Project => !!project);
@@ -31,7 +31,6 @@ const posters: Record<string, Poster> = {
   roll: { src: '/projects/roll/v3/ae-g1-poster.jpg', video: '/projects/roll/v3/ae-g1.mp4', width: 1600, height: 900, alt: 'ROLL drawn as a line, built from its parts and finished, in one film.' },
   schlepp: { src: '/projects/schlepp/updated/application-2.webp', width: 2560, height: 1440, alt: 'Schlepp billboard with a brick-red message panel and a warm architectural photograph.' },
   umoja: { src: '/projects/umoja/poster-series.webp', width: 2000, height: 1100, alt: 'Three Umoja posters on a ribbed wall: two on the care standard and one on everyday delivery.' },
-  'puddle-and-crumb': { src: '/projects/puddle-and-crumb/poster.webp', width: 1600, height: 900, alt: 'Puddle, a duck in yellow wellies, carrying a croissant on Welly Yellow.' },
 };
 const poster = (project: Project): Poster => posters[project.slug] ?? project.cover;
 
