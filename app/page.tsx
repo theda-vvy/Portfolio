@@ -27,7 +27,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 // Landscape frames that show each piece whole, so nothing is cropped on the sheet.
 type Poster = { src: string; width: number; height: number; alt: string; video?: string };
 const posters: Record<string, Poster> = {
-  aplomb: { src: '/projects/aplomb/product_design/aplomb-06-400-editorial.webp', width: 1600, height: 1067, alt: 'The APLOMB 400 standing on a cool blue editorial ground.' },
+  aplomb: { src: '/projects/aplomb/motion/aplomb400-podcycle-f0001-shell.jpg', video: '/projects/aplomb/motion/aplomb400-podcycle.mp4', width: 1280, height: 720, alt: 'The APLOMB 400 hovering, lowering its cargo pod on two lines and taking it back.' },
   roll: { src: '/projects/roll/v3/ae-g1-poster.jpg', video: '/projects/roll/v3/ae-g1.mp4', width: 1600, height: 900, alt: 'ROLL drawn as a line, built from its parts and finished, in one film.' },
   schlepp: { src: '/projects/schlepp/updated/application-2.webp', width: 2560, height: 1440, alt: 'Schlepp billboard with a brick-red message panel and a warm architectural photograph.' },
   umoja: { src: '/projects/umoja/poster-series.webp', width: 2000, height: 1100, alt: 'Three Umoja posters on a ribbed wall: two on the care standard and one on everyday delivery.' },
@@ -86,7 +86,7 @@ export default function Home() {
                     <p className="dw-sentence">{project.question ?? project.summary}</p>
                     <figure className="dw-fig">
                       <span className="dw-dim dw-dim-x meta" aria-hidden="true"><i>{image.width} px</i></span>
-                      <div className="dw-frame">
+                      <div className={`dw-frame dw-frame-${project.slug}`} data-carry>
                         {image.video
                           ? <RollFilm src={image.video} poster={image.src} width={image.width} height={image.height} label={image.alt} eager={index === 0} />
                           : <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />}

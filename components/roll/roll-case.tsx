@@ -3,7 +3,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
-import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, RollShowreel, type RollPart } from '@/components/roll/roll-interactive';
+import { NextProject } from '@/components/next-project';
+import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, RollShowreel, RollSite, type RollPart } from '@/components/roll/roll-interactive';
 
 const base = '/projects/roll/';
 const v3 = `${base}v3/`;
@@ -122,6 +123,15 @@ const gallery: [string, number, number, string][][] = [
 ];
 
 
+const siteScreens = [
+  ['01-hero', 'Hero', 'the hero, with the product set into the ROLL wordmark.'],
+  ['02-statement', 'Statement', 'Stay in it, with the product between the words.'],
+  ['03-gestures', 'Gestures', 'the four gestures, one at a time beside the product.'],
+  ['04-inside', 'Inside', 'charging, with the product taken apart.'],
+  ['05-detail', 'Detail', 'a close view of the light strip.'],
+  ['06-desk', 'Desk', 'desk scenes in a dark carousel.'],
+].map(([name, label, alt]) => ({ src: `${v3}site-${name}`, label, alt: `ROLL landing page: ${alt}` }));
+
 const pillars = ['One gesture', 'Made to be touched', 'Light, not screens', 'Quietly connected'];
 
 export function RollCase({ project, next }: { project: Project; next?: Project }) {
@@ -228,16 +238,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       </Section>
 
       <Section title="The landing page." id="roll-web" intro="The page moves like the product. Scroll turns the roller and a line of orange light fills as you go. Drag the roller and it steps in 15° detents, 24 to a turn.">
-        <div className="grid-12 roll-site">
-          {[
-            ['01-hero', 'the hero, with the product set into the ROLL wordmark.'],
-            ['02-statement', 'Stay in it, with the product between the words.'],
-            ['03-gestures', 'the four gestures, one at a time beside the product.'],
-            ['04-inside', 'charging, with the product taken apart.'],
-            ['05-detail', 'a close view of the light strip.'],
-            ['06-desk', 'desk scenes in a dark carousel.'],
-          ].map(([name, alt]) => <Pic key={name} name={`v3/site-${name}`} width={1600} height={1000} alt={`ROLL landing page: ${alt}`} sizes="(max-width: 700px) 100vw, 50vw" />)}
-        </div>
+        <RollSite screens={siteScreens} />
         <div className="grid-12 roll-web">
           <div className="roll-web-demo"><RollDetent /></div>
           <p className="roll-web-note">The drag moment, rebuilt here. On the page it is the one place you can touch the product before you own it.</p>
@@ -260,7 +261,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
           <a className="text-link roll-talk" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
       </section>
-      {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} />}
     </main>
   );
 }

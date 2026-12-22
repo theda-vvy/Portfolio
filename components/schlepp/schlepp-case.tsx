@@ -6,6 +6,7 @@ import { schleppSizes } from '@/lib/schlepp-sizes';
 import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
 import schleppProcess from '@/lib/project-assets/schlepp-process.json';
 import { LinkArrow } from '@/components/link-arrow';
+import { NextProject } from '@/components/next-project';
 import { SchleppArms, SchleppConstruction, SchleppDrift, SchleppGuideRail, SchleppHeroImage, SchleppHeroLockup, SchleppMarkStates, SchleppPointer, SchleppReveal, type Arm } from '@/components/schlepp/schlepp-interactive';
 
 const base = '/projects/schlepp/guide/';
@@ -282,7 +283,7 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
       </section>
-      {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} />}
     </main>
   );
 }

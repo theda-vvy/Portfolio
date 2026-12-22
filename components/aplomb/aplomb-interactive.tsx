@@ -214,3 +214,68 @@ export function AplombDrift({ children }: { children: ReactNode }) {
   }, []);
   return <div ref={field} className="ap-drift">{children}</div>;
 }
+
+/**
+ * The lift line, dropped through the closing list. Scrolling pays it out; the bob at its end swings with the
+ * scroll and comes to rest plumb. Each idea comes up to full strength as the bob reaches it. Under reduced
+ * motion the line hangs at full length and nothing moves.
+ */
+export function AplombPlumb({ children }: { children: ReactNode }) {
+  const node = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = node.current;
+    if (!element) return;
+    const rows = Array.from(element.querySelectorAll<HTMLElement>('li'));
+    let gap = 0;
+    let height = 0;
+    let middles: number[] = [];
+    const measure = () => {
+      const box = element.getBoundingClientRect();
+      const image = rows[0]?.querySelector('img')?.getBoundingClientRect();
+      const text = rows[0]?.querySelector('div')?.getBoundingClientRect();
+      if (!image || !text) return;
+      gap = text.left - image.right;
+      height = box.height;
+      middles = rows.map((row) => { const r = row.getBoundingClientRect(); return r.top + r.height / 2 - box.top; });
+      element.style.setProperty('--plumb-x', `${(image.right + gap / 2 - box.left).toFixed(1)}px`);
+    };
+    measure();
+    if (reduceMotion()) return;
+    element.dataset.live = '';
+    let frame = 0;
+    let last = 0;
+    let length = 0;
+    let sway = 0; // sideways travel of the bob, in px
+    let speed = 0;
+    let scroll = window.scrollY;
+    const tick = (time: number) => {
+      const dt = Math.min(0.032, last ? (time - last) / 1000 : 0.016);
+      last = time;
+      const target = Math.min(height, Math.max(0, window.innerHeight * 0.62 - element.getBoundingClientRect().top));
+      const moved = window.scrollY - scroll;
+      scroll = window.scrollY;
+      length += (target - length) * Math.min(1, dt * 7);
+      speed += (moved * 9 - 42 * sway - 2.6 * speed) * dt;
+      sway += speed * dt;
+      const limit = Math.max(3, gap / 2 - 10);
+      if (Math.abs(sway) > limit) { sway = Math.sign(sway) * limit; speed *= -0.3; }
+      element.style.setProperty('--plumb-length', `${length.toFixed(1)}px`);
+      element.style.setProperty('--plumb-angle', `${((Math.atan2(-sway, Math.max(length, 40)) * 180) / Math.PI).toFixed(3)}deg`);
+      rows.forEach((row, index) => { row.dataset.reached = String(length >= middles[index]); });
+      const resting = Math.abs(target - length) < 0.3 && Math.abs(sway) < 0.05 && Math.abs(speed) < 0.3;
+      if (resting) { element.style.setProperty('--plumb-angle', '0deg'); frame = 0; last = 0; return; }
+      frame = requestAnimationFrame(tick);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    const resize = new ResizeObserver(() => { measure(); queue(); });
+    resize.observe(element);
+    // The line only runs while the list is near the screen.
+    const near = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { scroll = window.scrollY; window.addEventListener('scroll', queue, { passive: true }); queue(); }
+      else window.removeEventListener('scroll', queue);
+    }, { rootMargin: '20%' });
+    near.observe(element);
+    return () => { resize.disconnect(); near.disconnect(); window.removeEventListener('scroll', queue); cancelAnimationFrame(frame); };
+  }, []);
+  return <div ref={node} className="ap-plumb">{children}<span className="ap-plumb-line" aria-hidden="true" /></div>;
+}

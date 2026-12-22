@@ -4,7 +4,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { aplombSizes } from '@/lib/aplomb-sizes';
 import { LinkArrow } from '@/components/link-arrow';
-import { AplombClips, AplombCompare, AplombDrift, AplombLoop, AplombScrub, AplombSketches, AplombSwap, AplombVersions, type Still } from '@/components/aplomb/aplomb-interactive';
+import { NextProject } from '@/components/next-project';
+import { AplombClips, AplombCompare, AplombDrift, AplombLoop, AplombPlumb, AplombScrub, AplombSketches, AplombSwap, AplombVersions, type Still } from '@/components/aplomb/aplomb-interactive';
 
 const base = '/projects/aplomb/';
 
@@ -373,21 +374,21 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <header className="grid-12 ap-head">
           <h2 id="ap-close" className="ap-h2">Everything comes back to the line.</h2>
         </header>
-        <ol className="grid-12 ap-threads">
+        <AplombPlumb><ol className="grid-12 ap-threads">
           {threads.map(([title, body, name, alt]) => (
             <li key={title}>
               <Pic name={name} alt={alt} sizes="(max-width: 700px) 30vw, 12vw" />
               <div><h3>{title}</h3><p>{body}</p></div>
             </li>
           ))}
-        </ol>
+        </ol></AplombPlumb>
         <div className="grid-12 ap-credit">
           <p className="meta">{project.credits.join(' · ')}</p>
           <p className="meta">Blender (Cycles), Python and After Effects</p>
           <a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
         </div>
       </section>
-      {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} />}
     </main>
   );
 }

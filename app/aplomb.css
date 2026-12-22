@@ -249,6 +249,13 @@
 .ap-credit{margin-top:var(--sp-5);row-gap:var(--sp-1);align-items:center}
 .ap-credit>p{grid-column:span 4}
 .ap-credit .text-link{grid-column:9/13;justify-self:end}
+/* The plumb line: hangs from under the heading, between the pictures and the words. */
+.ap-plumb{position:relative}
+.ap-plumb-line{position:absolute;top:0;left:var(--plumb-x,25%);width:2px;margin-left:-1px;height:var(--plumb-length,100%);background:var(--signal);transform:rotate(var(--plumb-angle,0deg));transform-origin:50% 0;pointer-events:none}
+.ap-plumb-line::before{content:'';position:absolute;left:-5px;top:-1px;width:12px;height:2px;background:var(--signal)}
+.ap-plumb-line::after{content:'';position:absolute;left:-6px;bottom:-20px;width:14px;height:22px;background:var(--signal);clip-path:polygon(28% 0,72% 0,100% 28%,50% 100%,0 28%)}
+.ap-plumb li>*{transition:opacity .5s var(--ease)}
+.ap-plumb li[data-reached=false]>*{opacity:.3}
 .ap .next-project{background:var(--lead);color:var(--shell)}
 .ap .next-title>span{color:var(--signal)}
 
@@ -298,7 +305,7 @@
   .ap-clips-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ap-threads li{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ap-threads img{grid-column:1/2}
-  .ap-threads li>div{grid-column:2/5}
+  .ap-threads li>div{grid-column:2/5;padding-left:20px}
   .ap-chips button{padding:6px 11px;min-height:36px}
 }
 .ap-shell+.ap-shell:not(.ap-story){box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lead) 12%,transparent)}
