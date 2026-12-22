@@ -5,6 +5,7 @@ import type { Project } from '@/lib/portfolio';
 import { pcWordmark } from '@/lib/puddle-vectors';
 import { puddleArt, puddleDefs } from '@/lib/puddle-art';
 import { LinkArrow } from '@/components/link-arrow';
+import { NextProject } from '@/components/next-project';
 import { ClipDefs, Drip, ForecastBoard, Grounds, Land, Live, MaskWindow, OpenSign, PatternStage, PasteUp, PhoneStory, Pic, PoseBook, Street, WeatherMain, Wordmark } from '@/components/puddle/puddle-interactive';
 import type { Weather } from '@/components/puddle/puddle-interactive';
 
@@ -187,7 +188,7 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
         </Land>
       </section>
 
-      {next && next.slug !== project.slug && <a className="next-project pc-next" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} className="pc-next" />}
     </WeatherMain>
   );
 }

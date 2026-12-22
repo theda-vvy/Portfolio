@@ -5,6 +5,7 @@ import type { Project } from '@/lib/portfolio';
 import { evoqueSource } from '@/lib/evoque-source';
 import { evoqueMarks } from '@/lib/evoque-marks';
 import { LinkArrow } from '@/components/link-arrow';
+import { NextProject } from '@/components/next-project';
 import { Arc, ColourPairs, Expressions, HoldScrub, Lockup, MethodRail, PatternField, Tagline, WingStage, Wordmark } from '@/components/evoque/evoque-interactive';
 
 function Pic({ name, alt, sizes = '100vw', caption }: { name: string; alt: string; sizes?: string; caption?: string }) {
@@ -238,7 +239,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
           </div>
         </Arc>
       </section>
-      {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} />}
     </main>
   );
 }

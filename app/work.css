@@ -17,9 +17,9 @@
 .wb-head .dw-title{grid-column:auto;display:none}
 
 /* The board: a dotted drafting grid. Its height follows its width so the layout holds at every desktop size. */
-.wb-board{position:relative;aspect-ratio:calc(1.12 / var(--rows,1));margin-top:var(--sp-4);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px);background-size:24px 24px;background-position:center;cursor:crosshair;overflow:hidden}
+.wb-board{--unit:calc((100vw - 2 * var(--grid-margin)) / 100);--glide:640ms;position:relative;height:calc(var(--h) * var(--unit));transition:height var(--glide) var(--ease);margin-top:var(--sp-4);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px);background-size:24px 24px;background-position:center;cursor:crosshair;overflow:hidden}
 .wb-sheets{list-style:none;margin:0;padding:0}
-.wb-sheet{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r));transition:opacity var(--dur-medium) var(--ease),filter var(--dur-medium) var(--ease)}
+.wb-sheet{position:absolute;left:calc(var(--x) * var(--unit));top:calc(var(--y) * var(--unit));width:calc(var(--w) * var(--unit));z-index:var(--z);--late:calc(var(--i) * 18ms);transform:translate3d(var(--px,0),var(--py,0),0);rotate:var(--r);transition:left var(--glide) var(--ease) var(--late),top var(--glide) var(--ease) var(--late),width var(--glide) var(--ease) var(--late),rotate var(--glide) var(--ease) var(--late),visibility 0s,opacity var(--dur-medium) var(--ease),filter var(--dur-medium) var(--ease)}
 .wb-link{display:block;color:inherit;cursor:pointer}
 .wb-frame{display:block;overflow:hidden;background:var(--soft-grey);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px -30px rgba(0,0,0,.45);transition:transform var(--dur-long) var(--ease),box-shadow var(--dur-long) var(--ease)}
 .wb-frame img{display:block;width:100%;height:auto;transition:transform var(--dur-long) var(--ease)}
@@ -36,7 +36,7 @@
 .wb-sheet[data-on=true] .wb-name{color:var(--accent-ink)}
 .wb-sheet[data-on=true] .wb-go{opacity:1;transform:none}
 .wb-board[data-hover=true] .wb-sheet:not([data-on=true]){opacity:.4;filter:grayscale(.6)}
-.wb-sheet[data-dim=true]{opacity:.12!important;filter:grayscale(1)!important;pointer-events:none}
+.wb-sheet[data-off=true]{visibility:hidden;pointer-events:none;transition-delay:0s,0s,0s,0s,var(--glide),0s,0s}
 .wb-link:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 
 /* Crosshair: two hairlines and a coordinate readout that follow the pointer. */
@@ -52,19 +52,20 @@
 
 /* No fine pointer, or reduced motion: a still board. Phones get a plain column. */
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.wb-cross{display:none}.wb-board{cursor:auto}}
-@media (prefers-reduced-motion:reduce){.wb-sheet,.wb-frame,.wb-frame img{transition:none}}
+@media (prefers-reduced-motion:reduce){.wb-board,.wb-sheet,.wb-frame,.wb-frame img{transition:none}}
 @media (max-width:900px){
   .wk-title,.wk-line{grid-column:1/-1}
   .wb-filters{grid-column:1/-1;order:3;margin-top:8px}
   .wb-views{grid-column:3/-1}
   .wb-head{top:78px}
-  .wb-board{aspect-ratio:auto;background-size:20px 20px;padding:var(--sp-3) 0}
+  .wb-board{overflow-anchor:none;height:auto;transition:none;background-size:20px 20px;padding:var(--sp-3) 0}
   .wb-sheets{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--grid-gap)}
-  .wb-sheet{position:relative;left:auto;top:auto;width:auto;transform:rotate(var(--r))}
+  .wb-sheet{position:relative;left:auto;top:auto;width:auto;transition:none}
+  .wb-sheet[data-off=true]{display:none}
   .wb-sheet:nth-child(even){margin-top:var(--sp-5)}
 }
 @media (max-width:600px){
   .wb-sheets{grid-template-columns:1fr}
   .wb-sheet:nth-child(even){margin-top:0}
-  .wb-sheet{transform:none}
+  .wb-sheet{transform:none;rotate:none}
 }

@@ -11,6 +11,7 @@ import './evoque.css';
 import './puddle.css';
 import { SiteHeader, SiteFooter } from '@/components/portfolio-shell';
 import { content, founder } from '@/lib/site-content';
+import { carryScript } from '@/lib/carry-script';
 import { MotionRoot } from '@/components/motion/motion-root';
 
 const title = `${founder.name} — ${founder.role}`;
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><MotionRoot /></body></html>;
+  return <html lang="en"><head><script dangerouslySetInnerHTML={{ __html: carryScript }} /></head><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader />{children}<SiteFooter /><MotionRoot /></body></html>;
 }

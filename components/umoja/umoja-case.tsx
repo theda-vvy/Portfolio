@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { umojaSource } from '@/lib/umoja-source';
 import { LinkArrow } from '@/components/link-arrow';
+import { NextProject } from '@/components/next-project';
 import { Reveal, UmojaColour, UmojaGallery, UmojaLens, UmojaLockup, UmojaMarkParts, UmojaMaterials, UmojaVoice } from '@/components/umoja/umoja-interactive';
 
 function Pic({ name, alt, sizes = '100vw' }: { name: string; alt: string; sizes?: string }) {
@@ -151,7 +152,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
           </div>
         </Reveal>
       </section>
-      {next && next.slug !== project.slug && <a className="next-project" href={`/work/${next.slug}`}><span className="eyebrow">Next project</span><span className="next-title">{next.title}<span aria-hidden="true"><LinkArrow /></span></span></a>}
+      {next && next.slug !== project.slug && <NextProject next={next} />}
     </main>
   );
 }

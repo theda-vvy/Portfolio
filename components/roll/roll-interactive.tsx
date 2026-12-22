@@ -155,6 +155,81 @@ export function RollDetent() {
   );
 }
 
+/** The roller's end face, turned by --step. */
+function RollerFace() {
+  return (
+    <svg className="roll-site-face" viewBox="-110 -110 220 220" aria-hidden="true">
+      <g>
+        <polygon points={lands} />
+        {ticks.map((angle) => <line key={angle} x1="0" y1="-96" x2="0" y2="-78" transform={`rotate(${angle})`} />)}
+        <circle cy="-52" r="11" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The landing page in one browser window. The window holds still while the page scrolls: the roller turns
+ * through its 24 detents, the glow line fills, and each screen snaps in on the beat. Until it is measured,
+ * and under reduced motion, the screens are a plain grid.
+ */
+export function RollSite({ screens }: { screens: { src: string; label: string; alt: string }[] }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  const [step, setStep] = useState(0);
+  const total = screens.length;
+  const active = Math.min(total - 1, Math.floor((step / 24) * total));
+
+  useEffect(() => {
+    const wrap = outer.current;
+    if (!wrap) return;
+    const query = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 480px)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!query.matches) return;
+      const box = wrap.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - window.innerHeight)));
+      wrap.style.setProperty('--fill', progress.toFixed(4));
+      setStep(Math.round(progress * 24));
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const mode = () => { setPinned(query.matches); queue(); };
+    mode();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    query.addEventListener('change', mode);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      query.removeEventListener('change', mode);
+    };
+  }, []);
+
+  return (
+    <div ref={outer} className="roll-site" data-pinned={pinned} style={{ '--count': total, '--at': active, '--step': step } as CSSProperties}>
+      <div className="roll-site-stage">
+        <div className="roll-site-window">
+          <div className="roll-site-bar meta" aria-hidden="true"><span /><span /><span /><i>ROLL</i></div>
+          <div className="roll-site-view">
+            <div className="roll-site-track">
+              {screens.map((screen) => (
+                <img key={screen.src} src={`${screen.src}-960.webp`} srcSet={`${screen.src}-960.webp 960w, ${screen.src}.webp 1600w`} sizes="(max-width: 700px) 100vw, 80vw" alt={screen.alt} width={1600} height={1000} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="roll-site-control" aria-hidden="true">
+          <RollerFace />
+          <div className="roll-site-glow"><span /></div>
+          <p className="meta"><span>{String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> {screens[active].label}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export type ReelItem = { src: string; srcSet: string; alt: string };
 
 /**
