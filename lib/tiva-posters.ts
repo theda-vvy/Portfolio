@@ -2,6 +2,10 @@
 export const posters: Record<string, string> = {
   '1l': 'Orange poster with a coin stack drawn as if seen from below: One source. Endless reach.',
   '1r': 'A shopkeeper holds out a card reader while a customer taps a card.',
+  'n17': 'Tall white poster with an abacus drawn in orange line: Built for how money moves here.',
+  'n18': 'Tall near-black poster with a crane drawn in blue line: Issue Verve, Visa and Mastercard cards under your brand.',
+  'n19': 'Tall white poster with a ship drawn in periwinkle line: Built for how money moves here.',
+  'n1': 'Tall near-black poster of a smiling customer holding up a card, with the coin stack sticker: Become more to the people you serve.',
   '3l': 'Staff portrait on cream, framed in orange, with the name left blank.',
   '3r': 'A staff badge in a lilac holder on grey fabric, with the name left blank.',
   '4l': 'A traveller with headphones on a station platform: Become more to the people you serve.',
@@ -43,3 +47,10 @@ export const posters: Record<string, string> = {
   '40l': 'A timber lattice rising against a blue sky: Issue Verve, Visa and Mastercard cards under your brand.',
   '40r': 'A ring of periwinkle, copper and silver coins: Built for how money moves here.',
 };
+
+/** The poster wall, column by column. Every poster appears once. The two staff badges sit with the stationery instead. */
+export const wall = [
+  ['9l', '4l', '14l', '16l', '38l'], ['1l', '10r', '37l', '40r', '7r'], ['35l', '17r', '5r', '33l', '10l'],
+  ['12r', '6l', '39r', '17l', '6r'], ['n1', '7l', '35r', '1r', '11r'], ['33r', '8l', '12l', '27l', '4r'],
+  ['8r', 'n17', '14r', '39l', '11l'], ['40l', '38r', 'n18', '5l', '37r'], ['9r', '27r', 'n19', '16r'],
+];

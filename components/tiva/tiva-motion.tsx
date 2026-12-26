@@ -2,21 +2,21 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Drawn SVGs and layered loops are each one labelled image. */
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode, RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import { tivaLetters, tivaLogo } from '@/lib/tiva-vectors';
 
 /*
  * Everything that moves here is a loop. It plays by itself while it is on screen, stops when it is not,
- * and never depends on the scroll. Reduced motion, or the pause button, leaves each piece in a finished state.
+ * and never waits for the scroll. Reduced motion, or the pause button, leaves each piece in a finished state.
  */
 
-const ROOT = '/projects/tiva';
-const clamp = (value: number, low = 0, high = 1) => Math.max(low, Math.min(high, value));
-const REDUCED = '(prefers-reduced-motion: reduce)';
-const MOTION = 'tiva-motion';
+export const ROOT = '/projects/tiva';
+export const clamp = (value: number, low = 0, high = 1) => Math.max(low, Math.min(high, value));
+export const REDUCED = '(prefers-reduced-motion: reduce)';
+export const MOTION = 'tiva-motion';
 
 /** Tells a loop when to play: on screen, not paused, and motion is welcome. Also written to the element as data-live. */
-function useLive<T extends HTMLElement>(ref: RefObject<T | null>) {
+export function useLive<T extends HTMLElement>(ref: RefObject<T | null>) {
   const [live, setLive] = useState(false);
   useEffect(() => {
     const element = ref.current!; const reduced = window.matchMedia(REDUCED); let near = false;
@@ -69,11 +69,11 @@ export function Film({ name, alt, width, height, eager }: { name: string; alt: s
 /* ---------- Stairs into the logo ---------- */
 
 /* The six bars of the symbol: x, y, width. Each is 7.82 high, on the logo's own 186 by 54 field. */
-const LEFT = [[16.36, 9.86, 14.49], [6.75, 24.03, 24.1], [0, 38.2, 30.85]];
-const RIGHT = [[30.7, 16.77, 30.83], [30.7, 30.94, 24.08], [30.7, 45.11, 14.47]];
-const HIGH = 7.82; const MID = 30.77; const LOOP = 13;
-const ease = (value: number) => { const t = clamp(value); return t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; };
-const mix = (from: number, to: number, t: number) => from + (to - from) * t;
+export const LEFT = [[16.36, 9.86, 14.49], [6.75, 24.03, 24.1], [0, 38.2, 30.85]];
+export const RIGHT = [[30.7, 16.77, 30.83], [30.7, 30.94, 24.08], [30.7, 45.11, 14.47]];
+export const HIGH = 7.82; const MID = 30.77; const LOOP = 13;
+export const ease = (value: number) => { const t = clamp(value); return t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; };
+export const mix = (from: number, to: number, t: number) => from + (to - from) * t;
 const box = (x: number, y: number, width: number, height: number) => {
   const r = .45;
   return `M${x + r} ${y}h${width - r * 2}q${r} 0 ${r} ${r}v${height - r * 2}q0 ${r} ${-r} ${r}h${-(width - r * 2)}q${-r} 0 ${-r} ${-r}v${-(height - r * 2)}q0 ${-r} ${r} ${-r}z`;
@@ -139,7 +139,7 @@ export function Steps() {
 const CELL = 145.22; const REPEAT = 133.53; const SHIFT = 11;
 const bar = (column: number, row: number, dy = 0) => `M${(column * CELL).toFixed(1)} ${(column * SHIFT + row * REPEAT + dy).toFixed(1)}l${CELL} 77.86v67.36l${-CELL} -77.86z`;
 const FIELD = Array.from({ length: 10 }, (_, column) => Array.from({ length: 13 }, (_row, row) => bar(column, row - 2)).join('')).join('');
-const BAND = Array.from({ length: 24 }, (_, column) => [-1, 0, 1].map(row => bar(column, row - Math.floor((column * SHIFT + 90) / REPEAT), -53)).join('')).join('');
+const BAND = Array.from({ length: 25 }, (_, column) => [-2, -1, 0, 1].map(row => bar(column, row - Math.floor((column * SHIFT + 90) / REPEAT), -53)).join('')).join('');
 
 /** The pattern moving forward by exactly one step, over and over. */
 export function Pattern() {
@@ -148,8 +148,12 @@ export function Pattern() {
   return <div ref={ref} className="tv-pattern" role="img" aria-label="The Tiva pattern in yellow on orange, stepping slowly forward."><svg viewBox="0 0 1452.2 1452.2" aria-hidden="true"><path d={FIELD} /></svg></div>;
 }
 
-/** The striped band that sits at the foot of a layout. */
-export const Band = () => <div className="tv-band"><svg viewBox="0 0 3400 83" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d={BAND} /></svg><Logo /><span>tivafinance.com</span></div>;
+/** The striped band that sits at the foot of a layout. It moves along by one step, over and over. */
+export function Band() {
+  const ref = useRef<HTMLDivElement>(null);
+  useLive(ref);
+  return <div ref={ref} className="tv-band"><svg viewBox="0 0 3400 83" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d={BAND} /></svg><Logo /><span>tivafinance.com</span></div>;
+}
 
 /* ---------- Drawings that make themselves ---------- */
 
@@ -157,11 +161,9 @@ type Drawing = { w: number; h: number; d: string; c: string };
 let drawingFile: Promise<Record<string, Drawing>> | undefined;
 const CHUNKS = 28;
 
-/** Lays a drawing down stroke by stroke, holds it, clears it and starts again. */
-export function Draw({ id, label, delay }: { id: string; label: string; delay: number }) {
-  const ref = useRef<HTMLElement>(null);
+/** Fetches one drawing when it is about to be needed, cut into short runs of strokes. */
+function useStrokes(id: string, ref: RefObject<HTMLElement | null>) {
   const [drawing, setDrawing] = useState<Drawing>();
-  useLive(ref);
   useEffect(() => {
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -171,40 +173,33 @@ export function Draw({ id, label, delay }: { id: string; label: string; delay: n
     }, { rootMargin: '100% 0px' });
     near.observe(ref.current!);
     return () => near.disconnect();
-  }, [id]);
-  const strokes = drawing?.d.split('M').filter(Boolean) ?? [];
-  const size = Math.max(1, Math.ceil(strokes.length / CHUNKS));
-  return (
-    <figure ref={ref} className="tv-draw" style={{ '--d': `${delay}s` } as CSSProperties}>
-      <div role="img" aria-label={label}>
-        {drawing && <svg viewBox={`0 0 ${drawing.w} ${drawing.h}`} aria-hidden="true">{Array.from({ length: Math.ceil(strokes.length / size) }, (_, index) => <path key={index} style={{ '--n': index } as CSSProperties} d={strokes.slice(index * size, (index + 1) * size).map(part => `M${part}`).join('')} />)}</svg>}
-      </div>
-    </figure>
-  );
+  }, [id, ref]);
+  if (!drawing) return null;
+  const strokes = drawing.d.split('M').filter(Boolean); const size = Math.max(1, Math.ceil(strokes.length / CHUNKS));
+  return <svg viewBox={`0 0 ${drawing.w} ${drawing.h}`} aria-hidden="true">{Array.from({ length: Math.ceil(strokes.length / size) }, (_, index) => <path key={index} style={{ '--n': index } as CSSProperties} d={strokes.slice(index * size, (index + 1) * size).map(part => `M${part}`).join('')} />)}</svg>;
 }
 
-/* ---------- Posters that take turns ---------- */
+/** Lays a drawing down stroke by stroke, holds it, clears it and starts again. */
+export function Draw({ id, label, delay }: { id: string; label: string; delay: number }) {
+  const ref = useRef<HTMLElement>(null);
+  useLive(ref);
+  const strokes = useStrokes(id, ref);
+  return <figure ref={ref} className="tv-draw" style={{ '--d': `${delay}s` } as CSSProperties}><div role="img" aria-label={label}>{strokes}</div></figure>;
+}
 
-/** Three frames side by side. Each one changes its poster on the same slow beat, one after the other. */
-export function Posters({ columns, label }: { columns: ReactNode[][]; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const live = useLive(ref);
-  const [turn, setTurn] = useState(0);
-  useEffect(() => {
-    if (!live) return;
-    const timer = setInterval(() => setTurn(value => value + 1), 3800);
-    return () => clearInterval(timer);
-  }, [live]);
+const STEPS = Array.from({ length: 7 }, (_, column) => [0, 1].map(row => bar(column, row)).join('')).join('');
+
+/** The vault layout from the applications, with its pattern climbing and its drawing being made. */
+export function Vault() {
+  const ref = useRef<HTMLElement>(null);
+  useLive(ref);
+  const strokes = useStrokes('15', ref);
   return (
-    <div ref={ref} className="tv-posters" role="group" aria-label={label}>
-      {columns.map((items, column) => (
-        <div key={column} style={{ '--d': `${column * 130}ms` } as CSSProperties}>
-          {items.map((item, index) => {
-            const at = turn % items.length; const was = turn ? (turn - 1) % items.length : -1;
-            return <div key={index} data-at={index === at ? 'now' : index === was ? 'past' : 'next'}>{item}</div>;
-          })}
-        </div>
-      ))}
-    </div>
+    <figure ref={ref} className="tv-vault tv-draw" role="img" aria-label="Orange layout with a vault door drawn in line above the yellow pattern: Secure enough to forget about." style={{ '--d': '.3s' } as CSSProperties}>
+      <svg viewBox="0 0 1920 1080" aria-hidden="true"><g transform="translate(-454.5 678.6) scale(3.949)"><path d={STEPS} /></g></svg>
+      <div aria-hidden="true">{strokes}</div>
+      <p aria-hidden="true"><span>Secure enough</span>to forget about.</p>
+      <Logo />
+    </figure>
   );
 }
