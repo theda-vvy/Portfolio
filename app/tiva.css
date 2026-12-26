@@ -54,10 +54,12 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
 .tv-sketch span{font-size:15px;text-transform:capitalize;opacity:.62}
 
 /* 3. The structure */
-.tv-structure{position:relative;height:460svh;background:linear-gradient(#ECE8DD,var(--peri) 60svh)}
+.tv-structure{position:relative;height:460svh;background:var(--peri)}
+.tv-structure-stage:before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:60svh;opacity:calc(1 - var(--p,0)*9);background:linear-gradient(#ECE8DD,rgb(137 145 244/0));pointer-events:none}
+.tv-structure .tv-lines{z-index:2}
 .tv-structure-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.tv-structure-art{position:absolute;inset:0;display:grid;place-items:center}
-.tv-structure-art canvas{width:max(100vw,133svh);height:auto;aspect-ratio:4/3;max-width:none;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(transparent,#000 8% 82%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+.tv-structure-art{position:absolute;inset:0;overflow:hidden}
+.tv-structure-art canvas{position:absolute;bottom:0;left:50%;transform:translate(-50%,calc(var(--push,0)*var(--fall,16%)));width:max(100vw,133svh);height:auto;aspect-ratio:4/3;max-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(transparent,#000 8%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(transparent,#000 8%);mask-composite:intersect}
 .tv-lines{position:absolute;left:var(--grid-margin);top:clamp(96px,15svh,170px);display:grid;font-size:var(--tv-h1)!important;max-width:7em}
 .tv-lines span{grid-area:1/1;opacity:var(--on);transform:translateY(calc((1 - var(--on)) * 28px))}
 
@@ -198,8 +200,7 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
   .tv-mark{justify-self:start;width:62%}
   .tv-sketches{grid-template-columns:repeat(2,minmax(0,1fr));min-height:320vw}
   .tv-structure{height:380svh}
-  .tv-structure-art{place-items:end center;padding-bottom:8svh}
-  .tv-structure-art canvas{width:max(168vw,60svh)}
+  .tv-structure-art canvas{--fall:0%;width:max(160vw,62svh)}
   .tv-lines{top:88px}
   .tv-materials-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tv-materials-row .tv-film{grid-column:1/-1;grid-row:1}

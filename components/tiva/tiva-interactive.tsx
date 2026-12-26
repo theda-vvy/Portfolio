@@ -297,6 +297,7 @@ export function Structure({ label, lines, children }: { label: string; lines: st
       element.style.setProperty(`--l${index}`, String(on));
     });
     element.style.setProperty('--p', String(p));
+    element.style.setProperty('--push', String(span(p, .72, .92)));
   });
   return (
     <section ref={section} className="tv-structure" aria-labelledby="tv-structure">
