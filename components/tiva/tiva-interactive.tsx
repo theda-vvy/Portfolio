@@ -173,6 +173,7 @@ export function Traveller() {
         const t = lead / (lead - trail);
         // Anything drawn by the section itself waits until the coin has arrived.
         leg.to.toggleAttribute('data-landed', trail <= 0);
+        if (leg.from.dataset.after !== undefined && !leg.from.parentElement!.querySelector('[data-done]')) continue;
         if ((lead < 0 || (leg.from.dataset.wait !== undefined && a.top < height)) && (trail > 0 || leg.to.dataset.keep !== undefined) && b.bottom > -200) active = { leg, t: clamp(t), a, b };
       }
       if (!active || !sprite) { element.style.opacity = '0'; current = undefined; return; }
@@ -349,6 +350,7 @@ export function Passing({ name, count, width, height, label, from = .12, to = .7
     if (isStill()) return;
     at.current += (span(passing(element), from, to) - at.current) * .14;
     sequence.current?.draw(at.current);
+    element.toggleAttribute('data-done', at.current > .97);
   });
   const body = <div ref={root} className={`tv-passing ${className}`} role="img" aria-label={label} style={{ aspectRatio: `${width}/${height}` }}><canvas ref={canvas} aria-hidden="true" /></div>;
   return tilt ? <Tilt>{body}</Tilt> : body;

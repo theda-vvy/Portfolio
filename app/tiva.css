@@ -119,7 +119,8 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
 .tv-coins{background:linear-gradient(var(--mist),#DFE1FB);padding-bottom:var(--tv-gap)}
 .tv-ledge{position:relative;padding-top:clamp(48px,6vw,110px)}
 .tv-ledge .tv-passing{width:min(78vw,1280px)}
-.tv-leg-ledge{right:16vw;bottom:8%}
+.tv-ledge canvas{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.tv-leg-ledge{--w:min(78vw,1280px);left:calc(var(--w)*.714);bottom:calc(var(--w)*.044);width:calc(var(--w)*.214)}
 .tv-orbit{position:relative;height:clamp(560px,58vw,980px);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .tv-orbit:active{cursor:grabbing}
 .tv-orbit-centre{position:absolute;z-index:4;left:50%;top:50%;width:clamp(150px,17vw,320px);aspect-ratio:1;translate:-50% -50%}
@@ -219,6 +220,7 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
   .tv-fabric{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tv-fabric-lead{grid-row:auto}
   .tv-ledge .tv-passing{width:112vw}
+  .tv-leg-ledge{--w:112vw}
   .tv-orbit{height:112svh;max-height:760px}
   .tv-orbit-centre{width:38vw}
   .tv-coinfilms>*{grid-column:1/-1;grid-row:auto}

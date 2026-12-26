@@ -157,8 +157,8 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
 
       <section className="tv-coins" aria-labelledby="tv-coins">
         <div className="tv-ledge">
-          <Passing name="transfer" count={60} width={1200} height={900} from={.18} to={.82} still={.35} label="Bitcoin, Tiva and naira coins rolling along a steel ledge and off the end." />
-          <span className="tv-leg tv-leg-ledge" data-leg="3-from" aria-hidden="true" />
+          <Passing name="transfer" count={60} width={1200} height={900} from={.12} to={.58} still={.35} label="Bitcoin, Tiva and naira coins rolling along a steel ledge and off the end." />
+          <span className="tv-leg tv-leg-ledge" data-leg="3-from" data-wait="" data-after="" aria-hidden="true" />
         </div>
         <Head id="tv-coins" title="Every currency. One centre." />
         <Orbit coins={coins} label="The Tiva coin in the middle, with naira, dollar, Bitcoin, Ethereum, USDC, USDT, Solana, Ripple, Apple Pay and Google Pay coins circling it, each turning on its own axis." />
