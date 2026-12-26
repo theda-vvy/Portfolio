@@ -6,7 +6,7 @@
  */
 export const carryScript = `(() => {
   if (!('onpagereveal' in window)) return;
-  const heroes = '.roll-hero-film video,.ap-hero-film,.um-hero-media,.ev-hero-media,.sc-hero-frame,.pc-hero-art,.case-hero>.project-cover';
+  const heroes = '.roll-hero-film video,.ap-hero-film,.um-hero-media,.ev-hero-media,.sc-hero-frame,.pc-hero-art,.tv-hero-art,.case-hero>.project-cover';
   const slugOf = (url) => { const match = url && /^\\/work\\/([^/]+)\\/?$/.exec(new URL(url).pathname); return match && match[1]; };
   const seen = (node) => { if (!node) return false; const box = node.getBoundingClientRect(); return box.width > 0 && box.bottom > 90 && box.top < innerHeight; };
   const linked = (slug) => [...document.querySelectorAll('a[href="/work/' + slug + '"] [data-carry]')].find(seen);

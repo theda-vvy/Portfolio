@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -105,6 +105,43 @@ const shared = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'tiva',
+    aliases: [],
+    number: '13',
+    title: 'Tiva',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'tiva',
+    category: 'Financial infrastructure',
+    theme: 'blue',
+    year: null,
+    summary: 'A visual identity for the infrastructure behind other companies’ cards, credit and digital assets, built from the steel that holds a building up.',
+    question: 'How do you show something that works best when nobody notices it?',
+    role: 'Visual identity, 3D and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David.'],
+    disciplines: ['Visual identity', '3D and motion', 'Illustration', 'Pattern', 'Cards', 'Applications'],
+    projectStatus: 'Applications are shown as mockups. The Tiva logo was supplied. Other company marks belong to their owners and do not suggest a partnership.',
+    cover: { src: '/projects/tiva/cover.webp', width: 1600, height: 2000, alt: 'The Tiva coin balanced on an arch of steel and clear resin, on periwinkle.' },
+    hero: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Three steel frames filling with clear gel while coins are tossed between them.' },
+    identity: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Three steel frames filling with clear gel while coins are tossed between them.' },
+    situationTitle: 'Nobody sees infrastructure.',
+    decisionTitle: 'Show what holds it up.',
+    identityTitle: 'Structure first. Then it fills. Then it holds.',
+    story: {
+      situation: 'Tiva sits behind other companies’ cards, credit and digital assets.',
+      problem: 'When it works, nobody notices it.',
+      question: 'How do you show something that works best when nobody notices it?',
+      learning: 'Buildings have the same problem. The steel does the work and disappears.',
+      decision: 'The identity is built from reinforcement: bars, ties and the things they hold.',
+      creativeIdea: 'One coin, always held up by some part of the structure.',
+      outcome: 'A set of 3D structures, drawings, patterns, cards and coins that share one idea.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'Structure first. Then it fills. Then it holds.', body: 'Steel, gel and coins, taken from the parts of a building nobody sees.', layout: 'wide', media: [{ src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Three steel frames filling with clear gel while coins are tossed between them.' }] },
+    ],
+  },
   {
     ...shared,
     slug: 'schlepp',
