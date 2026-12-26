@@ -27,7 +27,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 // Landscape frames that show each piece whole, so nothing is cropped on the sheet.
 type Poster = { src: string; width: number; height: number; alt: string; video?: string };
 const posters: Record<string, Poster> = {
-  tiva: { src: '/projects/tiva/home.webp', video: '/projects/tiva/home.mp4', width: 1600, height: 900, alt: 'Steel bars lower onto three plinths, clear gel fills them, and the Tiva coin lands on the tallest one.' },
+  tiva: { src: '/projects/tiva/home.webp', video: '/projects/tiva/home.mp4', width: 1600, height: 900, alt: 'Four translucent cards on pale blue shift slowly as light passes through them.' },
   aplomb: { src: '/projects/aplomb/motion/aplomb400-podcycle-f0001-shell.jpg', video: '/projects/aplomb/motion/aplomb400-podcycle.mp4', width: 1280, height: 720, alt: 'The APLOMB 400 hovering, lowering its cargo pod on two lines and taking it back.' },
   roll: { src: '/projects/roll/v3/ae-g1-poster.jpg', video: '/projects/roll/v3/ae-g1.mp4', width: 1600, height: 900, alt: 'ROLL drawn as a line, built from its parts and finished, in one film.' },
   schlepp: { src: '/projects/schlepp/updated/application-2.webp', width: 2560, height: 1440, alt: 'Schlepp billboard with a brick-red message panel and a warm architectural photograph.' },
