@@ -1,209 +1,298 @@
-/* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
+/* oxlint-disable next/no-img-element -- Pre-sized static assets. */
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- Groups of layers are each one labelled image. */
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
-import { Close, CoinRow, Drawings, Drift, Film, Logo, Opening, Orbit, Passing, Pattern, Seen, Sketches, Structure, Swing, Tilt, Traveller, Turntable } from '@/components/tiva/tiva-interactive';
+import { Draw, Frames, Logo, PatternField, Poster, PosterArt, Rail, Rise, Scene, Settle, Shot, Stairs, Words } from '@/components/tiva/tiva-motion';
 
-const ROOT = '/projects/tiva';
+/*
+ * Tiva is told as a climb: people hear "not yet", the steps are drawn, the steps are built, the steps hold.
+ * Every picture comes from the brand application document. The staircase that explains the logo is the one addition.
+ */
 
-function Poster({ name, alt }: { name: string; alt: string }) {
-  return <img className="tv-poster" src={`${ROOT}/posters/${name}.webp`} srcSet={`${ROOT}/posters/${name}-s.webp 450w, ${ROOT}/posters/${name}.webp 900w`} sizes="(max-width: 760px) 46vw, 22vw" alt={alt} width={900} height={1125} loading="lazy" decoding="async" />;
+const APP = '/projects/tiva/app';
+
+/** A cream tab that rises from behind the band and carries one line. */
+const Tab = ({ t, children }: { t: string; children: string }) => <p className="tv-tab" data-t={t}><span><Words>{children}</Words></span></p>;
+
+/** Words inside a pinned scene. `t` is when they arrive and, optionally, leave. */
+const Say = ({ t, as: Tag = 'p', className = '', children }: { t: string; as?: 'p' | 'h2' | 'h3'; className?: string; children: string }) => <Tag className={`tv-say ${className}`} data-t={t}><Words>{children}</Words></Tag>;
+
+const Photo = ({ name, t, alt, position }: { name: string; t?: string; alt: string; position: string }) => <img className="tv-photo" data-t={t} src={`${APP}/${name}.webp`} srcSet={`${APP}/${name}-s.webp 1100w, ${APP}/${name}.webp 2200w`} sizes="(max-width: 760px) 180vw, 100vw" alt={alt} style={{ objectPosition: position }} decoding="async" fetchPriority={t ? undefined : 'high'} />;
+
+function Intro({ id, title, children, tone = '' }: { id: string; title: string; children: string; tone?: string }) {
+  return <section className={`tv-intro ${tone}`} data-rail="b" aria-labelledby={id}><Rise><h2 id={id}><Words>{title}</Words></h2><p>{children}</p></Rise></section>;
 }
-function Scene({ name, alt, width, height }: { name: string; alt: string; width: number; height: number }) {
-  return <img src={`${ROOT}/scenes/${name}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />;
+
+/** Posters exactly as designed, given room. */
+function Row({ ids, label, tone = '', children }: { ids: string[]; label: string; tone?: string; children?: ReactNode }) {
+  return <section className={`tv-row ${tone}`} data-rail="off" data-count={ids.length} aria-label={label}>{children}{ids.map((id, index) => <Poster key={id} id={id} delay={(index % 3) * 140} />)}</section>;
 }
-function Head({ id, title, children, className = '' }: { id: string; title: ReactNode; children?: ReactNode; className?: string }) {
-  return <header className={`tv-head ${className}`} data-motion="rise"><h2 id={id}>{title}</h2>{children}</header>;
+
+const voice = [
+  { id: '6r', rule: 'Start small.', note: 'Three plain words do more than a promise. The last one takes the colour.' },
+  { id: '9l', rule: 'Say who does what.', note: 'The partner’s name goes on the card. Tiva’s work goes underneath it.' },
+  { id: '6l', rule: 'Name the real thing.', note: 'If it is a Verve card, it says Verve card.' },
+  { id: '10l', rule: 'Then stop talking.', note: 'The same line can come back in another colour and still be enough.' },
+];
+
+const reel: { id: string; first: string; second: string; ground: string; ink: string; accent: string; rail: string }[] = [
+  { id: '5l', first: 'Launch the programme.', second: 'Leave the lifting.', ground: 'linear-gradient(#FFFDF4,#FFE1B4)', ink: '#1D1C18', accent: '#C26F00', rail: 'o' },
+  { id: '14l', first: 'Your product.', second: 'Our machinery.', ground: '#8991F4', ink: '#FFFDF4', accent: '#1D1C18', rail: 'b' },
+  { id: '1l', first: 'One source.', second: 'Endless reach.', ground: '#FFA41B', ink: '#FFFDF4', accent: '#724400', rail: 'o' },
+  { id: '33r', first: 'For the people who choose', second: 'your business.', ground: '#F6F6F6', ink: '#1D1C18', accent: '#656FF0', rail: 'b' },
+  { id: '16r', first: 'What they have,', second: 'where they need it.', ground: '#1D1C18', ink: '#FFFDF4', accent: '#B5BAFF', rail: 'b' },
+  { id: '17l', first: 'The oldest record', second: 'there is, onchain.', ground: '#FFA41B', ink: '#FFFDF4', accent: '#FFFDF4', rail: 'o' },
+];
+
+const coins: [number, number, number, number][] = [[.6005, .2393, .1676, .2756], [.0644, .2844, .1704, .2652], [.4046, .3474, .1907, .303], [.7644, .4637, .1741, .2356], [.2356, .4778, .1611, .2867]];
+const upright: [number, number, number, number][] = [[.5554, .0944, .3267, .5867], [.3217, .1344, .3812, .7194], [.0808, .3411, .3667, .6183]];
+const deck = ['4r', '35r', '37l', '38r', '39l'];
+const box = ([x, y, width, height]: [number, number, number, number]) => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${width * 100}%`, height: `${height * 100}%` });
+
+/** One of the three flat cards that open into colour. */
+function ColourCard({ tone, amount, visa }: { tone: 'orange' | 'night' | 'peri'; amount: string; visa?: boolean }) {
+  return <div className="tv-cc-face" data-tone={tone}><svg viewBox="0 0 725 445" aria-hidden="true" preserveAspectRatio="xMidYMid slice">{tone !== 'orange' && [[-251, 115], [194, 145], [639, 178], [194, 554], [-251, 524]].map(([x, y]) => <path key={`${x}${y}`} d={`M${x} ${y}l445 239v206l-445 -239z`} />)}</svg><span>{amount}</span><span>5584 ***********</span>{visa && <b>VISA</b>}</div>;
 }
-
-/* The lead line says what Tiva does. The second line is the wink, for anyone who looks twice. */
-const drawings = [
-  { name: 'Tally', line: 'Every move, counted.', wink: 'Five marks. Zero surprises.' },
-  { name: 'Abacus', line: 'Know what it can unlock.', wink: 'This is what a portfolio looks like up close.' },
-  { name: 'Cowrie', line: 'Value has always changed form.', wink: 'No app. Worked for centuries.' },
-  { name: 'Coin stack', line: 'One source. Endless reach.', wink: 'From down here, one stack looks like a skyline.' },
-  { name: 'Bridge', line: 'From holding to spending.', wink: 'You’re standing on the integration.' },
-  { name: 'Crane', line: 'We lift. You launch.', wink: 'Nice view of your launch from here.' },
-  { name: 'Vault', line: 'Secure enough to forget about.', wink: 'Auditors love this angle.' },
-  { name: 'Padlock', line: 'Locked in. Still working.', wink: 'It’s watching the market. And you, a little.' },
-];
-
-const coins = [
-  { key: 'naira', name: 'Naira' }, { key: 'usdc', name: 'USDC' }, { key: 'dollar', name: 'Dollar' }, { key: 'ethereum', name: 'Ethereum' }, { key: 'applepay', name: 'Apple Pay' },
-  { key: 'bitcoin', name: 'Bitcoin' }, { key: 'usdt', name: 'USDT' }, { key: 'googlepay', name: 'Google Pay' }, { key: 'solana', name: 'Solana' }, { key: 'ripple', name: 'Ripple' },
-];
-
-const wall: { name: string; alt: string }[][] = [
-  [
-    { name: 'arch', alt: 'Orange poster with the steel arch and coin: Infrastructure that helps you offer more to your customers.' },
-    { name: 'five', alt: 'Five dark cards in a row: Issue Verve, Visa and Mastercard cards under your brand.' },
-    { name: 'tally19', alt: 'White poster with the tally drawing in periwinkle: Built for how money moves here.' },
-    { name: 'copper', alt: 'A large copper Tiva coin over silver and navy coins.' },
-    { name: 'vault', alt: 'Near-black poster with the vault drawing: What they have, where they need it.' },
-    { name: 'phone', alt: 'A titanium card on black: More useful. More meaningful. More possible.' },
-  ],
-  [
-    { name: 'silver', alt: 'A periwinkle Tiva coin among silver coins: Built for how money moves here.' },
-    { name: 'machinery', alt: 'Periwinkle poster with the crane drawing: Your product. Our machinery.' },
-    { name: 'fan', alt: 'Three cards fanned on black: Issue Verve, Visa and Mastercard cards under your brand.' },
-    { name: 'white', alt: 'Three steel frames filling with gel under an orange band.' },
-    { name: 'stack', alt: 'Orange poster with the fish-eye coin stack: One source. Endless reach.' },
-    { name: 'layers', alt: 'Two patterned metal cards: Cards with your name. Infrastructure with ours.' },
-  ],
-  [
-    { name: 'peritall', alt: 'Steel, gel and coins on periwinkle: Infrastructure that helps you offer more to your customers.' },
-    { name: 'abacus17', alt: 'Cream poster with the fish-eye abacus in orange: Built for how money moves here.' },
-    { name: 'rails', alt: 'Silver coins on black: Your crypto assets, on rails built here.' },
-    { name: 'notyet', alt: 'Three upright cards: You know what they need. Stop saying not yet.' },
-    { name: 'access', alt: 'The Tiva coin pressed into gel: Real access needs real infrastructure.' },
-    { name: 'macro', alt: 'Close view of three cards on black: What they have, where they need it.' },
-  ],
-  [
-    { name: 'paperfan', alt: 'A fan of cards from pink to black: For the people who choose your business.' },
-    { name: 'tally', alt: 'Orange poster with the tally drawing: The oldest record there is, onchain.' },
-    { name: 'rise', alt: 'Steel frames and tossed coins: Built for how money moves here.' },
-    { name: 'bend', alt: 'A bending silver card on black: Issue Visa and Mastercard cards under your brand.' },
-    { name: 'five2', alt: 'Five silver coins on white: More useful. More meaningful. More possible.' },
-  ],
-  [
-    { name: 'blue', alt: 'Blue cards over the rebar drawing: Infrastructure that helps you offer more to your customers.' },
-    { name: 'abacus', alt: 'White poster with the fish-eye abacus: For the people who choose your business.' },
-    { name: 'trio', alt: 'Periwinkle, copper and silver coins: For the people who choose your business.' },
-    { name: 'crane18', alt: 'Near-black poster with the crane drawing: Issue Verve, Visa and Mastercard cards under your brand.' },
-    { name: 'periwinkle', alt: 'Steel, gel and coins on periwinkle: Real access needs real infrastructure.' },
-    { name: 'single', alt: 'One tilted black card over the pattern: Cards with your name. Infrastructure with ours.' },
-  ],
-];
-
-const finishes = [
-  { film: 'titanium', name: 'Titanium', width: 960, height: 1152, alt: 'Brushed titanium cards turning under a moving light.' },
-  { film: 'porcelain', name: 'Porcelain', width: 960, height: 1066, alt: 'Matte porcelain cards turning under a moving light.' },
-  { film: 'frost', name: 'Frost', width: 1200, height: 824, alt: 'Frosted translucent cards turning under a moving light.' },
-  { film: 'oxide', name: 'Oxide', width: 1200, height: 750, alt: 'Deep blue oxide cards turning under a moving light.' },
-];
 
 export function TivaCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="tv">
-      <Opening label="The Tiva coin balanced on an arch of steel bars cast in clear resin.">
-        <div className="tv-open-copy">
+
+      {/* 1. Nobody notices */}
+      <Scene length={5.4} rail="b" className="tv-open" label="Tiva">
+        <Photo name="photo10" alt="A smiling shopkeeper takes a card payment." position="58% 30%" />
+        <Photo name="photo17" t=".26 .36" alt="A shopkeeper in an apron takes a card from a customer." position="46% 30%" />
+        <Photo name="photo1" t=".46 .56" alt="A customer taps a card on a reader held by a shopkeeper." position="72% 40%" />
+        <div className="tv-clear" data-t=".68 .78"><Logo /></div>
+        <div className="tv-sheet" data-t="-1 0 .06 .18">
           <a href="/work" className="tv-back"><span aria-hidden="true"><LinkArrow /></span>All work</a>
-          <div className="tv-open-words">
-            <div className="tv-open-first">
-              <Logo className="tv-open-logo" />
-              <h1 id="tv-title"><span className="sr-only">Tiva: </span>You weren’t supposed to see this.</h1>
-              <p>Tiva is the infrastructure behind other companies’ cards, credit and digital assets. When it works, nobody notices it. The identity shows what is holding everything up.</p>
+          <div>
+            <h1><span className="sr-only">Tiva: </span>A brand for something nobody sees.</h1>
+            <p>Tiva is the layer behind other companies’ cards, credit and digital assets. It works best when nobody thinks about it. I gave it an identity people could see, hold and remember.</p>
+          </div>
+        </div>
+        <Tab t=".17 .22 .27 .31">A sale goes through.</Tab>
+        <Tab t=".37 .42 .47 .51">Then the next one.</Tab>
+        <Tab t=".57 .62 .67 .71">A tap, and on with the day.</Tab>
+        <Tab t=".88 .94">Nobody thought about what was underneath. *That is the job.*</Tab>
+      </Scene>
+
+      {/* 2. Strategy: the bottom step */}
+      <Scene length={5.6} rail="b" className="tv-notyet" label="The problem">
+        <div className="tv-asks" data-t="-1 0 .5 .58">
+          {['A card with our name on it?', 'A line of credit?', 'A new way to invest?'].map((ask, index) => (
+            <div key={ask}><Say t={`${.02 + index * .14} ${.08 + index * .14} .5 .56`} as={index ? 'p' : 'h2'}>{ask}</Say><Say t={`${.09 + index * .14} ${.13 + index * .14} .5 .56`} className="tv-no">Not yet.</Say></div>
+          ))}
+        </div>
+        <div className="tv-stop">
+          <Say t=".6 .7" as="h3">You know what they need. *Stop saying “not yet.”*</Say>
+          <p className="tv-fade" data-t=".84 .92">Businesses here know what their customers are asking for. What was missing was something solid to stand on. Tiva is the bottom step.</p>
+        </div>
+        <div className="tv-upright" role="img" aria-label="Three upright cards standing on the striped band.">
+          {upright.map((place, index) => <span key={index} style={box(place)} data-t={`${.62 + (2 - index) * .05} ${.76 + (2 - index) * .05}`}><img src={`${APP}/cards7-${index}.webp`} alt="" loading="lazy" /></span>)}
+        </div>
+      </Scene>
+
+      <Scene length={2.6} rail="b" className="tv-become" label="The answer">
+        <Photo name="photo4" t="-1 0" alt="A traveller with headphones and a coffee looks along a station platform." position="62% 6%" />
+        <Say t=".12 .4" as="h2">Become more to *the people you serve.*</Say>
+        <img className="tv-cowrie" data-t=".5 .74" src={`${APP}/st-cowrie.svg`} alt="" />
+      </Scene>
+
+      <Scene length={2.8} rail="o" className="tv-man" label="Who does what">
+        <img data-t=".02 .34" src={`${APP}/man.webp`} srcSet={`${APP}/man-s.webp 700w, ${APP}/man.webp 1289w`} sizes="(max-width: 760px) 90vw, 46vw" alt="A man in a green T-shirt holds up a card, standing behind the striped band." loading="lazy" />
+        <div>
+          <Say t=".3 .52" as="h2">Issue Verve, Visa and Mastercard cards *under your brand.*</Say>
+          <p className="tv-fade" data-t=".56 .7">A partner puts its own name on the card. Tiva stands underneath and holds it up. That one arrangement shaped everything that follows.</p>
+        </div>
+      </Scene>
+
+      <Row ids={['10r', '17r', '1r', '7r', '4l', '12r']} label="The strategy in use" />
+
+      {/* 3. Voice */}
+      <Scene length={6} rail="o" className="tv-voice" label="The voice">
+        {voice.map((item, index) => {
+          const from = index * .25; const last = index === voice.length - 1;
+          return (
+            <div key={item.id} className="tv-voice-step">
+              <div>
+                <Say t={`${index ? from : -1} ${index ? from + .07 : 0}${last ? '' : ` ${from + .2} ${from + .25}`}`} as="h2">{item.rule}</Say>
+                <p className="tv-fade" data-t={`${index ? from + .05 : -1} ${index ? from + .09 : 0}${last ? '' : ` ${from + .2} ${from + .23}`}`}>{item.note}</p>
+              </div>
+              <div className="tv-voice-poster" data-t={index ? `${from} ${from + .08}` : '-1 0'}><PosterArt id={item.id} sizes="(max-width: 760px) 70vw, 36vw" /></div>
             </div>
-            <p className="tv-open-second">Their app.<br />Our structure.</p>
+          );
+        })}
+      </Scene>
+
+      {/* 4. The logo */}
+      <Scene length={8} rail="b" className="tv-logo" label="How the logo was made">
+        <Stairs parts={{ build: [.03, .15], flat: [.27, .37], turn: [.46, .58], lock: [.62, .68], name: [.78, .88] }} />
+        <div className="tv-logo-words">
+          <Say t=".02 .08 .2 .25" as="h2">Someone has to build the steps.</Say>
+          <Say t=".27 .33 .4 .45">Take away the depth and stairs are only lines.</Say>
+          <Say t=".47 .53 .59 .63">Turn half of them over, so they climb from both sides.</Say>
+          <Say t=".65 .7 .75 .79">Push them together until nothing moves.</Say>
+        </div>
+        <p className="tv-fade tv-logo-last" data-t=".9 .96">Access is a climb, and Tiva builds the steps. The symbol is that idea with everything else removed.</p>
+      </Scene>
+
+      <Scene length={4.4} rail="b" className="tv-towers" label="The steps, built">
+        <div data-t=".02 .9" className="tv-towers-art" role="img" aria-label="Three steel frames of rising height fill with clear gel, and the Tiva coin lands on the tallest."><Frames name="growth" count={150} width={1200} height={900} /></div>
+        <Say t="-1 0 .28 .35" as="h2">Three steps again.</Say>
+        <Say t=".38 .46 .66 .72" as="h2">This time they carry weight.</Say>
+        <Say t=".76 .86" as="h2">Real access needs *real infrastructure.*</Say>
+      </Scene>
+
+      <Row ids={['7l', '16l', '27l', '11l', '39r', '27r']} label="The logo and the steps in use" />
+
+      {/* 5. Colour */}
+      <Scene length={7.2} rail="off" className="tv-colour" label="Colour">
+        <Say t=".02 .07 .11 .15" as="h2">Colour tells you which side of the counter you are on.</Say>
+        <div className="tv-cc" data-t=".1 .2">
+          <div className="tv-cc-card" style={{ '--k': 0 } as CSSProperties} data-t=".2 .32 .36 .42"><ColourCard tone="orange" amount="$1,500" /></div>
+          <div className="tv-cc-card" style={{ '--k': 1 } as CSSProperties} data-t=".42 .54 .58 .64"><ColourCard tone="night" amount="$2,500" /></div>
+          <div className="tv-cc-card" style={{ '--k': 2 } as CSSProperties} data-t=".64 .76 2 3"><ColourCard tone="peri" amount="$250" visa /></div>
+        </div>
+        {[
+          { tone: 'orange', at: .24, out: .4, title: 'Orange and yellow are the people.', note: 'The shop, the street, the moment someone gets what they came for.', ids: ['12l', '9r'] },
+          { tone: 'night', at: .46, out: .62, title: 'Near-black is for concentration.', note: 'When a card or a structure needs all the attention, the room goes quiet.', ids: ['8l'] },
+          { tone: 'peri', at: .68, out: 2, title: 'Periwinkle and sky are the system.', note: 'Cool, steady and always underneath. Cream and white give both pairs room.', ids: ['40l'] },
+        ].map(item => (
+          <div key={item.tone} className="tv-flood" data-tone={item.tone} data-t={`${item.at} ${item.at + .08} ${item.out} ${item.out + .06}`}>
+            <div><Say t={`${item.at + .05} ${item.at + .11} ${item.out} ${item.out + .04}`} as="h3">{item.title}</Say><p className="tv-fade" data-t={`${item.at + .08} ${item.at + .12} ${item.out} ${item.out + .03}`}>{item.note}</p></div>
+            <div className="tv-flood-posters">{item.ids.map((id, index) => <div key={id} data-t={`${item.at + .04 + index * .02} ${item.at + .12 + index * .02}`}><PosterArt id={id} sizes="(max-width: 760px) 44vw, 24vw" /></div>)}</div>
           </div>
-        </div>
-      </Opening>
+        ))}
+      </Scene>
 
-      <section className="tv-turnpoint" aria-labelledby="tv-turn">
-        <div className="grid-12 tv-turnpoint-top">
-          <Head id="tv-turn" title="I drew what holds a building up."><p>Bars, ties, beams and mats. The steel that disappears inside the concrete, and does all the work.</p></Head>
-          <div className="tv-mark" aria-hidden="true">
-            <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="70" pathLength={1} /><path d="M58 10v280M242 10v280M10 58h280M10 242h280" pathLength={1} /></svg>
-            <span className="tv-leg tv-leg-mark" data-leg="1-to" data-keep="" />
-          </div>
-        </div>
-        <Sketches label="Twelve pencil drawings of reinforcement: bars, column, beam, mat, grid, vault, starter bars, through bars, blocks, held block, growth and node." />
+      {/* 6. Pattern */}
+      <Scene length={6} rail="off" className="tv-pattern" label="Pattern">
+        <div className="tv-pattern-field" data-t=".04 .22"><PatternField /></div>
+        <div className="tv-pattern-rail" aria-hidden="true"><Logo /><span>tivafinance.com</span></div>
+        <Say t=".02 .1 .2 .25" as="h2">One step, leaning forward, repeated.</Say>
+        <Say t=".47 .53 .6 .65" as="h2">Small, it carries the name.</Say>
+        <Say t=".8 .88" as="h2">Large, it takes the whole wall.</Say>
+      </Scene>
+
+      <Scene length={3} rail="off" className="tv-fan" label="Pattern on a card">
+        <Logo />
+        <img data-t=".0 .55" src={`${APP}/s13-o.webp`} srcSet={`${APP}/s13-o-s.webp 900w, ${APP}/s13-o.webp 1920w`} sizes="100vw" alt="A dark Tiva card in front of a folded paper fan, the pattern catching the light." loading="lazy" />
+        <Say t=".3 .55" as="h2">Cards with your name. Infrastructure with ours.</Say>
+        <p className="tv-fade" data-t=".62 .76">On a card the pattern hides in the finish. It only shows when light crosses it.</p>
+      </Scene>
+
+      <section className="tv-shots" data-rail="off" aria-label="Pattern in use">
+        <Shot name="s19" alt="A person carries a Tiva tote bag with the pattern in soft yellow and two stickers." className="tv-tote" position="var(--at, 74%) 50%" />
+        <div className="tv-tent"><Settle><img src={`${APP}/s21-o.webp`} srcSet={`${APP}/s21-o-s.webp 900w, ${APP}/s21-o.webp 1920w`} sizes="(max-width: 760px) 180vw, 100vw" alt="An orange card folded like a tent, with the yellow pattern along the top." width={1920} height={1080} loading="lazy" /></Settle><Rise><p className="tv-big"><Words>Issue Verve, Visa and Mastercard cards *under your brand.*</Words></p></Rise></div>
+        <Shot name="s30" alt="A white hoodie with lilac sleeves, stickers on the chest and the pattern on the pocket." position="50% 40%" />
       </section>
 
-      <Structure label="Steel bars lower onto three plinths, ties lock around them, clear gel rises inside, and the Tiva coin lands on the tallest block." lines={['Structure first.', 'Then it fills.', 'Then it holds.']} />
+      {/* 7. Easter eggs */}
+      <Intro id="tv-eggs" title="The steps needed tools, so I drew them.">A bridge, a crane, a stack of coins, an abacus. Each one is something people built to hold value or move it. They look like plans, because this is the part most people never see.</Intro>
 
-      <section className="tv-materials" aria-labelledby="tv-materials">
-        <Head id="tv-materials" title="Then I tested what it could hold."><p>Felt, gel and coins, all under the same pressure. Drag one to turn it.</p></Head>
-        <div className="tv-materials-row">
-          <Turntable name="cushion" count={60} width={640} height={800} label="An orange felt cushion squeezed inside a red steel cage, with a coin turning above it." />
-          <Film name="growth-orange" width={900} height={900} label="Steel frames filled with orange gel while coins are tossed between them." />
-          <Turntable name="cage" count={60} width={720} height={720} seconds={7} label="The cushion and cage seen from below through a fish-eye lens, coins turning above." />
-        </div>
+      <Scene length={8} className="tv-reel" label="The drawings">
+        {reel.map((item, index) => {
+          const from = index / reel.length; const step = 1 / reel.length;
+          const at = (value: number) => (from + value * step).toFixed(4);
+          return (
+            <div key={item.id} className="tv-reel-panel" data-t={index ? `${at(-.12)} ${at(.1)}` : '-1 0'} style={{ background: item.ground, '--ink': item.ink, '--accent': item.accent } as CSSProperties}>
+              {item.id === '17l' && <svg className="tv-reel-pattern" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[0, 1, 2, 3].flatMap(column => [0, 1].map(row => <path key={`${column}${row}`} d={`M${column * 445 - 60} ${column * 33 + row * 409 + 60}l445 239v206l-445 -239z`} />))}</svg>}
+              <div data-t={`${at(.02)} ${at(.62)}`} className="tv-reel-art"><Draw id={item.id} /></div>
+              <Say t={`${at(.1)} ${at(.42)}`} as="h3">{`${item.first} *${item.second}*`}</Say>
+              <div className="tv-reel-foot"><Logo /><span>tivafinance.com</span></div>
+            </div>
+          );
+        })}
+      </Scene>
+
+      <Row ids={['5l', '14l', '1l', '33r', '16r', '17l']} label="The drawings as posters" />
+
+      <Scene length={3} rail="off" className="tv-vault" label="Secure enough to forget about">
+        <svg className="tv-vault-pattern" data-t=".0 .3" viewBox="0 0 1920 1080" preserveAspectRatio="xMinYMax slice" aria-hidden="true">{[[118, 721], [693, 784], [1266, 827], [1839, 865], [-455, 678]].map(([x, y]) => <path key={x} d={`M${x} ${y}l574 308v266l-574 -308z`} />)}</svg>
+        <div className="tv-vault-art" data-t=".05 .6"><Draw id="15" /></div>
+        <Say t=".28 .5" as="h2">Secure enough *to forget about.*</Say>
+        <Logo />
+      </Scene>
+
+      <Scene length={3.6} rail="off" className="tv-zoom" label="A drawing becomes a pattern">
+        <div className="tv-zoom-art" data-t="-1 0 .05 .62"><Draw id="14l" /></div>
+        <Say t="-1 0 .14 .24" as="h2">Step closer and a drawing turns into a pattern.</Say>
+        <img data-t=".5 .84" src={`${APP}/s36-o.webp`} srcSet={`${APP}/s36-o-s.webp 900w, ${APP}/s36-o.webp 1920w`} sizes="100vw" alt="Two spiral notebooks, white and periwinkle, covered in an enlarged drawing." loading="lazy" />
+      </Scene>
+
+      <section className="tv-shots" data-rail="off" aria-label="Drawings used as pattern">
+        <Shot name="s22" alt="A lilac jersey with an enlarged drawing across the front and patterned sleeves." position="50% 30%" />
+      </section>
+      <Row ids={['35l', '38l']} label="Drawings used as pattern on posters" />
+
+      <Scene length={3.2} rail="off" className="tv-stickers" label="Stickers">
+        <Say t="-1 0 .2 .3" as="h2">Fill one in and it becomes a sticker.</Say>
+        {['cowrie', 'padlock', 'coins', 'vault'].map((name, index) => <img key={name} className="tv-sticker" data-name={name} data-t={`${.0 + index * .03} ${.1 + index * .04} .3 .45`} src={`${APP}/st-${name}.svg`} alt="" />)}
+        <img className="tv-tees" data-t=".32 .62" src={`${APP}/s20-o.webp`} srcSet={`${APP}/s20-o-s.webp 900w, ${APP}/s20-o.webp 1920w`} sizes="100vw" alt="White T-shirts. The back reads We lift. You launch. over a drawn crane, with two stickers." loading="lazy" />
+      </Scene>
+      <Row ids={['14r']} label="A sticker on a photograph"><Rise><p className="tv-big"><Words>It can sit on a photograph too, where a drawing would get lost.</Words></p></Rise></Row>
+
+      {/* 8. 3D */}
+      <Scene length={4.2} rail="off" className="tv-arch" label="The drawings in three dimensions">
+        <div className="tv-arch-back" data-t="-1 0"><Draw id="14l" /></div>
+        <div className="tv-arch-art" data-t=".04 .7" role="img" aria-label="Steel bars assemble into an arch and the Tiva coin settles on top."><Frames name="vault" count={60} width={1200} height={1200} /></div>
+        <Say t="-1 0 .3 .38" as="h2">Then I built one.</Say>
+        <Say t=".62 .8" as="h2">Infrastructure that helps you *offer more to your customers.*</Say>
+        <Logo />
+      </Scene>
+
+      <Scene length={3.4} rail="off" className="tv-coins" label="Coins">
+        <Say t=".3 .5" as="h2">Built for how money *moves here.*</Say>
+        <div className="tv-coins-field" role="img" aria-label="Apple Pay, naira, Tiva, dollar and Google Pay coins roll in and settle.">{coins.map((place, index) => <span key={index} style={{ ...box(place), '--k': index } as CSSProperties} data-t={`${.02 + [.12, 0, .08, .16, .04][index]} ${.42 + [.16, 0, .08, .22, .04][index]}`}><img src={`${APP}/coin26-${index}.webp`} alt="" loading="lazy" /></span>)}</div>
+        <Logo />
+      </Scene>
+
+      <Scene length={2.8} rail="off" className="tv-centre" label="Every currency, one centre">
+        <img data-t=".0 .55" src={`${APP}/s28-o.webp`} srcSet={`${APP}/s28-o-s.webp 900w, ${APP}/s28-o.webp 1920w`} sizes="100vw" alt="A periwinkle Tiva coin with silver currency coins leaning against it." loading="lazy" />
+        <Say t=".3 .55" as="h2">Every currency. *One centre.*</Say>
+        <Logo />
+      </Scene>
+
+      <section className="tv-shots" data-rail="off" aria-label="Coins in a row"><Shot className="tv-wide" name="s32" alt="Large silver coins line up on purple: Every currency. One centre." position="30% 50%" /></section>
+      <Row ids={['5r', '8r', '37r', '33l', '11r', '40r']} label="Coins and structures as posters" />
+
+      <Scene length={6} rail="off" className="tv-deck" label="Cards">
+        <div className="tv-deck-words"><Say t="-1 0" as="h2">Every partner gets a different card.</Say><p>So the set had to stretch. Matte, metal, clear, bent or fanned out, it is still the same card.</p></div>
+        <div className="tv-deck-stack">{deck.map((id, index) => <div key={id} style={{ '--k': index, zIndex: deck.length - index } as CSSProperties} data-t={index < deck.length - 1 ? `${.08 + index * .22} ${.22 + index * .22}` : '9 10'}><PosterArt id={id} sizes="(max-width: 760px) 80vw, 40vw" /></div>)}</div>
+      </Scene>
+
+      {/* 9. Everything together */}
+      <Scene length={4} rail="off" className="tv-street" label="Out on the street">
+        <img data-t=".16 .8" src={`${APP}/s23.webp`} srcSet={`${APP}/s23-s.webp 900w, ${APP}/s23.webp 1920w`} sizes="300vw" alt="A bus shelter at night with a lit poster: One pool. Every card." loading="lazy" />
+        <Say t=".72 .9" as="h2">All of it, on an ordinary street.</Say>
+      </Scene>
+
+      <section className="tv-shots tv-shots-city" data-rail="off" aria-label="On the street">
+        <Shot className="tv-wide" name="s24" alt="A lit billboard with silver coins: Built for how money moves here." position="50% 40%" />
+        <Shot className="tv-wide" name="s25" alt="A wide poster above an escalator: Built for how money moves here." position="42% 50%" />
+        <Shot name="s29" alt="Two pavement signs in evening light, one with the crane drawing and one with a customer." position="46% 60%" />
       </section>
 
-      <section className="tv-objects" aria-labelledby="tv-objects">
-        <Head id="tv-objects" title="Eight things that hold value."><p>One line weight for all of them. Each says something plain about Tiva, then bends when you look closer.</p></Head>
-        <Drawings items={drawings} label="Line drawings of a tally, an abacus, a cowrie, a coin stack, a bridge, a crane, a vault and a padlock, bending under a fish-eye lens." />
-        <span className="tv-leg tv-leg-objects" data-leg="2-from" data-wait="" aria-hidden="true" />
+      <Intro id="tv-desk" title="And on a very ordinary Tuesday.">The desk gets the same care as the billboard. The drawing sits so quietly in the paper that you may only find it when you tilt the page.</Intro>
+
+      <section className="tv-desk" data-rail="off" aria-label="Stationery and staff pieces">
+        <Settle className="tv-desk-letter"><img src={`${APP}/s2-c.webp`} alt="Letterhead with the orange band across the top and a faint drawing in the paper." width={952} height={1347} loading="lazy" /></Settle>
+        <div><Settle><img src={`${APP}/s2-a.webp`} alt="The cream side of a business card, with a faint drawing." width={890} height={512} loading="lazy" /></Settle><Settle><img src={`${APP}/s2-b.webp`} alt="The near-black side of a business card: Enable More." width={890} height={512} loading="lazy" /></Settle></div>
       </section>
+      <section className="tv-shots" data-rail="off" aria-label="Business cards"><Shot name="s18" alt="Cream and near-black business cards on a rough piece of timber." position="62% 50%" /></section>
+      <Row ids={['3l', '3r']} label="Staff badge" />
+      <section className="tv-shots" data-rail="off" aria-label="Books"><Shot name="s34" alt="A stack of partner books on a leather chair, with silver coins across the cover." position="50% 50%" /></section>
 
-      <Pattern title={<h2 id="tv-pattern">The mark leans over and becomes the pattern.</h2>}>
-        {[wall[2][0], wall[4][1], wall[0][1], wall[3][1]].map((item, index) => <div key={item.name} style={{ '--i': index } as CSSProperties}><Poster name={item.name} alt={item.alt} /></div>)}
-      </Pattern>
+      <Scene length={3} rail="b" className="tv-end-scene" label="Enable More">
+        <Say t=".04 .3" as="h2">Enable More.</Say>
+        <p className="tv-fade" data-t=".4 .55">Nobody has to notice the steps. They only have to get to the top.</p>
+      </Scene>
 
-      <section className="tv-cards" aria-labelledby="tv-cards">
-        <div className="tv-cards-top">
-          <Head id="tv-cards" title="A card has very little room to tell a story."><p>So the finish does the talking. The pattern sits inside the surface and only shows when light crosses it.</p></Head>
-          <Passing name="porcelain" count={60} width={1000} height={1110} from={.1} to={.55} still={1} tilt label="Three Tiva cards, one blue and two porcelain, turning and fanning open." />
-        </div>
-        <ul className="tv-finishes">
-          {finishes.map(item => <li key={item.film} data-finish={item.film}><Tilt strength={5}><Film name={item.film} width={item.width} height={item.height} label={item.alt} /></Tilt><p>{item.name}</p></li>)}
-        </ul>
-        <div className="tv-details">
-          <Film name="titanium-detail" width={1200} height={800} label="Close view of light crossing brushed titanium." />
-          <Film name="porcelain-detail" width={1200} height={800} label="Close view of light crossing blue porcelain." />
-          <Film name="oxide-detail" width={1200} height={800} label="Close view of light crossing blue oxide." />
-        </div>
-        <div className="tv-fabric">
-          <Film name="pleat" className="tv-fabric-lead" width={900} height={900} label="Folded amber paper opening and closing around a dark Tiva card." />
-          <Film name="spring" width={900} height={900} label="A frosted card resting on a blue coiled spring that stretches and settles." />
-          <Film name="ripple" width={900} height={900} label="A green card with rings of liquid rippling out behind it." />
-          <p>Then every card got something to push against.</p>
-          <Film name="selvedge" width={900} height={900} label="A deep red ribbon looping around a pale card." />
-        </div>
-      </section>
-
-      <section className="tv-coins" aria-labelledby="tv-coins">
-        <div className="tv-ledge">
-          <Passing name="transfer" count={60} width={1200} height={900} from={.12} to={.58} still={.35} label="Bitcoin, Tiva and naira coins rolling along a steel ledge and off the end." />
-          <span className="tv-leg tv-leg-ledge" data-leg="3-from" data-wait="" data-after="" aria-hidden="true" />
-        </div>
-        <Head id="tv-coins" title="Every currency. One centre." />
-        <Orbit coins={coins} label="The Tiva coin in the middle, with naira, dollar, Bitcoin, Ethereum, USDC, USDT, Solana, Ripple, Apple Pay and Google Pay coins circling it, each turning on its own axis." />
-        <div className="tv-coinfilms">
-          <Film name="helix" className="tv-cf-helix" width={1136} height={1280} label="Coins climbing in a spiral around the Tiva coin." />
-          <Film name="momentum" className="tv-cf-momentum" width={1280} height={800} label="A line of coins passing momentum from one to the next." />
-          <Film name="exchange" className="tv-cf-exchange" width={1280} height={800} label="Coins changing places around the Tiva coin." />
-          <Film name="spectrum" className="tv-cf-spectrum" width={1280} height={720} label="A row of translucent coins turning through the colour range." />
-          <Film name="weave" className="tv-cf-weave" width={960} height={960} label="Rows of coins turning in a weave." />
-          <Film name="silver" className="tv-cf-silver" width={1120} height={840} label="Silver coins turning together." />
-          <Film name="occultation" className="tv-cf-occultation" width={1120} height={840} label="One coin passing in front of another." />
-        </div>
-      </section>
-
-      <section className="tv-use" aria-labelledby="tv-use">
-        <Head id="tv-use" title="Then it goes outside." />
-        <div className="tv-wear">
-          <Swing className="tv-wear-hood" weight={1.5}><Tilt><Scene name="hood" alt="White hoodie with lilac sleeves and the Tiva pattern in the pocket." width={1100} height={1333} /></Tilt></Swing>
-          <Swing className="tv-wear-jersey"><Tilt><Scene name="jersey" alt="Lilac jersey with the rebar drawing and pattern sleeves." width={1100} height={1002} /></Tilt></Swing>
-          <Swing className="tv-wear-tee" weight={.8}><Tilt><Scene name="teeback" alt="White T-shirt printed We lift. You launch." width={800} height={931} /></Tilt></Swing>
-          <Swing className="tv-wear-tee2" weight={.8}><Tilt><Scene name="tee" alt="White T-shirt with a small Tiva logo." width={800} height={911} /></Tilt></Swing>
-          <Drift className="tv-wear-books" by={120}><Tilt strength={14}><Scene name="books" alt="Two spiral notebooks covered in the rebar drawing." width={1300} height={975} /></Tilt></Drift>
-        </div>
-
-        <div className="tv-street">
-          <Seen as="figure" className="tv-lit tv-full"><Scene name="shelter" alt="A bus shelter at night with a lit poster: One pool. Every card." width={1920} height={1080} /></Seen>
-          <Seen as="figure" className="tv-lit tv-board"><Tilt strength={6}><Scene name="board" alt="A lit billboard with metal coins: Built for how money moves here." width={1500} height={1168} /></Tilt></Seen>
-          <figure className="tv-coinboard"><p>Issue Verve, Visa<br />and Mastercard cards<br /><em>under your brand.</em></p><CoinRow /><div><Logo /><span>tivafinance.com</span></div></figure>
-          <Seen as="figure" className="tv-full tv-pan"><Scene name="metro" alt="A wide coin poster above an escalator: Built for how money moves here." width={1920} height={1080} /></Seen>
-          <Seen as="figure" className="tv-half tv-pan"><Scene name="park" alt="Three framed posters in a park, showing the drawings on white, black and cream." width={1920} height={1280} /></Seen>
-          <Seen as="figure" className="tv-half tv-pan"><Scene name="street" alt="Two pavement signs in evening light, one with the crane and one with a customer." width={1920} height={1080} /></Seen>
-          <Seen as="figure" className="tv-half tv-pan tv-tote"><Scene name="tote" alt="A person carrying a patterned Tiva tote bag." width={1920} height={1080} /></Seen>
-          <Seen as="figure" className="tv-half tv-pan tv-man"><Scene name="man" alt="Poster of a smiling man holding a card: Become more to the people you serve." width={1000} height={1639} /></Seen>
-        </div>
-
-        <div className="tv-wall">
-          {wall.map((column, index) => <Drift key={column[0].name} by={[60, -110, 90, -60, 130][index]}>{column.map(item => <Tilt key={item.name} strength={6}><Poster {...item} /></Tilt>)}{column.length < 6 && <span className="tv-wall-coin" data-leg="4-from" data-wait="" aria-hidden="true" />}</Drift>)}
-        </div>
-      </section>
-
-      <Close label="The structure under the coin comes apart until only the coin is left.">
-        <div className="tv-close-words"><h2 id="tv-close">Designed to disappear.</h2><p>When the structure does its job, the coin is all anyone sees.</p></div>
-      </Close>
-
-      <section className="tv-end" aria-label="Credits">
+      <section className="tv-credits" data-rail="off" aria-label="Credits">
         <dl>
           <div><dt>Field</dt><dd>{project.category}</dd></div>
           <div><dt>Work</dt><dd>{project.disciplines.join(', ')}</dd></div>
@@ -213,7 +302,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
         <a href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
       </section>
       {next && next.slug !== project.slug && <NextProject next={next} className="tv-next" />}
-      <Traveller />
+      <Rail />
     </main>
   );
 }
