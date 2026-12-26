@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -105,6 +105,43 @@ const shared = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'tiva',
+    aliases: [],
+    number: '13',
+    title: 'Tiva',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'tiva',
+    category: 'Financial infrastructure',
+    theme: 'blue',
+    year: null,
+    summary: 'An identity for the company that helps crypto platforms give their users cards, so they can spend what they hold on everyday things.',
+    question: 'How do you make a brand for something that works best when nobody notices it?',
+    role: 'Visual identity, 3D and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David.'],
+    disciplines: ['Visual identity', '3D and motion', 'Illustration', 'Pattern', 'Cards', 'Applications'],
+    projectStatus: 'Applications are shown as mockups. Other company marks belong to their owners and do not suggest a partnership.',
+    cover: { src: '/projects/tiva/cover.webp', width: 1600, height: 2000, alt: 'A fan of dark metal cards catching the light, each with space for a partner’s own logo.' },
+    hero: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent cards on pale blue, each with space for a partner’s own logo.' },
+    identity: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent cards on pale blue, each with space for a partner’s own logo.' },
+    situationTitle: 'Crypto is easy to hold and hard to spend.',
+    decisionTitle: 'Someone has to build the steps.',
+    identityTitle: 'Three steps, climbing from both sides.',
+    story: {
+      situation: 'Spending crypto on everyday things usually means converting it first, with a stranger and a moving rate in between.',
+      problem: 'Tiva takes that step away with physical and virtual cards for crypto platforms. It sits underneath, so the people using it may never see it.',
+      question: 'How do you make a brand for something that works best when nobody notices it?',
+      learning: 'Access is a path, and someone has to build the steps.',
+      decision: 'The symbol takes a staircase down to its lines, and everything else is built from it.',
+      creativeIdea: 'Access is a climb, and Tiva builds the steps.',
+      outcome: 'A symbol, colours, a pattern, drawings, 3D structures and applications that share one idea.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'Three steps, climbing from both sides.', body: 'The staircase becomes a symbol, the symbol becomes a system, and the system reaches the street.', layout: 'wide', media: [{ src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent cards on pale blue, each with space for a partner’s own logo.' }] },
+    ],
+  },
   {
     ...shared,
     slug: 'schlepp',
