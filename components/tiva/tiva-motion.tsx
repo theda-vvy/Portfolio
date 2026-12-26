@@ -55,12 +55,12 @@ export function Film({ name, alt, width, height, eager }: { name: string; alt: s
   useEffect(() => {
     const film = video.current!;
     if (!live) { film.pause(); return; }
-    if (!film.src) film.src = `${ROOT}/film/${name}${window.innerWidth * Math.min(2, window.devicePixelRatio) <= 900 ? '-s' : ''}.mp4`;
+    if (!film.src) film.src = `${ROOT}/film/${name}${window.innerWidth * Math.min(2, window.devicePixelRatio) <= 1200 ? '-s' : ''}.mp4`;
     film.play().catch(() => {});
   }, [live, name]);
   return (
     <figure ref={ref} className="tv-film" style={{ aspectRatio: `${width}/${height}` }}>
-      <img src={`${ROOT}/film/${name}.webp`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
+      <img src={`${ROOT}/film/${name}.webp`} srcSet={`${ROOT}/film/${name}-s.webp 1000w, ${ROOT}/film/${name}.webp 2560w`} sizes="100vw" alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
       <video ref={video} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
     </figure>
   );

@@ -6,8 +6,7 @@ import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { Band, Draw, Film, Logo, MotionToggle, Pattern, Steps, Vault } from '@/components/tiva/tiva-motion';
-import { Field, Opening, Reel, Responses, Underneath, Wall } from '@/components/tiva/tiva-craft';
-import { posters } from '@/lib/tiva-posters';
+import { Cutout, Field, Opening, Poster, Reel, Responses, Terrace, Underneath, Viewer } from '@/components/tiva/tiva-craft';
 
 /*
  * Laid out like a brand guide: two columns, a short note in the right one, one idea per picture and a lot of white.
@@ -16,13 +15,17 @@ import { posters } from '@/lib/tiva-posters';
 
 const APP = '/projects/tiva/app';
 
-function Pic({ name, alt, width = 1920, height = 1080, small = 900, half, tone, className }: { name: string; alt: string; width?: number; height?: number; small?: number; half?: boolean; tone?: string; className?: string }) {
-  return <figure className={`tv-pic ${className ?? ''}`} data-tone={tone}><img src={`${APP}/${name}.webp`} srcSet={`${APP}/${name}-s.webp ${small}w, ${APP}/${name}.webp ${width}w`} sizes={half ? '(max-width: 760px) 100vw, 50vw' : '100vw'} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></figure>;
+function Pic({ name, alt, width = 1920, height = 1080, half, tone, className, col, drop }: { name: string; alt: string; width?: number; height?: number; half?: boolean; tone?: string; className?: string; col?: string; drop?: number }) {
+  return <figure className={`tv-pic ${className ?? ''}`} data-tone={tone} style={col ? { '--col': col, '--drop': drop ?? 0 } as CSSProperties : undefined}><img src={`${APP}/${name}.webp`} srcSet={`${APP}/${name}-s.webp 1000w, ${APP}/${name}.webp 1920w, ${APP}/${name}-l.webp 2880w`} sizes={half ? '(max-width: 760px) 100vw, 50vw' : '100vw'} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></figure>;
 }
 
-const Photo = ({ name, alt }: { name: string; alt: string }) => <Pic name={name} alt={alt} width={2200} height={1467} small={1100} half />;
+const Photo = ({ name, alt }: { name: string; alt: string }) => <Pic name={name} alt={alt} height={1281} half />;
 
-const Poster = ({ id }: { id: string }) => <img src={`/projects/tiva/posters/${id}.webp`} srcSet={`/projects/tiva/posters/${id}-s.webp 520w, /projects/tiva/posters/${id}.webp 960w`} sizes="(max-width: 760px) 50vw, 32vw" alt={posters[id]} width={960} height={1200} loading="lazy" decoding="async" />;
+/** Twelve columns with a lot of them left empty. Each thing says where it sits and how far down it starts. */
+const Spread = ({ children }: { children: ReactNode }) => <div className="tv-spread">{children}</div>;
+const Say = ({ children }: { children: ReactNode }) => <p className="tv-say">{children}</p>;
+/** Three or four posters climbing from left to right, like the symbol. */
+const Climb = ({ ids }: { ids: string[] }) => <Spread>{ids.map((id, index) => <Poster key={id} id={id} col={`${index * (ids.length === 4 ? 3 : 4) + (ids.length === 4 ? 1 : 2)}/span 3`} drop={(ids.length - 1 - index) * (ids.length === 4 ? 4.5 : 7)} />)}</Spread>;
 
 /** A small label on the left, the thought on the right. */
 function Note({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
@@ -73,7 +76,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
             <div><dt>The person with the wallet</dt><dd>They already have the money. They want to use it on an ordinary day and get on with that day.</dd></div>
           </dl>
         </Note>
-        <Film name="frost" width={1920} height={1180} alt="Four translucent cards on pale blue, each with space for a partner’s own logo." />
+        <Cutout name="frost" className="tv-cut-big" width={3592} height={1592} alt="Four translucent cards, each with space for a partner’s own logo, slide gently against each other." />
       </section>
 
       <section className="tv-part" aria-labelledby="tv-idea">
@@ -120,38 +123,68 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
         </Note>
         <div className="tv-drawings">{drawings.map((item, index) => <Draw key={item.id} {...item} delay={index * .45} />)}</div>
         <div className="tv-stickers" data-lean="">{([['cowrie', 'Cowrie shell sticker.'], ['padlock', 'Padlock sticker.'], ['coins', 'Coin stack sticker.'], ['vault', 'Vault sticker.']] as const).map(([name, alt], index) => <img key={name} style={{ '--k': index - 1.5 } as CSSProperties} src={`${APP}/st-${name}.svg`} alt={alt} loading="lazy" />)}</div>
-        <Pic name="s36-o" tone="lilac" alt="Two spiral notebooks, white and periwinkle, covered in an enlarged drawing of the crane." />
+        <Pic name="s36" alt="Two spiral notebooks, white and periwinkle, covered in an enlarged drawing of the crane." />
       </section>
 
       <section className="tv-part" aria-labelledby="tv-3d">
         <Note id="tv-3d" label="3D" title="Then I built the steps.">
-          <p>Steel goes up first, the way it does inside a building. Around it, every currency gets the same weight and finish, so naira, dollars and bitcoin look like they belong together.</p>
+          <p>Steel goes up first, the way it does inside a building. Clear gel fills in around it and sets, and a coin comes to rest on top. The steel is Tiva: you can see it is there, and you never have to touch it.</p>
+          <p>Every currency gets the same weight and finish, so naira, dollars and bitcoin look like they belong together.</p>
         </Note>
-        <div className="tv-two"><div /><Pic name="towers" width={1200} height={900} half alt="Three steel frames of rising height, two of them filled with clear gel." /></div>
-        <Film name="exchange" width={1280} height={760} alt="Apple Pay, naira, Tiva, dollar and Google Pay coins turn slowly in a row." />
+        <Terrace />
+        <Cutout name="exchange" className="tv-cut-mid" width={3552} height={1536} alt="Apple Pay, naira, Tiva, dollar and Google Pay coins turn slowly in a row." />
       </section>
 
       <section className="tv-part tv-world" aria-labelledby="tv-world">
         <Note id="tv-world" label="Applications" title="Out in the world."><p>On a street, on a desk, in somebody’s bag.</p></Note>
-        <Pic name="m2" className="tv-wide" width={2200} height={1467} alt="Three Tiva posters on a street kiosk at sunset." />
-        <Wall />
+        <Pic name="m2" className="tv-wide" height={1280} alt="Three Tiva posters on a street kiosk at sunset." />
+
+        <Say>The card is what people hold, so it gets the most room.</Say>
+        <Spread><Poster id="7r" col="1/span 5" /><Poster id="9l" col="8/span 4" drop={13} /></Spread>
+        <Pic name="s13" alt="A dark Tiva card in front of a folded paper fan: Cards with your name. Infrastructure with ours." />
+        <Spread><Cutout name="titanium" width={3016} height={2880} style={{ '--col': '1/span 7' } as CSSProperties} alt="Five dark cards standing in a row while light passes over them." /><Poster id="37l" col="9/span 4" drop={16} /></Spread>
+        <Climb ids={['6l', '39l', '38l', '6r']} />
         <div className="tv-two" data-step=""><Pic half name="s19" alt="A person carries a Tiva tote bag with the pattern in soft yellow." /><Pic half name="s30" alt="A white hoodie with lilac sleeves and stickers on the chest." /></div>
-        <Pic name="m1" width={2200} height={1467} alt="Three line-drawing posters on a wall in dappled light: a ship, a crane and an abacus." />
+
+        <Say>Real shops and ordinary days. The band sits at the foot of the picture and holds it up.</Say>
+        <Spread><Poster id="10r" col="2/span 4" drop={11} /><Poster id="12r" col="8/span 5" /></Spread>
+        <Climb ids={['1r', '17r', '4l']} />
+        <Pic name="m1" height={1280} alt="Three line-drawing posters on a wall in dappled light: a ship, a crane and an abacus." />
+
+        <Say>One drawing in one line weight, on its own, when a poster only has a second.</Say>
+        <Spread><Poster id="14l" col="1/span 5" /><Poster id="33r" col="8/span 4" drop={13} /></Spread>
         <Vault />
-        <div className="tv-two"><div /><Pic half name="s22" alt="A lilac jersey with an enlarged drawing across the front." /></div>
-        <Pic name="s20-o" tone="soft" alt="White T-shirts. The back reads We lift. You launch. over a drawn crane." />
+        <Climb ids={['1l', '5l', '17l']} />
+        <Spread><Pic half name="s22" col="5/span 8" alt="A lilac jersey with an enlarged drawing across the front." /></Spread>
+        <Climb ids={['n17', 'n18', 'n19', '16r']} />
+        <Pic name="s20" alt="White T-shirts. The back reads We lift. You launch. over a drawn crane." />
         <Reel />
-        <Pic name="s13-o" tone="peri" alt="A dark Tiva card in front of a folded paper fan." />
+
+        <Say>Every coin is struck the same way, whatever it is worth.</Say>
+        <Spread><Poster id="8r" col="1/span 4" drop={18} /><Cutout name="helix" width={2928} height={3448} style={{ '--col': '6/span 7' } as CSSProperties} alt="A chain of currency coins turns around a periwinkle Tiva coin." /></Spread>
+        <Climb ids={['40r', '11r', '16l']} />
+        <Spread><Pic name="s32" col="1/span 10" alt="Large silver coins line up on purple: Every currency. One centre." /></Spread>
+        <Spread><Poster id="5r" col="2/span 4" /><Poster id="37r" col="8/span 4" drop={9} /></Spread>
+        <Spread><Pic name="bill" col="3/span 10" alt="A roadside billboard with a navy Tiva coin turning in seven positions: Issue Verve, Visa and Mastercard cards under your brand." /></Spread>
         <div className="tv-two" data-step="up"><Pic half className="tv-long" name="s25" alt="A wide poster above an escalator: Built for how money moves here." /><Pic half className="tv-long" name="s24" alt="A lit billboard with silver coins: Built for how money moves here." /></div>
-        <Pic name="m3" className="tv-wide" width={2200} height={1467} alt="A lit billboard on a dark wall: Built for how money moves here." />
-        <div className="tv-two" data-step=""><Pic half name="s29" alt="Two pavement signs in evening light, one with the crane drawing and one with a customer." /><Pic half name="s21-o" tone="soft" alt="An orange card folded like a tent, with the yellow pattern along the top." /></div>
-        <Pic name="bill" tone="lilac" alt="A roadside billboard with a navy Tiva coin turning in seven positions: Issue Verve, Visa and Mastercard cards under your brand." />
-        <Pic name="s32" alt="Large silver coins line up on purple: Every currency. One centre." />
-        <div className="tv-two tv-paper"><img src={`${APP}/s2-c.webp`} alt="Letterhead with the orange band across the top and a faint drawing in the paper." width={952} height={1346} loading="lazy" /><div><img src={`${APP}/s2-a.webp`} alt="The cream side of a business card, with a faint drawing." width={890} height={514} loading="lazy" /><img src={`${APP}/s2-b.webp`} alt="The near-black side of a business card: Enable More." width={890} height={513} loading="lazy" /></div></div>
+        <div className="tv-behind"><Cutout name="momentum" width={3840} height={2400} alt="A line of silver coins rolls up and out of the page." /><Pic name="m3" className="tv-wide" height={1280} alt="A lit billboard on a dark wall: Built for how money moves here." /></div>
+
+        <Say>The part nobody usually sees, out in the open.</Say>
+        <Spread><Poster id="27l" col="1/span 5" /><Poster id="33l" col="8/span 4" drop={13} /></Spread>
+        <Climb ids={['7l', '39r', '8l']} />
+        <div className="tv-two" data-step=""><Pic half className="tv-long" name="s29" alt="Two pavement signs in evening light, one with the crane drawing and one with a customer." /><Pic half className="tv-long" name="s21" alt="An orange card folded like a tent: Issue Verve, Visa and Mastercard cards under your brand." /></div>
+        <Climb ids={['40l', '11l', '27r']} />
+        <Spread><Poster id="n1" col="2/span 4" /><Poster id="14r" col="8/span 5" drop={8} /></Spread>
+        <Spread><Pic name="s26" col="3/span 10" alt="Five coins in a row, from Apple Pay to Google Pay: Built for how money moves here." /></Spread>
+        <Climb ids={['38r', '35l', '10l']} />
+        <Spread><Poster id="35r" col="1/span 4" drop={11} /><Poster id="12l" col="7/span 5" /></Spread>
+
+        <Say>And the things that end up on a desk.</Say>
+        <div className="tv-two tv-paper"><img src={`${APP}/s2-c.webp`} srcSet={`${APP}/s2-c-s.webp 892w, ${APP}/s2-c.webp 1785w`} sizes="(max-width: 760px) 90vw, 34vw" alt="Letterhead with the orange band across the top and a faint drawing in the paper." width={1785} height={2526} loading="lazy" /><div><img src={`${APP}/s2-a.webp`} srcSet={`${APP}/s2-a-s.webp 756w, ${APP}/s2-a.webp 1513w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The cream side of a business card: Gilchrist Emeremgini, CEO, Co Founder." width={1513} height={878} loading="lazy" /><img src={`${APP}/s2-b.webp`} srcSet={`${APP}/s2-b-s.webp 757w, ${APP}/s2-b.webp 1515w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The near-black side of a business card: Enable More." width={1515} height={876} loading="lazy" /></div></div>
         <Pic name="s18" alt="Cream and near-black business cards on a rough piece of timber." />
-        <div className="tv-two tv-badges"><Poster id="3l" /><Poster id="3r" /></div>
-        <div className="tv-two" data-step=""><Pic half name="s34" alt="A stack of partner books on a leather chair." /><Pic half name="s28-o" tone="soft" alt="A periwinkle Tiva coin with silver currency coins leaning against it." /></div>
-        <Pic name="s26" alt="Five coins in a row, from Apple Pay to Google Pay: Built for how money moves here." />
+        <Spread><Poster id="3l" col="1/span 5" /><Poster id="3r" col="8/span 4" drop={10} /></Spread>
+        <div className="tv-two" data-step=""><Pic half className="tv-long" name="s34" alt="A stack of partner books on a leather chair." /><Pic half className="tv-long" name="s28" alt="A periwinkle Tiva coin with silver currency coins around it: Every currency. One centre." /></div>
+        <Spread><Poster id="9r" col="2/span 4" drop={9} /><Poster id="4r" col="8/span 4" /></Spread>
         <Pic name="s23" className="tv-wide" alt="A bus shelter at night with a lit poster: One pool. Every card." />
       </section>
 
@@ -165,6 +198,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
         <a href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
       </footer>
       {next && next.slug !== project.slug && <NextProject next={next} className="tv-next" />}
+      <Viewer />
       <Responses />
     </main>
   );

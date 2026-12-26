@@ -2,13 +2,14 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Layered loops are each one labelled image. */
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { Band, HIGH, LEFT, MOTION, REDUCED, RIGHT, ROOT, clamp, ease, mix, useLive } from '@/components/tiva/tiva-motion';
-import { posters, wall } from '@/lib/tiva-posters';
+import { posterOrder, posters } from '@/lib/tiva-posters';
 
 /*
  * The pieces made for this page out of Tiva's own parts: the symbol as a window, the band as a floor, the pattern as
- * a surface that answers the pointer, and a wall of every poster. Nothing here is drawn from scratch.
+ * a surface that answers the pointer, films with nothing behind them, and posters that come apart. Nothing here is drawn from scratch.
  */
 
 const moving = () => document.documentElement.dataset.tivaMotion !== 'off' && !window.matchMedia(REDUCED).matches;
@@ -46,7 +47,7 @@ function useFrames(live: boolean, draw: (step: number) => void) {
 
 /** Matches a canvas to the size it is shown at. */
 function fit(canvas: HTMLCanvasElement) {
-  const scale = Math.min(window.devicePixelRatio, 1.75); const width = Math.round(canvas.clientWidth * scale); const height = Math.round(canvas.clientHeight * scale);
+  const scale = Math.min(window.devicePixelRatio, 2); const width = Math.round(canvas.clientWidth * scale); const height = Math.round(canvas.clientHeight * scale);
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
   return canvas.getContext('2d')!;
 }
@@ -89,7 +90,7 @@ export function Opening({ alt }: { alt: string }) {
   const state = useRef({ time: .4, x: 0, y: 0, images: [] as HTMLImageElement[] });
   const draw = useCallback((step: number) => {
     const s = state.current;
-    if (!s.images.length) s.images = SCENES.map(name => { const image = new Image(); image.src = `${ROOT}/app/${name}${window.innerWidth <= 760 ? '-s' : ''}.webp`; return image; });
+    if (!s.images.length) s.images = SCENES.map(name => { const image = new Image(); image.src = `${ROOT}/app/${name}${window.innerWidth * Math.min(2, window.devicePixelRatio) <= 1000 ? '-s' : window.innerWidth * Math.min(2, window.devicePixelRatio) <= 1920 ? '' : '-l'}.webp`; return image; });
     if (!s.images[0].complete) return;
     // Wait at the change if the next picture is still on its way.
     const next = s.images[(Math.floor(s.time / SLIDE) + 1) % SCENES.length];
@@ -100,7 +101,7 @@ export function Opening({ alt }: { alt: string }) {
   useFrames(live, draw);
   return (
     <figure ref={ref} className="tv-opening" role="img" aria-label={alt}>
-      <img src={`${ROOT}/app/o1.webp`} srcSet={`${ROOT}/app/o1-s.webp 1000w, ${ROOT}/app/o1.webp 1920w`} sizes="100vw" alt="" width={1920} height={1080} fetchPriority="high" />
+      <img src={`${ROOT}/app/o1.webp`} srcSet={`${ROOT}/app/o1-s.webp 1000w, ${ROOT}/app/o1.webp 1920w, ${ROOT}/app/o1-l.webp 2880w`} sizes="100vw" alt="" width={1920} height={1080} fetchPriority="high" />
       <canvas ref={canvas} aria-hidden="true" />
     </figure>
   );
@@ -159,107 +160,136 @@ export function Field() {
   return <div ref={ref} className="tv-field"><canvas ref={canvas} aria-hidden="true" /><h2>Enable More.</h2></div>;
 }
 
-/* ---------- Every poster ---------- */
+/* ---------- Films with nothing behind them ---------- */
 
-const ALL = wall.flat();
-const file = (id: string, small = false) => `${ROOT}/posters/${id}${small ? '-s' : ''}.webp`;
-/** Height over width of each poster. Most are the 4 by 5 of the guide, four are taller. */
-const tallness = (id: string) => id === 'n1' ? 1.639 : id.startsWith('n') ? 1.4146 : 1.25;
+const VERTEX = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+/* The colour is the top half of each frame and its transparency is the bottom half. */
+const FRAGMENT = 'precision highp float;varying vec2 v;uniform sampler2D t;void main(){float y=clamp(v.y*.5,.001,.499);float a=texture2D(t,vec2(v.x,y+.5)).r;a=clamp((a-.012)/.976,0.,1.);gl_FragColor=vec4(min(texture2D(t,vec2(v.x,y)).rgb,vec3(a)),a);}';
 
-type WallState = { x: number; y: number; vx: number; vy: number; scroll: number; drag: { id: number; x: number; y: number; on: boolean } | null };
-
-/** Places every tile for one moment. Rows and columns wrap, so the wall has no edge. */
-function layTiles(element: HTMLElement, s: WallState) {
-  const gap = parseFloat(getComputedStyle(element).columnGap); const width = element.clientWidth;
-  const tile = (element.firstElementChild as HTMLElement).offsetWidth; const pitch = tile + gap; const span = pitch * wall.length;
-  let at = 0;
-  wall.forEach((ids, column) => {
-    const total = ids.reduce((sum, id) => sum + tile * tallness(id) + gap, 0); const x = mod(column * pitch + s.x, span) - pitch;
-    let y = s.y * (column % 2 ? 1 : .8) + (column % 3) * tile * .34 + s.scroll * (column % 2 ? 1 : -1);
-    for (const id of ids) {
-      const node = element.children[at++] as HTMLElement;
-      node.style.transform = `translate3d(${x.toFixed(2)}px,${(mod(y, total) - tile * 1.64 - gap).toFixed(2)}px,0)`;
-      node.style.visibility = x > width ? 'hidden' : 'visible';
-      y += tile * tallness(id) + gap;
-    }
-  });
+function painter(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) { const shader = gl.createShader(type)!; gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader); }
+  gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [name, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, name, value);
+  return (video: HTMLVideoElement) => {
+    const scale = Math.min(window.devicePixelRatio, 2); const width = Math.min(video.videoWidth, Math.round(canvas.clientWidth * scale)); const height = Math.round(width * video.videoHeight / 2 / video.videoWidth);
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height); }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); gl.drawArrays(gl.TRIANGLES, 0, 3); canvas.dataset.on = '';
+  };
 }
 
-export function Wall() {
-  const frame = useRef<HTMLDivElement>(null); const dialog = useRef<HTMLDialogElement>(null);
-  const live = useLive(frame); const point = usePointer(frame);
-  const [flat, setFlat] = useState(false); const [shown, setShown] = useState<number | null>(null);
-  const state = useRef<WallState>({ x: 0, y: 0, vx: 0, vy: 0, scroll: 0, drag: null }); const moved = useRef(false);
-
-  const draw = useCallback((step: number) => {
-    const s = state.current; const { x, y, inside } = read(point);
-    if (!s.drag?.on) {
-      // A slow drift by itself. The pointer steers it, and is left alone in the middle so a poster can be picked.
-      const steer = (value: number) => Math.sign(value) * Math.max(0, Math.abs(value) - .35) * 130;
-      const pull = 1 - Math.exp(-step * 2.2);
-      s.vx += ((inside ? -steer(x) : -16) - s.vx) * pull; s.vy += ((inside ? -steer(y) : -9) - s.vy) * pull;
-      s.x += s.vx * step; s.y += s.vy * step;
-    }
-    layTiles(frame.current!, s);
-  }, [point]);
-  useFrames(live && !flat, draw);
-
+/** Coins or cards on their own, straight on the page. */
+export function Cutout({ name, alt, width, height, className = '', style }: { name: string; alt: string; width: number; height: number; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLElement>(null); const canvas = useRef<HTMLCanvasElement>(null);
+  const live = useLive(ref);
+  const kit = useRef<{ video: HTMLVideoElement; paint: (video: HTMLVideoElement) => void } | null>(null);
   useEffect(() => {
-    const element = frame.current!; const s = state.current;
-    if (flat) { for (const node of element.children) (node as HTMLElement).removeAttribute('style'); return; }
-    if (window.matchMedia(REDUCED).matches) return;
-    layTiles(element, s);
-    // Scrolling the page slides neighbouring columns a little, in opposite directions.
-    let last = window.scrollY;
-    const scroll = () => { if (moving()) s.scroll += clamp(window.scrollY - last, -200, 200) * .07; last = window.scrollY; };
-    let time = 0;
-    const down = (event: PointerEvent) => { moved.current = false; if (!event.button) s.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, on: false }; time = event.timeStamp; };
-    const move = (event: PointerEvent) => {
-      const drag = s.drag; if (!drag || drag.id !== event.pointerId) return;
-      const dx = event.clientX - drag.x; const dy = event.pointerType === 'mouse' ? event.clientY - drag.y : 0;
-      if (!drag.on) { if (Math.hypot(dx, dy) < 6) return; drag.on = true; moved.current = true; element.setPointerCapture(event.pointerId); element.dataset.drag = ''; }
-      const step = Math.max(.008, (event.timeStamp - time) / 1000); time = event.timeStamp;
-      s.x += dx; s.y += dy; s.vx = mix(s.vx, dx / step, .35); s.vy = mix(s.vy, dy / step, .35); drag.x = event.clientX; drag.y = event.clientY;
-      if (!element.hasAttribute('data-live')) layTiles(element, s);
-    };
-    const up = () => { s.drag = null; delete element.dataset.drag; };
-    const resize = () => layTiles(element, s);
-    window.addEventListener('scroll', scroll, { passive: true }); window.addEventListener('resize', resize);
-    element.addEventListener('pointerdown', down); element.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-    return () => {
-      window.removeEventListener('scroll', scroll); window.removeEventListener('resize', resize);
-      element.removeEventListener('pointerdown', down); element.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-    };
-  }, [flat]);
-
-  const open = (index: number) => { if (moved.current) { moved.current = false; return; } setShown(index); dialog.current!.showModal(); };
-  const turn = (by: number) => setShown(value => mod((value ?? 0) + by, ALL.length));
-  const id = shown === null ? null : ALL[shown];
+    if (!live) { kit.current?.video.pause(); return; }
+    if (!kit.current) {
+      const paint = painter(canvas.current!); if (!paint) return;
+      const video = document.createElement('video'); video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+      video.src = `${ROOT}/film/a-${name}${canvas.current!.clientWidth * Math.min(2, window.devicePixelRatio) <= 1100 ? '-s' : ''}.mp4`;
+      kit.current = { video, paint };
+    }
+    const { video, paint } = kit.current; let frame = 0; let shown = -1;
+    // If this machine cannot keep up with the large film, carry on with the small one.
+    let drawn = 0;
+    const check = window.setInterval(() => {
+      const slow = drawn > 0 && drawn < 90; drawn = 0;
+      if (!slow || document.hidden || video.src.endsWith('-s.mp4')) return;
+      video.src = `${ROOT}/film/a-${name}-s.mp4`; video.play().catch(() => {});
+    }, 2000);
+    const loop = () => { drawn++; if (video.readyState > 1 && video.currentTime !== shown) { shown = video.currentTime; paint(video); } frame = requestAnimationFrame(loop); };
+    video.play().catch(() => {}); frame = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(frame); clearInterval(check); };
+  }, [live, name]);
   return (
-    <div className="tv-wall-all">
-      <div ref={frame} className="tv-wall" data-flat={flat ? '' : undefined} role="group" aria-label={`All ${ALL.length} posters`}>
-        {ALL.map((poster, index) => (
-          <button key={poster} type="button" tabIndex={flat ? 0 : -1} onClick={() => open(index)} aria-label={`Open poster ${index + 1}. ${posters[poster]}`}>
-            <img src={file(poster)} srcSet={`${file(poster, true)} 520w, ${file(poster)} 960w`} sizes="(max-width: 760px) 48vw, 22vw" alt="" width={960} height={Math.round(960 * tallness(poster))} loading="lazy" decoding="async" draggable={false} />
-          </button>
-        ))}
-      </div>
-      <div className="tv-wall-foot">
-        <p>{ALL.length} posters. {!flat && <span>Drag the wall, or </span>}{flat ? 'Pick' : 'pick'} one to see it properly.</p>
-        <button type="button" className="tv-toggle" aria-pressed={flat} onClick={() => setFlat(value => !value)}>{flat ? 'Back to the wall' : 'Lay them all out'}</button>
-      </div>
-      <dialog ref={dialog} className="tv-view" aria-label="Poster" onClose={() => setShown(null)} onKeyDown={event => { if (event.key === 'ArrowRight') turn(1); if (event.key === 'ArrowLeft') turn(-1); }}>
-        {id && <>
-          <img key={id} src={file(id)} alt={posters[id]} width={960} height={Math.round(960 * tallness(id))} />
-          <div>
-            <p aria-live="polite">{(shown ?? 0) + 1} of {ALL.length}</p>
-            <button type="button" onClick={() => turn(-1)}>Previous</button>
-            <button type="button" onClick={() => turn(1)}>Next</button>
-            <button type="button" onClick={() => dialog.current!.close()}>Close</button>
-          </div>
-        </>}
-      </dialog>
-    </div>
+    <figure ref={ref} className={`tv-cut ${className}`} style={{ aspectRatio: `${width}/${height}`, ...style }}>
+      <img src={`${ROOT}/film/a-${name}.webp`} srcSet={`${ROOT}/film/a-${name}-s.webp 900w, ${ROOT}/film/a-${name}.webp 1600w`} sizes="(max-width: 760px) 100vw, 70vw" alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <canvas ref={canvas} aria-hidden="true" />
+    </figure>
+  );
+}
+
+/** The three structures, whole, with their coins in the air. The coins hover, and answer the pointer at different depths. */
+export function Terrace() {
+  const ref = useRef<HTMLElement>(null);
+  useLive(ref);
+  return (
+    <figure ref={ref} className="tv-terrace" data-lean="" role="img" aria-label="Three steel frames rise like steps. The second is half filled with clear gel and the third is full, with a Tiva coin set into the top. Naira, dollar and bitcoin coins hang in the air above them.">
+      <img src={`${ROOT}/app/terrace.webp`} srcSet={`${ROOT}/app/terrace-s.webp 1000w, ${ROOT}/app/terrace.webp 2200w`} sizes="(max-width: 760px) 100vw, 75vw" alt="" width={2200} height={2200} loading="lazy" decoding="async" />
+      {['Naira', 'Dollar', 'Bitcoin'].map((coin, index) => <img key={coin} style={{ '--k': index + 1 } as CSSProperties} src={`${ROOT}/app/terrace-${coin.toLowerCase()}.webp`} alt="" width={2200} height={2200} loading="lazy" decoding="async" />)}
+    </figure>
+  );
+}
+
+/* ---------- Posters ---------- */
+
+const OPEN_POSTER = 'tiva-poster';
+const file = (id: string, part = '') => `${ROOT}/posters/${id}${part}.webp`;
+/** Height over width of each poster. Most are the 4 by 5 of the guide, four are taller. */
+const tallness = (id: string) => id === 'n1' ? 1.639 : id.startsWith('n') ? 1.4146 : 1.25;
+const DRAWN = new Set(['14l', '1l', '33r', '17l', '5l', '16r']);
+const flatOnly = (id: string) => id.startsWith('n') || id === '3l' || id === '3r';
+
+/** A poster that comes apart under the pointer: the ground stays, the object lifts towards you and the words hold their place. */
+export function Poster({ id, col, drop = 0 }: { id: string; col?: string; drop?: number }) {
+  const ref = useRef<HTMLButtonElement>(null); const [layers, setLayers] = useState(false); const [ready, setReady] = useState(false);
+  const near = () => { if (!flatOnly(id) && window.matchMedia('(hover:hover)').matches && moving()) setLayers(true); };
+  useEffect(() => {
+    if (!layers) return;
+    let gone = false;
+    Promise.all([...ref.current!.querySelectorAll<HTMLImageElement>('span img')].map(image => image.decode())).then(() => { if (!gone) setReady(true); }, () => {});
+    return () => { gone = true; };
+  }, [layers]);
+  return (
+    <button ref={ref} type="button" className="tv-poster" data-lean="" data-id={id} data-ready={ready ? '' : undefined} data-drawn={DRAWN.has(id) ? '' : undefined} style={{ '--col': col, '--drop': drop } as CSSProperties} aria-label={`Open poster. ${posters[id]}`} onPointerEnter={near} onFocus={near} onClick={event => window.dispatchEvent(new CustomEvent(OPEN_POSTER, { detail: { id, from: event.currentTarget } }))}>
+      <span className="tv-sheet">
+        <img src={file(id)} srcSet={`${file(id, '-s')} 800w, ${file(id)} 1600w`} sizes="(max-width: 760px) 48vw, 38vw" alt="" width={1600} height={Math.round(1600 * tallness(id))} loading="lazy" decoding="async" />
+        {layers && <span aria-hidden="true">{['-g', '-o', '-t'].map(part => <img key={part} src={file(id, part)} alt="" width={1200} height={1500} />)}</span>}
+      </span>
+    </button>
+  );
+}
+
+type Morph = Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } };
+
+/** Shows one poster at full height. It grows out of its place on the page and goes back to it. */
+export function Viewer() {
+  const dialog = useRef<HTMLDialogElement>(null); const [shown, setShown] = useState<number | null>(null);
+  const change = useCallback((from: HTMLElement | null, update: () => void, opening: boolean) => {
+    const doc = document as Morph; const box = from?.getBoundingClientRect(); const seen = box && box.bottom > 0 && box.top < window.innerHeight;
+    if (!doc.startViewTransition || !moving() || !from || !seen) { update(); return; }
+    if (opening) from.style.viewTransitionName = 'tv-poster';
+    void doc.startViewTransition(() => { from.style.viewTransitionName = opening ? '' : 'tv-poster'; flushSync(update); }).finished.finally(() => { from.style.viewTransitionName = ''; });
+  }, []);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const { id, from } = (event as CustomEvent<{ id: string; from: HTMLElement }>).detail; const large = new Image(); large.src = file(id);
+      void large.decode().catch(() => {}).then(() => change(from, () => { setShown(posterOrder.indexOf(id)); dialog.current!.showModal(); }, true));
+    };
+    window.addEventListener(OPEN_POSTER, open);
+    return () => window.removeEventListener(OPEN_POSTER, open);
+  }, [change]);
+  const id = shown === null ? null : posterOrder[shown];
+  const turn = (by: number) => setShown(value => mod((value ?? 0) + by, posterOrder.length));
+  const close = () => change(document.querySelector<HTMLElement>(`.tv-poster[data-id="${id}"]`), () => { dialog.current!.close(); setShown(null); }, false);
+  return (
+    <dialog ref={dialog} className="tv-view" aria-label="Poster" onCancel={event => { event.preventDefault(); close(); }} onClose={() => setShown(null)} onKeyDown={event => { if (event.key === 'ArrowRight') turn(1); if (event.key === 'ArrowLeft') turn(-1); }}>
+      {id && <>
+        <img src={file(id)} alt={posters[id]} width={1600} height={Math.round(1600 * tallness(id))} />
+        <div>
+          <p aria-live="polite">{(shown ?? 0) + 1} of {posterOrder.length}</p>
+          <button type="button" onClick={() => turn(-1)}>Previous</button>
+          <button type="button" onClick={() => turn(1)}>Next</button>
+          <button type="button" onClick={close}>Close</button>
+        </div>
+      </>}
+    </dialog>
   );
 }
 
@@ -276,14 +306,14 @@ export function Reel() {
   useLive(ref);
   return (
     <div ref={ref} className="tv-reel" role="group" aria-label="Wide banners"><div>
-      {[0, 1].map(copy => BANNERS.map(banner => <img key={`${copy}${banner.name}`} src={`${ROOT}/app/${banner.name}.webp`} srcSet={`${ROOT}/app/${banner.name}-s.webp 900w, ${ROOT}/app/${banner.name}.webp 1800w`} sizes="(max-width: 760px) 110vw, 72vw" alt={copy ? '' : banner.alt} aria-hidden={copy ? true : undefined} style={{ aspectRatio: banner.ratio }} loading="lazy" decoding="async" />))}
+      {[0, 1].map(copy => BANNERS.map(banner => <img key={`${copy}${banner.name}`} src={`${ROOT}/app/${banner.name}.webp`} srcSet={`${ROOT}/app/${banner.name}-s.webp 1000w, ${ROOT}/app/${banner.name}.webp 1600w, ${ROOT}/app/${banner.name}-l.webp 2400w`} sizes="(max-width: 760px) 110vw, 72vw" alt={copy ? '' : banner.alt} aria-hidden={copy ? true : undefined} style={{ aspectRatio: banner.ratio }} loading="lazy" decoding="async" />))}
     </div></div>
   );
 }
 
 /* ---------- Small responses ---------- */
 
-const ARRIVE = '.tv-note h2,.tv-note>div>*:not(h2),.tv-note>p,.tv-caption,.tv-pic,.tv-film,.tv-panel,.tv-pattern,.tv-vault,.tv-cards,.tv-under,.tv-steps,.tv-stickers,.tv-reel,.tv-paper,.tv-colours';
+const ARRIVE = '.tv-note h2,.tv-note>div>*:not(h2),.tv-note>p,.tv-caption,.tv-say,.tv-cut,.tv-terrace,.tv-poster,.tv-pic,.tv-film,.tv-panel,.tv-pattern,.tv-vault,.tv-cards,.tv-under,.tv-steps,.tv-stickers,.tv-reel,.tv-paper,.tv-colours';
 
 /** Things arrive once as they come into view, and a few of them lean towards the pointer. Without this the page is simply all there. */
 export function Responses() {

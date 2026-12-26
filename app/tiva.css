@@ -33,7 +33,7 @@
 .tv-opening canvas[data-on]{opacity:1}
 
 /* Rhythm */
-.tv-part{padding-top:var(--room);display:grid;gap:var(--gap)}
+.tv-part{padding-top:var(--room);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 .tv-note{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gap);padding:0 var(--grid-margin) var(--air)}
 .tv-note>p{color:var(--quiet)}
 .tv-note>div{max-width:34em;display:grid;gap:1.1em}
@@ -42,7 +42,7 @@
 .tv-note dt{margin-bottom:.15em}
 .tv-note dd,.tv-note h2~p{color:#4B4A45}
 .tv-part>.tv-steps+.tv-note{padding-top:var(--air)}
-.tv-film,.tv-part>.tv-pic,.tv-two,.tv-colours,.tv-cards,.tv-opening,.tv-under,.tv-vault,.tv-wall-foot,.tv-steps,.tv-drawings,.tv-stickers{margin-inline:var(--grid-margin)}
+.tv-film,.tv-part>.tv-pic,.tv-two,.tv-colours,.tv-cards,.tv-opening,.tv-under,.tv-vault,.tv-spread,.tv-steps,.tv-drawings,.tv-stickers{margin-inline:var(--grid-margin)}
 .tv-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .tv-caption{margin:clamp(10px,1vw,18px) var(--grid-margin) 0 calc(50% + var(--gap) / 2);max-width:26em;color:#4B4A45}
 .tv-part>.tv-film:last-child{margin-top:0}
@@ -60,7 +60,7 @@
 .tv-two .tv-pic{aspect-ratio:4/3}
 .tv-two .tv-pic img{height:100%;object-fit:cover}
 .tv-two .tv-pic.tv-long{aspect-ratio:16/9}
-.tv-pic[data-tone=peri]{background:var(--peri)}.tv-pic[data-tone=lilac]{background:var(--lilac)}
+.tv-pic[data-tone=lilac]{background:var(--lilac)}
 .tv-film{position:relative;overflow:hidden;background:var(--soft)}
 .tv-film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tv-panel{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
@@ -135,20 +135,48 @@
 .tv-stickers img{width:100%;aspect-ratio:1;object-fit:contain;transform:translate(calc(var(--mx,0) * var(--k) * 5%),calc(var(--my,0) * 5%)) rotate(calc(var(--mx,0) * 9deg + var(--k) * var(--my,0) * 4deg))}
 
 /* Applications */
-.tv-world{gap:clamp(28px,5.4vw,104px)}
-.tv-world>.tv-note{padding-bottom:calc(var(--air) - clamp(28px,5.4vw,104px) + 24px)}
-/* Every poster on one wall */
-.tv-wall-all{display:grid;gap:14px;padding-block:clamp(10px,2vw,40px)}
-.tv-wall{--g:clamp(10px,1.3vw,22px);--t:22vw;column-gap:var(--g);position:relative;height:min(58vw,1100px);overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;contain:content}
-.tv-wall[data-drag]{cursor:grabbing}
-.tv-wall button{position:absolute;left:0;top:0;width:var(--t);padding:0;border:0;background:var(--soft);cursor:inherit;will-change:transform;overflow:hidden}
-.tv-wall button:hover{cursor:pointer}.tv-wall[data-drag] button{cursor:grabbing}
-.tv-wall img{width:100%;height:auto;transition:transform .9s var(--settle)}
-@media(hover:hover){.tv-wall button:hover img{transform:scale(1.035)}}
-.tv-wall[data-flat]{height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap);align-items:end;margin-inline:var(--grid-margin);touch-action:auto;cursor:default;contain:none;overflow:visible}
-.tv-wall[data-flat] button{position:static;width:auto;will-change:auto}
-.tv-wall-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:16px;color:var(--quiet)}
-.tv-wall-foot .tv-toggle{margin:0;color:var(--night);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.tv-world{--far:clamp(88px,11vw,220px);gap:var(--far)}
+.tv-world>.tv-note{padding-bottom:0}
+/* Posters among the pictures, on twelve columns with a lot left empty */
+.tv-spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.tv-spread>*{grid-column:var(--col);margin-top:calc(var(--drop,0) * 1vw)}
+.tv-say{margin:0 var(--grid-margin) calc(var(--far) * -.45) calc(50% + var(--gap) / 2);max-width:22em;color:#4B4A45}
+.tv-poster{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in;perspective:1400px;touch-action:manipulation}
+.tv-sheet{display:block;position:relative;overflow:hidden;background:var(--soft);transform:rotateX(calc(var(--my,0) * -5deg)) rotateY(calc(var(--mx,0) * 7deg));box-shadow:0 0 0 rgb(29 28 24/0);transition:box-shadow .6s var(--settle)}
+.tv-sheet>img{width:100%;height:auto}
+.tv-sheet>span{position:absolute;inset:0;display:block;opacity:0;transition:opacity .25s .55s}
+.tv-sheet>span img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--settle)}
+@media(hover:hover){
+  .tv-poster:hover .tv-sheet{box-shadow:0 2.4vw 4.4vw -1.6vw rgb(29 28 24/.26)}
+  .tv-poster[data-ready]:hover .tv-sheet>span{opacity:1;transition:opacity .12s}
+  .tv-poster[data-ready]:hover .tv-sheet>span img:nth-child(2){transform:translate(calc(var(--mx,0) * 2.6%),calc(var(--my,0) * 2.6%)) scale(1.075)}
+  .tv-poster[data-ready]:hover .tv-sheet>span img:nth-child(3){transform:translate(calc(var(--mx,0) * -.7%),calc(var(--my,0) * -.7%))}
+  .tv-poster[data-ready][data-drawn]:hover .tv-sheet>span img:nth-child(2){transform:translate(calc(var(--mx,0) * 1.4%),calc(var(--my,0) * 1.4%));animation:tv-redraw 1.5s cubic-bezier(.6,0,.2,1)}
+}
+@keyframes tv-redraw{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+html:has(.tv-view[open]){overflow:hidden}
+.tv-view img{view-transition-name:tv-poster}
+::view-transition-group(tv-poster){animation-duration:.62s;animation-timing-function:cubic-bezier(.2,0,0,1)}
+::view-transition-old(tv-poster),::view-transition-new(tv-poster){height:100%;width:100%}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* Coins and cards with nothing behind them */
+.tv-cut{position:relative}
+.tv-cut>*{position:absolute;inset:0;width:100%;height:100%}
+.tv-cut canvas{opacity:0}
+.tv-cut canvas[data-on]{opacity:1}
+.tv-cut:has(canvas[data-on])>img{visibility:hidden}
+.tv-cut-big{width:96%;margin-left:2%}
+.tv-cut-mid{width:76%;margin:var(--air) auto 0}
+.tv-behind{margin-top:-4vw}
+.tv-behind .tv-cut{margin-bottom:-1px}
+.tv-behind .tv-pic{position:relative}
+.tv-terrace{position:relative;width:min(74%,1300px);aspect-ratio:1/.86;margin:0 auto;overflow:visible}
+.tv-terrace img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.tv-terrace img:not(:first-child){will-change:transform;translate:calc(var(--mx,0) * var(--k) * 1%) calc(var(--my,0) * var(--k) * .8%);animation:tv-hang calc(4.4s + var(--k) * .9s) ease-in-out calc(var(--k) * -1.3s) infinite alternate paused}
+.tv-terrace[data-live] img{animation-play-state:running!important}
+@keyframes tv-hang{from{transform:translateY(-1.5%)}to{transform:translateY(1.7%)}}
+
 .tv-view{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--night);font:inherit}
 .tv-view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
 .tv-view::backdrop{background:#fff}
@@ -157,7 +185,6 @@
 .tv-view p{min-width:5.2em;color:var(--quiet);font-variant-numeric:tabular-nums}
 .tv-view button{border:0;background:none;font:inherit;color:inherit;padding:10px 0;cursor:pointer}
 .tv-view button:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
-.tv-badges img{width:100%;height:auto}
 
 /* The vault layout, moving */
 .tv-vault{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--orange);container-type:inline-size}
@@ -197,18 +224,16 @@ html .tv-vault>svg:last-child path{animation:none}
 /* Arriving, once. Pictures come up in two halves, one step apart. */
 [data-come=wait]{opacity:0}
 [data-come=in]{animation:tv-step-in 1.2s var(--settle) backwards}
-.tv-note [data-come=in],.tv-caption[data-come=in]{animation:tv-up 1s var(--settle) backwards}
+.tv-note [data-come=in],.tv-caption[data-come=in],.tv-say[data-come=in],.tv-cut[data-come=in],.tv-terrace[data-come=in]{animation:tv-up 1s var(--settle) backwards}
 .tv-note p[data-come=in],.tv-note dl[data-come=in]{animation-delay:.1s}
 .tv-two>:last-child[data-come=in]{animation-delay:.12s}
 @keyframes tv-step-in{0%{opacity:0;clip-path:polygon(0 22%,50% 22%,50% 34%,100% 34%,100% 100%,0 100%)}35%{opacity:1}55%{clip-path:polygon(0 0,50% 0,50% 9%,100% 9%,100% 100%,0 100%)}100%{clip-path:polygon(0 0,50% 0,50% 0,100% 0,100% 100%,0 100%)}}
 
 /* A small drift while the page moves */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-  html:not([data-tiva-motion=off]) .tv-pic img{animation:tv-drift linear both;animation-timeline:view()}
   html:not([data-tiva-motion=off]) .tv-cards>div:first-child{animation:tv-spread-a linear both;animation-timeline:view()}
   html:not([data-tiva-motion=off]) .tv-cards>div:nth-child(3){animation:tv-spread-b linear both;animation-timeline:view()}
 }}
-@keyframes tv-drift{from{transform:scale(1.07) translateY(-2.6%)}to{transform:scale(1.07) translateY(2.6%)}}
 @keyframes tv-spread-a{from{translate:16% 22%}60%,to{translate:0 0}}
 @keyframes tv-spread-b{from{translate:-16% -22%}60%,to{translate:0 0}}
 
@@ -225,8 +250,10 @@ html .tv-vault>svg:last-child path{animation:none}
   .tv-opening{aspect-ratio:4/5}
   .tv-two[data-step]>:nth-child(n){margin-top:0}
   .tv-under{aspect-ratio:1/1}.tv-under>div:nth-child(-n+3){width:31%;left:3%}.tv-under>div:nth-child(2){left:34.5%}.tv-under>div:nth-child(3){left:66%}
-  .tv-wall{--t:48vw;height:125vw}.tv-wall[data-flat]{grid-template-columns:1fr 1fr}
-  .tv-wall-foot{align-items:start;gap:16px}.tv-wall-foot .tv-toggle{padding:0;text-align:right}
+  .tv-spread{grid-template-columns:1fr 1fr;row-gap:36px}.tv-spread>*{grid-column:auto;margin-top:0}.tv-spread>:nth-child(even){margin-top:14vw}
+  .tv-spread>.tv-pic,.tv-spread>.tv-cut{grid-column:1/-1;margin-top:0}
+  .tv-say{margin-left:var(--grid-margin)}
+  .tv-cut-big{width:124%;margin-left:-12%}.tv-cut-mid{width:auto;margin-inline:var(--grid-margin)}.tv-terrace{width:108%;margin-left:-4%}
   .tv-field{height:118vw}.tv-end>p{margin-left:var(--grid-margin)}
   .tv-steps{aspect-ratio:1/1}.tv-steps svg{width:80%}
   .tv-cards{aspect-ratio:1/1}.tv-cards>div{--w:58%;left:10%;top:22%}.tv-cards>div:nth-child(2){left:21%;top:33%}.tv-cards>div:nth-child(3){left:32%;top:44%}
@@ -234,18 +261,15 @@ html .tv-vault>svg:last-child path{animation:none}
   .tv-colours li:nth-child(2),.tv-colours li:nth-child(5){flex-grow:1.9}
   .tv-drawings{grid-template-columns:1fr 1fr;gap:44px 32px;padding-inline:0}
   .tv-stickers{gap:24px;padding:36px 24px}
-  .tv-badges{grid-template-columns:1fr 1fr}
   .tv-paper{padding:32px;gap:24px}.tv-paper>div{gap:24px}
   .tv-foot{grid-template-columns:1fr}.tv-foot p{grid-column:1;grid-row:auto}
 }
 
-/* Without motion every poster is laid out, every drawing is complete and the cards are already standing. */
+/* Without motion every drawing is complete and the cards are already standing. */
 [data-tiva-motion=off] :is(.tv-under img){animation:none}
 @media(prefers-reduced-motion:reduce){
   .tv-pattern svg,.tv-draw path,.tv-band path,.tv-under img,.tv-reel>div,.tv-vault path{animation:none!important}
-  .tv-wall{height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap);align-items:end;margin-inline:var(--grid-margin);overflow:visible;contain:none}
-  .tv-wall button{position:static;width:auto}
+  .tv-terrace img{animation:none!important}
   .tv-reel{overflow-x:auto;margin-inline:var(--grid-margin)}.tv-reel img[aria-hidden]{display:none}
-  .tv-toggle,.tv-film video,.tv-wall-foot{display:none}
+  .tv-toggle,.tv-film video{display:none}
 }
-@media(prefers-reduced-motion:reduce) and (max-width:760px){.tv-wall{grid-template-columns:1fr 1fr}}
