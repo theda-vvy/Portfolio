@@ -569,7 +569,7 @@ export function Orbit({ coins, label }: { coins: Coin[]; label: string }) {
   const centre = useRef<HTMLCanvasElement>(null);
   const nodes = useRef<(HTMLCanvasElement | null)[]>([]);
   const loaded = useRef<Record<string, Sprite>>({});
-  const state = useRef({ angle: .3, speed: .05, scroll: 0, last: 0, held: false, x: 0, over: -1 });
+  const state = useRef({ angle: .3, speed: .05, scroll: 0, last: 0, held: false, x: 0, over: -1, landed: -1 });
   const near = useRef(false);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
@@ -605,7 +605,12 @@ export function Orbit({ coins, label }: { coins: Coin[]; label: string }) {
       const sprite = loaded.current[coins[index].key];
       if (sprite) drawSprite(node, sprite, still ? .03 : now.over === index ? .02 : turn * 3 + index * .13);
     });
-    if (centre.current && loaded.current.tiva) drawSprite(centre.current, loaded.current.tiva, still ? 0 : (now.angle - .3) * 1.5);
+    if (centre.current && loaded.current.tiva) {
+      // Picks up exactly where the travelling coin stopped turning.
+      const here = centre.current.parentElement!.hasAttribute('data-landed');
+      now.landed = here ? (now.landed < 0 ? now.angle : now.landed) : -1;
+      drawSprite(centre.current, loaded.current.tiva, still || !here ? 0 : (now.angle - now.landed) * 1.5);
+    }
   });
   return (
       <div ref={root} className="tv-orbit" role="img" aria-label={label}
