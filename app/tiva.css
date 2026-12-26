@@ -235,6 +235,7 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
   .tv-wall .tv-drift:last-child>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .tv-close{height:220svh}
   .tv-close-art{right:auto;left:50%;translate:-50% 0;top:auto;bottom:6svh;width:min(108vw,58svh)}
+  .tv-close-art canvas{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
   .tv-close-words{top:88px;bottom:auto;max-width:none;right:var(--grid-margin)}
   .tv-end dl{grid-template-columns:minmax(0,1fr)}
 }
@@ -250,5 +251,6 @@ html[data-arrive] .tv-open-art:not(:has(canvas[data-ready])) img{animation:none;
   .is-waiting.tv-lit img,.is-seen.tv-lit img{filter:none;animation:none}
   .is-waiting.tv-pan img{scale:1}
   .tv-pattern-logo{opacity:0}
+  .tv-close-art canvas{opacity:1}
   .tv-traveller{display:none}
 }
