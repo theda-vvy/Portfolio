@@ -160,6 +160,7 @@ html:has(.tv-view[open]){overflow:hidden}
 .tv-cut-big{width:96%;margin-left:2%}
 .tv-pic+.tv-cut-big{margin-top:var(--air)}
 .tv-cut-mid{width:76%;margin:var(--air) auto 0}
+.tv-cut-solo{width:min(58%,1000px);margin-inline:auto}
 .tv-behind{margin-top:-4vw}
 .tv-behind .tv-cut{margin-bottom:-1px}
 .tv-behind .tv-pic{position:relative}
@@ -243,7 +244,7 @@ html .tv-vault>svg:last-child path{animation:none}
   .tv-spread{grid-template-columns:1fr 1fr;row-gap:36px}.tv-spread>*{grid-column:auto;margin-top:0}.tv-spread>:nth-child(even){margin-top:14vw}
   .tv-spread>.tv-pic,.tv-spread>.tv-cut{grid-column:1/-1;margin-top:0}
   .tv-say{margin-left:var(--grid-margin)}
-  .tv-cut-big{width:124%;margin-left:-12%}.tv-cut-mid{width:auto;margin-inline:var(--grid-margin)}.tv-terrace{width:108%;margin-left:-4%}
+  .tv-cut-big{width:100%;margin-left:0}.tv-cut-mid{width:auto;margin-inline:var(--grid-margin)}.tv-cut-solo{width:92%}.tv-terrace{width:108%;margin-left:-4%}
   .tv-field{height:118vw}.tv-end>p{margin-left:var(--grid-margin)}
   .tv-steps{padding:16vw 0}.tv-steps .tv-cut{width:112%;margin-inline:-6%}
   .tv-cards{aspect-ratio:1/1}.tv-cards>div{--w:58%;left:10%;top:22%}.tv-cards>div:nth-child(2){left:21%;top:33%}.tv-cards>div:nth-child(3){left:32%;top:44%}

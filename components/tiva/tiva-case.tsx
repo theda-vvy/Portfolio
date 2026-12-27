@@ -78,7 +78,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
           </dl>
         </Note>
         <Pic name="o3" height={1080} alt="A traveller with headphones and a phone waits on a station platform." />
-        <Cutout name="frost" className="tv-cut-big" width={3592} height={1592} alt="Four translucent Tiva cards slide gently over each other." />
+        <Cutout name="frost" className="tv-cut-big" width={1762} height={778} alt="Four translucent Tiva cards slide gently over each other." />
       </section>
 
       <section className="tv-part" aria-labelledby="tv-idea">
@@ -86,7 +86,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
           <p>People will mostly deal with their wallet or exchange. Tiva is what makes the payment go through. The brand had to make that hidden part feel solid and easy to trust.</p>
           <p>I built it on one simple picture: steps. Each step holds up the next one, and together they get you somewhere you could not reach before.</p>
         </Note>
-        <Cutout name="titanium" className="tv-cut-mid" width={2} height={2} alt="Five dark metal Tiva cards stand in a row while light passes over them." />
+        <Cutout name="titanium" className="tv-cut-solo" width={1312} height={1252} alt="Five dark metal Tiva cards stand in a row while light passes over them." />
       </section>
 
       <section className="tv-part" aria-labelledby="tv-logo">
