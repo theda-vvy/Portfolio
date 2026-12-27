@@ -4,11 +4,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import { Band, HIGH, LEFT, MOTION, REDUCED, RIGHT, ROOT, clamp, ease, mix, useLive } from '@/components/tiva/tiva-motion';
+import { Logo, MOTION, REDUCED, ROOT, clamp, ease, mix, useLive } from '@/components/tiva/tiva-motion';
 import { posterOrder, posters } from '@/lib/tiva-posters';
 
 /*
- * The pieces made for this page out of Tiva's own parts: the symbol as a window, the band as a floor, the pattern as
+ * The pieces made for this page out of Tiva's own parts: the coin poster as a cover, the pattern as
  * a surface that answers the pointer, films with nothing behind them, and posters that come apart. Nothing here is drawn from scratch.
  */
 
@@ -52,72 +52,22 @@ function fit(canvas: HTMLCanvasElement) {
   return canvas.getContext('2d')!;
 }
 
-/* ---------- The opening ---------- */
+/* ---------- The cover ---------- */
 
-const SCENES = ['o1', 'o2', 'o3', 'o4']; const SLIDE = 5.8; const GROW = 2.6; const OPEN = 4.5;
+/* The strip at the foot of the poster, on the poster's own 1600 by 2000 field: one slanted step in each of four columns. */
+const STRIP = [0, 1, 2, 3].map(column => [-1, 0, 1].map(row => `M${113.5 + column * 343.4} ${1518 + column * 26 + row * 315.8}l343.4 184.1v159.3l-343.4 -184.1z`).join('')).join('');
 
-function cover(context: CanvasRenderingContext2D, image: HTMLImageElement, scale: number, dx: number, dy: number) {
-  const { width, height } = context.canvas; const size = Math.max(width / image.naturalWidth, height / image.naturalHeight) * scale;
-  const w = image.naturalWidth * size; const h = image.naturalHeight * size;
-  context.drawImage(image, (width - w) / 2 + dx * (w - width) / 2, (height - h) / 2 + dy * (h - height) / 2, w, h);
-}
-
-/** The next picture arrives through the six bars of the symbol, which then open until they fill the frame. */
-function drawOpening(context: CanvasRenderingContext2D, images: HTMLImageElement[], time: number, lean: { x: number; y: number }) {
-  const { width, height } = context.canvas; const index = Math.floor(time / SLIDE) % images.length; const at = time % SLIDE;
-  const now = images[index]; const next = images[(index + 1) % images.length];
-  const zoom = (age: number) => 1.12 - age * .008;
-  if (now.naturalWidth) cover(context, now, zoom(at + SLIDE - GROW), lean.x, lean.y);
-  if (at < GROW || !next.naturalWidth) return;
-  const open = ease((at - OPEN) / (SLIDE - OPEN - .05)); const unit = Math.min(height * .74 / 43.07, width * .84 / 61.53);
-  const left = width / 2 - 30.77 * unit; const top = height / 2 - 31.4 * unit;
-  context.save(); context.beginPath();
-  for (let row = 0; row < 3; row++) {
-    // The lowest step is laid first, and the two sides take turns.
-    const [lx, ly, lw] = LEFT[row]; const [rx, ry, rw] = RIGHT[row];
-    const a = ease((at - GROW - (2 - row) * .16) / .75); const b = ease((at - GROW - .08 - (2 - row) * .16) / .75);
-    const tall = mix(HIGH * unit, height / 3 + 1, open); const y = row * height / 3; const seam = (1 - open) * unit * .04;
-    const lfull = mix(lw * unit, width / 2, open) * a; const lend = mix(left + (lx + lw) * unit, width / 2, open);
-    if (a) context.rect(lend - lfull - seam, mix(top + ly * unit, y, open), lfull + 1, tall);
-    if (b) context.rect(mix(left + rx * unit, width / 2, open) - 1, mix(top + ry * unit, y, open), mix(rw * unit, width / 2 + 1, open) * b, tall);
-  }
-  context.clip(); cover(context, next, zoom(at - GROW), lean.x, lean.y); context.restore();
-}
-
-export function Opening({ alt }: { alt: string }) {
-  const ref = useRef<HTMLElement>(null); const canvas = useRef<HTMLCanvasElement>(null);
-  const live = useLive(ref); const point = usePointer(ref);
-  const state = useRef({ time: .4, x: 0, y: 0, images: [] as HTMLImageElement[] });
-  const draw = useCallback((step: number) => {
-    const s = state.current;
-    if (!s.images.length) s.images = SCENES.map(name => { const image = new Image(); image.src = `${ROOT}/app/${name}${window.innerWidth * Math.min(2, window.devicePixelRatio) <= 1000 ? '-s' : window.innerWidth * Math.min(2, window.devicePixelRatio) <= 1920 ? '' : '-l'}.webp`; return image; });
-    if (!s.images[0].complete) return;
-    // Wait at the change if the next picture is still on its way.
-    const next = s.images[(Math.floor(s.time / SLIDE) + 1) % SCENES.length];
-    if (next.complete || s.time % SLIDE < GROW - .1) s.time += step;
-    const settle = 1 - Math.exp(-step * 3.5); s.x += (-point.current.x * .5 - s.x) * settle; s.y += (-point.current.y * .5 - s.y) * settle;
-    drawOpening(fit(canvas.current!), s.images, s.time, s); canvas.current!.dataset.on = '';
-  }, [point]);
-  useFrames(live, draw);
+/** The coin poster, laid out exactly as it was printed. Only the ring of coins moves. */
+export function Cover() {
   return (
-    <figure ref={ref} className="tv-opening" role="img" aria-label={alt}>
-      <img src={`${ROOT}/app/o1.webp`} srcSet={`${ROOT}/app/o1-s.webp 1000w, ${ROOT}/app/o1.webp 1920w, ${ROOT}/app/o1-l.webp 2880w`} sizes="100vw" alt="" width={1920} height={1080} fetchPriority="high" />
-      <canvas ref={canvas} aria-hidden="true" />
+    <figure className="tv-cover" role="img" aria-label="Built for how money moves here. Seven currency coins stand in a ring above a yellow and orange strip. They sweep together into one Tiva coin, then open into the ring again.">
+      <div aria-hidden="true">
+        <p>Built for how money<br />moves here.</p>
+        <svg viewBox="0 0 1600 2000"><clipPath id="tv-strip"><path d="M112 1659h1376v196h-1376z" /></clipPath><g clipPath="url(#tv-strip)"><path fill="#FFA41B" d="M112 1659h1376v196h-1376z" /><path fill="#F7D53C" d={STRIP} /></g></svg>
+        <Logo className="tv-logo" /><span>tivafinance.com</span>
+        <Cutout name="ring" eager width={1} height={1} alt="" />
+      </div>
     </figure>
-  );
-}
-
-/* ---------- The idea ---------- */
-
-/** Three cards rise and stand on the band. The band never stops. */
-export function Underneath() {
-  const ref = useRef<HTMLDivElement>(null);
-  useLive(ref);
-  return (
-    <div ref={ref} className="tv-under" data-lean="" role="img" aria-label="Three payment cards rise one after another and stand on the striped Tiva band, which keeps moving underneath them.">
-      {[0, 1, 2].map(card => <div key={card} aria-hidden="true"><img src={`${ROOT}/app/up-${card}.webp`} alt="" loading="lazy" decoding="async" /></div>)}
-      <div aria-hidden="true"><Band /></div>
-    </div>
   );
 }
 
@@ -183,7 +133,7 @@ function painter(canvas: HTMLCanvasElement) {
 }
 
 /** Coins or cards on their own, straight on the page. */
-export function Cutout({ name, alt, width, height, className = '', style }: { name: string; alt: string; width: number; height: number; className?: string; style?: CSSProperties }) {
+export function Cutout({ name, alt, width, height, className = '', style, eager }: { name: string; alt: string; width: number; height: number; className?: string; style?: CSSProperties; eager?: boolean }) {
   const ref = useRef<HTMLElement>(null); const canvas = useRef<HTMLCanvasElement>(null);
   const live = useLive(ref);
   const kit = useRef<{ video: HTMLVideoElement; paint: (video: HTMLVideoElement) => void } | null>(null);
@@ -209,7 +159,7 @@ export function Cutout({ name, alt, width, height, className = '', style }: { na
   }, [live, name]);
   return (
     <figure ref={ref} className={`tv-cut ${className}`} style={{ aspectRatio: `${width}/${height}`, ...style }}>
-      <img src={`${ROOT}/film/a-${name}.webp`} srcSet={`${ROOT}/film/a-${name}-s.webp 900w, ${ROOT}/film/a-${name}.webp 1600w`} sizes="(max-width: 760px) 100vw, 70vw" alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <img src={`${ROOT}/film/a-${name}.webp`} srcSet={`${ROOT}/film/a-${name}-s.webp 900w, ${ROOT}/film/a-${name}.webp 1600w`} sizes="(max-width: 760px) 100vw, 70vw" alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />
       <canvas ref={canvas} aria-hidden="true" />
     </figure>
   );
@@ -313,7 +263,7 @@ export function Reel() {
 
 /* ---------- Small responses ---------- */
 
-const ARRIVE = '.tv-note h2,.tv-note>div>*:not(h2),.tv-note>p,.tv-caption,.tv-say,.tv-cut,.tv-terrace,.tv-poster,.tv-pic,.tv-film,.tv-panel,.tv-pattern,.tv-vault,.tv-cards,.tv-under,.tv-steps,.tv-stickers,.tv-reel,.tv-paper,.tv-colours';
+const ARRIVE = '.tv-note h2,.tv-note>div>*:not(h2),.tv-note>p,.tv-caption,.tv-say,.tv-cut,.tv-terrace,.tv-poster,.tv-pic,.tv-film,.tv-panel,.tv-pattern,.tv-vault,.tv-cards,.tv-steps,.tv-stickers,.tv-reel,.tv-paper,.tv-colours';
 
 /** Things arrive once as they come into view, and a few of them lean towards the pointer. Without this the page is simply all there. */
 export function Responses() {

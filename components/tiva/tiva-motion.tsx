@@ -3,7 +3,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, RefObject } from 'react';
-import { tivaLetters, tivaLogo } from '@/lib/tiva-vectors';
+import { tivaLogo } from '@/lib/tiva-vectors';
 
 /*
  * Everything that moves here is a loop. It plays by itself while it is on screen, stops when it is not,
@@ -66,72 +66,8 @@ export function Film({ name, alt, width, height, eager }: { name: string; alt: s
   );
 }
 
-/* ---------- Stairs into the logo ---------- */
-
-/* The six bars of the symbol: x, y, width. Each is 7.82 high, on the logo's own 186 by 54 field. */
-export const LEFT = [[16.36, 9.86, 14.49], [6.75, 24.03, 24.1], [0, 38.2, 30.85]];
-export const RIGHT = [[30.7, 16.77, 30.83], [30.7, 30.94, 24.08], [30.7, 45.11, 14.47]];
-export const HIGH = 7.82; const MID = 30.77; const LOOP = 13;
 export const ease = (value: number) => { const t = clamp(value); return t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; };
 export const mix = (from: number, to: number, t: number) => from + (to - from) * t;
-const box = (x: number, y: number, width: number, height: number) => {
-  const r = .45;
-  return `M${x + r} ${y}h${width - r * 2}q${r} 0 ${r} ${r}v${height - r * 2}q0 ${r} ${-r} ${r}h${-(width - r * 2)}q${-r} 0 ${-r} ${-r}v${-(height - r * 2)}q0 ${-r} ${r} ${-r}z`;
-};
-
-/** Sets the drawing to one moment of the loop, in seconds. */
-function pose(element: HTMLElement, time: number) {
-  const part = (from: number, to: number) => clamp((time - from) / (to - from));
-  const build = part(.3, 1.9); const flat = ease(part(2.7, 3.7)); const turn = ease(part(4.4, 5.8)); const lock = ease(part(6.1, 6.8)); const name = ease(part(7.4, 8.6));
-  const faces = element.querySelectorAll<SVGPathElement>('[data-face]'); const treads = element.querySelectorAll<SVGPathElement>('[data-tread]');
-  const swing = Math.sin(turn * Math.PI);
-  for (let tier = 0; tier < 3; tier++) {
-    // The bottom step is laid first.
-    const laid = ease(clamp(build * 3 - (2 - tier)));
-    const [lx, ly, half] = LEFT[tier]; const [, ry, rw] = RIGHT[2 - tier];
-    const depth = (1 - flat) * 5.4; const y = mix(ly + (tier - 1) * 1.4, ly, flat); const high = mix(HIGH + 1.6, HIGH, flat);
-    faces[tier].setAttribute('d', box(lx, y, half + (swing < .02 && lock < .02 ? .9 : 0), high));
-    // The right half starts as the mirror of the left, turns over about its own middle, then drops half a step.
-    const top = mix(mix(y, LEFT[2 - tier][1], turn), ry, lock);
-    faces[tier + 3].setAttribute('d', box(mix(MID + swing * 9, 30.7, lock), top, mix(half, rw, lock), high));
-    const inset = 2.6 * (1 - flat);
-    treads[tier].setAttribute('d', depth < .05 ? '' : `M${lx} ${y}L${lx + inset} ${y - depth}H${MID * 2 - lx - inset}L${MID * 2 - lx} ${y}Z`);
-    for (const node of [faces[tier], faces[tier + 3], treads[tier]]) { node.style.opacity = String(clamp(laid * 1.6)); node.style.transform = `translateY(${(1 - laid) * 7}px)`; }
-  }
-  element.style.setProperty('--name', name.toFixed(4));
-  element.style.setProperty('--shift', mix(62, 0, name).toFixed(3));
-  element.style.opacity = String(1 - part(LOOP - .7, LOOP - .1));
-}
-
-/** The logo's own reasoning, on a loop: a staircase from the front, flattened to lines, half of it turned over, then named. */
-export function Steps() {
-  const ref = useRef<HTMLDivElement>(null);
-  const live = useLive(ref);
-  const time = useRef(0);
-  useEffect(() => {
-    const element = ref.current!;
-    if (window.matchMedia(REDUCED).matches) { pose(element, 10); return; }
-    if (!live) { if (!time.current) pose(element, 2.3); return; }
-    let frame = 0; let before = performance.now();
-    const loop = (now: number) => {
-      time.current = (time.current + Math.min(100, now - before) / 1000) % LOOP; before = now;
-      pose(element, time.current); frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, [live]);
-  return (
-    <div ref={ref} className="tv-steps" role="img" aria-label="A staircase seen from the front loses its depth and becomes three lines. Half of them turn over to make the Tiva symbol, and the name slides out beside it.">
-      <svg viewBox="-8 -4 202 66" aria-hidden="true">
-        <g className="tv-steps-all">
-          {[0, 1, 2].map(tier => <path key={tier} data-tread="" className="tv-tread" />)}
-          {[0, 1, 2, 3, 4, 5].map(face => <path key={face} data-face="" />)}
-        </g>
-        <g className="tv-name">{tivaLetters.map(path => <path key={path.slice(0, 20)} d={path} />)}</g>
-      </svg>
-    </div>
-  );
-}
 
 /* ---------- The pattern ---------- */
 
