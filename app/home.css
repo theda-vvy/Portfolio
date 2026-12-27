@@ -159,8 +159,21 @@
 .hx-hero{min-height:calc(100svh - 100px);display:grid;grid-template-rows:auto 1fr;padding-top:var(--sp-4)}
 .hx-hero-row{align-items:start;row-gap:var(--sp-2)}
 .hx-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:var(--sp-4) var(--grid-margin) calc(var(--sp-5) + 4svh);cursor:crosshair;overflow:hidden}
-.hx-name{display:block;font-family:'Grenze Gotisch',var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .171);line-height:.9;letter-spacing:-.01em;white-space:nowrap;margin-left:-.02em}
-.hx-name>[data-l]{--p:0;display:inline-block;transform-origin:50% 85%;font-variation-settings:"wght" calc(480 + 420 * var(--p));transform:translateY(calc(-.1em * var(--p))) scale(calc(1 + .14 * var(--p)));color:color-mix(in srgb,var(--foreground) calc(100% - 80% * var(--p)),var(--accent));transition:font-variation-settings var(--dur-long) var(--ease),transform var(--dur-long) var(--ease),color var(--dur-long) var(--ease)}
+.hx-name{display:block;position:relative;font-family:'Grenze Gotisch',var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .171);line-height:.9;letter-spacing:-.01em;white-space:nowrap;padding:.2em .06em;margin:-.2em -.06em -.2em -.08em}
+.hx-name>[data-l]{display:inline-block;font-variation-settings:"wght" 480}
+/* The dots gather into the name on arrival, so the solid name waits for them. If they never come, it shows by itself. */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){.hx-stage:not([data-ink]) .hx-name{animation:hx-wait 1.8s step-end}}
+@keyframes hx-wait{from,99%{opacity:0}to{opacity:1}}
+.hx-ink{position:absolute;inset:0;pointer-events:none}.hx-ink canvas{display:block;width:100%;height:100%}
+.hx-stage[data-ink=on] .hx-name{animation:none}
+.hx-stage[data-ink=on] .hx-name[data-cut]{--hole:0px;--front:100%;--left:#000;--right:#000;mask-image:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--hole) * .5),#000 var(--hole)),linear-gradient(90deg,var(--left) calc(var(--front) - 5%),var(--right) calc(var(--front) + 5%));mask-composite:intersect}
+.hx-foot{position:absolute;left:var(--grid-margin);right:var(--grid-margin);bottom:var(--sp-3);display:none;justify-content:space-between;align-items:center;color:var(--muted-foreground)}
+.hx-stage[data-ink=on] .hx-foot{display:flex}
+.hx-now{display:inline-flex;gap:.6em;align-items:center;min-height:44px;color:var(--foreground);visibility:hidden;opacity:0;transition:opacity var(--dur-medium) var(--ease),visibility 0s var(--dur-medium)}
+.hx-now[data-on=true]{visibility:visible;opacity:1;transition:opacity var(--dur-medium) var(--ease)}
+.hx-now:hover{color:var(--accent)}
+.hx-pause{min-height:44px;min-width:44px;margin-left:auto;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:right}
+.hx-pause:hover{color:var(--accent)}
 .hx-cross{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity var(--dur-medium) var(--ease)}
 .hx-stage[data-pointer=on] .hx-cross{opacity:1}.hx-stage[data-pointer=on]{cursor:none}
 .hx-cross::before{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;background:linear-gradient(var(--accent),var(--accent)) center/1px 100% no-repeat,linear-gradient(var(--accent),var(--accent)) center/100% 1px no-repeat}
@@ -249,7 +262,7 @@
     .dw-sentence{animation:hx-rise linear both;animation-timeline:view();animation-range:entry 5% entry 80%}
     .dw-dim-x{animation:dw-draw-x linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
     .dw-dim-y{animation:dw-draw-y linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-    .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+    .hx-stage[data-ink=off] .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 80svh}
   }
 }
 @keyframes dw-draw-x{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
