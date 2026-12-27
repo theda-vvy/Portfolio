@@ -50,7 +50,7 @@ export default function Home() {
     <main id="main" className="hx">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
 
-      {/* The name is the brand: quiet until the cursor finds it. */}
+      {/* The name is the brand. It comes apart into dots, and the dots draw the work. */}
       <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
           <p className="hx-line">I design brands, products and experiences, and help businesses decide what to keep when they change.</p>
@@ -58,7 +58,7 @@ export default function Home() {
           <a className="meta hx-count" href="#work">{pad(sheets.length)} projects <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
         </div>
         <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
-        <HeroName name={founder.name} />
+        <HeroName name={founder.name} projects={sheets.map(({ slug, title }) => ({ slug, title }))} />
       </section>
 
       {/* Selected work as a drawing set: one sheet per project. */}
