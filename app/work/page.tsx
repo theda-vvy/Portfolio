@@ -8,8 +8,8 @@ export const metadata = pageMetadata(
   'Brands, products and experiences. A collection of work by Oluwaseyi David.',
 );
 
-// ROLL and APLOMB lead; then the rest in published order.
-const lead = ['roll', 'aplomb'];
+// Tiva, ROLL and APLOMB lead; then the rest in published order.
+const lead = ['tiva', 'roll', 'aplomb'];
 const ordered = [
   ...lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug)),
   ...publishedProjects.filter((project) => !lead.includes(project.slug)),

@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -105,6 +105,43 @@ const shared = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'tiva',
+    aliases: [],
+    number: '13',
+    title: 'Tiva',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'tiva',
+    category: 'Financial infrastructure',
+    theme: 'blue',
+    year: null,
+    summary: 'A brand for the company that helps crypto apps give their users a payment card, so they can spend what they hold on everyday things.',
+    question: 'How do you make a brand for something that works best when nobody notices it?',
+    role: 'Visual identity, 3D and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David.'],
+    disciplines: ['Visual identity', '3D and motion', 'Illustration', 'Pattern', 'Cards', 'Applications'],
+    projectStatus: 'Applications are shown as mockups. Other company marks belong to their owners and do not suggest a partnership.',
+    cover: { src: '/projects/tiva/cover.webp', width: 1600, height: 2000, alt: 'A Tiva poster: Built for how money moves here. Seven currency coins stand in a ring above a yellow and orange strip.' },
+    hero: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' },
+    identity: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' },
+    situationTitle: 'Crypto is easy to hold and hard to spend.',
+    decisionTitle: 'Someone has to build the steps.',
+    identityTitle: 'Three steps, climbing from both sides.',
+    story: {
+      situation: 'Most shops do not take crypto. It has to be converted first, and the rate can change while you wait.',
+      problem: 'Tiva removes that step with physical and virtual cards for wallets and exchanges. It works in the background, so the people using it may never notice it.',
+      question: 'How do you make a brand for something that works best when nobody notices it?',
+      learning: 'The brand had to make a hidden part feel solid and easy to trust.',
+      decision: 'The symbol is a staircase reduced to its bars, and the rest of the brand is built from it.',
+      creativeIdea: 'Each step holds up the next one, and Tiva builds the steps.',
+      outcome: 'A symbol, colours, a pattern, illustrations, 3D structures and applications that share one idea.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'Three steps, climbing from both sides.', body: 'The staircase becomes a symbol, the symbol becomes a system, and the system reaches the street.', layout: 'wide', media: [{ src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' }] },
+    ],
+  },
   {
     ...shared,
     slug: 'schlepp',
