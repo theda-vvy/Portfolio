@@ -19,7 +19,7 @@
 .sc .meta{color:var(--muted)}
 .sc img{display:block;width:100%;height:auto}
 .sc figure{margin:0;min-width:0}
-.sc p{margin:0}
+:where(.sc) p{margin:0}
 .sc button{font:inherit;color:inherit}
 
 .sc-progress{position:fixed;inset:0 0 auto;height:2px;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
@@ -132,7 +132,7 @@
 .sc-specs button{position:relative;width:100%;display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:var(--sp-3) 0;color:var(--muted);line-height:1.45;cursor:pointer;transition:color .35s,padding .5s var(--ease)}
 .sc-specs .meta{text-transform:uppercase;letter-spacing:.06em}
 .sc-specs button[aria-pressed=true]{color:var(--ink);padding-left:14px}
-.sc-specs button[aria-pressed=true] .meta{color:var(--orange)}
+.sc-specs button[aria-pressed=true] .meta{color:#C22A03}
 [data-step="4"] .sc-specs button{color:var(--ink)}
 .sc-specs-bar{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
 .sc-specs-bar[data-run]{animation:sc-timer 1.5s linear forwards}
@@ -236,10 +236,11 @@
 .sc-bar{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;height:clamp(200px,24vw,320px);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06)}
 .sc-bar li{flex:var(--share) 1 0;background:var(--c);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px;min-width:0;transform-origin:0 100%;transform:scaleY(0);transition:flex-grow .6s var(--ease),transform .9s var(--ease);transition-delay:0s,calc(var(--i) * .06s)}
 .is-in .sc-bar li{transform:none}
+.sc-bar li.is-ink{color:var(--ink)}
 .sc-bar li.is-light{color:var(--ink);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
 .sc-bar li:hover{flex-grow:calc(var(--share) * 2.6)}
 .sc-bar-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc-bar-hex{color:inherit!important;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-bar-hex{color:inherit!important;line-height:1.35}
 .sc-ramps{row-gap:var(--sp-2)}
 .sc-ramp{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:var(--grid-gap);align-items:center}
 .sc-ramp ol{list-style:none;margin:0;padding:0;display:flex;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}
@@ -370,7 +371,7 @@
   .sc-bar li{flex:1 1 40%;min-height:88px}
   .sc-bar li:hover{flex-grow:1}
   .sc-ramp{grid-template-columns:1fr}
-  .sc-ramp li{min-height:40px;padding:4px;font-size:9px}
+  .sc-ramp li{min-height:44px;padding:4px;font-size:10px;letter-spacing:-.04em}
   .sc-hex{display:none}
   /* On phones the guide is a plain swipe row: pinning a tall section on a small screen fights the thumb. */
   .sc-rail{height:auto}

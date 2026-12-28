@@ -13,6 +13,7 @@ import './puddle.css';
 import './tiva.css';
 import { SiteHeader, SiteFooter } from '@/components/portfolio-shell';
 import { content, founder } from '@/lib/site-content';
+import { shareImage } from '@/lib/metadata';
 import { carryScript } from '@/lib/carry-script';
 import { MotionRoot } from '@/components/motion/motion-root';
 
@@ -23,10 +24,10 @@ export const metadata: Metadata = {
   description: content.description,
   // Only the public hosting build should be indexed.
   robots: { index: process.env.PORTFOLIO_PUBLIC_BUILD === 'true', follow: true },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
   authors: [{ name: founder.name }],
-  openGraph: { title, description: content.description, type: 'website', siteName: founder.name, locale: 'en_NG' },
-  twitter: { card: 'summary', title, description: content.description },
+  openGraph: { title, description: content.description, type: 'website', siteName: founder.name, locale: 'en_NG', images: [shareImage()] },
+  twitter: { card: 'summary_large_image', title, description: content.description, images: [shareImage()] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

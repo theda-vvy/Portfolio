@@ -210,7 +210,7 @@ export function PatternField() {
     <div ref={node} className="ev-pattern">
       <div className="ev-pattern-quiet">{art}</div>
       <div className="ev-pattern-full">{art}</div>
-      <p className="ev-pattern-note meta">At 10% on the page. Move across it to see the line.</p>
+      <p className="ev-pattern-note meta">Shown at 10%, as the guide asks.<span> Point at it to see the full line.</span></p>
     </div>
   );
 }

@@ -144,7 +144,7 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
         <ForecastBoard items={forecasts.map(item => ({ weather: item.weather, label: item.label, line: item.line, art: <Art k={item.art} label={item.alt} /> }))} />
       </Chapter>
 
-      <Chapter id="pc-puddle" num="02" title="Puddle" note={<p>A duck in yellow wellies who loves the rain. Wings, never hands, and nearly always a pastry. Hover one to see her act.</p>}>
+      <Chapter id="pc-puddle" num="02" title="Puddle" note={<p>A duck in yellow wellies who loves the rain. Wings, never hands, and nearly always a pastry.</p>}>
         <PoseBook sets={poseSets.map(set => ({ name: set.name, poses: set.poses.map(item => ({ name: item.name, art: <Art k={item.file} label={item.alt} /> })) }))} />
       </Chapter>
 
@@ -177,7 +177,7 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
         <Street>
           {uses.map(item => (
             <figure key={item.name} className="pc-use" data-shape={item.shape} data-kind={item.kind}>
-              <div className="pc-use-frame"><Pic name={item.name} alt={item.alt} sizes={item.shape === 'wide' ? '(max-width: 1000px) 92vw, 70vw' : '(max-width: 1000px) 92vw, 32vw'} />{item.kind === 'billboard' && <PasteUp />}</div>
+              <div className="pc-use-frame"><Pic name={item.name} alt={item.alt} sizes={item.shape === 'wide' ? '(max-width: 1000px) 92vw, 70vw' : '(max-width: 1000px) 92vw, 52vw'} />{item.kind === 'billboard' && <PasteUp />}</div>
               <figcaption className="meta">{item.caption}</figcaption>
             </figure>
           ))}

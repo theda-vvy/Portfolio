@@ -28,9 +28,9 @@ export default function CvPage() {
         <div className="pg-row">
           <TitleBlock rows={[['Name', founder.name], ['Experience', '7+ years'], ['Based in', `${founder.city}, ${founder.country}`]]} />
           <div className="pg-main">
-            <p className="pg-lead">Thoughtful decisions. Work that holds together.</p>
+            <p className="pg-lead">More than seven years of making brands.</p>
             <div className="pg-copy">
-              <p>I’m a brand designer and strategist with 7+ years of experience, working from positioning through visual identity and everyday applications. I bring experience from independent practice, an in-house team and co-founding a business, with a close understanding of the decisions behind the work.</p>
+              <p>I’m a brand designer and strategist with 7+ years of experience, working from positioning through visual identity and everyday applications. I bring experience from independent practice, an in-house team and co-founding a business.</p>
             </div>
             <div className="hire-actions">
               <a className="pill-link" href="/downloads/oluwaseyi-david-cv.pdf" download>Download my CV <span aria-hidden="true"><LinkArrow /></span></a>
@@ -51,16 +51,16 @@ export default function CvPage() {
 
       <section className="dw" aria-labelledby="hr-how">
         <SheetHead no="Sheet 04" id="hr-how" title="How I contribute" link={{ label: 'See Schlepp', href: '/work/schlepp' }} />
-        <p className="pg-lead pg-lead-open">From the first question to the finished system.</p>
+        <p className="pg-lead pg-lead-open">Leading a project, or joining one.</p>
         <div className="pg-halves">
-          <div><h3>What I lead</h3><p>In my independent practice, I lead projects from discovery and positioning through visual identity, design systems and delivery. I present the thinking directly to founders and decision-makers.</p></div>
+          <div><h3>What I lead</h3><p>In my independent practice, I lead projects from discovery and positioning through visual identity, design systems and delivery. I present the work directly to founders and decision-makers.</p></div>
           <div><h3>How I collaborate</h3><p>I also work within an existing direction and alongside other specialists. For Schlepp, Boxless Studio developed the verbal identity; I translated it into the visual identity and guidelines.</p></div>
         </div>
       </section>
 
       <section className="dw" aria-labelledby="hr-tools">
         <SheetHead no="Sheet 05" id="hr-tools" title="Practice and tools" link={{ label: 'See the work', href: '/work' }} />
-        <p className="pg-lead pg-lead-open">A clear idea. Across different formats.</p>
+        <p className="pg-lead pg-lead-open">What I use, and what I studied.</p>
         <ol className="pg-rows">
           {toolkit.map(({ title, body }, index) => (
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>

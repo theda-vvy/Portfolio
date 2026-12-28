@@ -61,12 +61,12 @@ const arms: Arm[] = [
   { id: 'dwelling', name: 'Dwelling', role: 'Coming later. It has its colour and shades. The logo comes once there’s a product.', line: 'Focus on living', horizon: 'Every day', ground: c.brick, groundName: 'Brick 900', text: c.cream, muted: c.brick200, alt: c.lime, altName: 'Lime 200' },
 ];
 
-const palette: { name: string; hex: string; role: string; light?: boolean; share: number }[] = [
+const palette: { name: string; hex: string; role: string; light?: boolean; ink?: boolean; share: number }[] = [
   { name: 'Evergreen', hex: '#013E28', role: 'Schlepp', share: 34 },
   { name: 'Cream', hex: '#FFFAF3', role: 'Pages', light: true, share: 24 },
   { name: 'Ink', hex: '#1D1F24', role: 'Text', share: 16 },
-  { name: 'Clay', hex: '#D68C11', role: 'Warmth', share: 12 },
-  { name: 'Orange', hex: '#F5411B', role: 'Buttons and actions', share: 10 },
+  { name: 'Clay', hex: '#D68C11', role: 'Warmth', ink: true, share: 12 },
+  { name: 'Orange', hex: '#F5411B', role: 'Buttons', ink: true, share: 10 },
 ];
 
 const ramp: Record<string, string[]> = {
@@ -170,9 +170,9 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
         <SchleppReveal className="grid-12 sc-palette-wrap">
           <ul className="sc-bar">
             {palette.map((colour, index) => (
-              <li key={colour.name} style={{ '--c': colour.hex, '--share': colour.share, '--i': index } as CSSProperties} className={colour.light ? 'is-light' : undefined}>
+              <li key={colour.name} style={{ '--c': colour.hex, '--share': colour.share, '--i': index } as CSSProperties} className={colour.light ? 'is-light' : colour.ink ? 'is-ink' : undefined}>
                 <span className="sc-bar-name">{colour.name}</span>
-                <span className="sc-bar-hex meta">{colour.hex} · {colour.role}</span>
+                <span className="sc-bar-hex meta">{colour.role}<br />{colour.hex}</span>
               </li>
             ))}
           </ul>

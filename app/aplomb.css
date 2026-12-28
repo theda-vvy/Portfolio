@@ -2,10 +2,10 @@
    orange that only ever marks something a person touches. Renders sit as plates, never cut out. */
 .ap{
   --shell:#F3F1ED;--lead:#383E42;--datum:#CBD0CC;--signal:#F44611;--ink:#16181A;--sky:#CED7DE;
-  --rule:color-mix(in srgb,currentColor 16%,transparent);--muted:#6a7074;
+  --rule:color-mix(in srgb,currentColor 16%,transparent);--muted:#62686c;
   background:var(--shell);color:var(--lead);
 }
-.ap-shell{background:var(--shell);color:var(--lead);--muted:#6a7074}
+.ap-shell{background:var(--shell);color:var(--lead);--muted:#62686c}
 .ap-datum{background:#E4E6E3;color:var(--lead);--muted:#5f6568}
 .ap-ink{background:var(--ink);color:#E9EAE7;--muted:#9a9fa2}
 .ap .meta{color:var(--muted)}
@@ -20,7 +20,7 @@
 
 .ap-h2{font-family:var(--display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);font-weight:var(--display-weight);margin:0}
 .ap-h3{font-family:var(--display);font-size:clamp(22px,2.1vw,30px);line-height:1.2;letter-spacing:-.015em;font-weight:var(--display-weight);margin:0 0 var(--sp-2)}
-.ap p{margin:0}
+:where(.ap) p{margin:0}
 
 /* Opening: the name, one line, then the pod going down and coming back. */
 .ap-hero{padding:var(--sp-5) 0 0}
@@ -243,8 +243,8 @@
 .ap-clips-bar{display:block;height:2px;background:rgba(56,62,66,.14)}
 .ap-clips-bar>span{display:block;height:100%;background:var(--signal);transform:scaleX(0);transform-origin:0 50%}
 .ap-clips-picks{grid-column:10/13;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ap-clips-picks button{width:100%;border:0;background:none;padding:0 0 8px;cursor:pointer;display:grid;grid-template-columns:42% 1fr;column-gap:12px;align-items:center;text-align:left;opacity:.55;border-bottom:1px solid var(--rule);transition:opacity .25s ease}
-.ap-clips-picks button:hover{opacity:.85}
+.ap-clips-picks button{width:100%;border:0;background:none;padding:0 0 8px;cursor:pointer;display:grid;grid-template-columns:42% 1fr;column-gap:12px;align-items:center;text-align:left;opacity:.8;border-bottom:1px solid var(--rule);transition:opacity .25s ease}
+.ap-clips-picks button:hover{opacity:1}
 .ap-clips-picks button[aria-pressed=true]{opacity:1;border-bottom-color:var(--signal)}
 .ap-clips-picks button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .ap-clips-picks img{grid-row:span 2;aspect-ratio:16/9;object-fit:cover}

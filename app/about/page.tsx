@@ -14,7 +14,7 @@ export default function About() {
       <PageTitle title="About"><p>{content.positioning}</p></PageTitle>
 
       <section className="dw" aria-labelledby="ab-who">
-        <SheetHead no="Sheet 02" id="ab-who" title="Who I am" note="Clearer thinking. A clearer expression." />
+        <SheetHead no="Sheet 02" id="ab-who" title="Who I am" />
         <div className="pg-row">
           <TitleBlock rows={[['Name', founder.name], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')]]} />
           <div className="pg-main">
@@ -39,10 +39,9 @@ export default function About() {
       </section>
 
       <section className="dw" aria-labelledby="ab-what">
-        <SheetHead no="Sheet 03" id="ab-what" title="Across the practice" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
+        <SheetHead no="Sheet 03" id="ab-what" title="What I do" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
         <div className="ww-intro grid-12">
-          <p className="ww-lead">What I can help shape.</p>
-          <p className="ww-note">{content.capabilityNote}</p>
+          <p className="ww-lead">What I can help with.</p>
         </div>
         <ol className="ww-list">
           {content.capabilities.map(({ title, body }, index) => (
@@ -57,7 +56,7 @@ export default function About() {
 
       <section id="approach" className="dw" aria-labelledby="ab-how">
         <SheetHead no="Sheet 04" id="ab-how" title="How I work" note={`Steps 01–${pad(content.approach.length)}`} />
-        <p className="pg-lead pg-lead-open">A question. Then a direction.</p>
+        <p className="pg-lead pg-lead-open">Four steps, start to finish.</p>
         <ol className="pg-rows">
           {content.approach.map(({ title, body }, index) => (
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>

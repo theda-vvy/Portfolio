@@ -279,7 +279,7 @@ export function UmojaGallery({ items }: { items: { group?: string; name: string;
           return (
             <figure key={item.name} data-group={item.group ? '' : undefined} data-on={index === at || undefined}>
               <p className="um-gallery-group meta" aria-hidden={!item.group || undefined}>{item.group ?? '\u00a0'}</p>
-              <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 80vw, 40vw" width={image.width} height={image.height} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
+              <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 80vw, 66vw" width={image.width} height={image.height} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
               <figcaption className="meta"><span>{pad(index + 1)}</span>{item.caption}</figcaption>
             </figure>
           );

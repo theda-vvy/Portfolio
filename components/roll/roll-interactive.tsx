@@ -301,7 +301,7 @@ export function RollReel({ items }: { items: ReelItem[] }) {
         <div ref={track} className="roll-reel-track">
           {items.map((item) => (
             <figure key={item.src} className="roll-reel-item" onPointerMove={tilt} onPointerLeave={rest}>
-              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 70vw, 40vh" alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 70vw, 54vh" alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>

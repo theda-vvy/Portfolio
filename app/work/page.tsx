@@ -5,7 +5,7 @@ import { WorkBoard, type BoardProject } from '@/components/work/work-board';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata(
-  'All work',
+  'Work',
   '/work',
   'Brands, products and experiences. A collection of work by Oluwaseyi David.',
 );
@@ -32,7 +32,7 @@ export default function WorkPage() {
     <main id="main" className="wk">
       <header className="grid-12 wk-hero">
         <h1 className="wk-title">Work</h1>
-        <p className="wk-line">Brands, products and experiences, from first question to finished system. Move across the board, or switch to the index.</p>
+        <p className="wk-line">Brands, products and experiences. The seven bigger projects come first.</p>
       </header>
       <WorkBoard projects={projects} filters={filters} />
       <section className="dw wk-earlier" aria-labelledby="wk-earlier">

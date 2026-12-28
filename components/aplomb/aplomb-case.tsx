@@ -198,7 +198,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </ol>
       </Section>
 
-      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="The idea became believable in the parts a person would actually touch.">
+      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="These are the parts a person would open, hold or fix.">
         <AplombScrub
           frames={gripFrames.map((index) => still(`current/grip/grip${String(index).padStart(2, '0')}`, index < 12 ? 'The pod rising on its line between the open legs of the 150.' : 'The legs of the 150 closing around the pod.'))}
           readout={{ from: 12, before: 'Pod coming up', during: 'Grip' }}
@@ -273,7 +273,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </Section>
 
-      <Section title="Measured, not felt." id="ap-build" intro="Each aircraft was built to scale and changed one version at a time, always under the same light and camera. That way every change could be judged side by side, not from memory. The versions with an orange band are earlier ones; the last is the aircraft as it is now.">
+      <Section title="Compared side by side." id="ap-build" intro="Each aircraft was built to scale and changed one version at a time, always under the same light and camera. That way every change could be judged side by side, not from memory. The versions with an orange band are earlier ones; the last is the aircraft as it is now.">
         <div className="grid-12">
           <AplombVersions items={progression.map(([label, name]) => ({ label, still: still(name, label === 'Now' ? 'The 150 as it is now, without the bands.' : `The 150 at ${label}, an earlier version.`) }))} />
         </div>
@@ -317,7 +317,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </Section>
 
-      <Section title="Same aircraft, other weather." id="ap-expressions" tone="ink" intro="With the product settled, I tested how far its look could stretch without changing the product.">
+      <Section title="Different settings." id="ap-expressions" tone="ink" intro="With the product settled, I tested how far its look could stretch without changing the product.">
         <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
         <div className="grid-12 ap-moods">
           <figure><Pic name="expressions/aplomb400-ice1-1-complete" alt="The 400 in a pale, luminous polymer." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Ice</figcaption></figure>

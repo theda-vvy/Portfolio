@@ -155,8 +155,8 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
 
       <section className="ev-section" aria-labelledby="ev-mark">
         <Head id="ev-mark" num="02" title="A wing, with somewhere to land.">
-          <p>Three curved strokes make a wing and, read again, an E. The top stroke leads, the middle opens, the base grounds.</p>
-          <p>On its own the wing is only a gesture, so I gave it a squircle to sit in: round enough to feel human, square enough to feel sure. Move across the mark to put it there.</p>
+          <p>Three curved strokes make a wing and, read again, an E.</p>
+          <p>On its own the wing is only a gesture, so I gave it a squircle to sit in: round enough to feel human, square enough to feel sure. Move across the mark, or drag the slider, to put it there.</p>
         </Head>
         <div className="grid-12"><HoldScrub /></div>
         <Arc className="grid-12 ev-configs">
@@ -179,7 +179,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
         <div className="grid-12"><ColourPairs pairs={pairs} /></div>
         <Arc className="grid-12 ev-spark">
           <span className="ev-spark-chip ev-arc" aria-hidden="true" />
-          <p className="ev-arc">Orange, <span className="meta">#EC6E00</span>, is the spark: a label, a call to action, the number that matters. Never more than a tenth of a layout. On this page it marks the section numbers and nothing else.</p>
+          <p className="ev-arc">Orange, <span className="meta">#EC6E00</span>, is for small things that need to stand out: a label, a button, a number. It never takes up more than a tenth of a layout. On this page it only marks the section numbers.</p>
         </Arc>
       </section>
 
@@ -195,7 +195,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
 
       <section className="ev-section ev-dark" aria-labelledby="ev-pattern">
         <Head id="ev-pattern" num="05" title="Quiet until you look.">
-          <p>The squircle leaves the logo and becomes the pattern: overlapping outlines for backgrounds, a frame for portraits, a break between sections. It stays faint so it adds depth without competing with the mark.</p>
+          <p>The squircle leaves the logo and becomes the pattern: overlapping outlines for backgrounds, a frame for portraits, a break between sections. It stays faint, so the logo is still the first thing you see.</p>
         </Head>
         <Arc className="ev-pattern-wrap"><PatternField /></Arc>
         <Arc className="grid-12 ev-pattern-pair">

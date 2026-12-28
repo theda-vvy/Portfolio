@@ -105,7 +105,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
 
       <UmojaColour colours={colours}>
         <Head id="um-colour" num="03" name="Colour" title="Warmth and depth, held in balance.">
-          <p>Warm surfaces carry most of the page, three soft accents punctuate it, and two deep anchors hold the type. I measured every text pairing before allowing it.</p>
+          <p>Most of the page is warm ivory and oat. Three soft colours are used as accents, and two dark ones are for text. I checked that every text and background pair is easy to read.</p>
         </Head>
       </UmojaColour>
 
@@ -128,7 +128,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
 
       <section className="um-section" aria-labelledby="um-shapes">
         <Head id="um-shapes" num="05" name="Shapes" title="Care takes shape.">
-          <p>I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects in three materials. Move across each one to change it.</p>
+          <p>I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects in three materials. Move across one, or tap it, to change the material.</p>
         </Head>
         <div className="grid-12"><UmojaMaterials /></div>
       </section>

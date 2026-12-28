@@ -29,12 +29,12 @@ const slots = [
   { x: 2, y: 3, w: 29, d: 0.9, r: -1.5 },
   { x: 36, y: 9, w: 24, d: 0.5, r: 1 },
   { x: 66, y: 2, w: 30, d: 1.1, r: -0.5 },
-  { x: 3, y: 48, w: 40, d: 0.6, r: 1 },
-  { x: 49, y: 46, w: 41, d: 1, r: -1 },
-  { x: 10, y: 79, w: 27, d: 0.4, r: 1 },
-  { x: 52, y: 77, w: 29, d: 0.8, r: -0.5 },
+  { x: 3, y: 49, w: 42, d: 0.6, r: 1 },
+  { x: 56, y: 50, w: 29, d: 0.9, r: -1 },
+  { x: 7, y: 83, w: 40, d: 0.4, r: -0.5 },
+  { x: 60, y: 94, w: 27, d: 0.8, r: 1 },
 ];
-const boardHeight = 121;
+const boardHeight = 136;
 
 type Place = { x: number; y: number; w: number; r: number; d: number; off: boolean };
 

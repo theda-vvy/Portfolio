@@ -90,7 +90,7 @@ export const content = {
     },
   ],
   capabilityNote:
-    'Some projects need the complete system. Others need one important part to work much harder. I shape the scope around the problem.',
+    'Some projects need everything. Others need one thing done well. I plan the work around what you need.',
   approach: [
     {
       title: 'Talk it through.',

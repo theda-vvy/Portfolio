@@ -105,7 +105,7 @@
 .ev-hold-range input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:5px;background:var(--ink)}
 .ev-hold-ends{position:absolute;left:15%;right:15%;bottom:18px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .ev-hold-text{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
-.ev-hold-word{padding:var(--sp-3) 0;border-bottom:1px solid var(--rule);opacity:.35;transition:opacity .22s var(--arc)}
+.ev-hold-word{padding:var(--sp-3) 0;border-bottom:1px solid var(--rule);opacity:.6;transition:opacity .22s var(--arc)}
 .ev-hold-word[data-on]{opacity:1}
 .ev-hold-title{font-family:var(--marcellus);font-size:clamp(28px,2.6vw,40px);margin-bottom:var(--sp-1)}
 .ev-hold-word ul{display:flex;gap:16px;text-transform:uppercase;letter-spacing:.06em}
@@ -171,6 +171,8 @@ li[data-open] .ev-pair-light{flex-basis:40%}
 .ev-pattern-full{-webkit-mask-image:radial-gradient(circle 0 at var(--px) var(--py),#000 40%,transparent 100%);mask-image:radial-gradient(circle 0 at var(--px) var(--py),#000 40%,transparent 100%);opacity:0;transition:opacity .2s var(--arc)}
 .ev-pattern[data-hover] .ev-pattern-full{-webkit-mask-image:radial-gradient(circle 200px at var(--px) var(--py),#000 35%,transparent 100%);mask-image:radial-gradient(circle 200px at var(--px) var(--py),#000 35%,transparent 100%);opacity:1}
 .ev-pattern-note{position:absolute;left:24px;bottom:18px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+/* Touch screens have no pointer to show the full line with. */
+@media (hover:none){.ev-pattern-note span{display:none}}
 .ev-pattern-pair{margin-top:var(--grid-gap);row-gap:var(--grid-gap);align-items:start}
 .ev-pattern-pair>div:first-child{grid-column:1/8}
 .ev-pattern-pair>div:last-child{grid-column:8/13;margin-top:clamp(40px,8vw,140px)}

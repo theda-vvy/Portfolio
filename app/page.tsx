@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
+import { shareImage } from '@/lib/metadata';
 import { HeroName } from '@/components/home/hero-name';
 import { MoreRow, SheetHead, pad } from '@/components/sheet';
 import { LinkArrow } from '@/components/link-arrow';
@@ -15,11 +16,12 @@ export const metadata = {
     description: content.description,
     url: founder.siteUrl,
     type: 'website' as const,
+    images: [shareImage()],
   },
 };
 
-// Tiva leads, then four more. Everything else lives on /work.
-const featured = ['tiva', 'aplomb', 'roll', 'schlepp', 'umoja'];
+// Tiva leads, then four more, in the same order and with the same numbers as /work.
+const featured = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja'];
 const sheets: Project[] = featured
   .map((slug) => publishedProjects.find((project) => project.slug === slug))
   .filter((project): project is Project => !!project);
