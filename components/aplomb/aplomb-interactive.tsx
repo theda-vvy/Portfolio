@@ -73,16 +73,36 @@ export function AplombSketches({ aircraft, views, sets }: { aircraft: string[]; 
   );
 }
 
-/** A scrubber over a short frame sequence, such as the grip closing on the pod. */
-export function AplombScrub({ frames, label, readouts }: { frames: Still[]; label: string; readouts: string[] }) {
+/** A short frame sequence, such as the grip closing on the pod, played by the scroll. Under reduced motion it rests on its last frame. */
+export function AplombScrub({ frames, readouts }: { frames: Still[]; readouts: string[] }) {
   const [index, setIndex] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
+  const count = frames.length;
+  useEffect(() => {
+    const node = stage.current;
+    if (!node) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = node.getBoundingClientRect();
+      // Starts once most of the picture is on screen and is closed just after it passes the middle.
+      const start = window.innerHeight * 0.75;
+      const end = window.innerHeight * 0.4;
+      const progress = reduceMotion() ? 1 : (start - (box.top + box.height / 2)) / (start - end);
+      setIndex(Math.round(Math.max(0, Math.min(1, progress)) * (count - 1)));
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    queue();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
+  }, [count]);
   return (
     <div className="ap-scrub">
-      <div className="ap-scrub-frame">
-        {frames.map((frame, i) => <Img key={frame.src} still={{ ...frame, alt: i === index ? frame.alt : '' }} sizes="(max-width: 700px) 100vw, 50vw" className={i === index ? 'is-on' : ''} />)}
-        <span className="meta ap-readout">{readouts[index]}</span>
+      <div ref={stage} className="ap-scrub-frame">
+        {frames.map((item, i) => <Img key={item.src} still={{ ...item, alt: i === index ? item.alt : '' }} sizes="(max-width: 700px) 100vw, 50vw" className={i === index ? 'is-on' : ''} />)}
+        <span className="meta ap-readout" aria-hidden="true">{readouts[index]}</span>
       </div>
-      <input className="ap-range" type="range" min={0} max={frames.length - 1} step={1} value={index} aria-label={label} aria-valuetext={readouts[index]} onChange={(event) => setIndex(Number(event.target.value))} />
     </div>
   );
 }

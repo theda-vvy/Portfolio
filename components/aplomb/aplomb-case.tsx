@@ -190,13 +190,12 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
       <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="The idea became believable in the parts a person would actually touch.">
         <div className="grid-12 ap-grip">
           <AplombScrub
-            label="Grip on the pod"
             readouts={[0, 25, 50, 75, 100].map((value) => `Grip ${value}%`)}
             frames={[0, 1, 2, 3, 4].map((index) => still(`details/aplomb150-v11-seq${index}-grip${String(index * 25).padStart(3, '0')}`, `A leg of the 150 closing on the pod, ${index * 25}% of the way.`))}
           />
           <div className="ap-grip-copy">
             <h3 className="ap-h3">The legs are the gripper.</h3>
-            <p>On the 150, the legs do two jobs: they stand it on the ground, and they close around the pod. Drag to close them.</p>
+            <p>On the 150, the legs do two jobs: they stand it on the ground, and they close around the pod.</p>
           </div>
         </div>
         <div className="grid-12 ap-plates">
