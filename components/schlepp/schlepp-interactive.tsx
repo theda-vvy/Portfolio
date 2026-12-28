@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { LinkArrow } from '@/components/link-arrow';
-import { lockups, loadwaysMark, nookMark, schleppLetters, schleppMark } from '@/lib/schlepp-marks';
+import { familyMarks, lockups, loadwaysMark, nookMark, schleppLetters, schleppMark } from '@/lib/schlepp-marks';
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -546,6 +546,58 @@ export function SchleppDrift({ items }: { items: GalleryImage[] }) {
         <span className="meta">Drag to throw it</span>
         <button type="button" className="sc-drift-pause meta" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? 'Play' : 'Pause'}</button>
       </p>
+    </div>
+  );
+}
+
+type FamilyItem = { name: string; role: string; ground: string; mark: string; text: string; kind: 'schlepp' | 'nook' | 'loadways' };
+
+/**
+ * The family of marks at one height. The Nook and Loadways first show their earlier stroke drawings beside
+ * Schlepp's solid mountain, then settle into the solid blocks they became. The toggle swaps between the two;
+ * hovering a mark steps it onto its own ground.
+ */
+export function SchleppFamily({ items }: { items: FamilyItem[] }) {
+  const [view, setView] = useState<'before' | 'after'>('after');
+  const [touched, setTouched] = useState(false);
+  const node = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = node.current;
+    if (!element || reduceMotion()) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setView('before');
+      timer = window.setTimeout(() => setView((value) => (value === 'before' ? 'after' : value)), 1800);
+    }, { threshold: 0.6 });
+    observer.observe(element);
+    return () => { observer.disconnect(); window.clearTimeout(timer); };
+  }, []);
+  const pick = (next: 'before' | 'after') => { setTouched(true); setView(next); };
+  return (
+    <div ref={node} className="sc-family-wrap" data-view={view} data-touched={touched ? '' : undefined}>
+      <fieldset className="sc-family-toggle">
+        <legend className="sr-only">Show the marks before or after</legend>
+        <button type="button" aria-pressed={view === 'before'} onClick={() => pick('before')}>Before · strokes</button>
+        <button type="button" aria-pressed={view === 'after'} onClick={() => pick('after')}>After · solid blocks</button>
+      </fieldset>
+      <ul className="sc-family" aria-label={view === 'before' ? 'The marks before: The Nook and Loadways drawn in strokes beside the solid Schlepp mountain' : 'The marks after: all three solid block shapes'}>
+        {items.map((item, index) => (
+          <li key={item.name} style={{ '--ground': item.ground, '--mk': item.mark, '--on': item.text, '--i': index } as CSSProperties}>
+            <span className="sc-family-marks" aria-hidden="true">
+              {item.kind === 'schlepp'
+                ? <svg viewBox={schleppMark.viewBox}><path d={schleppMark.d} /></svg>
+                : (['before', 'after'] as const).map((state) => {
+                  const drawing = familyMarks[item.kind as 'nook' | 'loadways'][state];
+                  return <svg key={state} className={`sc-family-${state}`} viewBox={drawing.viewBox}><path d={drawing.d} /></svg>;
+                })}
+            </span>
+            <span className="sc-family-name">{item.name}</span>
+            <span className="meta">{item.role}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

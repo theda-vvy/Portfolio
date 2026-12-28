@@ -7,8 +7,7 @@ import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
 import schleppProcess from '@/lib/project-assets/schlepp-process.json';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
-import { SchleppArms, SchleppConstruction, SchleppDrift, SchleppGallery, SchleppGuideRail, SchleppHeroImage, SchleppHeroLockup, SchleppMarkStates, SchleppReveal, type Arm, type GalleryImage } from '@/components/schlepp/schlepp-interactive';
-import { loadwaysMark, nookMark, schleppMark } from '@/lib/schlepp-marks';
+import { SchleppArms, SchleppConstruction, SchleppDrift, SchleppFamily, SchleppGallery, SchleppGuideRail, SchleppHeroImage, SchleppHeroLockup, SchleppMarkStates, SchleppReveal, type Arm, type GalleryImage } from '@/components/schlepp/schlepp-interactive';
 
 const base = '/projects/schlepp/guide/';
 
@@ -113,11 +112,11 @@ function Ramp({ name }: { name: string }) {
   );
 }
 
-/** The marks side by side at one height, on one baseline. Hover or focus one and it steps onto its own ground. */
-const family = [
-  { name: 'Schlepp', role: 'The house', mark: schleppMark, ground: c.evergreen, ink: c.cream, rule: 'nonzero' as const },
-  { name: 'The Nook', role: 'Hospitality', mark: nookMark, ground: c.limestone, ink: c.orange, rule: 'evenodd' as const },
-  { name: 'Loadways', role: 'Building management', mark: loadwaysMark, ground: c.midnight, ink: c.orange, rule: 'nonzero' as const },
+/** The family, at one height: Schlepp's mountain, then the two extensions it grew. */
+const family: { name: string; role: string; ground: string; mark: string; text: string; kind: 'schlepp' | 'nook' | 'loadways' }[] = [
+  { name: 'Schlepp', role: 'The house', ground: c.evergreen, mark: c.cream, text: c.cream, kind: 'schlepp' },
+  { name: 'The Nook', role: 'Hospitality', ground: c.limestone, mark: c.orange, text: c.ink, kind: 'nook' },
+  { name: 'Loadways', role: 'Building management', ground: c.midnight, mark: c.orange, text: c.cream, kind: 'loadways' },
 ];
 
 export function SchleppCase({ project, next }: { project: Project; next?: Project }) {
@@ -214,17 +213,7 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
         <SchleppReveal className="grid-12 sc-family-copy">
           <p>Their earlier versions were drawn in strokes. Beside Schlepp’s solid mountain they looked like different companies. I rebuilt both as solid block shapes, with the same weight as the mountain, so the three marks sit together at any size.</p>
         </SchleppReveal>
-        <SchleppReveal className="grid-12 sc-family-wrap">
-          <ul className="sc-family" aria-label="The family of marks">
-            {family.map((item, index) => (
-              <li key={item.name} style={{ '--ground': item.ground, '--mk': item.ink, '--i': index } as CSSProperties}>
-                <svg viewBox={item.mark.viewBox} aria-hidden="true"><path d={item.mark.d} fillRule={item.rule} /></svg>
-                <span className="sc-family-name">{item.name}</span>
-                <span className="meta">{item.role}</span>
-              </li>
-            ))}
-          </ul>
-        </SchleppReveal>
+        <div className="grid-12"><SchleppFamily items={family} /></div>
         <div className="grid-12 sc-family-arms"><SchleppArms arms={arms} /></div>
         <Decision>An extension is never known by its accent, only by the ground it sits on. Orange does the same job on every one. That’s what keeps them reading as one company.</Decision>
       </Chapter>
