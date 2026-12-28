@@ -4,6 +4,7 @@ import './foundations.css';
 import './home.css';
 import './roll.css';
 import './work.css';
+import './pages.css';
 import './aplomb.css';
 import './schlepp.css';
 import './umoja.css';

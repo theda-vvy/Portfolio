@@ -9,7 +9,7 @@ export const founder = {
   role: 'Independent Designer and Creative Director',
   shortRole: 'Independent designer & creative director',
   siteUrl: 'https://oluwaseyidavid.com',
-  portrait: { src: '/images/oluwaseyi-david.jpg', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 2581, height: 3936 },
+  portrait: { src: '/images/about/portrait.webp', alt: 'Oluwaseyi David on a terrace in a brown cap and a pale blue shirt, holding a red iced drink.', width: 1200, height: 1500 },
   portraitPlaceholder: '[PORTRAIT]',
   socialLinks: [] as { label: string; url: string }[],
 };
@@ -18,7 +18,7 @@ export const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Musings', href: '/musings' },
-  { label: 'For hiring teams', href: '/hire' },
+  { label: 'CV', href: '/hire' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -39,7 +39,7 @@ export const content = {
     body: 'The message is unclear. The identity says one thing. The website says another. Or the business has simply outgrown the version people still meet. That is usually where I come in.',
   },
   about: {
-    introduction: `I’m ${founder.name}, an independent designer and strategist working from Lagos.`,
+    introduction: `I’m ${founder.name}, an independent designer and creative director working from Lagos.`,
     paragraphs: [
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
       'We work together to find a direction, then I turn it into an identity, website or experience that feels right for your business and the people you want to reach. I lead the work and bring in trusted specialists when we need them.',

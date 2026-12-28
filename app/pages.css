@@ -1,0 +1,143 @@
+/* The quieter pages (About, Hire, Contact, Musings, 404, the earlier case studies),
+   set in the same drawing language as the homepage and the work page. */
+.pg{padding-bottom:var(--section-space)}
+.wk-hero+.dw{padding-top:0}
+.wk-line p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:.06em}
+
+/* A section body: something held on the left, the content from column five. */
+.pg-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-4);padding-block:var(--sp-5)}
+.pg-main{grid-column:5/13;min-width:0}
+.pg-side{grid-column:1/5}
+.pg-lead{margin:0;max-width:22ch;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);text-wrap:balance}
+.pg-side.pg-lead{max-width:12ch;font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
+.pg-lead-open{padding-block:var(--sp-5)}
+.pg-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);max-width:62ch;color:var(--muted-foreground)}
+.pg-lead+.pg-copy{margin-top:var(--sp-3)}
+.pg-copy p{margin:0}
+.pg-copy h4{margin:var(--sp-2) 0 0;font-family:var(--display);font-weight:600;font-size:var(--fs-body);color:var(--foreground)}
+.pg-copy .text-link{color:var(--foreground);margin-top:var(--sp-1)}
+.pg-first{color:var(--foreground)}
+
+/* Numbered rows */
+.pg-rows{list-style:none;margin:0;padding:0}
+.pg-rows>li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);align-items:baseline;padding-block:var(--sp-3);border-bottom:var(--hairline)}
+.pg-lead-open+.pg-rows{border-top:var(--hairline)}
+.pg-rows>li>.meta{grid-column:1/3;color:var(--muted-foreground)}
+.pg-rows h3{grid-column:3/8;margin:0;font-family:var(--display);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);text-wrap:balance}
+.pg-rows h3 .meta{display:block;margin-top:var(--sp-1);color:var(--muted-foreground)}
+.pg-rows p{grid-column:8/13;margin:0;color:var(--muted-foreground)}
+.pg-lines{list-style:none;margin:0;padding:0;border-top:var(--hairline)}
+.pg-lines li{padding-block:var(--sp-2);border-bottom:var(--hairline);font-size:var(--fs-lead)}
+.pg-row+.dw-more{border-top:var(--hairline)}
+.pg-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:var(--hairline)}
+.pg-halves>div{padding:var(--sp-3) var(--sp-4) 0 0}
+.pg-halves>div+div{padding-left:var(--sp-3);border-left:var(--hairline)}
+.pg-halves h3{margin:0 0 var(--sp-2);font-family:var(--display);font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
+.pg-halves p{margin:0;max-width:52ch;color:var(--muted-foreground)}
+
+/* Figures without a single true size go without dimension lines. */
+.dw-fig-plain{padding:0}
+
+/* About */
+.ab-bio{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-4);padding-top:var(--sp-5)}
+.ab-bio>.dw-fig{grid-column:1/5}
+.ab-bio>.pg-copy{grid-column:5/9}
+
+/* Hire */
+.hire-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-4)}
+
+/* Contact. The page is the invitation, so the footer doesn't repeat it. */
+.ct-ways{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);border-bottom:var(--hairline)}
+.ct-ways>div{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3);padding-block:var(--sp-5)}
+.ct-ways>div:first-child{grid-column:1/8}
+.ct-ways h3{margin:0;font-size:var(--fs-caption);font-weight:500;color:var(--muted-foreground)}
+.ct-ways p{margin:0;max-width:46ch;color:var(--muted-foreground)}
+.ct-email{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(22px,3.9vw,60px);line-height:1.1;letter-spacing:var(--ls-display);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-thickness var(--dur-short) var(--ease)}
+.ct-email:hover{text-decoration-thickness:3px}
+body:has(.pg-contact) .footer-top{display:none}
+body:has(.pg-contact) .site-footer{padding-top:var(--sp-3)}
+body:has(.pg-contact) .footer-bottom{margin-top:0;border-top:0;padding-top:0}
+
+/* Musings */
+.mu-card-title{margin:0;max-width:16ch;font-family:var(--display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display);text-wrap:balance}
+.mu-card-excerpt{margin:var(--sp-3) 0 var(--sp-5);max-width:46ch;font-size:var(--fs-lead);line-height:1.5;color:var(--muted-foreground)}
+/* The mark at falling scales, on the same dotted ground as the work board. */
+.mu-scales{container-type:inline-size;display:flex;align-items:flex-end;justify-content:space-between;gap:4%;padding:clamp(28px,7%,88px) 6% clamp(20px,3%,36px);background:var(--background) radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.2px) center/24px 24px;color:var(--foreground)}
+.mu-scales>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.mu-scales svg{display:block;width:calc(38cqw / var(--scale));height:auto;transform-origin:0 100%;transition:transform var(--dur-long) var(--ease)}
+.mu-scales .meta{padding:0 4px;margin-left:-4px;background:var(--background);color:var(--muted-foreground)}
+.mu-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--background)}
+.dw-frame .mu-pair img{aspect-ratio:var(--shape);height:auto;object-fit:cover;transition:transform var(--dur-long) var(--ease)}
+
+/* An essay */
+.mu{padding-top:var(--sp-4)}
+.mu-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-3);align-items:end;padding-block:var(--sp-6) var(--sp-5)}
+.mu-head h1{grid-column:1/9;margin:0;max-width:12ch;font-size:clamp(44px,6.4vw,104px);line-height:1;letter-spacing:var(--ls-display);text-wrap:balance}
+.mu-head p{grid-column:9/13;margin:0;font-size:var(--fs-lead);line-height:1.45}
+.mu-read{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-4);padding-block:var(--sp-5) var(--section-space);border-top:var(--hairline)}
+.mu-text{grid-column:5/13;min-width:0}
+.mu-text>p{margin:0 0 1.35em;max-width:36em;font-size:var(--fs-lead);line-height:1.65}
+.mu-text>p:first-child::first-letter{float:left;margin:.04em .1em 0 0;font-family:'Grenze Gotisch',var(--display);font-weight:600;font-size:5.4em;line-height:.72}
+.mu-text>.mu-turn{max-width:18ch;margin-block:var(--sp-5);font-family:var(--display);font-weight:var(--display-weight);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);text-wrap:balance}
+.mu-text>.dw-fig{margin-block:var(--sp-5)}
+.mu>.dw-more{border-top:var(--hairline)}
+
+/* Earlier case studies */
+.cs-open{padding-top:var(--sp-4)}
+.cs-title{margin:0;font-size:clamp(56px,9vw,144px);line-height:.95;letter-spacing:var(--ls-display)}
+.cs-deck{margin:var(--sp-3) 0 0;max-width:34ch;font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3);color:var(--muted-foreground)}
+.pg-copy .cs-question{margin-bottom:var(--sp-2);max-width:28ch;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);color:var(--foreground);text-wrap:balance}
+.cs-credits{display:flex;flex-direction:column;gap:6px;align-self:stretch;margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:var(--hairline)}
+.cs-credits h4{margin:0 0 4px;font:inherit;text-transform:uppercase;letter-spacing:.06em}
+.case-page.pg{padding-bottom:0}
+.cs-close{padding-bottom:var(--section-space)}
+.case-page .case-hero{margin-top:0}
+.case-page :is(.case-hero img,.project-figure img,.project-cover){border-radius:0}
+.case-page .identity-section,.case-page .extended-gallery{padding-inline:0;padding-bottom:0;background:none;border:0}
+.case-page .identity-section{padding-top:var(--sp-6)}
+.case-page .extended-gallery{padding-top:var(--sp-6)}
+.case-page .extended-gallery-grid{max-width:none;padding-top:var(--sp-5);gap:var(--sp-5) var(--grid-gap)}
+.case-page .case-chapter,.case-page .case-comparison,.case-page .case-breakdown{margin-top:var(--sp-6);padding-top:var(--sp-3);border-top:var(--hairline)}
+.case-page .case-chapter-heading{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-2) var(--grid-gap);margin-bottom:var(--sp-5)}
+.case-page .case-chapter-heading>.eyebrow{grid-column:1/5;padding-top:4px}
+.case-page .case-chapter-heading>div{grid-column:5/13}
+.case-page .case-chapter-heading h3{max-width:22ch;margin:0 0 var(--sp-2);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
+.case-page .case-copy{max-width:62ch;font-size:var(--fs-body);line-height:var(--lh-body)}
+.case-page .media-caption{font-family:var(--mono);font-size:var(--fs-caption);letter-spacing:.02em}
+/* Smaller artwork lines up with the text column instead of floating in the middle. */
+@media(min-width:901px){
+  .case-page .identity-figure,.case-page .chapter-inset .media-stack,.case-page .chapter-object .media-stack{width:calc((100% + var(--grid-gap)) * 2 / 3 - var(--grid-gap));max-width:none;margin-inline:auto 0}
+  .case-page .identity-figure{margin-bottom:0}
+}
+
+@media(max-width:900px){
+  .pg-main,.pg-side,.mu-head h1,.mu-head p,.mu-text{grid-column:1/-1}
+  .pg-row{padding-block:var(--sp-4)}.pg-side.pg-lead{max-width:22ch}
+  .pg-row>.dw-block,.mu-read>.dw-block{margin-bottom:0}
+  .pg-rows>li{row-gap:var(--sp-1)}
+  .pg-rows>li>.meta,.pg-rows h3,.pg-rows p{grid-column:1/-1}
+  .pg-halves{grid-template-columns:1fr}
+  .pg-halves>div,.pg-halves>div+div{padding:var(--sp-3) 0;border-left:0;border-bottom:var(--hairline)}
+  .ab-bio>.dw-fig,.ab-bio>.pg-copy{grid-column:1/-1}
+  .ab-bio>.dw-fig{max-width:520px}
+  .ct-ways>div,.ct-ways>div:first-child{grid-column:1/-1;padding-block:var(--sp-4)}
+  .ct-ways>div+div{border-top:var(--hairline)}
+  .mu-head{padding-block:var(--sp-5) var(--sp-4)}
+  .case-page .case-chapter-heading>.eyebrow,.case-page .case-chapter-heading>div{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.mu-scales svg,.dw-frame .mu-pair img,.ct-email{transition:none}}
+
+/* In the full-screen menu, the other links step back. */
+.menu-links>a{transition:opacity var(--dur-short) var(--ease)}
+.menu-links:hover>a:not(:hover){opacity:.45}
+
+/* About: a second, smaller photo under the text. */
+.ab-second{width:min(100%,220px);margin:var(--sp-3) 0 0}
+.ab-second img{display:block;width:100%;height:auto}
+.ab-second figcaption{margin-top:10px}
+
+/* Work: earlier projects are a short, small-type list under the case studies. */
+.wk-earlier .parts-row{padding-block:14px}
+.wk-earlier .parts-title{font-size:var(--fs-body);letter-spacing:-.01em}
+.ab-bio>.dw-fig{align-self:start}

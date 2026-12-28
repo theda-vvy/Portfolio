@@ -26,26 +26,21 @@ export type BoardProject = {
  * The slots repeat for longer lists, one board-height further down.
  */
 const slots = [
-  { x: 2, y: 3, w: 22.5, d: 0.9, r: -1.5 },
-  { x: 27, y: 12, w: 18, d: 0.5, r: 1 },
-  { x: 53, y: 2, w: 21, d: 1.1, r: -0.5 },
-  { x: 80, y: 10, w: 17, d: 0.6, r: 1.5 },
-  { x: 52, y: 36, w: 25, d: 1, r: -1 },
-  { x: 3, y: 50, w: 23, d: 0.4, r: 1 },
-  { x: 29, y: 60, w: 20, d: 0.8, r: 0.5 },
-  { x: 80, y: 42, w: 17, d: 0.7, r: -1.5 },
-  { x: 56, y: 70, w: 25, d: 0.9, r: 1 },
-  { x: 9, y: 73, w: 12, d: 0.6, r: -1.5 },
-  { x: 32, y: 80, w: 16, d: 0.8, r: 1 },
-  { x: 83.5, y: 66, w: 15.5, d: 0.5, r: 1.5 },
+  { x: 2, y: 3, w: 29, d: 0.9, r: -1.5 },
+  { x: 36, y: 9, w: 24, d: 0.5, r: 1 },
+  { x: 66, y: 2, w: 30, d: 1.1, r: -0.5 },
+  { x: 3, y: 48, w: 40, d: 0.6, r: 1 },
+  { x: 49, y: 46, w: 41, d: 1, r: -1 },
+  { x: 10, y: 79, w: 27, d: 0.4, r: 1 },
+  { x: 52, y: 77, w: 29, d: 0.8, r: -0.5 },
 ];
-const boardHeight = 101;
+const boardHeight = 121;
 
 type Place = { x: number; y: number; w: number; r: number; d: number; off: boolean };
 
 /** Every sheet's place for a filter. "All" is the loose board; otherwise the chosen sheets square up in columns and the rest leave by the nearer side. */
 function arrange(projects: BoardProject[], filter: string): { places: Place[]; height: number } {
-  const open = projects.map((_, index): Place => ({ ...slots[index % slots.length], y: slots[index % slots.length].y * 0.893 + Math.floor(index / slots.length) * boardHeight, off: false }));
+  const open = projects.map((_, index): Place => ({ ...slots[index % slots.length], y: slots[index % slots.length].y + Math.floor(index / slots.length) * boardHeight, off: false }));
   if (filter === 'all') return { places: open, height: Math.ceil(projects.length / slots.length) * boardHeight };
   const gap = 3;
   const tag = 5;
@@ -141,7 +136,7 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
     <section className="wb" aria-labelledby="wb-title">
       <div className="dw-head meta meta-upper wb-head">
         <Counter value={shown} total={projects.length} label={`${shown} of ${projects.length} projects`} />
-        <h2 id="wb-title" className="dw-title">All work</h2>
+        <h2 id="wb-title" className="dw-title">Case studies</h2>
         <div className="wb-filters">
           {filters.map((item) => (
             <button key={item.id} type="button" className="wb-chip" aria-pressed={filter === item.id} onClick={() => choose(item.id)}>

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
 import { HeroName } from '@/components/home/hero-name';
+import { MoreRow, SheetHead, pad } from '@/components/sheet';
 import { LinkArrow } from '@/components/link-arrow';
 import { LagosClock } from '@/components/lagos-clock';
 import { RollFilm } from '@/components/roll/roll-interactive';
@@ -22,7 +23,6 @@ const featured = ['tiva', 'aplomb', 'roll', 'schlepp', 'umoja'];
 const sheets: Project[] = featured
   .map((slug) => publishedProjects.find((project) => project.slug === slug))
   .filter((project): project is Project => !!project);
-const pad = (value: number) => String(value).padStart(2, '0');
 
 // Landscape frames that show each piece whole, so nothing is cropped on the sheet.
 type Poster = { src: string; width: number; height: number; alt: string; video?: string };
@@ -63,12 +63,7 @@ export default function Home() {
 
       {/* Selected work as a drawing set: one sheet per project. */}
       <section id="work" className="dw" aria-labelledby="dw-title">
-        <div className="dw-head meta meta-upper">
-          <span>Sheet 02</span>
-          <h2 id="dw-title" className="dw-title">Selected work</h2>
-          <span className="dw-head-count">Drawings 01–{pad(sheets.length)}</span>
-          <a className="dw-head-scale dw-all" href="/work">All work <span aria-hidden="true"><LinkArrow /></span></a>
-        </div>
+        <SheetHead no="Sheet 02" id="dw-title" title="Selected work" note={`Drawings 01–${pad(sheets.length)}`} link={{ label: 'All work', href: '/work' }} />
         <ol className="dw-sheets">
           {sheets.map((project, index) => {
             const image = poster(project);
@@ -101,21 +96,12 @@ export default function Home() {
             );
           })}
         </ol>
-        <a className="dw-more" href="/work">
-          <span className="meta dw-more-label">More work</span>
-          <span className="dw-more-line">{publishedProjects.length - sheets.length} more projects, including EVOQUE and earlier identities, are on the work page.</span>
-          <span className="dw-more-go" aria-hidden="true"><LinkArrow /></span>
-        </a>
+        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and earlier identities are on the work page.</MoreRow>
       </section>
 
       {/* Three ways to work together, written as the situations founders arrive with. */}
       <section className="ww" aria-labelledby="ww-title">
-        <div className="dw-head meta meta-upper">
-          <span>Sheet 03</span>
-          <h2 id="ww-title" className="dw-title">Ways to work together</h2>
-          <span className="dw-head-count">Situations 01–{pad(content.offers.length)}</span>
-          <a className="dw-head-scale dw-all" href="/about#approach">How I work <span aria-hidden="true"><LinkArrow /></span></a>
-        </div>
+        <SheetHead no="Sheet 03" id="ww-title" title="Ways to work together" note={`Situations 01–${pad(content.offers.length)}`} link={{ label: 'How I work', href: '/about#approach' }} />
         <div className="ww-intro grid-12">
           <p className="ww-lead">Where you might be starting from.</p>
           <p className="ww-note">{content.capabilityNote}</p>

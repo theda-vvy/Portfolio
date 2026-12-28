@@ -1,4 +1,6 @@
-import { publishedProjects, displayCategory, categoryLabels, type WorkCategory } from '@/lib/portfolio';
+import { caseStudies, earlierWork, displayCategory, categoryLabels, type WorkCategory } from '@/lib/portfolio';
+import { PartsList } from '@/components/home/parts-list';
+import { SheetHead, pad } from '@/components/sheet';
 import { WorkBoard, type BoardProject } from '@/components/work/work-board';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -8,16 +10,9 @@ export const metadata = pageMetadata(
   'Brands, products and experiences. A collection of work by Oluwaseyi David.',
 );
 
-// Tiva, ROLL and APLOMB lead; then the rest in published order.
-const lead = ['tiva', 'roll', 'aplomb'];
-const ordered = [
-  ...lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug)),
-  ...publishedProjects.filter((project) => !lead.includes(project.slug)),
-];
-const pad = (value: number) => String(value).padStart(2, '0');
 
 export default function WorkPage() {
-  const projects: BoardProject[] = ordered.map((project, index) => ({
+  const projects: BoardProject[] = caseStudies.map((project, index) => ({
     slug: project.slug,
     no: pad(index + 1),
     title: project.title,
@@ -40,6 +35,20 @@ export default function WorkPage() {
         <p className="wk-line">Brands, products and experiences, from first question to finished system. Move across the board, or switch to the index.</p>
       </header>
       <WorkBoard projects={projects} filters={filters} />
+      <section className="dw wk-earlier" aria-labelledby="wk-earlier">
+        <SheetHead no="Also" id="wk-earlier" title="Earlier work" note={`${pad(earlierWork.length)} identities`} />
+        <PartsList
+          parts={earlierWork.map((project, index) => ({
+            no: pad(caseStudies.length + index + 1),
+            slug: project.slug,
+            title: project.title,
+            discipline: categoryLabels[displayCategory(project)],
+            role: project.role,
+            with: project.collaboration || 'Independent',
+            image: { src: project.cover.src, alt: project.cover.alt },
+          }))}
+        />
+      </section>
     </main>
   );
 }

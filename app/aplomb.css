@@ -46,12 +46,13 @@
 .ap-statement{grid-column:1/7;font-family:var(--display);font-weight:500;font-size:var(--fs-h2);line-height:1.1;letter-spacing:-.025em;margin:0}
 .ap-story-copy{grid-column:7/13;display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--fs-lead);line-height:1.55;max-width:52ch}
 .ap-honest{padding-top:12px;border-top:1px solid var(--rule)}
-.ap-card{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--grid-gap);margin:var(--sp-3) 0 0}
-.ap-card>div{border-top:1px solid var(--lead);padding-top:12px}
-.ap-card dt{text-transform:uppercase;letter-spacing:.06em}
-.ap-card dd{margin:4px 0 0;font-family:var(--display);font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em}
-.ap-card .ap-card-note{grid-column:1/-1;border-top:0;padding-top:var(--sp-1)}
-.ap-card .ap-card-note dd{font-family:var(--mono);font-size:var(--size-meta);letter-spacing:.02em}
+/* The family, with each name under its own aircraft. */
+.ap-lineup{padding:0 var(--grid-margin);margin-top:var(--sp-5)!important}
+.ap-lineup-names{display:grid;grid-template-columns:24fr 33fr 43fr;column-gap:var(--grid-gap)}
+.ap-lineup-names a{border-top:1px solid var(--lead);padding-top:12px;color:inherit;text-decoration:none}
+.ap-lineup-names span{display:block;text-transform:uppercase;letter-spacing:.06em}
+.ap-lineup-names strong{display:block;margin-top:4px;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.8vw,26px);line-height:1.25;letter-spacing:-.01em}
+.ap-lineup-names a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* Chapters */
 .ap-chapter{padding:var(--section-space) 0}
@@ -75,7 +76,9 @@
 .ap-swap .ap-swap-b{opacity:0}
 .ap-swap[aria-pressed=true] .ap-swap-b{opacity:1}
 .ap-swap[aria-pressed=true] img:not(.ap-swap-b){opacity:0}
-.ap-concept img{object-fit:contain}
+.ap-concept img{object-fit:contain;transition:opacity .14s ease}
+/* Transparent drawings take turns: one leaves before the next arrives, so they never sit on top of each other. */
+.ap-concept:not([aria-pressed=true]) img:not(.ap-swap-b),.ap-concept[aria-pressed=true] .ap-swap-b{transition-delay:.14s}
 .ap-swap-tag{position:absolute;left:10px;bottom:10px;display:grid;text-align:left;background:rgba(243,241,237,.9);color:var(--lead)!important;padding:3px 8px}
 .ap-swap-tag span{grid-area:1/1;transition:opacity .3s ease}
 .ap-swap-tag span:last-child,.ap-swap[aria-pressed=true] .ap-swap-tag span:first-child{opacity:0}
@@ -94,7 +97,9 @@
 /* Compare: a wipe between two images. */
 .ap-compare{position:relative;overflow:hidden;--split:50%;background:#E7E8E3;touch-action:pan-y}
 .ap-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Both sides are clipped at the line: the drawings are transparent, so an unclipped one shows through the other. */
 .ap-compare-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.ap-compare-after{clip-path:inset(0 0 0 var(--split))}
 .ap-compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;margin-left:-1px;background:var(--signal);pointer-events:none}
 .ap-compare-line i{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--signal);box-shadow:0 2px 12px rgba(0,0,0,.2)}
 .ap-compare-line i::before,.ap-compare-line i::after{content:'';position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
@@ -120,12 +125,15 @@
 
 /* Details */
 .ap-grip{align-items:center;row-gap:var(--sp-3)}
-.ap-scrub{grid-column:1/7}
-.ap-scrub-frame{position:relative;aspect-ratio:1;overflow:hidden;background:#555}
+/* The grip is held on screen for the length of the track while the scroll plays it. */
+.ap-scrub{height:260svh}
+.ap-scrub-hold{position:sticky;top:0;height:100svh;display:grid;align-items:center}
+.ap-scrub-hold>.grid-12{width:100%}
+.ap-scrub-frame{grid-column:1/8;position:relative;aspect-ratio:1;overflow:hidden;background:#bdbdbd;width:min(100%,calc(100svh - var(--header-h,76px) - 48px));margin-top:calc(var(--header-h,76px) * .5)}
+@media (prefers-reduced-motion:reduce){.ap-scrub,.ap-scrub-hold{height:auto;position:static}}
 .ap-scrub-frame img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0}
 .ap-scrub-frame img.is-on{opacity:1}
 .ap-readout{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#E9EAE7!important;padding:4px 8px}
-.ap-range{width:100%;margin-top:var(--sp-2);accent-color:var(--signal);height:28px;cursor:pointer}
 .ap-grip-copy{grid-column:8/13;font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
 .ap-grip-copy .ap-h3{color:#E9EAE7}
 .ap-plates{margin-top:var(--sp-6);row-gap:var(--grid-gap);grid-template-rows:auto auto}
@@ -145,16 +153,28 @@
 .ap-rotor-side{grid-column:8/13;display:flex;flex-direction:column;gap:var(--grid-gap);justify-content:space-between}
 
 /* Product */
-.ap-product{row-gap:var(--sp-3);align-items:center}
-.ap-product-hero{grid-column:1/6}
-.ap-product-side{grid-column:6/13;display:flex;flex-direction:column;gap:var(--sp-2)}
-.ap-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
-.ap-table thead th{text-align:left;font-weight:400;padding:0 12px 10px 0;border-bottom:1px solid var(--lead);text-transform:uppercase;letter-spacing:.06em}
-.ap-table td,.ap-table tbody th{padding:12px 12px 12px 0;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}
-.ap-table tbody th{font-family:var(--display);font-size:22px;font-weight:500;color:var(--lead)}
-.ap-table td:last-child{color:var(--muted);white-space:nowrap}
+.ap-craft{row-gap:var(--grid-gap);scroll-margin-top:calc(var(--header-h,76px) + 16px)}
+.ap-craft+.ap-craft{margin-top:var(--section-space)}
+.ap-craft-head{grid-column:1/5;border-top:1px solid var(--lead);padding-top:12px;display:flex;flex-direction:column;gap:var(--sp-2);line-height:1.55}
+.ap-craft-name{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,136px);line-height:.9;letter-spacing:-.045em}
+.ap-craft-head p:not(.meta){max-width:32ch;font-size:var(--fs-lead)}
+.ap-craft-head .meta{margin-top:auto}
+.ap-craft-main{grid-column:5/13}
+.ap-craft-low{grid-column:1/6}
+.ap-craft-close{grid-column:6/13;display:flex;flex-direction:column}
+.ap-craft-low img,.ap-craft-close img{height:100%;object-fit:cover}
+.ap-craft-close img{flex:1;min-height:0}
+.ap-craft-low{aspect-ratio:4/5}
+.ap-craft-close{height:0;min-height:100%}
+/* The middle one is mirrored, so the three do not read as one repeated block. */
+.ap-craft:nth-of-type(even) .ap-craft-head{grid-column:9/13;order:1}
+.ap-craft:nth-of-type(even) .ap-craft-main{grid-column:1/9;grid-row:1}
+.ap-craft:nth-of-type(even) .ap-craft-low{grid-column:8/13;order:3}
+.ap-craft:nth-of-type(even) .ap-craft-close{grid-column:1/8;order:2}
+.ap-craft-foot{margin-top:var(--sp-2)!important}
+.ap-craft-foot span{grid-column:1/-1}
 .ap-states{list-style:none;margin:var(--sp-5) 0 0;padding:0 var(--grid-margin);row-gap:var(--grid-gap)}
-.ap-states li{grid-column:span 3;display:flex;flex-direction:column;gap:10px}
+.ap-states li{grid-column:span 4;display:flex;flex-direction:column;gap:10px}
 .ap-states span{border-top:1px solid var(--rule);padding-top:8px}
 
 /* Build */
@@ -162,7 +182,7 @@
 .ap-versions-stage{position:relative;overflow:hidden;background:#bdbdbd}
 .ap-versions-stage img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0}
 .ap-versions-stage img.is-on{opacity:1}
-.ap-versions-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-top:1px solid var(--rule);position:relative}
+.ap-versions-rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid var(--rule);position:relative}
 .ap-versions-rail button{width:100%;min-height:44px;border:0;background:none;padding:12px 0 0;text-align:left;cursor:pointer;position:relative}
 .ap-versions-rail button::before{content:'';position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .2s ease,transform .2s ease}
 .ap-versions-rail button[aria-pressed=true]::before{background:var(--signal);transform:scale(1.4)}
@@ -265,9 +285,12 @@
 
 /* Tablet */
 @media(max-width:900px){
-  .ap-title,.ap-hero-copy,.ap-statement,.ap-story-copy,.ap-head .ap-h2,.ap-intro,.ap-side,.ap-family-compare,.ap-scrub,.ap-grip-copy,.ap-battery-copy,.ap-battery-steps,.ap-rotor-main,.ap-rotor-side,.ap-product-hero,.ap-product-side,.ap-rules .ap-h3,.ap-rules ul,.ap-translucent-copy,.ap-translucent-compare,.ap-sub .ap-h3,.ap-sub p,.ap-decision span,.ap-clips-stage,.ap-clips-picks,.ap-loop-pass,.ap-loop-breathe,.ap-pair-note{grid-column:1/-1}
+  .ap-title,.ap-hero-copy,.ap-statement,.ap-story-copy,.ap-head .ap-h2,.ap-intro,.ap-side,.ap-family-compare,.ap-scrub-frame,.ap-grip-copy,.ap-battery-copy,.ap-battery-steps,.ap-rotor-main,.ap-rotor-side,.ap-rules .ap-h3,.ap-rules ul,.ap-translucent-copy,.ap-translucent-compare,.ap-sub .ap-h3,.ap-sub p,.ap-decision span,.ap-clips-stage,.ap-clips-picks,.ap-loop-pass,.ap-loop-breathe,.ap-pair-note{grid-column:1/-1}
   .ap-concepts li{grid-column:span 6}
-  .ap-states li{grid-column:span 6}
+  .ap-craft .ap-craft-head,.ap-craft .ap-craft-main,.ap-craft .ap-craft-low,.ap-craft .ap-craft-close{grid-column:1/-1!important;grid-row:auto!important;order:0!important}
+  .ap-craft-close{height:auto;min-height:0}
+  .ap-scrub-hold{align-items:center}
+  .ap-scrub-frame{width:min(100%,56svh);margin-inline:auto}
   .ap-plate-tall,.ap-plates>figure:not(.ap-plate-tall){grid-column:1/-1;grid-row:auto}
   .ap-clips-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .ap-clips-picks button{grid-template-columns:1fr;row-gap:6px}
@@ -283,17 +306,11 @@
 @media(max-width:700px){
   .ap-block{grid-template-columns:1fr 1fr}
   .ap-block>div:first-child{grid-column:1/-1}
-  .ap-card{grid-template-columns:1fr}
   .ap-concepts li,.ap-pair>figure,.ap-moods>figure,.ap-clay>figure,.ap-shoot>figure{grid-column:1/-1}
-  .ap-states li{grid-column:span 2}
+  .ap-states li{grid-column:1/-1}
   .ap-worlds-row{grid-template-columns:1fr!important}
   .ap-battery-steps{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .ap-rules ul{grid-template-columns:1fr}
-  .ap-table thead{display:none}
-  .ap-table tbody tr{display:grid;grid-template-columns:1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
-  .ap-table td,.ap-table tbody th{padding:2px 0;border:0}
-  .ap-table td:last-child{white-space:normal}
-  .ap-versions-rail{grid-template-columns:repeat(9,minmax(0,1fr))}
   .ap-versions-rail .meta{font-size:10px}
   .ap-bar{flex-wrap:wrap}
   .ap-bar li{flex:1 1 40%}
