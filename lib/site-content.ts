@@ -18,7 +18,7 @@ export const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Musings', href: '/musings' },
-  { label: 'For hiring teams', href: '/hire' },
+  { label: 'CV', href: '/hire' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -4,7 +4,7 @@ import { PageTitle, SheetHead, TitleBlock, pad } from '@/components/sheet';
 import { founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
 
-export const metadata = pageMetadata('For hiring teams', '/hire', 'Oluwaseyi David is a Lagos-based brand designer and strategist with experience across independent practice, in-house design and building a business. Open to full-time brand design roles.');
+export const metadata = pageMetadata('CV', '/hire', 'Oluwaseyi David is a Lagos-based brand designer and strategist with experience across independent practice, in-house design and building a business.');
 
 const experience = [
   { date: '2022–present', title: 'Independent Brand Strategist & Designer', company: 'Independent practice', scope: 'Working with founders and growing businesses from discovery and positioning through identity systems, campaigns and final delivery.' },
@@ -18,15 +18,15 @@ const toolkit = [
   { title: 'Education', body: 'B.Eng. Marine & Offshore Engineering. Federal University of Petroleum Resources, Effurun · 2021' },
 ];
 
-export default function HirePage() {
+export default function CvPage() {
   return (
     <main id="main" className="pg">
-      <PageTitle title="Hire"><p>Open to full-time brand design roles. Freelance enquiries are welcome too.</p></PageTitle>
+      <PageTitle title="CV"><p>Where I’ve worked, how I contribute and what I work with.</p></PageTitle>
 
       <section className="dw" aria-labelledby="hr-who">
-        <SheetHead no="Sheet 02" id="hr-who" title="For hiring teams" />
+        <SheetHead no="Sheet 02" id="hr-who" title="In brief" />
         <div className="pg-row">
-          <TitleBlock rows={[['Name', founder.name], ['Experience', '7+ years'], ['Based in', `${founder.city}, ${founder.country}`], ['Open to', 'Full-time and freelance']]} />
+          <TitleBlock rows={[['Name', founder.name], ['Experience', '7+ years'], ['Based in', `${founder.city}, ${founder.country}`]]} />
           <div className="pg-main">
             <p className="pg-lead">Thoughtful decisions. Work that holds together.</p>
             <div className="pg-copy">
@@ -35,7 +35,6 @@ export default function HirePage() {
             <div className="hire-actions">
               <a className="pill-link" href="/downloads/oluwaseyi-david-cv.pdf" download>Download my CV <span aria-hidden="true"><LinkArrow /></span></a>
               <a className="text-link" href={`mailto:${founder.email}`}>Email me <span aria-hidden="true"><LinkArrow /></span></a>
-              <a className="text-link" href={founder.bookingUrl} target="_blank" rel="noopener noreferrer">Book a conversation <span aria-hidden="true"><LinkArrow /></span></a>
             </div>
           </div>
         </div>
@@ -67,17 +66,6 @@ export default function HirePage() {
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>
           ))}
         </ol>
-      </section>
-
-      <section className="dw" aria-labelledby="hr-talk">
-        <SheetHead no="Sheet 06" id="hr-talk" title="Tell me about your team" />
-        <div className="pg-row">
-          <p className="pg-lead pg-side">I’d like to hear about the role.</p>
-          <div className="pg-main pg-copy">
-            <p>I’m based in Lagos, Nigeria. If you’re looking for a designer who can connect the thinking with the making, tell me about it.</p>
-            <a className="text-link" href={`mailto:${founder.email}`}>{founder.email} <span aria-hidden="true"><LinkArrow /></span></a>
-          </div>
-        </div>
       </section>
     </main>
   );

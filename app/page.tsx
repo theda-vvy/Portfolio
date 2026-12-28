@@ -96,7 +96,7 @@ export default function Home() {
             );
           })}
         </ol>
-        <MoreRow label="More work" href="/work">{publishedProjects.length - sheets.length} more projects, including EVOQUE and earlier identities, are on the work page.</MoreRow>
+        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and earlier identities are on the work page.</MoreRow>
       </section>
 
       {/* Three ways to work together, written as the situations founders arrive with. */}

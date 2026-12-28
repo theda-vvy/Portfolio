@@ -3,7 +3,7 @@ import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import { notFound, permanentRedirect } from 'next/navigation';
-import { projects, publishedProjects, isProjectReady, findProject, isWebsiteCase, isPreviewBuild } from '@/lib/portfolio';
+import { projects, nextProject, isProjectReady, findProject, isWebsiteCase, isPreviewBuild } from '@/lib/portfolio';
 import { ProjectCover, ProjectFigure } from '@/components/project-cover';
 import { ProjectGallery } from '@/components/project-gallery';
 import { ProcessPanel } from '@/components/process-panel';
@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (slug !== project.slug) permanentRedirect(`/work/${project.slug}`);
   if (!isProjectReady(project)) notFound();
   const story = project.story;
-  const next = publishedProjects[(publishedProjects.findIndex(item => item.slug === project.slug) + 1) % publishedProjects.length];
+  const next = nextProject(project);
   if (project.custom === 'roll') return <RollCase project={project} next={next} />;
   if (project.custom === 'aplomb') return <AplombCase project={project} next={next} />;
   if (project.custom === 'umoja') return <UmojaCase project={project} next={next} />;
@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const system = isWebsiteCase(project) ? 'The website' : 'The identity';
   return <main id="main" className={`case-page pg ${isWebsiteCase(project) ? 'website-case' : ''}`}>
     <section className="dw cs-open">
-      <SheetHead as="p" no={`Case ${project.number}`} title={project.category} note={project.collaboration} link={{ label: 'All work', href: '/work' }} />
+      <SheetHead as="p" no="Earlier" title={project.category} note={project.collaboration} link={{ label: 'All work', href: '/work' }} />
       <div className="pg-row">
         <TitleBlock rows={[
           ['Project', project.title],

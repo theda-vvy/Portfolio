@@ -131,3 +131,19 @@ body:has(.pg-contact) .footer-bottom{margin-top:0;border-top:0;padding-top:0}
 /* In the full-screen menu, the other links step back. */
 .menu-links>a{transition:opacity var(--dur-short) var(--ease)}
 .menu-links:hover>a:not(:hover){opacity:.45}
+
+/* About: three photos in the space of one. */
+.pg-copy .ps{align-self:stretch;margin:var(--sp-3) 0 0}
+.ps-row{display:flex;gap:4px;height:clamp(260px,23vw,340px)}
+.ps-slice{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;overflow:hidden;background:var(--soft-grey);transition:flex-grow var(--dur-long) var(--ease)}
+.ps-slice[aria-pressed=true]{flex-grow:2.6}
+.ps-slice img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.75;transition:filter var(--dur-long) var(--ease),opacity var(--dur-long) var(--ease)}
+.ps-slice[aria-pressed=true] img{filter:none;opacity:1}
+.ps-slice:focus-visible{outline-offset:2px}
+.ps figcaption{display:flex;justify-content:space-between;gap:var(--sp-2);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ps-slice,.ps-slice img{transition:none}}
+
+/* Work: earlier projects are a short, small-type list under the case studies. */
+.wk-earlier .parts-row{padding-block:14px}
+.wk-earlier .parts-title{font-size:var(--fs-body);letter-spacing:-.01em}
+.ab-bio>.dw-fig{align-self:start}

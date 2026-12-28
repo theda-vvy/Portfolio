@@ -1,6 +1,7 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import Image from 'next/image';
 import { LinkArrow } from '@/components/link-arrow';
+import { PhotoStrip } from '@/components/photo-strip';
 import { DrawnFigure, MoreRow, PageTitle, SheetHead, TitleBlock, pad } from '@/components/sheet';
 import { content, founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
@@ -16,7 +17,7 @@ export default function About() {
       <section className="dw" aria-labelledby="ab-who">
         <SheetHead no="Sheet 02" id="ab-who" title="Who I am" note="Clearer thinking. A clearer expression." />
         <div className="pg-row">
-          <TitleBlock rows={[['Name', founder.name], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')], ['Open to', 'Freelance and full-time']]} />
+          <TitleBlock rows={[['Name', founder.name], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')]]} />
           <div className="pg-main">
             <p className="pg-lead">I ask questions early, so there is less guessing later.</p>
             <div className="ab-bio">
@@ -28,6 +29,7 @@ export default function About() {
                 {content.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 <p>{content.about.personal}</p>
                 <a className="text-link" href="/contact">Start a conversation <span aria-hidden="true"><LinkArrow /></span></a>
+                <PhotoStrip caption="Fig. 02 · Away from the screen" />
               </div>
             </div>
           </div>
@@ -67,7 +69,7 @@ export default function About() {
           <p className="pg-lead pg-side">Serious about the work. Easy to work with.</p>
           <ul className="pg-main pg-lines">{content.relationship.map((line) => <li key={line}>{line}</li>)}</ul>
         </div>
-        <MoreRow label="For hiring teams" href="/hire">I’m open to full-time brand design roles, alongside freelance work.</MoreRow>
+        <MoreRow label="CV" href="/hire">Where I’ve worked and what I’ve done.</MoreRow>
       </section>
     </main>
   );

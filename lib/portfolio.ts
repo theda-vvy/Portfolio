@@ -874,6 +874,17 @@ export function isProjectReady(project: Project): boolean {
 }
 export const publishedProjects = projects.filter(isProjectReady);
 
+/** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'evoque', 'umoja', 'puddle-and-crumb'];
+export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
+/** Everything else: still published, but listed quietly after the case studies. */
+export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));
+/** Case studies lead to one another, and earlier work leads back to them. */
+export function nextProject(project: Project) {
+  const at = caseStudies.indexOf(project);
+  return caseStudies[(at >= 0 ? at + 1 : earlierWork.indexOf(project)) % caseStudies.length];
+}
+
 /** Preview builds show placeholder slots; the public build never files a project under a discipline it doesn't belong to. */
 export const isPreviewBuild = process.env.PORTFOLIO_PUBLIC_BUILD !== 'true';
 
