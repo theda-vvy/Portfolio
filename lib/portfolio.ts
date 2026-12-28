@@ -731,9 +731,9 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · Self-initiated concept'],
     disciplines: ['Concept & sketching', 'Industrial design', 'Detail & mechanism design', 'CG build & look-dev', 'Brand expression', 'Motion'],
     projectStatus: 'Self-initiated concept. Payloads, sizes and battery figures are design intent, not engineered or certified.',
-    cover: { src: '/projects/aplomb/product_design/aplomb-02-airborne-lift.webp', width: 1600, height: 2000, alt: 'The APLOMB 150 in the air, lowering its cargo pod on an orange line.' },
+    cover: { src: '/projects/aplomb/current/low150.webp', width: 1200, height: 1500, alt: 'The APLOMB 150 in the air, lowering its cargo pod on an orange line.' },
     hero: { src: '/projects/aplomb/product_design/aplomb-06-400-editorial.webp', width: 1600, height: 1067, alt: 'The APLOMB 400 standing on a cool blue editorial ground.' },
-    identity: { src: '/projects/aplomb/origin/r3-aplomb-lineup-with-person.webp', width: 1600, height: 600, alt: 'The three APLOMB aircraft in a row beside a person for scale.' },
+    identity: { src: '/projects/aplomb/current/family.webp', width: 2400, height: 960, alt: 'The three APLOMB aircraft side by side in the studio.' },
     situationTitle: 'Start with the load.',
     decisionTitle: 'Unify through the interface.',
     identityTitle: 'Orange means touch here.',
@@ -747,7 +747,7 @@ export const projects: Project[] = [
       outcome: 'Three fully detailed 1:1 aircraft with pods, line drawings, studio and editorial photography, marketing cutouts, motion clips and seamless loops.',
     },
     chapters: [
-      { label: 'Product design', title: 'Three sizes, one language.', body: 'Three aircraft at real 1:1 scale, drawn from one set of rules.', layout: 'wide', media: [{ src: '/projects/aplomb/product_design/aplomb-02-airborne-lift.webp', width: 1600, height: 2000, alt: 'The 150 lowering its pod on the line.' }] },
+      { label: 'Product design', title: 'Three sizes, one language.', body: 'Three aircraft at real 1:1 scale, drawn from one set of rules.', layout: 'wide', media: [{ src: '/projects/aplomb/current/low150.webp', width: 1200, height: 1500, alt: 'The 150 lowering its pod on the line.' }] },
     ],
   },
   {

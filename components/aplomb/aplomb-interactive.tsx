@@ -73,22 +73,24 @@ export function AplombSketches({ aircraft, views, sets }: { aircraft: string[]; 
   );
 }
 
-/** A short frame sequence, such as the grip closing on the pod, played by the scroll. Under reduced motion it rests on its last frame. */
-export function AplombScrub({ frames, readouts }: { frames: Still[]; readouts: string[] }) {
+/**
+ * A frame sequence held on screen while the page scrolls through it: the pod comes up, then the legs close on it.
+ * Under reduced motion nothing is held and it rests on its last frame.
+ */
+export function AplombScrub({ frames, readout, children }: { frames: Still[]; readout: { from: number; before: string; during: string }; children: ReactNode }) {
   const [index, setIndex] = useState(0);
-  const stage = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const count = frames.length;
   useEffect(() => {
-    const node = stage.current;
+    const node = track.current;
     if (!node) return;
     let frame = 0;
     const update = () => {
       frame = 0;
       const box = node.getBoundingClientRect();
-      // Starts once most of the picture is on screen and is closed just after it passes the middle.
-      const start = window.innerHeight * 0.75;
-      const end = window.innerHeight * 0.4;
-      const progress = reduceMotion() ? 1 : (start - (box.top + box.height / 2)) / (start - end);
+      const travel = box.height - window.innerHeight;
+      // The first and last tenth of the hold are still, so the movement is never cut off at either end.
+      const progress = reduceMotion() || travel <= 0 ? 1 : (-box.top / travel - 0.1) / 0.8;
       setIndex(Math.round(Math.max(0, Math.min(1, progress)) * (count - 1)));
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -97,11 +99,17 @@ export function AplombScrub({ frames, readouts }: { frames: Still[]; readouts: s
     window.addEventListener('resize', queue);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, [count]);
+  const closed = Math.round((Math.max(0, index - readout.from + 1) / (count - readout.from)) * 100);
   return (
-    <div className="ap-scrub">
-      <div ref={stage} className="ap-scrub-frame">
-        {frames.map((item, i) => <Img key={item.src} still={{ ...item, alt: i === index ? item.alt : '' }} sizes="(max-width: 700px) 100vw, 50vw" className={i === index ? 'is-on' : ''} />)}
-        <span className="meta ap-readout" aria-hidden="true">{readouts[index]}</span>
+    <div ref={track} className="ap-scrub">
+      <div className="ap-scrub-hold">
+        <div className="grid-12 ap-grip">
+          <div className="ap-scrub-frame">
+            {frames.map((item, i) => <Img key={item.src} still={{ ...item, alt: i === index ? item.alt : '' }} className={i === index ? 'is-on' : ''} />)}
+            <span className="meta ap-readout" aria-hidden="true">{index < readout.from ? readout.before : `${readout.during} ${closed}%`}</span>
+          </div>
+          <div className="ap-grip-copy">{children}</div>
+        </div>
       </div>
     </div>
   );
