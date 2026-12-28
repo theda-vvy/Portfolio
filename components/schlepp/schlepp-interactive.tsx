@@ -85,10 +85,10 @@ export function SchleppHeroLockup() {
 }
 
 const buildSteps = [
-  { key: 'unit', term: 'Unit', body: 'One square, x. Every proportion is a multiple of it.' },
-  { key: 'ratio', term: 'Ratio', body: '2.45 : 1, width to height.' },
-  { key: 'cut', term: 'Cut', body: 'The same 45° as the outer slope, mirrored.' },
-  { key: 'corners', term: 'Corners', body: 'Mitred, never rounded. The base always sits level.' },
+  { key: 'unit', term: 'Unit', body: 'One square, x. Every measurement is a multiple of it.' },
+  { key: 'ratio', term: 'Ratio', body: 'The mark is 2.45 times as wide as it is tall.' },
+  { key: 'cut', term: 'Cut', body: 'The cut runs at 45°, the same angle as the slope.' },
+  { key: 'corners', term: 'Corners', body: 'Sharp corners, never rounded. The base is always flat.' },
 ] as const;
 
 /**
@@ -308,7 +308,7 @@ export function SchleppArms({ arms }: { arms: Arm[] }) {
   const before = arms[previous];
   return (
     <div ref={node} className="sc-arms" onPointerEnter={() => finePointer() && setHeld(true)} onPointerLeave={() => setHeld(false)}>
-      <div className="sc-arms-tabs" role="tablist" aria-label="The four arms of Schlepp">
+      <div className="sc-arms-tabs" role="tablist" aria-label="The four Schlepp brands">
         {arms.map((item, index) => (
           <button
             key={item.id}
@@ -579,10 +579,10 @@ export function SchleppFamily({ items }: { items: FamilyItem[] }) {
     <div ref={node} className="sc-family-wrap" data-view={view} data-touched={touched ? '' : undefined}>
       <fieldset className="sc-family-toggle">
         <legend className="sr-only">Show the marks before or after</legend>
-        <button type="button" aria-pressed={view === 'before'} onClick={() => pick('before')}>Before · strokes</button>
-        <button type="button" aria-pressed={view === 'after'} onClick={() => pick('after')}>After · solid blocks</button>
+        <button type="button" aria-pressed={view === 'before'} onClick={() => pick('before')}>Before: thin lines</button>
+        <button type="button" aria-pressed={view === 'after'} onClick={() => pick('after')}>After: solid shapes</button>
       </fieldset>
-      <ul className="sc-family" aria-label={view === 'before' ? 'The marks before: The Nook and Loadways drawn in strokes beside the solid Schlepp mountain' : 'The marks after: all three solid block shapes'}>
+      <ul className="sc-family" aria-label={view === 'before' ? 'Before: The Nook and Loadways drawn in thin lines beside the solid Schlepp mountain' : 'After: all three logos as solid shapes'}>
         {items.map((item, index) => (
           <li key={item.name} style={{ '--ground': item.ground, '--mk': item.mark, '--on': item.text, '--i': index } as CSSProperties}>
             <span className="sc-family-marks" aria-hidden="true">
