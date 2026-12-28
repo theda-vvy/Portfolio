@@ -1,17 +1,74 @@
-import { LinkArrow } from '@/components/link-arrow';
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import Image from 'next/image';
+import { LinkArrow } from '@/components/link-arrow';
+import { DrawnFigure, MoreRow, PageTitle, SheetHead, TitleBlock, pad } from '@/components/sheet';
 import { content, founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
+
 export const metadata = pageMetadata('About', '/about');
 
 export default function About() {
-  return <main id="main">
-    <section className="page-intro"><p className="eyebrow">About Oluwaseyi</p><h1>Clearer thinking.<br /><em>A clearer expression.</em></h1><p className="intro-summary">{content.positioning}</p></section>
-    <section className="about-story"><div className={`portrait-slot ${founder.portrait ? 'has-portrait' : ''}`}>{founder.portrait ? <Image unoptimized src={founder.portrait.src} alt={founder.portrait.alt} width={founder.portrait.width} height={founder.portrait.height} decoding="async" /> : <><span className="eyebrow">{founder.name}</span><span className="portrait-label">Lagos,<br /><em>Nigeria.</em></span><span className="portrait-placeholder">{founder.portraitPlaceholder} · Photograph to follow</span></>}</div><div className="about-bio"><p className="eyebrow">{content.about.introduction}</p><h2>I ask questions early,<br /><em>so there is less guessing later.</em></h2>{content.about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<p>{content.about.personal}</p><a className="text-link" href="/contact">Start a conversation <span aria-hidden="true"><LinkArrow /></span></a></div></section>
-    <section className="capabilities"><div><p className="eyebrow">Across the practice</p><h2>What I can<br /><em>help shape.</em></h2><p className="capability-note">{content.capabilityNote}</p></div><div className="capability-list">{content.capabilities.map(({ title, body }, i) => <div key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></section>
-    <section id="approach" className="approach-section" aria-labelledby="approach-heading"><div><p className="eyebrow">How I work</p><h2 id="approach-heading">A question.<br /><em>Then a direction.</em></h2></div><ol className="approach-list">{content.approach.map(({ title, body }, i) => <li key={title}><span className="step-number">0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></section>
-    <section className="relationship-section"><p className="eyebrow">Working together</p><div><h2>Serious about the work.<br /><em>Easy to work with.</em></h2><ul>{content.relationship.map(line => <li key={line}>{line}</li>)}</ul></div></section>
-    <section className="relationship-section"><p className="eyebrow">For hiring teams</p><div><h2>Looking for someone<br /><em>to join your team?</em></h2><p>I’m open to full-time brand design roles, alongside freelance work.</p><a className="text-link" href="/hire">Experience, approach and CV <span aria-hidden="true"><LinkArrow /></span></a></div></section>
-  </main>;
+  const { portrait } = founder;
+  return (
+    <main id="main" className="pg">
+      <PageTitle title="About"><p>{content.positioning}</p></PageTitle>
+
+      <section className="dw" aria-labelledby="ab-who">
+        <SheetHead no="Sheet 02" id="ab-who" title="Who I am" note="Clearer thinking. A clearer expression." />
+        <div className="pg-row">
+          <TitleBlock rows={[['Name', founder.name], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')], ['Open to', 'Freelance and full-time']]} />
+          <div className="pg-main">
+            <p className="pg-lead">I ask questions early, so there is less guessing later.</p>
+            <div className="ab-bio">
+              <DrawnFigure width={portrait.width} height={portrait.height} caption={`Fig. 01 · ${founder.city}`}>
+                <Image unoptimized src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />
+              </DrawnFigure>
+              <div className="pg-copy">
+                <p className="pg-first">{content.about.introduction}</p>
+                {content.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                <p>{content.about.personal}</p>
+                <a className="text-link" href="/contact">Start a conversation <span aria-hidden="true"><LinkArrow /></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="dw" aria-labelledby="ab-what">
+        <SheetHead no="Sheet 03" id="ab-what" title="Across the practice" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
+        <div className="ww-intro grid-12">
+          <p className="ww-lead">What I can help shape.</p>
+          <p className="ww-note">{content.capabilityNote}</p>
+        </div>
+        <ol className="ww-list">
+          {content.capabilities.map(({ title, body }, index) => (
+            <li key={title} className="ww-item">
+              <p className="meta meta-upper ww-service"><span>{pad(index + 1)}</span></p>
+              <h3 className="ww-situation">{title}</h3>
+              <p className="ww-body">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="approach" className="dw" aria-labelledby="ab-how">
+        <SheetHead no="Sheet 04" id="ab-how" title="How I work" note={`Steps 01–${pad(content.approach.length)}`} />
+        <p className="pg-lead pg-lead-open">A question. Then a direction.</p>
+        <ol className="pg-rows">
+          {content.approach.map(({ title, body }, index) => (
+            <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="dw" aria-labelledby="ab-with">
+        <SheetHead no="Sheet 05" id="ab-with" title="Working together" />
+        <div className="pg-row">
+          <p className="pg-lead pg-side">Serious about the work. Easy to work with.</p>
+          <ul className="pg-main pg-lines">{content.relationship.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+        <MoreRow label="For hiring teams" href="/hire">I’m open to full-time brand design roles, alongside freelance work.</MoreRow>
+      </section>
+    </main>
+  );
 }

@@ -9,7 +9,7 @@ export const founder = {
   role: 'Independent Designer and Creative Director',
   shortRole: 'Independent designer & creative director',
   siteUrl: 'https://oluwaseyidavid.com',
-  portrait: { src: '/images/oluwaseyi-david.jpg', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 2581, height: 3936 },
+  portrait: { src: '/images/oluwaseyi-david-1200.webp', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 1200, height: 1830 },
   portraitPlaceholder: '[PORTRAIT]',
   socialLinks: [] as { label: string; url: string }[],
 };
@@ -39,7 +39,7 @@ export const content = {
     body: 'The message is unclear. The identity says one thing. The website says another. Or the business has simply outgrown the version people still meet. That is usually where I come in.',
   },
   about: {
-    introduction: `I’m ${founder.name}, an independent designer and strategist working from Lagos.`,
+    introduction: `I’m ${founder.name}, an independent designer and creative director working from Lagos.`,
     paragraphs: [
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
       'We work together to find a direction, then I turn it into an identity, website or experience that feels right for your business and the people you want to reach. I lead the work and bring in trusted specialists when we need them.',

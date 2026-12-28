@@ -39,7 +39,7 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
     const count = window.innerWidth < 700 ? 5200 : 9000;
     const canvas = document.createElement('canvas');
     const css = getComputedStyle(area);
-    const ink = createInk(canvas, count, css.getPropertyValue('--foreground').trim() || '#211b17', css.getPropertyValue('--accent').trim() || '#2a3bd1');
+    const ink = createInk(canvas, count, css.getPropertyValue('--foreground').trim() || '#211b17', css.getPropertyValue('--accent').trim() || '#211b17');
     if (!ink) { area.dataset.ink = 'off'; return; }
     holder.appendChild(canvas);
 

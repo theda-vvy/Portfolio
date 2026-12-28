@@ -19,7 +19,7 @@ export function SiteHeader() {
     <CaliperNav items={navigation} />
     <a className="lets-talk" href={letsTalk.href}>{letsTalk.label} <span aria-hidden="true"><LinkArrow /></span></a>
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="menu-trigger">Menu <Menu size={18} aria-hidden="true" /></SheetTrigger>
+      <SheetTrigger className="menu-trigger"><span className="menu-word">Menu</span> <Menu size={18} aria-hidden="true" /></SheetTrigger>
       <SheetContent side="top" className="menu-panel" showCloseButton={false}>
         <div className="menu-top"><span className="wordmark">{founder.name}</span><SheetClose className="menu-trigger">Close <X size={20} aria-hidden="true" /></SheetClose></div>
         <SheetTitle className="sr-only">Navigation</SheetTitle>

@@ -1,11 +1,30 @@
 // Written for the founder's review at their request; no invented personal anecdotes.
-export const musings = [
+type Figure = {
+  /** The figure follows this paragraph, counting from 0. */
+  after: number;
+  kind: 'sizes' | 'nabata' | 'pair';
+  caption: string;
+};
+export type Musing = {
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  /** The first figure also stands for the essay on the musings page. */
+  figures: Figure[];
+  paragraphs: string[];
+};
+export const musings: Musing[] = [
   {
     slug: 'the-logo-cannot-do-everything',
     title: 'The logo cannot do everything.',
     category: 'On identity',
     excerpt:
       'What happens when we stop asking one small mark to carry the whole business?',
+    figures: [
+      { after: 4, kind: 'sizes', caption: 'One mark at four scales. Schlepp.' },
+      { after: 5, kind: 'nabata', caption: 'Nabata. The enclosing mark on its colours, then the fold.' },
+    ],
     paragraphs: [
       'There is a particular kind of pressure that arrives with a logo presentation. The mark is on the screen, very large, with nothing around it. Everyone is looking for the business inside it. Its history, ambition, values, personality. Sometimes its entire five-year plan.',
       'I understand the impulse. A logo is a visible decision, and usually an expensive one by the time it reaches that room. You want to feel that it means something. But this way of looking can send an identity in a strange direction. We start adding meaning until the thing itself becomes difficult to use.',
@@ -25,6 +44,9 @@ export const musings = [
     category: 'On making',
     excerpt:
       'A design can have a sound explanation and still leave you cold. That is worth paying attention to.',
+    figures: [
+      { after: 5, kind: 'pair', caption: 'Two sets of conditions. Nabata on the left, Punchin’ on the right.' },
+    ],
     paragraphs: [
       'I can explain why a colour belongs in an identity. I can connect a shape to the strategy and show how a typeface supports the tone. I should be able to do those things. But there is a point where the explanation has done its job and I need to look at the work again.',
       'Does it actually feel good?',
@@ -40,6 +62,9 @@ export const musings = [
     ],
   },
 ];
+export function wordCount(paragraphs: string[]) {
+  return paragraphs.join(' ').split(/\s+/).length;
+}
 export function readingTime(paragraphs: string[]) {
-  return Math.max(1, Math.ceil(paragraphs.join(' ').split(/\s+/).length / 220));
+  return Math.max(1, Math.ceil(wordCount(paragraphs) / 220));
 }

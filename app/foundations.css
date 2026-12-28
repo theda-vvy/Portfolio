@@ -1,6 +1,6 @@
 /* Redesign foundations (Stage 1): tokens, type, grid and the shared motion
    building blocks. Loaded after globals.css so these values win.
-   Provisional choices (accent, fonts, charcoal) are flagged in the launch plan. */
+   Provisional choices (charcoal) are flagged in the launch plan. */
 
 @font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url('/fonts/instrument-sans-latin-standard-normal.woff2') format('woff2-variations')}
 @font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url('/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations')}
@@ -12,8 +12,8 @@
 :root{
   /* Colour */
   --paper:#f6f5f1;--ink:#211b17;--soft-grey:#e8e6e1;--stone:#b9b5ad;--charcoal:#1c1b19;
-  --accent:#2a3bd1;--accent-ink:#ffffff;
-  --highlight:#d5ee55; /* legacy lime: retired section by section in Stage 2 */
+  /* The site speaks in one colour: black marks interaction too. Colour belongs to the work. */
+  --accent:var(--ink);--accent-ink:var(--paper);
   --background:var(--paper);--foreground:var(--ink);--muted:var(--soft-grey);
   /* Type */
   /* Headings in Manrope, body in Instrument Sans; the homepage name in Grenze Gotisch. */
@@ -39,6 +39,7 @@
   /* Grid */
   --grid-columns:12;--grid-margin:clamp(20px,calc(5.714vw - 2.29px),80px);--grid-gap:clamp(12px,calc(1.143vw + 7.54px),24px);
   --gutter:var(--grid-margin);
+  --header-row:76px;--header-h:calc(var(--header-row) + 15px);
   --hairline:1px solid var(--stone);
   /* Motion */
   --ease:cubic-bezier(.22,1,.36,1);
@@ -49,7 +50,7 @@
 body{font-family:var(--sans)}
 h1,h2{font-optical-sizing:auto}
 ::selection{background:var(--accent);color:var(--accent-ink)}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 
 /* Small mono meta: index numbers, years, disciplines, the clock. */
 .meta{font-family:var(--mono);font-size:var(--size-meta);line-height:1.4;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -62,8 +63,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .rule{border:0;border-top:var(--hairline);margin:0}
 @media(max-width:700px){.grid-12{grid-template-columns:repeat(4,minmax(0,1fr))}.span-1-9,.span-4-12{grid-column:1/-1}}
 
-/* Retire the lime highlight on shared controls: the accent marks interaction. */
-.pill-link:hover,.pill-link:focus-visible{background:var(--accent);color:var(--accent-ink)}
+/* Solid black buttons turn to an outline on hover. */
+.pill-link:hover,.pill-link:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.pill-link:focus-visible{outline-color:var(--ink)}
 
 /* Concept and placeholder tags */
 .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-family:var(--mono);font-size:var(--fs-caption);text-transform:uppercase;letter-spacing:.06em;line-height:1.6}
@@ -160,9 +162,9 @@ html[data-motion='ready'] [data-motion='assemble'][data-inview='true']>*{transfo
 .site-header{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;column-gap:clamp(14px,2.2vw,36px)}
 .header-note{font-family:var(--mono);font-size:var(--size-meta);text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}
 .lagos-clock{font-family:var(--mono);font-size:var(--size-meta);color:var(--muted-foreground);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
-.lets-talk{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;line-height:1.2;white-space:nowrap;transition:transform var(--dur-short) var(--ease),background-color var(--dur-short) var(--ease)}
+.lets-talk{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:14px;line-height:1.2;white-space:nowrap;transition:transform var(--dur-short) var(--ease),background-color var(--dur-short) var(--ease),color var(--dur-short) var(--ease)}
 .lets-talk>span{display:inline-block;transition:transform var(--dur-short) var(--ease)}
-.lets-talk:hover,.lets-talk:focus-visible{background:var(--ink)}
+.lets-talk:hover,.lets-talk:focus-visible{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .lets-talk:hover>span,.lets-talk:focus-visible>span{transform:translate(3px,-3px)}
 .lets-talk:focus-visible{outline-color:var(--ink)}
 @media(max-width:1000px){.lagos-clock{display:none}}
@@ -267,3 +269,4 @@ h1,h2,h3,.statement,[class*=title],.hm-headline,.xv-sentence,.hm-offer-situation
   .archive-grid>.project-card:nth-child(n){grid-column:1/-1}
   .archive-caption>div{grid-template-columns:1fr;row-gap:2px}
 }
+@media(max-width:1100px){:root{--header-row:64px}}

@@ -13,7 +13,7 @@ const swatches = [
   ['Soft grey', '--soft-grey', '#E8E6E1'],
   ['Stone', '--stone', '#B9B5AD'],
   ['Charcoal', '--charcoal', '#1C1B19'],
-  ['Accent (provisional)', '--accent', '#2A3BD1'],
+  ['Accent (the ink)', '--accent', '#211B17'],
 ];
 
 export default function FoundationsPage() {

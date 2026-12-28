@@ -36,7 +36,7 @@ void main(){
   radius *= mix(1., .35 + .8*seed.y, l);
   c = mix(c, accent, step(.9, seed.w)*l);
 
-  // The pointer parts the dots and turns them the accent blue.
+  // The pointer parts the dots and tints them the accent, which is the ink itself for now.
   vec2 d = p - pointer; float near = exp(-dot(d, d)/(reach*reach))*press;
   p += normalize(d + .001)*near*reach*(.10 + .30*seed.y*seed.y) + vec2(-d.y, d.x)*near*.22;
   c = mix(c, accent, min(1., near*1.9));

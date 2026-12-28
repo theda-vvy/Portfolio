@@ -1,3 +1,4 @@
+import { SheetHead, TitleBlock } from '@/components/sheet';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
@@ -41,31 +42,54 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (project.custom === 'tiva') return <TivaCase project={project} next={next} />;
   if (project.custom === 'puddle') return <PuddleCase project={project} next={next} />;
   if (project.custom === 'schlepp') return <SchleppCase project={project} next={next} />;
-  return <main id="main" className={`case-page ${isWebsiteCase(project) ? 'website-case' : ''}`}>
-    <section className="case-intro">
-      <div className="case-label"><a href="/work" className="text-link">← All work</a><span className="eyebrow">Case study / {project.number}</span></div>
-      <div><p className="eyebrow">{project.category}</p>{(project.concept || (isPreviewBuild && project.placeholder)) && <p className="case-tags">{project.concept && <span className="tag">Concept</span>}{isPreviewBuild && project.placeholder && <span className="tag tag-placeholder" title={project.placeholder.note}>Placeholder · {project.placeholder.slot}</span>}</p>}<h1>{project.title}</h1><p className="case-deck">{project.summary}</p></div>
-    </section>
-    {!project.hideHero && <div className="case-hero"><ProjectCover project={project} large /></div>}
-    <section className="case-overview">
-      <dl className="project-details">
-        <div><dt>Project</dt><dd>{project.title}</dd></div>
-        <div><dt>My role</dt><dd>{project.role}</dd></div>
-        <div><dt>Scope</dt><dd>{project.disciplines.join(' · ')}</dd></div>
-        {project.collaboration && <div><dt>Collaboration</dt><dd>{project.collaboration}</dd></div>}
-        {project.year && <div><dt>Year</dt><dd>{project.year}</dd></div>}
-      </dl>
-      <div>
-        <p className="eyebrow">01 / The situation</p><h2 className="preserve-lines">{project.situationTitle}</h2>
-        <p className="case-copy">{story.situation}</p>
-        <h3 className="story-subheading">The design challenge</h3><p className="case-copy">{story.problem}</p>
-        <p className="eyebrow section-label">02 / Finding the direction</p><h2>{project.decisionTitle}</h2>
-        <p className="case-question">{story.question}</p><p className="case-copy">{story.decision}</p>
-        <ProcessPanel story={story} />
+  const system = isWebsiteCase(project) ? 'The website' : 'The identity';
+  return <main id="main" className={`case-page pg ${isWebsiteCase(project) ? 'website-case' : ''}`}>
+    <section className="dw cs-open">
+      <SheetHead as="p" no={`Case ${project.number}`} title={project.category} note={project.collaboration} link={{ label: 'All work', href: '/work' }} />
+      <div className="pg-row">
+        <TitleBlock rows={[
+          ['Project', project.title],
+          ['Role', project.role],
+          ['Scope', project.disciplines.join(', ')],
+          ...(project.collaboration ? [['With', project.collaboration] as [string, string]] : []),
+          ...(project.year ? [['Year', project.year] as [string, string]] : []),
+        ]} />
+        <div className="pg-main">
+          {(project.concept || (isPreviewBuild && project.placeholder)) && <p className="case-tags">{project.concept && <span className="tag">Concept</span>}{isPreviewBuild && project.placeholder && <span className="tag tag-placeholder" title={project.placeholder.note}>Placeholder · {project.placeholder.slot}</span>}</p>}
+          <h1 className="cs-title">{project.title}</h1>
+          <p className="cs-deck">{project.summary}</p>
+        </div>
       </div>
     </section>
-    <section className="identity-section">
-      <div className="case-chapter-heading"><p className="eyebrow">{isWebsiteCase(project) ? '03 / The website' : '03 / The identity'}</p><div><h2>{project.identityTitle}</h2><p className="creative-idea">{story.creativeIdea}</p></div></div>
+    {!project.hideHero && <div className="case-hero"><ProjectCover project={project} large /></div>}
+    <section className="dw" aria-labelledby="cs-situation">
+      <SheetHead no="Sheet 02" id="cs-situation" title="The situation" />
+      <div className="pg-row">
+        <h3 className="pg-lead pg-side preserve-lines">{project.situationTitle}</h3>
+        <div className="pg-main pg-copy">
+          <p>{story.situation}</p>
+          <h4>The design challenge</h4>
+          <p>{story.problem}</p>
+        </div>
+      </div>
+    </section>
+    <section className="dw" aria-labelledby="cs-direction">
+      <SheetHead no="Sheet 03" id="cs-direction" title="Finding the direction" />
+      <div className="pg-row">
+        <h3 className="pg-lead pg-side">{project.decisionTitle}</h3>
+        <div className="pg-main pg-copy">
+          <p className="cs-question">{story.question}</p>
+          <p>{story.decision}</p>
+          <ProcessPanel story={story} />
+        </div>
+      </div>
+    </section>
+    <section className="dw identity-section" aria-labelledby="cs-system">
+      <SheetHead no="Sheet 04" id="cs-system" title={system} />
+      <div className="pg-row">
+        <h3 className="pg-lead pg-side">{project.identityTitle}</h3>
+        <div className="pg-main pg-copy"><p>{story.creativeIdea}</p></div>
+      </div>
       {project.comparison ? (
         <section className="case-comparison" aria-labelledby="comparison-title">
           <div className="case-chapter-heading"><p className="eyebrow">Evidence</p><div><h3 id="comparison-title">{project.comparison.title}</h3><p className="case-copy">{project.comparison.intro}</p></div></div>
@@ -92,7 +116,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </section>)}
     </section>
     {project.gallery && <ProjectGallery title={project.title} media={project.gallery} />}
-    <section className="case-outcome"><p className="eyebrow">04 / What changed</p><div><h2>{project.outcomeTitle ?? <>A system to<br /><em>carry forward.</em></>}</h2><p className="case-copy">{story.outcome}</p>{project.testimonial && <figure className="case-testimonial"><blockquote>“{project.testimonial.quote}”</blockquote><figcaption className="meta">{project.testimonial.name} · {project.testimonial.role}</figcaption></figure>}<div className="credits"><h3 className="eyebrow">Credits & project status</h3>{project.credits.map(credit => <p key={credit}>{credit}</p>)}<p>{project.projectStatus}</p></div><a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a></div></section>
+    <section className="dw cs-close" aria-labelledby="cs-outcome">
+      <SheetHead no={project.gallery ? 'Sheet 06' : 'Sheet 05'} id="cs-outcome" title="What changed" />
+      <div className="pg-row">
+        <h3 className="pg-lead pg-side">{project.outcomeTitle ?? 'A system to carry forward.'}</h3>
+        <div className="pg-main pg-copy">
+          <p>{story.outcome}</p>
+          {project.testimonial && <figure className="case-testimonial"><blockquote>“{project.testimonial.quote}”</blockquote><figcaption className="meta">{project.testimonial.name} · {project.testimonial.role}</figcaption></figure>}
+          <div className="cs-credits meta"><h4>Credits and project status</h4>{project.credits.map(credit => <p key={credit}>{credit}</p>)}<p>{project.projectStatus}</p></div>
+          <a className="text-link" href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
+        </div>
+      </div>
+    </section>
     {next && next.slug !== project.slug && <NextProject next={next} />}
   </main>;
 }

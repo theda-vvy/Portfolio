@@ -1,7 +1,9 @@
-import { LinkArrow } from '@/components/link-arrow';
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
-import { musings, readingTime } from '@/lib/musings';
+import { MusingFigure } from '@/components/musings/musing-figure';
+import { MoreRow, SheetHead, TitleBlock, pad } from '@/components/sheet';
+import { musings, readingTime, wordCount } from '@/lib/musings';
 import { founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
 export function generateStaticParams() {
@@ -26,31 +28,33 @@ export default async function MusingPage({
   const { slug } = await params;
   const post = musings.find((item) => item.slug === slug);
   if (!post) notFound();
-  const next = musings[(musings.indexOf(post) + 1) % musings.length];
+  const index = musings.indexOf(post);
+  const next = musings[(index + 1) % musings.length];
   return (
-    <main id="main" className="article-page">
-      <a href="/musings" className="text-link">
-        ← All musings
-      </a>
-      <article>
-        <header className="article-heading">
-          <p className="eyebrow">
-            {post.category} / {readingTime(post.paragraphs)} min read
-          </p>
+    <main id="main" className="pg">
+      <article className="dw mu">
+        <SheetHead as="p" no={`Musing ${pad(index + 1)}`} title={post.category} note={`${readingTime(post.paragraphs)} min read`} link={{ label: 'All musings', href: '/musings' }} />
+        <header className="mu-head">
           <h1>{post.title}</h1>
-          <p className="article-deck">{post.excerpt}</p>
-          <p className="eyebrow">Words / {founder.name}</p>
+          <p>{post.excerpt}</p>
         </header>
-        <div className="article-body">
-          {post.paragraphs.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
+        <div className="mu-read">
+          <TitleBlock rows={[['Words by', founder.name], ['Subject', post.category], ['Length', `${wordCount(post.paragraphs)} words`]]} />
+          <div className="mu-text">
+            {post.paragraphs.map((paragraph, i) => {
+              const at = post.figures.findIndex((figure) => figure.after === i);
+              return (
+                <Fragment key={i}>
+                  {/* A paragraph of a few words is a turn in the argument, so it gets room. */}
+                  <p className={paragraph.length < 80 ? 'mu-turn' : undefined}>{paragraph}</p>
+                  {at >= 0 && <MusingFigure figure={post.figures[at]} no={pad(at + 1)} />}
+                </Fragment>
+              );
+            })}
+          </div>
         </div>
+        {next !== post && <MoreRow label="Keep reading" href={`/musings/${next.slug}`}>{next.title}</MoreRow>}
       </article>
-      <a href={`/musings/${next.slug}`} className="article-next">
-        <span className="eyebrow">Keep reading</span>
-        <span>{next.title} <LinkArrow /></span>
-      </a>
     </main>
   );
 }
