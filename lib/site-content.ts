@@ -9,7 +9,7 @@ export const founder = {
   role: 'Independent Designer and Creative Director',
   shortRole: 'Independent designer & creative director',
   siteUrl: 'https://oluwaseyidavid.com',
-  portrait: { src: '/images/oluwaseyi-david-1200.webp', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 1200, height: 1830 },
+  portrait: { src: '/images/about/portrait.webp', alt: 'Oluwaseyi David on a terrace in a brown cap and a pale blue shirt, holding a red iced drink.', width: 1200, height: 1500 },
   portraitPlaceholder: '[PORTRAIT]',
   socialLinks: [] as { label: string; url: string }[],
 };

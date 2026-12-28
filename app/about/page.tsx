@@ -1,7 +1,6 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import Image from 'next/image';
 import { LinkArrow } from '@/components/link-arrow';
-import { PhotoStrip } from '@/components/photo-strip';
 import { DrawnFigure, MoreRow, PageTitle, SheetHead, TitleBlock, pad } from '@/components/sheet';
 import { content, founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
@@ -29,7 +28,10 @@ export default function About() {
                 {content.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 <p>{content.about.personal}</p>
                 <a className="text-link" href="/contact">Start a conversation <span aria-hidden="true"><LinkArrow /></span></a>
-                <PhotoStrip caption="Fig. 02 · Away from the screen" />
+                <figure className="ab-second">
+                  <Image unoptimized src="/images/about/terrace.webp" alt="Black and white: Oluwaseyi standing on a terrace among plants, looking to the side." width={900} height={1600} loading="lazy" decoding="async" />
+                  <figcaption className="meta">Fig. 02 · Away from the screen</figcaption>
+                </figure>
               </div>
             </div>
           </div>
