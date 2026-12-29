@@ -10,7 +10,7 @@
 .ap-ink{background:var(--ink);color:#E9EAE7;--muted:#9a9fa2}
 .ap .meta{color:var(--muted)}
 .ap img,.ap video{display:block;width:100%;height:auto}
-.ap figure{margin:0;min-width:0}
+:where(.ap) figure{margin:0;min-width:0}
 .ap figcaption{padding-top:10px}
 .ap button{font:inherit;color:inherit}
 
@@ -29,25 +29,9 @@
 .ap-back{display:inline-flex;align-items:center;gap:8px;color:var(--lead);text-transform:uppercase;letter-spacing:.06em}
 .ap-back-arrow{display:inline-flex;transform:rotate(-135deg)}
 .ap-title svg{display:block;width:clamp(220px,27vw,500px);height:auto;overflow:visible}
-/* The letters come down like the pod does: on a line, swinging less each time until they hang true. Pointing at them sets them off again. */
-.ap-letter>g,.ap-letter>g>g{transform-origin:var(--x) -300px}
-.ap-tie{transform-origin:0 -300px;transform:scaleY(0)}
-@media (prefers-reduced-motion:no-preference){
-  .ap-letter{animation:ap-lower 1.1s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--n) * .09s) backwards}
-  .ap-letter>g{animation:ap-swing 3s calc(.3s + var(--n) * .09s) backwards}
-  .ap-tie{animation:ap-untie 3.7s calc(.3s + var(--n) * .09s) backwards}
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover){.ap-title svg:hover .ap-letter>g>g{animation:ap-nudge 2.2s calc(var(--n) * .06s)}}
-@keyframes ap-lower{from{opacity:0;transform:translateY(-90px)}35%{opacity:1}}
-@keyframes ap-swing{
-  0%{transform:rotate(7deg)}22%{transform:rotate(-4.6deg)}42%{transform:rotate(2.8deg)}60%{transform:rotate(-1.5deg)}76%{transform:rotate(.7deg)}90%{transform:rotate(-.25deg)}
-  0%,22%,42%,60%,76%,90%{animation-timing-function:cubic-bezier(.45,0,.55,1)}
-}
-@keyframes ap-untie{0%,80%{transform:scaleY(1);animation-timing-function:cubic-bezier(.6,0,.2,1)}}
-@keyframes ap-nudge{
-  15%{transform:rotate(2.4deg)}38%{transform:rotate(-1.5deg)}60%{transform:rotate(.8deg)}80%{transform:rotate(-.3deg)}
-  0%,15%,38%,60%,80%{animation-timing-function:cubic-bezier(.45,0,.55,1)}
-}
+/* The logo moves in components/logo-motion.tsx. Until that starts it stays hidden, but never for long. */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){.logo-motion:not([data-moving]){animation:ap-wait 2.5s step-end}}
+@keyframes ap-wait{from,99%{opacity:0}to{opacity:1}}
 .ap-title{grid-column:1/8;margin:0;font-family:var(--display);font-weight:500;font-size:clamp(64px,12vw,184px);line-height:.85;letter-spacing:-.045em}
 .ap-hero-copy{grid-column:8/13;display:flex;flex-direction:column;gap:var(--sp-3)}
 .ap-deck{font-size:var(--fs-lead);line-height:1.5;max-width:36ch}
@@ -107,7 +91,6 @@
 .ap-concepts li{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
 .ap-concepts p{font-size:15px;line-height:1.5;color:var(--muted);max-width:40ch}
 .ap-concepts p strong{color:var(--lead);font-weight:600}
-.ap-concept{background:#E7E8E3}
 .ap-family{margin-top:var(--sp-6);row-gap:var(--sp-3)}
 .ap-family-compare{grid-column:5/13}
 
@@ -141,9 +124,6 @@
 .ap-grip-copy{grid-column:8/13;font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
 .ap-grip-copy .ap-h3{color:#E9EAE7}
 .ap-plates{margin-top:var(--sp-6);row-gap:var(--grid-gap);grid-template-rows:auto auto}
-.ap-plate-tall{grid-column:1/6;grid-row:span 2}
-.ap-plates>figure:not(.ap-plate-tall){grid-column:6/13}
-.ap-plate-tall img{height:100%;object-fit:cover}
 .ap-battery{margin-top:var(--sp-6);row-gap:var(--sp-3);align-items:end}
 .ap-battery-copy{grid-column:1/5;color:var(--muted);line-height:1.55}
 .ap-battery-copy .ap-h3{color:#E9EAE7}
@@ -157,24 +137,6 @@
 .ap-rotor-side{grid-column:8/13;display:flex;flex-direction:column;gap:var(--grid-gap);justify-content:space-between}
 
 /* Product */
-.ap-craft{row-gap:var(--grid-gap);scroll-margin-top:calc(var(--header-h,76px) + 16px)}
-.ap-craft+.ap-craft{margin-top:var(--section-space)}
-.ap-craft-head{grid-column:1/5;border-top:1px solid var(--lead);padding-top:12px;display:flex;flex-direction:column;gap:var(--sp-2);line-height:1.55}
-.ap-craft-name{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,136px);line-height:.9;letter-spacing:-.045em}
-.ap-craft-head p:not(.meta){max-width:32ch;font-size:var(--fs-lead)}
-.ap-craft-head .meta{margin-top:auto}
-.ap-craft-main{grid-column:5/13}
-.ap-craft-low{grid-column:1/6}
-.ap-craft-close{grid-column:6/13;display:flex;flex-direction:column}
-.ap-craft-low img,.ap-craft-close img{height:100%;object-fit:cover}
-.ap-craft-close img{flex:1;min-height:0}
-.ap-craft-low{aspect-ratio:4/5}
-.ap-craft-close{height:0;min-height:100%}
-/* The middle one is mirrored, so the three do not read as one repeated block. */
-.ap-craft:nth-of-type(even) .ap-craft-head{grid-column:9/13;order:1}
-.ap-craft:nth-of-type(even) .ap-craft-main{grid-column:1/9;grid-row:1}
-.ap-craft:nth-of-type(even) .ap-craft-low{grid-column:8/13;order:3}
-.ap-craft:nth-of-type(even) .ap-craft-close{grid-column:1/8;order:2}
 .ap-craft-foot{margin-top:var(--sp-2)!important}
 .ap-craft-foot span{grid-column:1/-1}
 
@@ -188,8 +150,6 @@
 /* Expressions */
 .ap-bleed figcaption{padding-top:12px}
 .ap-bleed figcaption span{grid-column:1/-1}
-.ap-worlds{display:flex;flex-direction:column;gap:var(--grid-gap);padding:0 var(--grid-margin)}
-.ap-worlds-row{display:grid;gap:var(--grid-gap)}
 .ap-world{background:#f3f1ec}
 .ap-world .ap-swap-b{object-position:top}
 
@@ -251,11 +211,8 @@
 @media(max-width:900px){
   .ap-title,.ap-hero-copy,.ap-statement,.ap-story-copy,.ap-head .ap-h2,.ap-intro,.ap-side,.ap-family-compare,.ap-scrub-frame,.ap-grip-copy,.ap-battery-copy,.ap-battery-steps,.ap-rotor-main,.ap-rotor-side,.ap-translucent-compare,.ap-sub .ap-h3,.ap-sub p,.ap-decision span,.ap-clips-stage,.ap-clips-picks{grid-column:1/-1}
   .ap-concepts li{grid-column:span 6}
-  .ap-craft .ap-craft-head,.ap-craft .ap-craft-main,.ap-craft .ap-craft-low,.ap-craft .ap-craft-close{grid-column:1/-1!important;grid-row:auto!important;order:0!important}
-  .ap-craft-close{height:auto;min-height:0}
   .ap-scrub-hold{align-items:center}
   .ap-scrub-frame{width:min(100%,56svh);margin-inline:auto}
-  .ap-plate-tall,.ap-plates>figure:not(.ap-plate-tall){grid-column:1/-1;grid-row:auto}
   .ap-clips-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .ap-clips-picks button{grid-template-columns:1fr;row-gap:6px}
   .ap-clips-picks .meta{display:none}
@@ -270,7 +227,6 @@
   .ap-block{grid-template-columns:1fr 1fr}
   .ap-block>div:first-child{grid-column:1/-1}
   .ap-concepts li{grid-column:1/-1}
-  .ap-worlds-row{grid-template-columns:1fr!important}
   .ap-battery-steps{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .ap-bar{flex-wrap:wrap}
   .ap-bar li{flex:1 1 40%}
@@ -281,3 +237,154 @@
   .ap-threads li>div{grid-column:2/5;padding-left:20px}
 }
 .ap-shell+.ap-shell:not(.ap-story){box-shadow:inset 0 1px 0 color-mix(in srgb,var(--lead) 12%,transparent)}
+
+/* The loose layout. No two sections sit the same way: headings move about, pictures run off the edge, overlap and
+   hang at different heights, and components/loose.tsx lets them trail the scroll a little. */
+.ap{--out:calc(var(--grid-margin) * -1);overflow-x:clip}
+.ap-chapter{padding:clamp(80px,8.4vw,150px) 0}
+.ap-head .ap-h2,.ap-statement{font-size:clamp(38px,5.9vw,106px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.ap-head{margin-bottom:clamp(40px,6vw,104px);row-gap:clamp(20px,2.4vw,40px)}
+.ap-intro,.ap-side,.ap-sub p,.ap-story-copy{font-size:clamp(18px,1.6vw,27px);line-height:1.42;letter-spacing:-.012em;color:inherit}
+.ap-intro{opacity:.78}
+.ap-h3{font-size:clamp(26px,3vw,50px);line-height:1.08;letter-spacing:-.03em}
+.ap-decision span{padding-left:0;border-left:0;font-size:clamp(26px,3.5vw,60px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.ap-hero-film{max-width:none;padding:0}
+.ap-hero-top{position:relative;z-index:1}
+.ap-honest{border-top:0;padding-top:0;font-size:12px}
+.ap-lineup{padding:0}
+.ap-lineup-names{padding:0 var(--grid-margin)}
+.ap-lineup-names a{border-top:0}
+.ap-craft{row-gap:clamp(24px,4vw,64px);scroll-margin-top:calc(var(--header-h,76px) + 16px);align-items:start}
+.ap-craft+.ap-craft{margin-top:clamp(88px,9vw,160px)}
+.ap-craft-head{display:contents}
+.ap-craft-head>div{display:flex;flex-direction:column;gap:14px}
+.ap-craft-head p:not(.meta){font-size:clamp(19px,1.8vw,30px);line-height:1.3;letter-spacing:-.02em;max-width:19em}
+.ap-craft-name{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(170px,35vw,640px);line-height:.74;letter-spacing:-.075em;color:color-mix(in srgb,var(--lead) 14%,var(--shell));pointer-events:none}
+.ap-craft-main,.ap-craft-low,.ap-craft-close{position:relative;z-index:1}
+.ap-craft-main{transform-origin:50% 0}
+.ap-concept{background:none}
+.ap-concept .ap-swap-tag{background:none;left:0;bottom:0}
+.ap-concepts li{transform-origin:50% 0}
+.ap-concepts p{font-size:16px}
+.ap-worlds{row-gap:clamp(20px,4vw,64px);align-items:start}
+.ap-battery-steps span{border-top:0;padding-top:0}
+.ap-battery-steps li{gap:12px}
+/* The colours hang from one line, each as long as its share. */
+.ap-palette{margin-bottom:clamp(56px,8vw,140px)}
+.ap-bar{align-items:flex-start;gap:clamp(12px,2vw,36px)}
+.ap-bar li{flex:1 1 0}
+.ap-swatch{box-shadow:inset 0 0 0 1px rgba(56,62,66,.22);height:calc(var(--share) * clamp(6px,1vw,16px));border-radius:0 0 999px 999px}
+.ap-brand-hero{max-width:86vw;padding:0;transform-origin:50% 0}
+.ap-threads li,.ap-threads li:last-child{border:0}
+.ap-threads li{padding:clamp(18px,2.6vw,44px) 0}
+.ap-threads h3{font-size:clamp(24px,3.1vw,54px);line-height:1.04;letter-spacing:-.035em}
+
+@media(min-width:901px){
+  .ap-head .ap-h2{grid-column:1/11}
+  .ap-intro{grid-column:2/8;max-width:none}
+  .ap-head[data-at=middle] .ap-h2{grid-column:3/12}
+  .ap-head[data-at=middle] .ap-intro{grid-column:6/12}
+  .ap-head[data-at=right] .ap-h2{grid-column:5/13}
+  .ap-head[data-at=right] .ap-intro{grid-column:8/13}
+  .ap-hero-film{margin-top:-3vw}
+  .ap-statement{grid-column:1/11}
+  .ap-story-copy{grid-column:6/12;margin-top:2.5vw;max-width:none}
+  .ap-lineup-names a:nth-child(2){margin-top:1.8vw}
+
+  /* 30: the aircraft floats in front of its number. */
+  .ap-craft-name{grid-column:1/-1;grid-row:1;margin-left:-.06em}
+  .ap-craft-main{grid-row:1;grid-column:5/13;margin:8vw calc(var(--out) * .6) 0 0}
+  .ap-craft-head>div{grid-column:1/5;grid-row:2;margin-top:-9vw;position:relative;z-index:2}
+  .ap-craft-close{grid-column:1/9;grid-row:3;margin-left:var(--out)}
+  .ap-craft-low{grid-column:8/12;grid-row:3;margin-top:-15vw;z-index:2}
+  /* 150: seen head on, wide enough to leave both sides of the page. */
+  .ap-craft:nth-of-type(2) .ap-craft-name{justify-self:end;margin-right:-.04em}
+  .ap-craft:nth-of-type(2) .ap-craft-main{grid-column:1/-1;margin:-3vw calc(var(--out) - 2vw) 0}
+  .ap-craft:nth-of-type(2) .ap-craft-head>div{grid-column:8/13;margin-top:-5vw}
+  .ap-craft:nth-of-type(2) .ap-craft-low{grid-column:2/6;grid-row:2;margin-top:-1vw}
+  .ap-craft:nth-of-type(2) .ap-craft-close{grid-column:5/13;margin:-17vw var(--out) 0 0;z-index:3}
+  /* 400: the big one stands on the text and reaches out to the right. */
+  .ap-craft:nth-of-type(3) .ap-craft-main{grid-column:3/13;margin:1vw var(--out) 0 0}
+  .ap-craft:nth-of-type(3) .ap-craft-head>div{grid-column:2/7;margin-top:-7vw}
+  .ap-craft:nth-of-type(3) .ap-craft-close{grid-column:3/13;margin:4vw var(--out) 0 0}
+  .ap-craft:nth-of-type(3) .ap-craft-low{grid-column:1/5;margin-top:22vw}
+  .ap-craft-foot{margin-top:60px}
+  .ap-craft-foot span{grid-column:6/13}
+
+  .ap-scrub-frame{margin-left:calc(var(--grid-margin) * .5)}
+  .ap-grip-copy{grid-column:9/13;align-self:end;padding-bottom:12vh}
+  .ap-plates{align-items:start}
+  .ap-plate-tall{grid-column:2/6;grid-row:1/span 2}
+  .ap-plate-hub{grid-column:7/13;margin:16vw var(--out) 0 0}
+  .ap-plate-svc{grid-column:5/11;margin-top:-4vw;position:relative;z-index:1}
+  .ap-battery{align-items:start;margin-top:clamp(80px,8vw,140px)!important}
+  .ap-battery-copy{grid-column:7/13}
+  .ap-battery-steps{grid-column:1/-1;grid-template-columns:5fr 3.4fr 4.2fr;align-items:start}
+  .ap-battery-steps li:nth-child(2){margin-top:9vw}
+  .ap-battery-steps li:nth-child(3){margin-top:3vw}
+  .ap-rotor{margin-top:clamp(80px,8vw,140px)!important;align-items:start}
+  .ap-rotor-main{grid-column:1/9;grid-row:1;margin-left:var(--out)}
+  .ap-rotor-main figcaption{padding-left:var(--grid-margin)}
+  .ap-rotor-side{grid-column:9/13;grid-row:1;margin:17vw 0 0 -2.5vw;gap:3vw;position:relative;z-index:1}
+  .ap-rotor-side figure:first-child{margin-right:22%}
+  .ap-decision{margin-top:clamp(80px,8vw,140px)!important}
+  .ap-decision span{grid-column:4/13}
+
+  .ap-concepts{row-gap:5vw}
+  .ap-concepts li:nth-child(1){grid-column:1/6}
+  .ap-concepts li:nth-child(2){grid-column:7/11;margin-top:9vw}
+  .ap-concepts li:nth-child(3){grid-column:3/7;margin-top:-3vw}
+  .ap-concepts li:nth-child(4){grid-column:8/13;margin-top:2vw}
+  .ap-concepts li:nth-child(5){grid-column:1/5;margin-top:-4vw}
+  .ap-concepts li:nth-child(6){grid-column:6/10;margin-top:4vw}
+  .ap-family{margin-top:clamp(96px,11vw,190px);align-items:end}
+  .ap-family .ap-side{grid-column:2/7;align-self:start}
+  .ap-family-compare{grid-column:1/-1;margin-inline:var(--out)}
+  .ap-family+.ap-decision span{grid-column:2/11}
+  .ap-translucent{margin-top:0}
+  .ap-translucent-compare{grid-column:1/11;margin-left:var(--out);grid-row:1}
+  .ap-translucent .ap-side{grid-column:10/13;grid-row:2}
+  .ap-assemble{max-width:none;margin-top:0}
+
+  .ap-sub .ap-h3{grid-column:2/7}
+  .ap-sub p{grid-column:7/12}
+  .ap-worlds figure:nth-child(1){grid-column:1/7;margin-left:var(--out)}
+  .ap-worlds figure:nth-child(2){grid-column:8/12;margin-top:15vw}
+  .ap-worlds figure:nth-child(3){grid-column:2/7;margin-top:-5vw}
+  .ap-worlds figure:nth-child(4){grid-column:7/13;margin:3vw var(--out) 0 0}
+  .ap-brand-note .ap-side{grid-column:8/13}
+  .ap-brand-note{margin:-9vw 0 0;position:relative}
+  .ap-clips-stage{margin-left:var(--out)}
+  .ap-threads img{grid-column:1/4}
+  .ap-threads li:nth-child(even) img{width:78%;justify-self:end}
+  .ap-threads li>div{grid-column:5/13;display:block}
+  .ap-threads p{margin-top:10px;max-width:34em}
+}
+@media(max-width:900px){
+  .ap-craft>*,.ap-craft-head>*,.ap-plates>figure,.ap-worlds>figure{grid-column:1/-1}
+  .ap-craft-main{order:1;margin:-30vw calc(var(--out) * .8) 0}
+  .ap-craft-low{order:2}
+  .ap-craft-head>div{order:3}
+  .ap-craft-close{order:4}
+  .ap-plate-hub{margin-top:28px}
+  .ap-plate-svc figcaption{padding-left:var(--grid-margin)}
+  .ap-craft-close{margin-inline:var(--out)}
+  .ap-craft-low{width:66%;margin:-14vw 0 0 auto;z-index:2}
+  .ap-craft:nth-of-type(even) .ap-craft-low{margin-left:0}
+  .ap-plate-tall{margin-right:18%}.ap-plate-hub{margin-right:var(--out)}.ap-plate-svc{margin-left:var(--out)}
+  .ap-worlds>figure:nth-child(odd){margin-left:var(--out);margin-right:12%}
+  .ap-worlds>figure:nth-child(even){margin-right:var(--out);margin-left:12%}
+  .ap-family-compare,.ap-translucent-compare{margin-inline:var(--out)}
+  .ap-concepts li:nth-child(even){margin-top:44px}
+}
+@media(max-width:700px){
+  .ap-concepts li:nth-child(odd){margin-right:16%}
+  .ap-concepts li:nth-child(even){margin-left:16%}
+  .ap-bar{flex-wrap:nowrap;gap:10px}
+  .ap-bar li{flex:1 1 0}
+  .ap-hero-label{margin-bottom:14px}
+  .ap-swatch{height:calc(var(--share) * 5px)}
+  .ap-role{display:none}
+  .ap-bar .meta strong{display:block}
+  .ap-bar .meta{font-size:10px}
+}

@@ -2,36 +2,14 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
-import { rollLogo } from '@/lib/roll-logo';
 import { LinkArrow } from '@/components/link-arrow';
+import { RollLogo } from '@/components/logo-motion';
+import { Loose } from '@/components/loose';
 import { NextProject } from '@/components/next-project';
 import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, RollShowreel, RollSite, type RollPart } from '@/components/roll/roll-interactive';
 
 const base = '/projects/roll/';
 const v3 = `${base}v3/`;
-
-/** How far apart the clicks are, in milliseconds. Each turn is slower than the last. */
-const CLICKS = [240, 300, 400, 620];
-
-/** The wordmark on four small rollers. Each letter turns past three times, a click at a time, and stops. */
-function RollLogo() {
-  return (
-    <svg viewBox={rollLogo.viewBox} role="img" aria-label="ROLL" fill="currentColor">
-      {rollLogo.paths.map((path, letter) => (
-        <g key={path.slice(0, 24)} className="roll-letter" style={{ '--n': letter } as CSSProperties}>
-          {CLICKS.map((length, face) => {
-            const start = CLICKS.slice(0, face).reduce((sum, click) => sum + click, 0);
-            return (
-              <g key={length} className="roll-face" data-last={face === CLICKS.length - 1 ? '' : undefined} style={{ '--at': `${start}ms`, '--in': `${length}ms`, '--out': `${CLICKS[face + 1] ?? 0}ms` } as CSSProperties}>
-                <path d={path} transform={rollLogo.turn} />
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </svg>
-  );
-}
 
 /** A still with a smaller variant for narrow screens. */
 function Pic({ name, width, height, alt, sizes = '100vw', small = 960, eager = false }: { name: string; width: number; height: number; alt: string; sizes?: string; small?: number | null; eager?: boolean }) {
@@ -57,10 +35,10 @@ function Film({ name, label, width = 720, height = 900, className, eager }: { na
   return <RollFilm src={`${v3}${name}.mp4`} poster={`${v3}${name}-poster.jpg`} width={width} height={height} label={label} className={className} eager={eager} />;
 }
 
-function Section({ title, children, id, tone = 'cloud', intro }: { title: string; children: ReactNode; id: string; tone?: 'cloud' | 'graphite'; intro?: ReactNode }) {
+function Section({ title, children, id, tone = 'cloud', at = 'left', intro }: { title: string; at?: 'left' | 'middle' | 'right'; children: ReactNode; id: string; tone?: 'cloud' | 'graphite'; intro?: ReactNode }) {
   return (
     <section className={`roll-chapter roll-${tone}`} aria-labelledby={id}>
-      <header className="roll-chapter-head grid-12">
+      <header className="roll-chapter-head grid-12" data-at={at}>
         <h2 id={id} className="roll-h2">{title}</h2>
         {intro && <p className="roll-intro">{intro}</p>}
       </header>
@@ -115,10 +93,7 @@ const packs: [string, string][] = [
   ['pack-03-drawer-open', 'The drawer open with ROLL in its cradle'],
   ['pack-09-reveal', 'ROLL lifted out on its orange ribbon'],
   ['pack-05-lid-deboss', 'The lid with ROLL debossed at full size'],
-  ['pack-06-skeleton-side', 'The line drawing along the side of the box'],
   ['pack-07-flatlay', 'Sleeve, drawer and cradle laid flat'],
-  ['pack-01-stack-black', 'Boxes stacked in black'],
-  ['pack-02-pair-surface', 'Two boxes on a surface'],
   ['pack-08-duo-stack', 'Two boxes stacked'],
 ];
 
@@ -141,9 +116,9 @@ const parts: RollPart[] = [
 
 const gallery: [string, number, number, string][][] = [
   [['scene-night', 1600, 2000, 'ROLL at night, lit only by its glow.'], ['macro-seam', 1600, 1200, 'The body, its seam and the etched wordmark.'], ['scene-blinds', 1600, 2000, 'ROLL in light falling through blinds.']],
-  [['mock-banner', 1600, 722, 'A wide ROLL banner with the product taken apart in line.'], ['scene-low', 1600, 2000, 'ROLL from a low angle at desk height.']],
-  [['scene-rake-ribs', 1600, 2000, 'Raking light across the ribs.'], ['float-under', 1600, 1200, 'The underside, with its stadium-shaped foot.'], ['scene-morning', 1600, 2000, 'ROLL on a desk in hard morning light through a plant.']],
-  [['studio-hero', 1600, 1200, 'ROLL in the studio.'], ['scene-rake-end', 1600, 2000, 'Raking light on the port end.'], ['float-clear', 1600, 1200, 'ROLL in a clear shell, floating.']],
+  [['mock-banner', 1600, 722, 'A wide ROLL banner with the product taken apart in line.']],
+  [['scene-rake-ribs', 1600, 2000, 'Raking light across the ribs.'], ['scene-morning', 1600, 2000, 'ROLL on a desk in hard morning light through a plant.']],
+  [['scene-rake-end', 1600, 2000, 'Raking light on the port end.'], ['float-clear', 1600, 1200, 'ROLL in a clear shell, floating.']],
 ];
 
 
@@ -161,6 +136,7 @@ const pillars = ['One gesture', 'Made to be touched', 'Light, not screens', 'Qui
 export function RollCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="roll">
+      <Loose />
       <div className="roll-progress" aria-hidden="true" />
 
       <section className="roll-hero roll-graphite" aria-labelledby="roll-title">
@@ -179,12 +155,12 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         <div className="grid-12 roll-hero-film"><Film name="ae-g1" label="ROLL drawn as a line, built from its parts and finished, in one 31-second film." width={1600} height={900} eager /></div>
       </section>
 
-      <Section title="One roller, four gestures." id="roll-object" intro="Music and light usually sit behind a phone app, a grid of buttons or a remote. ROLL puts them under one control you can use without looking away from your work.">
+      <Section title="One roller, four gestures." id="roll-object" intro="Changing a song or dimming a lamp usually means reaching for your phone. ROLL keeps it under your hand, so your eyes can stay on your work.">
         <div className="grid-12 roll-gesture-clips">
-          {gestures.map(([name, label, note]) => <RollLoop key={name} name={name} label={label} note={note} />)}
+          {gestures.map(([name, label, note], index) => <div key={name} data-drift={[-25, 45, 20, -40][index]}><RollLoop name={name} label={label} note={note} /></div>)}
         </div>
         <div className="roll-object">
-          <div className="roll-object-hero"><Pic name="cut-hero" width={2000} height={1032} alt="ROLL in three-quarter view: a ribbed aluminium roller in a pale stadium-shaped base with an orange glow line." /></div>
+          <div className="roll-object-hero" data-slide="110"><Pic name="cut-hero" width={2000} height={1032} alt="ROLL in three-quarter view: a ribbed aluminium roller in a pale stadium-shaped base with an orange glow line." /></div>
           <figure className="roll-ortho">
             <div className="roll-ortho-frame">
               <span className="roll-dim roll-dim-x meta" aria-hidden="true"><i>160</i></span>
@@ -196,7 +172,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         </div>
       </Section>
 
-      <Section title="Read by a finger, or by light." id="roll-details" intro="I gave each part one job.">
+      <Section title="Read by a finger, or by light." id="roll-details" at="right" intro="I gave each part one job.">
         <RollParts parts={parts} />
         <figure className="grid-12 roll-drawing">
           <Pic name="v3/exploded-labelled" width={1584} height={1200} alt="An exploded line drawing of ROLL in five layers, labelled: top shell, aluminium roller, light line, main board and LED strip, 1200 mAh cell, magnet and sensor, bottom shell, USB-C port and two LED state dots." />
@@ -206,10 +182,10 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         </div>
       </Section>
 
-      <Section title="Inside." id="roll-inside" tone="graphite" intro="An encoder board and a hall-effect sensor sit under the roller, with the battery behind it. The whole product is one scripted 3D model, so every image, film and drawing comes from the same source.">
+      <Section title="Inside." id="roll-inside" tone="graphite" intro="Under the roller there’s an encoder board and a sensor, with the battery behind them. It’s all one 3D model, so every picture, film and drawing here comes from the same place.">
         <div className="grid-12 roll-pair">
-          <Pic name="v3/float-opaque" width={1600} height={1200} alt="ROLL closed, floating over a grey ground." sizes="(max-width: 700px) 100vw, 50vw" />
-          <Pic name="v3/float-plan" width={1600} height={1200} alt="ROLL with a clear shell: the roller, board, battery and light strip inside." sizes="(max-width: 700px) 100vw, 50vw" />
+          <div data-drift="-30"><Pic name="v3/float-opaque" width={1600} height={1200} alt="ROLL closed, floating over a grey ground." sizes="(max-width: 700px) 100vw, 62vw" /></div>
+          <div data-drift="60"><Pic name="v3/float-plan" width={1600} height={1200} alt="ROLL with a clear shell: the roller, board, battery and light strip inside." sizes="(max-width: 700px) 100vw, 50vw" /></div>
         </div>
         <div className="grid-12 roll-inside">
           <Film name="tr-skeleton-draw" label="The line drawing of every part drawing itself in, pulled apart." width={1080} height={1080} />
@@ -219,12 +195,12 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         </div>
       </Section>
 
-      <Section title="Stay in it." id="roll-brand" intro="Every small change at a desk now goes through glass. ROLL is for people who build their day at a desk they care about, and the brand answers them with one idea: everything ROLL does protects the moment you’re in.">
+      <Section title="Stay in it." id="roll-brand" at="middle" intro="Most small changes at a desk now happen on a screen. ROLL is for people who care about the desk they work at, and everything it does protects the moment you’re in.">
         <div className="grid-12 roll-strategy">
           <ul className="roll-pillars">
-            {pillars.map((pillar) => <li key={pillar}>{pillar}</li>)}
+            {pillars.map((pillar, index) => <li key={pillar} data-slide={[-50, 40, -30, 60][index]}>{pillar}</li>)}
           </ul>
-          <p className="roll-strategy-note">The voice is calm and tactile. The four gestures are its verbs, and “Stay in” stretches into a system of lines: stay in the chorus, the glow, the edit, the room.</p>
+          <p className="roll-strategy-note">The voice is calm. “Stay in” grows into a set of lines: stay in the chorus, the glow, the edit, the room.</p>
         </div>
         <div className="grid-12 roll-palette">
           <p className="sr-only">Palette: Graphite #1C1C1E, Cloud #ECEBE6, Fog #D6D6D3, Alu #C8CACD and Signal #FF5A12.</p>
@@ -238,44 +214,39 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       <section className="roll-chapter roll-graphite roll-brandwork" aria-label="Brand applications">
         <RollReel items={posts.map(([no, alt]) => ({ src: `${v3}post-${no}-640.webp`, srcSet: `${v3}post-${no}-640.webp 640w, ${v3}post-${no}.webp 1080w`, alt: `ROLL poster: ${alt.toLowerCase()}.` }))} />
         <div className="grid-12 roll-mocks">
-          <div className="roll-mock-full"><Pic name="v3/mock-billboard-dark" width={1600} height={1200} alt="A billboard in a hedge: ROLL on Graphite with the line Ribs you can feel in the dark." /></div>
-          <div className="roll-mock-half"><Pic name="v3/mock-billboard-orange" width={1600} height={1200} alt="A billboard: the line drawing on orange with The details stay with you." sizes="(max-width: 700px) 100vw, 50vw" /></div>
-          <div className="roll-mock-half"><Pic name="v3/mock-roadside" width={1600} height={1200} alt="Roadside posters at a bus stop." sizes="(max-width: 700px) 100vw, 50vw" /></div>
-          <div className="roll-mock-full"><Pic name="v3/mock-triptych" width={1600} height={900} alt="Three posters side by side on a street at night." /></div>
-          <div className="roll-mock-half"><Pic name="v3/mock-lightbox" width={1600} height={1067} alt="A lit poster box at night with the line drawing." sizes="(max-width: 700px) 100vw, 50vw" /></div>
-          <div className="roll-mock-half"><Pic name="v3/mock-street" width={1600} height={1067} alt="A street poster with ROLL taken apart in line." sizes="(max-width: 700px) 100vw, 50vw" /></div>
-          <div className="roll-mock-full"><Pic name="v3/mock-manual" width={1600} height={1200} alt="The ROLL Manual booklet on a sofa." /></div>
+          <div className="roll-mock" data-drift="-20"><Pic name="v3/mock-billboard-dark" width={1600} height={1200} alt="A billboard in a hedge: ROLL on Graphite with the line Ribs you can feel in the dark." /></div>
+          <div className="roll-mock" data-drift="60"><Pic name="v3/mock-billboard-orange" width={1600} height={1200} alt="A billboard: the line drawing on orange with The details stay with you." sizes="(max-width: 700px) 100vw, 50vw" /></div>
+          <div className="roll-mock" data-drift="30"><Pic name="v3/mock-triptych" width={1600} height={900} alt="Three posters side by side on a street at night." /></div>
+          <div className="roll-mock" data-drift="-35"><Pic name="v3/mock-lightbox" width={1600} height={1067} alt="A lit poster box at night with the line drawing." sizes="(max-width: 700px) 100vw, 50vw" /></div>
+          <div className="roll-mock" data-drift="55"><Pic name="v3/mock-street" width={1600} height={1067} alt="A street poster with ROLL taken apart in line." sizes="(max-width: 700px) 100vw, 50vw" /></div>
+          <div className="roll-mock" data-drift="-20"><Pic name="v3/mock-manual" width={1600} height={1200} alt="The ROLL Manual booklet on a sofa." /></div>
         </div>
         <header className="grid-12 roll-sub">
-          <h3 className="roll-h3">Packaging</h3>
-          <p>A slim sleeve-and-drawer box where ROLL itself is the only artwork. The line drawing runs along the sides, the top view is debossed on the lid, and a thin orange line under the cradle keeps the glow when ROLL is lifted out.</p>
+          <h3 className="roll-h3">The box opens like a drawer.</h3>
+          <p>ROLL is the only artwork on it. The line drawing runs along the sides, the top view is pressed into the lid, and a thin orange line under the cradle keeps the glow when you lift ROLL out.</p>
         </header>
         <div className="grid-12 roll-pack">
-          {packs.map(([name, alt]) => <Pic key={name} name={`v3/${name}`} width={1600} height={2000} alt={`ROLL packaging: ${alt.toLowerCase()}.`} sizes="(max-width: 700px) 100vw, 33vw" />)}
+          {packs.map(([name, alt], index) => <div key={name} data-drift={[-30, 50, 20, -40, 45, -20, 55, -25, 30][index]}><Pic name={`v3/${name}`} width={1600} height={2000} alt={`ROLL packaging: ${alt.toLowerCase()}.`} sizes="(max-width: 700px) 60vw, 45vw" /></div>)}
         </div>
       </section>
 
-      <Section title="Hold, snap, hold." id="roll-motion" tone="graphite" intro="The films move the way the roller does. One beat is 12 frames, the length of a detent, and every cut lands on the beat.">
+      <Section title="Hold, snap, hold." id="roll-motion" tone="graphite" intro="The films move the way the roller does: still, a quick turn, then still again. Every cut lands on that beat.">
         <div className="grid-12">
           <RollShowreel films={films.map(([name, label]) => ({ src: `${v3}${name}.mp4`, poster: `${v3}${name}-poster.jpg`, label }))} />
         </div>
       </Section>
 
-      <Section title="The landing page." id="roll-web" intro="The page moves like the product. Scroll turns the roller and a line of orange light fills as you go. Drag the roller and it steps in 15° detents, 24 to a turn.">
+      <Section title="The landing page." id="roll-web" at="right" intro="The page moves like the product. Scrolling turns the roller, and a line of orange light fills as you go.">
         <RollSite screens={siteScreens} />
         <div className="grid-12 roll-web">
           <div className="roll-web-demo"><RollDetent /></div>
-          <p className="roll-web-note">The drag moment, rebuilt here. On the page it is the one place you can touch the product before you own it.</p>
+          <p className="roll-web-note">You can turn it here too. It clicks 24 times on the way round, like the real one would.</p>
         </div>
       </Section>
 
       <Section title="More of ROLL." id="roll-gallery">
-        <div className="roll-gallery">
-          {gallery.map((row, index) => (
-            <div key={index} className="roll-gallery-row" style={{ gridTemplateColumns: row.map(([, w, h]) => `${(w / h).toFixed(3)}fr`).join(' ') }}>
-              {row.map(([name, w, h, alt]) => <Pic key={name} name={`v3/${name}`} width={w} height={h} alt={alt} sizes="(max-width: 700px) 100vw, 40vw" />)}
-            </div>
-          ))}
+        <div className="grid-12 roll-gallery">
+          {gallery.flat().map(([name, w, h, alt], index) => <div key={name} data-drift={[-30, 50, 20, 40, -45, 30, -25, 60, -30, 45, 20][index]}><Pic name={`v3/${name}`} width={w} height={h} alt={alt} sizes="(max-width: 700px) 80vw, 58vw" /></div>)}
         </div>
       </Section>
 

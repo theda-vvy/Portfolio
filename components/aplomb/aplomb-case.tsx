@@ -2,9 +2,10 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
-import { aplombLogo } from '@/lib/aplomb-logo';
 import { aplombSizes } from '@/lib/aplomb-sizes';
 import { LinkArrow } from '@/components/link-arrow';
+import { AplombLogo } from '@/components/logo-motion';
+import { Loose } from '@/components/loose';
 import { NextProject } from '@/components/next-project';
 import { AplombClips, AplombCompare, AplombLoop, AplombPlumb, AplombScrub, AplombSwap, type Still } from '@/components/aplomb/aplomb-interactive';
 
@@ -26,25 +27,10 @@ function Loop({ name, label, className, eager, frame = 'f0001' }: { name: string
   return <AplombLoop src={`${base}motion/${name}.mp4`} poster={`${base}motion/${name}-${frame}-shell.jpg`} label={label} className={className} eager={eager} />;
 }
 
-/** Where each letter's line is tied: across, down. */
-const TIES = [[214, 4], [399, 4], [582, 4], [931, 4], [1205, 92], [1483, 4]];
-
-/** The wordmark carried on the side of every aircraft. Its letters are lowered on lines, and swing until they hang true. */
-function AplombLogo() {
-  return <svg viewBox={aplombLogo.viewBox} role="img" aria-label="APLOMB" fill="currentColor" fillRule="evenodd">{aplombLogo.paths.map((path, index) => {
-    const [x, y] = TIES[index];
-    return (
-      <g key={path.slice(0, 24)} className="ap-letter" style={{ '--n': index, '--x': `${x}px` } as CSSProperties}>
-        <g><g><rect className="ap-tie" x={x - 2} y="-300" width="4" height={300 + y} /><path d={path} /></g></g>
-      </g>
-    );
-  })}</svg>;
-}
-
-function Section({ title, id, intro, tone = 'shell', children }: { title: string; id: string; intro?: ReactNode; tone?: 'shell' | 'ink' | 'datum'; children: ReactNode }) {
+function Section({ title, id, intro, tone = 'shell', at = 'left', children }: { title: string; id: string; at?: 'left' | 'middle' | 'right'; intro?: ReactNode; tone?: 'shell' | 'ink' | 'datum'; children: ReactNode }) {
   return (
     <section className={`ap-chapter ap-${tone}`} aria-labelledby={id}>
-      <header className="grid-12 ap-head">
+      <header className="grid-12 ap-head" data-at={at}>
         <h2 id={id} className="ap-h2">{title}</h2>
         {intro && <p className="ap-intro">{intro}</p>}
       </header>
@@ -70,27 +56,24 @@ const concepts: [string, string][] = [
 const family = [
   {
     cls: '30', concept: 'Halo. The small one.', size: '3.34 × 3.28 × 0.94 m',
-    line: 'Six rotors inside one ring. The pod docks in the middle of it, under a frosted canopy.',
-    main: ['current/h30', 'The 30 standing on its pod in a pale studio.'],
+    line: 'Six rotors inside one ring. The pod docks right in the middle, under a frosted canopy.',
+    main: ['brand/aplomb30-06-end-on-16mm', 'The 30 in the air, tilted to show the rotors inside its ring.'],
     low: ['current/low30', 'The 30 in the air, lowering its round pod on an orange line.'],
     close: ['current/close30', 'The hub of the 30: a frosted canopy ring with the equipment showing through.'],
-    note: 'One frosted canopy around the hub',
   },
   {
     cls: '150', concept: 'Crane. The medium one.', size: '3.54 × 4.80 × 1.6 m',
     line: 'Four guarded rotors around a flat deck. Its legs reach down and take hold of the pod.',
-    main: ['current/h150', 'The 150 standing in a pale studio, its legs closed around the pod.'],
+    main: ['brand/aplomb150-06-end-on-16mm', 'The 150 seen head on, its rotors spreading out to both sides.'],
     low: ['current/low150', 'The 150 in the air, lowering its pod on an orange line.'],
     close: ['current/close150', 'The deck of the 150: frosted covers over the frame, either side of the spine.'],
-    note: 'Four frosted covers along the deck',
   },
   {
     cls: '400', concept: 'Tandem. The large one.', size: '6.76 × 2.97 × 2.48 m',
-    line: 'Two rotor towers on one long body. The pod hangs level between them on two lines.',
-    main: ['current/h400', 'The 400 standing in a pale studio with its pod carried underneath.'],
+    line: 'Two rotor towers on one long body. The pod hangs level between them, on two lines.',
+    main: ['brand/aplomb400-05-dutch-18mm', 'The 400 standing on its four legs, one rotor reaching towards the camera.'],
     low: ['current/low400', 'The 400 in the air, lowering its long pod on two lines.'],
     close: ['build/tr4-1-shoulder34', 'The frosted shoulder of the 400, with the frame and equipment showing through.'],
-    note: 'Two broad frosted shoulders',
   },
 ];
 
@@ -130,6 +113,7 @@ const threads: [string, string, string, string][] = [
 export function AplombCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="ap">
+      <Loose />
       <div className="ap-progress" aria-hidden="true" />
 
       <section className="ap-hero" aria-labelledby="ap-title">
@@ -164,23 +148,22 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </figure>
       </section>
 
-      <Section title="Three sizes, one language." id="ap-product" intro="I modelled three aircraft at real 1:1 scale, all from one set of rules.">
+      <Section title="Three sizes, one language." id="ap-product" at="right" intro="I modelled all three at full size and gave them the same set of rules.">
         {family.map((craft) => (
           <article key={craft.cls} id={`aplomb-${craft.cls}`} className="grid-12 ap-craft" aria-labelledby={`aplomb-${craft.cls}-name`}>
             <header className="ap-craft-head">
-              <h3 id={`aplomb-${craft.cls}-name`} className="ap-craft-name">{craft.cls}</h3>
-              <p>{craft.line}</p>
-              <p className="meta">{craft.size} with the pod</p>
+              <h3 id={`aplomb-${craft.cls}-name`} className="ap-craft-name" data-drift="-40">{craft.cls}</h3>
+              <div><p>{craft.line}</p><p className="meta">{craft.size} with the pod</p></div>
             </header>
-            <figure className="ap-craft-main"><Pic name={craft.main[0]} alt={craft.main[1]} sizes="(max-width: 900px) 100vw, 66vw" /></figure>
-            <figure className="ap-craft-low"><Pic name={craft.low[0]} alt={craft.low[1]} sizes="(max-width: 900px) 100vw, 42vw" /></figure>
-            <figure className="ap-craft-close"><Pic name={craft.close[0]} alt={craft.close[1]} sizes="(max-width: 900px) 100vw, 58vw" /><figcaption className="meta">{craft.note}</figcaption></figure>
+            <figure className="ap-craft-main" data-drift="70" data-sway="1.1"><Pic name={craft.main[0]} alt={craft.main[1]} sizes="(max-width: 900px) 110vw, 100vw" /></figure>
+            <figure className="ap-craft-low" data-drift="60"><Pic name={craft.low[0]} alt={craft.low[1]} sizes="(max-width: 900px) 70vw, 40vw" /></figure>
+            <figure className="ap-craft-close" data-drift="-35"><Pic name={craft.close[0]} alt={craft.close[1]} sizes="(max-width: 900px) 100vw, 62vw" /></figure>
           </article>
         ))}
         <p className="grid-12 ap-craft-foot meta"><span>Sizes are concept figures.</span></p>
       </Section>
 
-      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="I spent the most care on the parts a person would open, hold or fix.">
+      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="I spent the most care on the parts you would open, hold or fix.">
         <AplombScrub
           frames={gripFrames.map((index) => still(`current/grip/grip${String(index).padStart(2, '0')}`, index < 12 ? 'The pod rising on its line between the open legs of the 150.' : 'The legs of the 150 closing around the pod.'))}
           readout={{ from: 12, before: 'Pod coming up', during: 'Grip' }}
@@ -189,9 +172,9 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           <p>On the 150, the legs do two jobs: they stand it on the ground, and they close around the pod once the line has pulled it up.</p>
         </AplombScrub>
         <div className="grid-12 ap-plates">
-          <figure className="ap-plate-tall"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /><figcaption className="meta">The lift line, reinforced where it bends</figcaption></figure>
-          <figure><Pic name="details/aplomb-03-rotor-detail" alt="A rotor hub in the dark, its carbon blades fading to plain moulded roots." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
-          <figure><Pic name="current/svc30" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">On the 30, the batteries moved from the hub to the ring, where a hand can reach them</figcaption></figure>
+          <figure className="ap-plate-tall" data-drift="-30"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /><figcaption className="meta">The lift line, reinforced where it bends</figcaption></figure>
+          <figure className="ap-plate-hub" data-drift="60"><Pic name="details/aplomb-03-rotor-detail" alt="A rotor hub in the dark, its carbon blades fading to plain moulded roots." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
+          <figure className="ap-plate-svc" data-drift="-45"><Pic name="current/svc30" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">On the 30, I moved the batteries from the hub to the ring, where a hand can reach them</figcaption></figure>
         </div>
         <div className="grid-12 ap-battery">
           <div className="ap-battery-copy">
@@ -199,32 +182,32 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             <p>The battery covers on the 400 open into the path of the rotors, so the blades park out of the way first. Each pack then lifts straight out by its orange handle.</p>
           </div>
           <ol className="ap-battery-steps">
-            <li><Pic name="details/aplomb400-bc1-3-open34" alt="The battery cover open on the 400, packs B3 and B4 inside." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Open</span></li>
-            <li><Pic name="details/aplomb400-bm1-4-removal" alt="A pack lifted out by its orange handle." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Lift</span></li>
-            <li><Pic name="details/aplomb400-bm1-6b-released" alt="The orange latch released beside the pack." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Release</span></li>
+            <li data-drift="-20"><Pic name="details/aplomb400-bc1-3-open34" alt="The battery cover open on the 400, packs B3 and B4 inside." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Open</span></li>
+            <li data-drift="20"><Pic name="details/aplomb400-bm1-4-removal" alt="A pack lifted out by its orange handle." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Lift</span></li>
+            <li data-drift="60"><Pic name="details/aplomb400-bm1-6b-released" alt="The orange latch released beside the pack." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Release</span></li>
           </ol>
         </div>
         <div className="grid-12 ap-rotor">
-          <figure className="ap-rotor-main"><Pic name="details/aplomb150-v10-exploded-labelled" alt="The rotor station of the 150 exploded into its parts, each labelled." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The rotor, taken apart</figcaption></figure>
+          <figure className="ap-rotor-main" data-drift="-30"><Pic name="details/aplomb150-v10-exploded-labelled" alt="The rotor station of the 150 exploded into its parts, each labelled." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The rotor, taken apart</figcaption></figure>
           <div className="ap-rotor-side">
-            <figure><Pic name="details/aplomb150-v10-blade-root" alt="A blade fading into its plain moulded root." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
-            <figure><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
+            <figure data-drift="40"><Pic name="details/aplomb150-v10-blade-root" alt="A blade fading into its plain moulded root." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
+            <figure data-drift="75"><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
           </div>
         </div>
         <Decision>Service panels go where a person can stand. On these aircraft that means the ends, not the sides.</Decision>
       </Section>
 
-      <Section title="How it got here." id="ap-origin" intro="It started with one question: what if the cargo were the main character? I drew six ideas, each holding the load a different way.">
+      <Section title="How it got here." id="ap-origin" at="middle" intro="It began with a question: what if the cargo was the main character? I drew six answers, and each one holds the load its own way.">
         <ul className="grid-12 ap-concepts">
-          {concepts.map(([name, line]) => (
-            <li key={name}>
+          {concepts.map(([name, line], index) => (
+            <li key={name} data-drift={[-30, 45, 10, 40, -25, 60][index]} data-sway="0.7">
               <AplombSwap a={still(`origin/r1-${name}-hero`, '')} b={still(`origin/r1-${name}-dock`, '')} aLabel={`${name[0].toUpperCase()}${name.slice(1)}, flying`} bLabel="Docked" className="ap-concept" sizes="(max-width: 700px) 100vw, 33vw" />
               <p><strong>{name[0].toUpperCase() + name.slice(1)}.</strong> {line}</p>
             </li>
           ))}
         </ul>
         <div className="grid-12 ap-family">
-          <p className="ap-side">Halo, Crane and Tandem went forward as a small, medium and large family. Next they got the parts they share: a hitch, a dock ring and a fan. Last came the colour and the name. I later took the orange bumpers off.</p>
+          <p className="ap-side">Halo, Crane and Tandem stayed, as a small, medium and large family. Then came the parts they share, then the colour and the name. The orange bumpers went later.</p>
           <AplombCompare
             className="ap-family-compare"
             before={still('origin/r2-family-lineup', 'The Round 2 family lineup, all white.')}
@@ -237,9 +220,9 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <Decision>Each one holds the load differently. All of them connect to it the same way. The family comes from that shared connection, not from styling.</Decision>
       </Section>
 
-      <Section title="A skin you can see through." id="ap-build" intro="Part of the shell became frosted, so the frame and equipment inside show through. The frost had to be just enough: too much hid everything, too little read as glass.">
+      <Section title="A skin you can see through." id="ap-build" at="right" intro="Part of the shell is frosted, so you can see the frame and equipment underneath. It took some balancing. Too much frost hid everything, and too little looked like glass.">
         <div className="grid-12 ap-translucent">
-          <p className="ap-side">The layout was settled on the 400 first, then carried to the other two.</p>
+          <p className="ap-side">I worked it out on the 400 first, then carried it to the other two.</p>
           <AplombCompare
             className="ap-translucent-compare"
             before={still('build/f150-block-elevated', 'The 150 from above with its panels blocked out in solid blue.')}
@@ -255,30 +238,26 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
       </Section>
 
-      <Section title="Different settings." id="ap-expressions" tone="ink" intro="With the product settled, I tested how far its look could stretch without changing the product.">
+      <Section title="Out of the studio." id="ap-expressions" tone="ink" intro="Same aircraft, very different places.">
         <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
         <header className="grid-12 ap-sub">
           <h3 className="ap-h3">Worlds built for it.</h3>
-          <p>I built four places for the 400, each from a single material. I sketched every camera position before rendering it.</p>
+          <p>I built four places for the 400, each from a single material, and sketched every camera position before rendering it.</p>
         </header>
-        <div className="ap-worlds">
-          {[worlds.slice(0, 2), worlds.slice(2)].map((row, index) => (
-            <div key={index} className="ap-worlds-row" style={{ gridTemplateColumns: row.map((world) => `${(aplombSizes[world.render][0] / aplombSizes[world.render][1]).toFixed(3)}fr`).join(' ') }}>
-              {row.map((world) => {
-                const [file, width, height] = world.sketch;
-                return (
-                  <figure key={world.name}>
-                    <AplombSwap className="ap-world" a={still(world.render, world.alt)} b={{ src: `${base}scenes/${file}.svg`, width, height, alt: '' }} aLabel={world.name} bLabel="Camera sketch" sizes="(max-width: 700px) 100vw, 50vw" />
-                    <figcaption className="sr-only">{world.alt}</figcaption>
-                  </figure>
-                );
-              })}
-            </div>
-          ))}
+        <div className="grid-12 ap-worlds">
+          {worlds.map((world, index) => {
+            const [file, width, height] = world.sketch;
+            return (
+              <figure key={world.name} data-drift={[-30, 60, 25, -40][index]}>
+                <AplombSwap className="ap-world" a={still(world.render, world.alt)} b={{ src: `${base}scenes/${file}.svg`, width, height, alt: '' }} aLabel={world.name} bLabel="Camera sketch" sizes="(max-width: 700px) 100vw, 58vw" />
+                <figcaption className="sr-only">{world.alt}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </Section>
 
-      <Section title="Orange means touch here." id="ap-brand" intro="The brand uses the product’s own rules: off-white and graphite, a class number, and one orange that only ever marks something a person touches.">
+      <Section title="Orange means touch here." id="ap-brand" at="middle" intro="The brand follows the product: off-white, graphite, a number, and one orange that only marks what a person touches.">
         <div className="grid-12 ap-palette">
           <ul className="ap-bar">
             {palette.map((colour) => (
@@ -290,18 +269,18 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             ))}
           </ul>
         </div>
-        <figure className="ap-brand-hero"><Pic name="brand/aplomb400-04-fisheye-plunge" alt="The 400 cut out on the page, plunging towards the camera through a fisheye lens." /></figure>
+        <figure className="ap-brand-hero" data-drift="80" data-sway="1"><Pic name="brand/aplomb400-04-fisheye-plunge" alt="The 400 cut out on the page, plunging towards the camera through a fisheye lens." /></figure>
         <div className="grid-12 ap-brand-note"><p className="ap-side">For marketing I pushed the angles and cut the aircraft out, so it can sit on any layout.</p></div>
       </Section>
 
-      <Section title="The pod system, moving." id="ap-motion" intro="I animated the 400 doing its one job: lifting, carrying and lowering a pod. I slowed the rotors so the blades read as blades, not a blur.">
+      <Section title="Up, across, gently down." id="ap-motion" intro="I animated the 400 doing its one job, and slowed the rotors so you can see the blades.">
         <div className="grid-12">
           <AplombClips clips={clips.map(([name, title, label]) => ({ src: `${base}motion/aplomb400-${name}.mp4`, poster: `${base}motion/aplomb400-${name}.jpg`, name: title, label }))} />
         </div>
       </Section>
 
       <section className="ap-chapter ap-shell ap-close" aria-labelledby="ap-close">
-        <header className="grid-12 ap-head">
+        <header className="grid-12 ap-head" data-at="left">
           <h2 id="ap-close" className="ap-h2">Everything comes back to the line.</h2>
         </header>
         <AplombPlumb><ol className="grid-12 ap-threads">
