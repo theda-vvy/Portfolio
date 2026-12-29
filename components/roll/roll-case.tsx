@@ -2,12 +2,36 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
+import { rollLogo } from '@/lib/roll-logo';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { RollColourways, RollDetent, RollFilm, RollLoop, RollParts, RollReel, RollShowreel, RollSite, type RollPart } from '@/components/roll/roll-interactive';
 
 const base = '/projects/roll/';
 const v3 = `${base}v3/`;
+
+/** How far apart the clicks are, in milliseconds. Each turn is slower than the last. */
+const CLICKS = [240, 300, 400, 620];
+
+/** The wordmark on four small rollers. Each letter turns past three times, a click at a time, and stops. */
+function RollLogo() {
+  return (
+    <svg viewBox={rollLogo.viewBox} role="img" aria-label="ROLL" fill="currentColor">
+      {rollLogo.paths.map((path, letter) => (
+        <g key={path.slice(0, 24)} className="roll-letter" style={{ '--n': letter } as CSSProperties}>
+          {CLICKS.map((length, face) => {
+            const start = CLICKS.slice(0, face).reduce((sum, click) => sum + click, 0);
+            return (
+              <g key={length} className="roll-face" data-last={face === CLICKS.length - 1 ? '' : undefined} style={{ '--at': `${start}ms`, '--in': `${length}ms`, '--out': `${CLICKS[face + 1] ?? 0}ms` } as CSSProperties}>
+                <path d={path} transform={rollLogo.turn} />
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 /** A still with a smaller variant for narrow screens. */
 function Pic({ name, width, height, alt, sizes = '100vw', small = 960, eager = false }: { name: string; width: number; height: number; alt: string; sizes?: string; small?: number | null; eager?: boolean }) {
@@ -142,7 +166,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
       <section className="roll-hero roll-graphite" aria-labelledby="roll-title">
         <div className="grid-12 roll-hero-top">
           <p className="meta roll-hero-label"><a href="/work" className="roll-back"><span aria-hidden="true" className="roll-back-arrow"><LinkArrow /></span>All work</a></p>
-          <h1 id="roll-title" className="roll-title"><img src={`${base}logo-white.svg`} alt="ROLL" width={175} height={46} /></h1>
+          <h1 id="roll-title" className="roll-title"><RollLogo /></h1>
           <div className="roll-hero-copy">
             <p className="roll-deck">A desk controller for music and light, with no screen. One aluminium roller you can find without looking.</p>
             <dl className="roll-block meta">

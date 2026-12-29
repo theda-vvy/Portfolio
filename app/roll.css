@@ -29,7 +29,21 @@
 .roll-back{display:inline-flex;align-items:center;gap:8px;color:#EDECE8;text-transform:uppercase;letter-spacing:.06em}
 .roll-back-arrow{display:inline-flex;transform:rotate(-135deg)}
 .roll-title{grid-column:1/7;margin:0;line-height:0}
-.roll-title img{width:min(100%,560px);height:auto}
+.roll-title svg{display:block;color:#fff;width:clamp(200px,22vw,400px);height:auto;overflow:visible}
+/* Each letter is printed round a small roller. It turns a quarter at a time, like the product, and clicks to a stop. Pointing at it turns it once more. */
+.roll-face,.roll-letter{transform-origin:0 23px}
+.roll-face:not([data-last]){transform:scaleY(0)}
+@media (prefers-reduced-motion:no-preference){
+  .roll-face{--from:calc(.3s + var(--n) * .11s + var(--at));animation:roll-in var(--in) linear var(--from),roll-out var(--out) linear calc(var(--from) + var(--in))}
+  .roll-face:nth-last-child(2){animation-name:roll-in,roll-leave}
+  .roll-face[data-last]{animation:roll-land var(--in) linear var(--from) backwards}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.roll-title svg:hover .roll-letter{animation:roll-again .8s linear calc(var(--n) * .07s)}}
+@keyframes roll-in{0%{transform:translateY(23.00px) scaleY(0.000)}12.5%{transform:translateY(22.95px) scaleY(0.067)}25%{transform:translateY(22.31px) scaleY(0.243)}37.5%{transform:translateY(20.22px) scaleY(0.477)}50%{transform:translateY(16.26px) scaleY(0.707)}62.5%{transform:translateY(10.97px) scaleY(0.879)}75%{transform:translateY(5.59px) scaleY(0.970)}87.5%{transform:translateY(1.55px) scaleY(0.998)}100%{transform:none}}
+@keyframes roll-out{0%{transform:none}12.5%{transform:translateY(-1.55px) scaleY(0.998)}25%{transform:translateY(-5.59px) scaleY(0.970)}37.5%{transform:translateY(-10.97px) scaleY(0.879)}50%{transform:translateY(-16.26px) scaleY(0.707)}62.5%{transform:translateY(-20.22px) scaleY(0.477)}75%{transform:translateY(-22.31px) scaleY(0.243)}87.5%{transform:translateY(-22.95px) scaleY(0.067)}100%{transform:translateY(-23.00px) scaleY(0.000)}}
+@keyframes roll-leave{0%{transform:none}9%{transform:translateY(-1.71px) scaleY(0.997)}18%{transform:translateY(-6.13px) scaleY(0.964)}27%{transform:translateY(-11.96px) scaleY(0.854)}36%{transform:translateY(-17.49px) scaleY(0.649)}45%{transform:translateY(-21.28px) scaleY(0.380)}54%{transform:translateY(-22.85px) scaleY(0.113)}63%{transform:translateY(-23.00px) scaleY(0.000)}72%{transform:translateY(-23.00px) scaleY(0.000)}to{transform:translateY(-23.00px) scaleY(0.000)}}
+@keyframes roll-land{0%{transform:translateY(23.00px) scaleY(0.000)}9%{transform:translateY(22.94px) scaleY(0.074)}18%{transform:translateY(22.17px) scaleY(0.267)}27%{transform:translateY(19.65px) scaleY(0.520)}36%{transform:translateY(14.94px) scaleY(0.760)}45%{transform:translateY(8.74px) scaleY(0.925)}54%{transform:translateY(2.59px) scaleY(0.994)}63%{transform:translateY(-1.90px) scaleY(0.997)}72%{transform:translateY(-3.60px) scaleY(0.988)}100%{transform:none;animation-timing-function:ease-out}}
+@keyframes roll-again{0%{transform:none}4.75%{transform:translateY(-1.55px) scaleY(0.998)}9.5%{transform:translateY(-5.59px) scaleY(0.970)}14.25%{transform:translateY(-10.97px) scaleY(0.879)}19%{transform:translateY(-16.26px) scaleY(0.707)}23.75%{transform:translateY(-20.22px) scaleY(0.477)}28.5%{transform:translateY(-22.31px) scaleY(0.243)}33.25%{transform:translateY(-22.95px) scaleY(0.067)}38%{transform:translateY(-23.00px) scaleY(0.000)}38.01%{transform:translateY(23.00px) scaleY(0.000)}43.51%{transform:translateY(22.94px) scaleY(0.073)}49.01%{transform:translateY(22.20px) scaleY(0.261)}54.51%{transform:translateY(19.78px) scaleY(0.510)}60.01%{transform:translateY(15.24px) scaleY(0.749)}65.51%{transform:translateY(9.24px) scaleY(0.916)}71.01%{transform:translateY(3.26px) scaleY(0.990)}76.51%{transform:translateY(-1.14px) scaleY(0.999)}82.01%{transform:translateY(-2.80px) scaleY(0.993)}to{transform:none}}
 .roll-hero-copy{grid-column:8/13;display:flex;flex-direction:column;gap:var(--sp-3)}
 .roll-deck{font-size:var(--fs-lead);line-height:1.5;max-width:34ch;color:#EDECE8}
 .roll-block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--grid-gap);margin:0}
