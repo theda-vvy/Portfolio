@@ -26,9 +26,9 @@ export const letsTalk = { label: 'Let’s talk', href: '/contact' };
 
 export const content = {
   positioning:
-    'I work out how a brand should look, then direct the images, type and motion that get it there.',
+    'I listen first. Then we work out how it should look and feel.',
   description:
-    'Art director in Lagos. I direct how brands, products and campaigns look, from the first idea to the finished work.',
+    'Art director in Lagos, working closely with people on how their brands, products and campaigns look and feel.',
   hero: {
     headline: 'You’ve put a lot into this.',
     emphasis: 'Let’s help people see it.',
@@ -39,10 +39,10 @@ export const content = {
     body: 'The message is unclear. The identity says one thing. The website says another. Or the business has simply outgrown the version people still meet. That is usually where I come in.',
   },
   about: {
-    introduction: `I’m ${founder.name}, an art director working from Lagos.`,
+    introduction: 'I’m Oluwaseyi. I’m an art director, and I work from Lagos.',
     paragraphs: [
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
-      'We agree on a direction together. Then I direct how it looks: the pictures, the type, the colour, the layout and the way it moves. I make the key pieces myself and bring in trusted specialists when we need them.',
+      'We agree on a direction together. From there I look after the pictures, the type, the colour and the way it moves. I make the key pieces myself, and bring in people I trust when a project needs them.',
     ],
     personal:
       'Away from the screen, I value good conversations, community, family, time alone and the kind of observation that usually becomes useful later.',
@@ -67,8 +67,8 @@ export const content = {
     {
       id: 'art-direction',
       title: 'Art direction',
-      situation: 'Our team needs an art director.',
-      body: 'I set how a campaign, launch or website should look, make the key pieces and guide your team through the rest. For a single project or ongoing.',
+      situation: 'We know what we want to say, but not how it should look.',
+      body: 'We talk until the feeling is clear. Then I shape the look, make the key pieces and stay close while your team builds the rest.',
       example: { label: 'See EVOQUE', href: '/work/evoque' },
       discipline: 'experience',
     },
@@ -102,7 +102,7 @@ export const content = {
     },
     {
       title: 'Make it real.',
-      body: 'I make the key pieces and direct the rest, so it all looks like one brand. We look at the work together and refine it.',
+      body: 'I make the key pieces and look after the rest, so it all feels like one brand. We look at the work together and refine it.',
     },
     {
       title: 'Put it to work.',

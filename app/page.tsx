@@ -55,8 +55,8 @@ export default function Home() {
       {/* The name is the brand. It comes apart into dots, and the dots draw the work. */}
       <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
-          <p className="hx-line">I’m an art director. I decide how brands, products and campaigns should look, and direct the work until it’s finished.</p>
-          <p className="meta hx-where"><LagosClock /></p>
+          <p className="hx-line">Before I decide how something should look, I like to understand the people behind it.</p>
+          <p className="meta hx-where">{founder.shortRole}<br /><LagosClock /></p>
           <a className="meta hx-count" href="#work">{pad(sheets.length)} projects <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
         </div>
         <h1 id="hx-title" className="sr-only">{founder.name}, {founder.shortRole.toLowerCase()}</h1>

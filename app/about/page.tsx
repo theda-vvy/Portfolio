@@ -41,7 +41,7 @@ export default function About() {
       <section className="dw" aria-labelledby="ab-what">
         <SheetHead no="Sheet 03" id="ab-what" title="What I do" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
         <div className="ww-intro grid-12">
-          <p className="ww-lead">What I direct.</p>
+          <p className="ww-lead">What I can help with.</p>
         </div>
         <ol className="ww-list">
           {content.capabilities.map(({ title, body }, index) => (

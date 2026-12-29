@@ -28,9 +28,9 @@ export default function CvPage() {
         <div className="pg-row">
           <TitleBlock rows={[['Name', founder.name], ['Role', founder.shortRole], ['Experience', '7+ years'], ['Based in', `${founder.city}, ${founder.country}`]]} />
           <div className="pg-main">
-            <p className="pg-lead">Art director, with more than seven years in brand work.</p>
+            <p className="pg-lead">More than seven years of working closely with people on their brands.</p>
             <div className="pg-copy">
-              <p>I set how a brand should look and carry it through its identity, campaigns, images and everyday use. I’ve worked independently, in an in-house team and as a co-founder.</p>
+              <p>I sit down with the people who run a business, work out how their brand should look and feel, and look after it through the identity, campaigns and images. I’ve worked independently, in an in-house team and as a co-founder.</p>
             </div>
             <div className="hire-actions">
               <a className="pill-link" href="/downloads/oluwaseyi-david-cv.pdf" download>Download my CV <span aria-hidden="true"><LinkArrow /></span></a>
@@ -53,7 +53,7 @@ export default function CvPage() {
         <SheetHead no="Sheet 04" id="hr-how" title="How I contribute" link={{ label: 'See Schlepp', href: '/work/schlepp' }} />
         <p className="pg-lead pg-lead-open">Leading a project, or joining one.</p>
         <div className="pg-halves">
-          <div><h3>What I lead</h3><p>In my independent practice, I lead projects from the first conversation to delivery and direct how everything looks along the way. I present the work directly to founders and decision-makers.</p></div>
+          <div><h3>What I lead</h3><p>In my independent practice, I lead projects from the first conversation to delivery and look after how everything looks along the way. I present the work directly to founders and decision-makers.</p></div>
           <div><h3>How I collaborate</h3><p>I also work within an existing direction and alongside other specialists. For Schlepp, Boxless Studio developed the verbal identity; I translated it into the visual identity and guidelines.</p></div>
         </div>
       </section>
