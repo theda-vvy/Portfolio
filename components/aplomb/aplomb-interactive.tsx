@@ -32,21 +32,19 @@ export function AplombLoop({ src, poster, label, width = 1280, height = 720, cla
 }
 
 /** Two images in one frame; drag the handle, or use the arrow keys, to wipe from one to the other. */
-export function AplombCompare({ before, after, beforeLabel, afterLabel, label, sizes, className = '' }: { before: Still; after: Still; beforeLabel: string; afterLabel: string; label: string; sizes?: string; className?: string }) {
+export function AplombCompare({ before, after, beforeLabel, label, sizes, className = '' }: { before: Still; after: Still; beforeLabel: string; label: string; sizes?: string; className?: string }) {
   const [split, setSplit] = useState(50);
   return (
     <div className={`ap-compare ${className}`} style={{ '--split': `${split}%`, aspectRatio: `${after.width} / ${after.height}` } as CSSProperties}>
       <Img still={after} sizes={sizes} className="ap-compare-after" />
       <Img still={before} sizes={sizes} className="ap-compare-before" />
       <span className="ap-compare-line" aria-hidden="true"><i /></span>
-      <span className="meta ap-compare-tag ap-compare-tag-a" aria-hidden="true">{beforeLabel}</span>
-      <span className="meta ap-compare-tag ap-compare-tag-b" aria-hidden="true">{afterLabel}</span>
       <input type="range" min={0} max={100} step={1} value={split} aria-label={label} aria-valuetext={`${split}% ${beforeLabel}`} onChange={(event) => setSplit(Number(event.target.value))} />
     </div>
   );
 }
 
-export function AplombScrub({ frames, readout, children }: { frames: Still[]; readout: { from: number; before: string; during: string }; children: ReactNode }) {
+export function AplombScrub({ frames, children }: { frames: Still[]; children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const count = frames.length;
@@ -68,14 +66,12 @@ export function AplombScrub({ frames, readout, children }: { frames: Still[]; re
     window.addEventListener('resize', queue);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, [count]);
-  const closed = Math.round((Math.max(0, index - readout.from + 1) / (count - readout.from)) * 100);
   return (
     <div ref={track} className="ap-scrub">
       <div className="ap-scrub-hold">
         <div className="grid-12 ap-grip">
           <div className="ap-scrub-frame">
             {frames.map((item, i) => <Img key={item.src} still={{ ...item, alt: i === index ? item.alt : '' }} className={i === index ? 'is-on' : ''} />)}
-            <span className="meta ap-readout" aria-hidden="true">{index < readout.from ? readout.before : `${readout.during} ${closed}%`}</span>
           </div>
           <div className="ap-grip-copy">{children}</div>
         </div>
@@ -93,7 +89,6 @@ export function AplombSwap({ a, b, aLabel, bLabel, className = '', sizes }: { a:
     <button type="button" className={`ap-swap ${className}`} aria-pressed={on} aria-label={`${on ? bLabel : aLabel}. Show ${on ? aLabel : bLabel}.`} onClick={(event) => { if (event.detail === 0 || !hover.current) setOn(!on); }} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { hover.current = true; setOn(true); } }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') { hover.current = false; setOn(false); } }} style={{ aspectRatio: `${a.width} / ${a.height}` }}>
       <Img still={{ ...a, alt: '' }} sizes={sizes} />
       <Img still={{ ...b, alt: '' }} sizes={sizes} className="ap-swap-b" />
-      <span className="meta ap-swap-tag" aria-hidden="true"><span>{aLabel}</span><span>{bLabel}</span></span>
     </button>
   );
 }
@@ -143,10 +138,8 @@ export function AplombClips({ clips }: { clips: { src: string; poster: string; l
       <ul className="ap-clips-picks">
         {clips.map((item, index) => (
           <li key={item.src}>
-            <button type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
+            <button type="button" aria-label={`${item.name}. ${item.label}`} aria-pressed={index === active} onClick={() => setActive(index)}>
               <img src={item.poster} alt="" width={1920} height={1080} loading="lazy" decoding="async" />
-              <span className="ap-clips-name">{item.name}</span>
-              <span className="meta">{item.label}</span>
             </button>
           </li>
         ))}

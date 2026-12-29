@@ -88,7 +88,6 @@ export default function Home() {
                           ? <RollFilm src={image.video} poster={image.src} width={image.width} height={image.height} label={image.alt} eager={index === 0} />
                           : <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />}
                       </div>
-                      <figcaption className="meta dw-figno">Fig. {pad(index + 1)}</figcaption>
                     </figure>
                   </div>
                 </a>

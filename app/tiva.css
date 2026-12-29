@@ -76,7 +76,7 @@
 .tv-part>.tv-steps+.tv-note{padding-top:var(--air)}
 .tv-film,.tv-part>.tv-pic,.tv-two,.tv-colours,.tv-cards,.tv-cover,.tv-vault,.tv-spread,.tv-steps,.tv-drawings,.tv-stickers{margin-inline:var(--grid-margin)}
 .tv-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.tv-caption{margin:clamp(10px,1vw,18px) var(--grid-margin) 0 calc(50% + var(--gap) / 2);max-width:26em;color:#4B4A45}
+
 .tv-part>.tv-film:last-child{margin-top:0}
 
 /* Pairs sit half a step apart, like the two sides of the symbol */
@@ -138,7 +138,6 @@
 @keyframes tv-along{to{transform:translate(-145.22px,-11px)}}
 .tv-band>svg:nth-child(2){position:relative;height:42%;width:auto}
 .tv-band>span{position:relative}
-
 
 /* Illustrations */
 .tv-drawings{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(48px,7vw,130px) clamp(40px,8vw,150px);padding:clamp(20px,3vw,60px) 5vw clamp(60px,8vw,150px)}
@@ -243,7 +242,7 @@ html .tv-vault>svg:last-child path{animation:none}
 /* Arriving, once. Pictures come up in two halves, one step apart. */
 [data-come=wait]{opacity:0}
 [data-come=in]{animation:tv-step-in 1.2s var(--settle) backwards}
-.tv-note [data-come=in],.tv-caption[data-come=in],.tv-say[data-come=in],.tv-cut[data-come=in],.tv-terrace[data-come=in]{animation:tv-up 1s var(--settle) backwards}
+.tv-note [data-come=in],.tv-say[data-come=in],.tv-cut[data-come=in],.tv-terrace[data-come=in]{animation:tv-up 1s var(--settle) backwards}
 .tv-note p[data-come=in],.tv-note dl[data-come=in]{animation-delay:.1s}
 .tv-two>:last-child[data-come=in]{animation-delay:.12s}
 @keyframes tv-step-in{0%{opacity:0;clip-path:polygon(0 22%,50% 22%,50% 34%,100% 34%,100% 100%,0 100%)}35%{opacity:1}55%{clip-path:polygon(0 0,50% 0,50% 9%,100% 9%,100% 100%,0 100%)}100%{clip-path:polygon(0 0,50% 0,50% 0,100% 0,100% 100%,0 100%)}}
@@ -265,7 +264,6 @@ html .tv-vault>svg:last-child path{animation:none}
   .tv-note{grid-template-columns:1fr;gap:12px}
   .tv-two{grid-template-columns:1fr}
   .tv-two>div:empty{display:none}
-  .tv-caption{margin-left:var(--grid-margin)}
   .tv-film{aspect-ratio:5/4!important}
   .tv-two[data-step]>:nth-child(n){margin-top:0}
   .tv-spread{grid-template-columns:1fr 1fr;row-gap:36px}.tv-spread>*{grid-column:auto;margin-top:0}.tv-spread>:nth-child(even){margin-top:14vw}

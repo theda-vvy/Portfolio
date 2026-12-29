@@ -8,11 +8,9 @@ import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { Arc, ColourPairs, Expressions, HoldScrub, Lockup, MethodRail, PatternField, Tagline, WingStage, Wordmark } from '@/components/evoque/evoque-interactive';
 
-function Pic({ name, alt, sizes = '100vw', caption }: { name: string; alt: string; sizes?: string; caption?: string }) {
+function Pic({ name, alt, sizes = '100vw' }: { name: string; alt: string; sizes?: string }) {
   const item = evoqueSource(name);
-  const img = <img src={item.src} srcSet={item.srcSet} sizes={item.srcSet ? sizes : undefined} alt={alt} width={item.width} height={item.height} loading="lazy" decoding="async" />;
-  if (!caption) return img;
-  return <figure>{img}<figcaption className="meta">{caption}</figcaption></figure>;
+  return <img src={item.src} srcSet={item.srcSet} sizes={item.srcSet ? sizes : undefined} alt={alt} width={item.width} height={item.height} loading="lazy" decoding="async" />;
 }
 
 /** A section opens with its number in orange (the only orange on the page), a Marcellus headline and a short intro. */
@@ -73,19 +71,19 @@ const lines = [
 ];
 
 /** In use, as an editorial spread: each item names its columns, so the page keeps an asymmetric rhythm. */
-const uses: { name: string; alt: string; caption: string; cols: string; drop?: boolean }[] = [
-  { name: 'cards', alt: 'A stack of magenta business cards with the logo, under a hard shadow.', caption: 'Business cards', cols: '1 / 8' },
-  { name: 'cap-line', alt: 'An indigo cap pegged to a line against a blue sky, with the framed symbol in lilac.', caption: 'Cap', cols: '9 / 13', drop: true },
-  { name: 'notebooks', alt: 'Two magenta spiral notebooks with a fine squircle pattern.', caption: 'Notebooks', cols: '1 / 7' },
-  { name: 'tee-back', alt: 'The back of a white T-shirt carrying a large pink wing.', caption: 'T-shirt', cols: '8 / 12', drop: true },
-  { name: 'letterhead', alt: 'An EVOQUE letterhead with the tagline in the corner and pink squircle outlines at the head.', caption: 'Letterhead', cols: '2 / 6' },
-  { name: 'envelope', alt: 'A dark DL envelope with the logo and pink squircle outlines.', caption: 'Envelope', cols: '7 / 13', drop: true },
-  { name: 'tote', alt: 'A cream tote bag with a small wordmark and a printed line.', caption: 'Tote', cols: '1 / 8' },
-  { name: 'pin', alt: 'The wing as a gold pin on a navy lapel.', caption: 'Pin', cols: '9 / 13' },
-  { name: 'id-card', alt: 'A staff ID and a burgundy booklet on a slatted bench.', caption: 'Staff ID', cols: '1 / 7', drop: true },
-  { name: 'cap-ear', alt: 'A white cap with the wordmark embossed, seen close beside the wearer\u2019s ear.', caption: 'Cap, embossed', cols: '8 / 12' },
-  { name: 'print-wordmark', alt: 'A lime and olive print with the wordmark repeated large, on a brown surface.', caption: 'Print', cols: '1 / 6' },
-  { name: 'tee-leaves', alt: 'A white T-shirt on leaves with a small lilac wordmark and squircle outlines.', caption: 'T-shirt', cols: '7 / 12', drop: true },
+const uses: { name: string; alt: string; cols: string; drop?: boolean }[] = [
+  { name: 'cards', alt: 'A stack of magenta business cards with the logo, under a hard shadow.', cols: '1 / 8' },
+  { name: 'cap-line', alt: 'An indigo cap pegged to a line against a blue sky, with the framed symbol in lilac.', cols: '9 / 13', drop: true },
+  { name: 'notebooks', alt: 'Two magenta spiral notebooks with a fine squircle pattern.', cols: '1 / 7' },
+  { name: 'tee-back', alt: 'The back of a white T-shirt carrying a large pink wing.', cols: '8 / 12', drop: true },
+  { name: 'letterhead', alt: 'An EVOQUE letterhead with the tagline in the corner and pink squircle outlines at the head.', cols: '2 / 6' },
+  { name: 'envelope', alt: 'A dark DL envelope with the logo and pink squircle outlines.', cols: '7 / 13', drop: true },
+  { name: 'tote', alt: 'A cream tote bag with a small wordmark and a printed line.', cols: '1 / 8' },
+  { name: 'pin', alt: 'The wing as a gold pin on a navy lapel.', cols: '9 / 13' },
+  { name: 'id-card', alt: 'A staff ID and a burgundy booklet on a slatted bench.', cols: '1 / 7', drop: true },
+  { name: 'cap-ear', alt: 'A white cap with the wordmark embossed, seen close beside the wearer\u2019s ear.', cols: '8 / 12' },
+  { name: 'print-wordmark', alt: 'A lime and olive print with the wordmark repeated large, on a brown surface.', cols: '1 / 6' },
+  { name: 'tee-leaves', alt: 'A white T-shirt on leaves with a small lilac wordmark and squircle outlines.', cols: '7 / 12', drop: true },
 ];
 
 const configurations = [
@@ -163,7 +161,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
           {configurations.map((config) => (
             <figure key={config.name} className="ev-config ev-arc">
               <div className="ev-config-plate"><Configuration kind={config.kind} /></div>
-              <figcaption><span className="ev-config-name">{config.name}</span><span className="meta">{config.use}</span></figcaption>
+              <figcaption className="sr-only">{config.name}</figcaption>
             </figure>
           ))}
         </Arc>
@@ -221,7 +219,6 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
           {uses.map((item) => (
             <Arc key={item.name} as="figure" className={`ev-use ${item.drop ? 'ev-use-drop' : ''}`} style={{ '--cols': item.cols } as CSSProperties}>
               <div className="ev-arc"><Pic name={item.name} alt={item.alt} sizes="(max-width: 700px) 100vw, 50vw" /></div>
-              <figcaption className="meta ev-arc">{item.caption}</figcaption>
             </Arc>
           ))}
         </div>

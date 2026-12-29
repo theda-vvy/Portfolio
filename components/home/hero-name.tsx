@@ -162,7 +162,6 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
       if (event.pointerType === 'touch') return;
       area.dataset.pointer = pointer.on ? 'on' : 'off';
       mark.style.transform = `translate(${pointer.toX}px, ${pointer.toY}px)`;
-      mark.dataset.read = phase === 'project' ? `Open ${at(played).title}` : '';
     };
     const leave = () => { pointer.on = false; onFoot = false; area.dataset.pointer = 'off'; };
     // Clicking the name moves on to a project; clicking a project opens it.
@@ -231,9 +230,9 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
           <span key={index} data-l className={char === ' ' ? 'hx-space' : undefined}>{char === ' ' ? '\u00a0' : char}</span>
         ))}
       </span>
-      <div ref={cross} className="hx-cross" aria-hidden="true" data-read="" />
+      <div ref={cross} className="hx-cross" aria-hidden="true" />
       <div className="hx-foot meta">
-        <a ref={link} className="hx-now" data-on={shown?.on ?? false} href={shown ? `/work/${shown.project.slug}` : '#work'}>
+        <a ref={link} className="hx-now" href={shown ? `/work/${shown.project.slug}` : '#work'}>
           {shown?.project.title ?? 'Work'}, case study <span aria-hidden="true"><LinkArrow /></span>
         </a>
         <button type="button" className="hx-pause" onClick={toggle} aria-label={paused ? 'Play the name animation' : 'Pause the name animation'}>{paused ? 'Play' : 'Pause'}</button>

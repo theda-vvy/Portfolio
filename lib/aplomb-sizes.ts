@@ -51,7 +51,7 @@ export const aplombSizes: Record<string, [number, number, number]> = {
   'details/aplomb-04-lifting-connection': [1600, 2000, 960],
   'details/aplomb-05-service-access': [1600, 1067, 960],
   'details/aplomb150-v10-blade-root': [1120, 800, 960],
-  'details/aplomb150-v10-exploded-labelled': [1440, 1200, 960],
+  'details/aplomb150-v10-exploded': [781, 1200, 520],
   'details/aplomb150-v10-material-board': [1600, 720, 960],
   'details/aplomb150-v11-seq0-grip000': [700, 700, 0],
   'details/aplomb150-v11-seq1-grip025': [700, 700, 0],

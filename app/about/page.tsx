@@ -20,7 +20,7 @@ export default function About() {
           <div className="pg-main">
             <p className="pg-lead">I ask questions early, so there is less guessing later.</p>
             <div className="ab-bio">
-              <DrawnFigure caption={`Fig. 01 · ${founder.city}`}>
+              <DrawnFigure>
                 <Image unoptimized src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />
               </DrawnFigure>
               <div className="pg-copy">
@@ -30,7 +30,6 @@ export default function About() {
                 <a className="text-link" href="/contact">Start a conversation <span aria-hidden="true"><LinkArrow /></span></a>
                 <figure className="ab-second">
                   <Image unoptimized src="/images/about/terrace.webp" alt="Black and white: Oluwaseyi standing on a terrace among plants, looking to the side." width={900} height={1600} loading="lazy" decoding="async" />
-                  <figcaption className="meta">Fig. 02 · Away from the screen</figcaption>
                 </figure>
               </div>
             </div>

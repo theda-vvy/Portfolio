@@ -66,7 +66,6 @@
 .ev-stage-symbol{width:38%;height:auto;overflow:visible}
 .ev-stage-symbol .ev-sq{fill:none;stroke:var(--lilac);stroke-width:1.1;opacity:.9}
 .ev-stage-symbol .ev-wing{fill:var(--lilac);transform-box:view-box;transform-origin:30% 80%;transform:translate(calc(var(--wx) * 3px),calc(var(--wy) * 3px)) rotate(calc(var(--wx) * 7deg - var(--wy) * 3deg))}
-.ev-stage-caption{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lilac);opacity:.8}
 
 /* Acts: the method word, large, with the three steps above it. */
 .ev-act{padding-top:var(--ev-section);row-gap:var(--sp-3);border-top:1px solid var(--rule);scroll-margin-top:24px}
@@ -103,7 +102,7 @@
 .ev-hold-range input::-moz-range-track{height:1px;background:var(--rule)}
 .ev-hold-range input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:5px;background:var(--ink);margin-top:-6.5px}
 .ev-hold-range input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:5px;background:var(--ink)}
-.ev-hold-ends{position:absolute;left:15%;right:15%;bottom:18px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
 .ev-hold-text{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
 .ev-hold-word{padding:var(--sp-3) 0;border-bottom:1px solid var(--rule);opacity:.6;transition:opacity .22s var(--arc)}
 .ev-hold-word[data-on]{opacity:1}
@@ -122,7 +121,7 @@
 .ev-config-icon{width:56px;height:56px}
 .ev-config-word{width:42%;height:auto}
 .ev-config figcaption{display:flex;flex-direction:column;gap:4px}
-.ev-config-name{font-size:17px;font-weight:600}
+
 .ev-footnote{margin-top:var(--sp-4)}
 .ev-footnote span{grid-column:3/11}
 
@@ -170,9 +169,9 @@ li[data-open] .ev-pair-light{flex-basis:40%}
 .ev-pattern-quiet{opacity:.14}
 .ev-pattern-full{-webkit-mask-image:radial-gradient(circle 0 at var(--px) var(--py),#000 40%,transparent 100%);mask-image:radial-gradient(circle 0 at var(--px) var(--py),#000 40%,transparent 100%);opacity:0;transition:opacity .2s var(--arc)}
 .ev-pattern[data-hover] .ev-pattern-full{-webkit-mask-image:radial-gradient(circle 200px at var(--px) var(--py),#000 35%,transparent 100%);mask-image:radial-gradient(circle 200px at var(--px) var(--py),#000 35%,transparent 100%);opacity:1}
-.ev-pattern-note{position:absolute;left:24px;bottom:18px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
 /* Touch screens have no pointer to show the full line with. */
-@media (hover:none){.ev-pattern-note span{display:none}}
+@media (hover:none){}
 .ev-pattern-pair{margin-top:var(--grid-gap);row-gap:var(--grid-gap);align-items:start}
 .ev-pattern-pair>div:first-child{grid-column:1/8}
 .ev-pattern-pair>div:last-child{grid-column:8/13;margin-top:clamp(40px,8vw,140px)}
@@ -198,7 +197,6 @@ li[data-open] .ev-pair-light{flex-basis:40%}
 .ev-use{grid-column:var(--cols);display:flex;flex-direction:column;gap:12px}
 .ev-use-drop{margin-top:clamp(40px,8vw,140px)}
 .ev-use img{border-radius:12px}
-.ev-use figcaption{text-transform:uppercase;letter-spacing:.06em}
 
 /* Close */
 .ev-close-grid{row-gap:var(--sp-4)}
@@ -245,10 +243,8 @@ li[data-open] .ev-pair-light{flex-basis:40%}
   .ev-use{grid-column:1/-1!important}
   .ev-use-drop{margin-top:0}
   .ev-config{grid-column:span 2}
-  .ev-stage-caption{flex-direction:column;gap:4px}
   .ev-hold-stage{aspect-ratio:1/1}
-  .ev-hold-ends,.ev-hold-range{left:8%;right:8%}
-  .ev-hold-ends{font-size:10px;bottom:12px}
+  .ev-hold-range{left:8%;right:8%}
   .ev-hold-range{bottom:34px}
   .ev-rail a{padding:7px 10px;font-size:12px}
   .ev-comma-note{left:auto;right:0;width:auto;max-width:70vw;white-space:normal}

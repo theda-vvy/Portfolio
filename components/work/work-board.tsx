@@ -4,7 +4,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { CSSProperties } from 'react';
-import { LinkArrow } from '@/components/link-arrow';
 import { Counter } from '@/components/motion/counter';
 import { PartsList, type Part } from '@/components/home/parts-list';
 
@@ -176,12 +175,6 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
                   >
                     <span className="wb-frame" data-carry>
                       <img src={project.cover.src.replace(/\.webp$/, '-960.webp')} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="eager" decoding="async" />
-                    </span>
-                    <span className="wb-tag meta">
-                      <span className="wb-no">{project.no}</span>
-                      <span className="wb-name">{project.title}</span>
-                      <span className="wb-kind">{project.discipline}</span>
-                      <span className="wb-go" aria-hidden="true"><LinkArrow /></span>
                     </span>
                   </a>
                 </li>

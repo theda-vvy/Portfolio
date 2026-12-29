@@ -13,7 +13,6 @@ function MarkAtScales() {
       {scales.map((scale) => (
         <div key={scale} aria-hidden="true" style={{ '--scale': scale } as React.CSSProperties}>
           <svg viewBox={schleppMark.viewBox}><path d={schleppMark.d} fill="currentColor" /></svg>
-          <span className="meta">1:{scale}</span>
         </div>
       ))}
     </div>
@@ -29,12 +28,11 @@ const pair = [
   { src: '/projects/punchin/posters', width: 2000, height: 1125, alt: 'Two Punchin’ posters with a grinning sun mascot, in blue and cream.' },
 ];
 
-export function MusingFigure({ figure, no }: { figure: Musing['figures'][number]; no: string }) {
-  const caption = <>Fig. {no} · {figure.caption}</>;
-  if (figure.kind === 'sizes') return <DrawnFigure caption={caption}><MarkAtScales /></DrawnFigure>;
+export function MusingFigure({ figure }: { figure: Musing['figures'][number] }) {
+  if (figure.kind === 'sizes') return <DrawnFigure><MarkAtScales /></DrawnFigure>;
   const pictures = figure.kind === 'pair' ? pair : nabata;
   return (
-    <DrawnFigure caption={caption}>
+    <DrawnFigure>
       <div className="mu-pair" style={{ '--shape': figure.kind === 'pair' ? '16 / 9' : '1' } as React.CSSProperties}>
         {pictures.map(({ src, width, height, alt }) => (
           <img key={src} src={`${src}.webp`} srcSet={`${src}-960.webp ${Math.min(960, width)}w, ${src}.webp ${width}w`} sizes="(max-width: 900px) 50vw, 33vw" alt={alt} width={width} height={height} loading="lazy" decoding="async" />

@@ -105,14 +105,14 @@ const masks = [
 ];
 
 /* The close: the mockups, passed one by one. */
-const uses: { name: string; alt: string; caption: string; shape: 'wide' | 'tall' | 'square'; kind?: 'billboard' | 'tee' | 'box' | 'window' | 'post' }[] = [
-  { name: 'mock/billboard-mockup-12-final', alt: 'Cobalt billboard on a street wall: Waiting in the rain? We’d have brought biscuits.', caption: 'Billboard', shape: 'wide', kind: 'billboard' },
-  { name: 'mock/frame-34', alt: 'A shop window reading 90% chance of biscuits, with a man walking past.', caption: 'Shop window', shape: 'tall', kind: 'window' },
-  { name: 'mock/instagram-post-17', alt: 'Two printed menus, cream and pink, with Puddle by the oven and on her swing.', caption: 'Menus', shape: 'tall', kind: 'post' },
-  { name: 'mock/frame-33', alt: 'A croissant cropped in a pastry mask on cobalt.', caption: 'Pastry mask', shape: 'tall', kind: 'post' },
-  { name: 'mock/03-oversize-t-shirt', alt: 'A cobalt T-shirt printed with a cream baguette shape.', caption: 'Tee', shape: 'square', kind: 'tee' },
-  { name: 'mock/instagram-post-18', alt: 'Milk poured into coffee with the wordmark and a cream plait border.', caption: 'Plait pattern', shape: 'tall', kind: 'post' },
-  { name: 'mock/frame-35', alt: 'Sky blue post reading Cookies for bad weather, with a cream and cobalt pastry box.', caption: 'Pastry box', shape: 'tall', kind: 'box' },
+const uses: { name: string; alt: string; shape: 'wide' | 'tall' | 'square'; kind?: 'billboard' | 'tee' | 'box' | 'window' | 'post' }[] = [
+  { name: 'mock/billboard-mockup-12-final', alt: 'Cobalt billboard on a street wall: Waiting in the rain? We’d have brought biscuits.', shape: 'wide', kind: 'billboard' },
+  { name: 'mock/frame-34', alt: 'A shop window reading 90% chance of biscuits, with a man walking past.', shape: 'tall', kind: 'window' },
+  { name: 'mock/instagram-post-17', alt: 'Two printed menus, cream and pink, with Puddle by the oven and on her swing.', shape: 'tall', kind: 'post' },
+  { name: 'mock/frame-33', alt: 'A croissant cropped in a pastry mask on cobalt.', shape: 'tall', kind: 'post' },
+  { name: 'mock/03-oversize-t-shirt', alt: 'A cobalt T-shirt printed with a cream baguette shape.', shape: 'square', kind: 'tee' },
+  { name: 'mock/instagram-post-18', alt: 'Milk poured into coffee with the wordmark and a cream plait border.', shape: 'tall', kind: 'post' },
+  { name: 'mock/frame-35', alt: 'Sky blue post reading Cookies for bad weather, with a cream and cobalt pastry box.', shape: 'tall', kind: 'box' },
 ];
 
 export function PuddleCase({ project, next }: { project: Project; next?: Project }) {
@@ -171,14 +171,12 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
           <header className="pc-uses-head pc-in">
             <p className="pc-num meta">07</p>
             <h2 id="pc-use" className="pc-h2">Out in Whitby</h2>
-            <p className="meta">Mockups for a concept brand.</p>
           </header>
         </Land>
         <Street>
           {uses.map(item => (
             <figure key={item.name} className="pc-use" data-shape={item.shape} data-kind={item.kind}>
               <div className="pc-use-frame"><Pic name={item.name} alt={item.alt} sizes={item.shape === 'wide' ? '(max-width: 1000px) 92vw, 70vw' : '(max-width: 1000px) 92vw, 52vw'} />{item.kind === 'billboard' && <PasteUp />}</div>
-              <figcaption className="meta">{item.caption}</figcaption>
             </figure>
           ))}
         </Street>

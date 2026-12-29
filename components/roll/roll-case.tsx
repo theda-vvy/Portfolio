@@ -155,7 +155,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         <div className="grid-12 roll-hero-film"><Film name="ae-g1" label="ROLL drawn as a line, built from its parts and finished, in one 31-second film." width={1600} height={900} eager /></div>
       </section>
 
-      <Section title="One roller, four gestures." id="roll-object" intro="Changing a song or dimming a lamp usually means reaching for your phone. ROLL keeps it under your hand, so your eyes can stay on your work.">
+      <Section title="One roller, four gestures." id="roll-object" intro="Changing a song or dimming a lamp usually means reaching for your phone. ROLL keeps it under your hand, so your eyes can stay on your work. Roll it for volume or brightness, click to pause, hold to switch between music and light, flick to skip.">
         <div className="grid-12 roll-gesture-clips">
           {gestures.map(([name, label, note], index) => <div key={name} data-drift={[-25, 45, 20, -40][index]}><RollLoop name={name} label={label} note={note} /></div>)}
         </div>
@@ -163,20 +163,14 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
           <div className="roll-object-hero" data-slide="110"><Pic name="cut-hero" width={2000} height={1032} alt="ROLL in three-quarter view: a ribbed aluminium roller in a pale stadium-shaped base with an orange glow line." /></div>
           <figure className="roll-ortho">
             <div className="roll-ortho-frame">
-              <span className="roll-dim roll-dim-x meta" aria-hidden="true"><i>160</i></span>
               <Pic name="cut-front" width={1600} height={425} alt="ROLL from the front, drawn to scale: 160 mm long and 37 mm high." />
-              <span className="roll-dim roll-dim-y meta" aria-hidden="true"><i>37</i></span>
             </div>
-            <figcaption className="meta"><span>160 × 64 × 37 mm, about the size of a glasses case</span></figcaption>
           </figure>
         </div>
       </Section>
 
-      <Section title="Read by a finger, or by light." id="roll-details" at="right" intro="I gave each part one job.">
+      <Section title="Read by a finger, or by light." id="roll-details" at="right" intro="It is about the size of a glasses case, and each part has one job.">
         <RollParts parts={parts} />
-        <figure className="grid-12 roll-drawing">
-          <Pic name="v3/exploded-labelled" width={1584} height={1200} alt="An exploded line drawing of ROLL in five layers, labelled: top shell, aluminium roller, light line, main board and LED strip, 1200 mAh cell, magnet and sensor, bottom shell, USB-C port and two LED state dots." />
-        </figure>
         <div className="grid-12 roll-evolve">
           <RollColourways />
         </div>

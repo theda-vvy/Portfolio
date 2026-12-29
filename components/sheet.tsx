@@ -39,12 +39,11 @@ export function TitleBlock({ rows, open }: { rows: [string, ReactNode][]; open?:
   );
 }
 
-/** A framed figure with a small caption. */
-export function DrawnFigure({ children, caption }: { children: ReactNode; caption: ReactNode }) {
+/** A framed figure. */
+export function DrawnFigure({ children }: { children: ReactNode }) {
   return (
     <figure className="dw-fig">
       <div className="dw-frame">{children}</div>
-      <figcaption className="meta dw-figno">{caption}</figcaption>
     </figure>
   );
 }

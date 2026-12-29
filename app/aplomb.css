@@ -52,11 +52,6 @@
 .ap-honest{padding-top:12px;border-top:1px solid var(--rule)}
 /* The family, with each name under its own aircraft. */
 .ap-lineup{padding:0 var(--grid-margin);margin-top:var(--sp-5)!important}
-.ap-lineup-names{display:grid;grid-template-columns:24fr 33fr 43fr;column-gap:var(--grid-gap)}
-.ap-lineup-names a{border-top:1px solid var(--lead);padding-top:12px;color:inherit;text-decoration:none}
-.ap-lineup-names span{display:block;text-transform:uppercase;letter-spacing:.06em}
-.ap-lineup-names strong{display:block;margin-top:4px;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.8vw,26px);line-height:1.25;letter-spacing:-.01em}
-.ap-lineup-names a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* Chapters */
 .ap-chapter{padding:var(--section-space) 0}
@@ -80,17 +75,13 @@
 .ap-concept img{object-fit:contain;transition:opacity .14s ease}
 /* Transparent drawings take turns: one leaves before the next arrives, so they never sit on top of each other. */
 .ap-concept:not([aria-pressed=true]) img:not(.ap-swap-b),.ap-concept[aria-pressed=true] .ap-swap-b{transition-delay:.14s}
-.ap-swap-tag{position:absolute;left:10px;bottom:10px;display:grid;text-align:left;background:rgba(243,241,237,.9);color:var(--lead)!important;padding:3px 8px}
-.ap-swap-tag span{grid-area:1/1;transition:opacity .3s ease}
-.ap-swap-tag span:last-child,.ap-swap[aria-pressed=true] .ap-swap-tag span:first-child{opacity:0}
-.ap-swap[aria-pressed=true] .ap-swap-tag span:last-child{opacity:1}
+
 .ap-swap:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 
 /* Origin */
 .ap-concepts{list-style:none;margin:0;padding:0 var(--grid-margin);row-gap:var(--sp-4)}
 .ap-concepts li{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
-.ap-concepts p{font-size:15px;line-height:1.5;color:var(--muted);max-width:40ch}
-.ap-concepts p strong{color:var(--lead);font-weight:600}
+
 .ap-family{margin-top:var(--sp-6);row-gap:var(--sp-3)}
 .ap-family-compare{grid-column:5/13}
 
@@ -105,8 +96,8 @@
 .ap-compare-line i::before,.ap-compare-line i::after{content:'';position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
 .ap-compare-line i::before{left:5px;border-right-color:#fff}
 .ap-compare-line i::after{right:5px;border-left-color:#fff}
-.ap-compare-tag{position:absolute;top:10px;padding:3px 8px;background:rgba(243,241,237,.88);color:var(--lead)!important;pointer-events:none}
-.ap-compare-tag-a{left:10px}.ap-compare-tag-b{right:10px}
+
+.ap-compare-tag-b{right:10px}
 .ap-compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
 .ap-compare:has(input:focus-visible){outline:2px solid var(--signal);outline-offset:3px}
 
@@ -120,7 +111,7 @@
 @media (prefers-reduced-motion:reduce){.ap-scrub,.ap-scrub-hold{height:auto;position:static}}
 .ap-scrub-frame img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0}
 .ap-scrub-frame img.is-on{opacity:1}
-.ap-readout{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#E9EAE7!important;padding:4px 8px}
+
 .ap-grip-copy{grid-column:8/13;font-size:var(--fs-lead);line-height:1.55;color:var(--muted)}
 .ap-grip-copy .ap-h3{color:#E9EAE7}
 .ap-plates{margin-top:var(--sp-6);row-gap:var(--grid-gap);grid-template-rows:auto auto}
@@ -130,8 +121,7 @@
 .ap-battery-steps{grid-column:5/13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);counter-reset:step}
 .ap-battery-steps li{display:flex;flex-direction:column;gap:10px}
 .ap-battery-steps img{aspect-ratio:4/3;object-fit:cover}
-.ap-battery-steps span{border-top:1px solid var(--rule);padding-top:8px}
-.ap-battery-steps span::before{counter-increment:step;content:counter(step) '  ';color:var(--signal)}
+
 .ap-rotor{margin-top:var(--sp-6);row-gap:var(--grid-gap)}
 .ap-rotor-main{grid-column:1/8}
 .ap-rotor-side{grid-column:8/13;display:flex;flex-direction:column;gap:var(--grid-gap);justify-content:space-between}
@@ -148,8 +138,7 @@
 .ap-datum .ap-assemble{background:none}
 
 /* Expressions */
-.ap-bleed figcaption{padding-top:12px}
-.ap-bleed figcaption span{grid-column:1/-1}
+
 .ap-world{background:#f3f1ec}
 .ap-world .ap-swap-b{object-position:top}
 
@@ -176,9 +165,7 @@
 .ap-clips-picks button:hover{opacity:1}
 .ap-clips-picks button[aria-pressed=true]{opacity:1;border-bottom-color:var(--signal)}
 .ap-clips-picks button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.ap-clips-picks img{grid-row:span 2;aspect-ratio:16/9;object-fit:cover}
-.ap-clips-name{font-family:var(--display);font-size:18px;align-self:end}
-.ap-clips-picks .meta{align-self:start;font-size:12px}
+
 .ap-datum .ap-loop{background:var(--shell)}
 
 /* Close */
@@ -204,7 +191,7 @@
 .ap .next-title>span{color:var(--signal)}
 
 @media (prefers-reduced-motion:reduce){
-  .ap-swap img,.ap-swap-tag span{transition:none!important}
+  .ap-swap img{transition:none!important}
 }
 
 /* Tablet */
@@ -215,8 +202,6 @@
   .ap-scrub-frame{width:min(100%,56svh);margin-inline:auto}
   .ap-clips-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
   .ap-clips-picks button{grid-template-columns:1fr;row-gap:6px}
-  .ap-clips-picks .meta{display:none}
-  .ap-clips-name{font-size:14px}
   .ap-threads img{grid-column:1/4}
   .ap-threads li>div{grid-column:5/13;grid-template-columns:1fr;row-gap:6px}
   .ap-threads h3,.ap-threads p{grid-column:1/-1}
@@ -252,8 +237,7 @@
 .ap-hero-top{position:relative;z-index:1}
 .ap-honest{border-top:0;padding-top:0;font-size:12px}
 .ap-lineup{padding:0}
-.ap-lineup-names{padding:0 var(--grid-margin)}
-.ap-lineup-names a{border-top:0}
+
 .ap-craft{row-gap:clamp(24px,4vw,64px);scroll-margin-top:calc(var(--header-h,76px) + 16px);align-items:start}
 .ap-craft+.ap-craft{margin-top:clamp(88px,9vw,160px)}
 .ap-craft-head{display:contents}
@@ -263,11 +247,11 @@
 .ap-craft-main,.ap-craft-low,.ap-craft-close{position:relative;z-index:1}
 .ap-craft-main{transform-origin:50% 0}
 .ap-concept{background:none}
-.ap-concept .ap-swap-tag{background:none;left:0;bottom:0}
+
 .ap-concepts li{transform-origin:50% 0}
-.ap-concepts p{font-size:16px}
+
 .ap-worlds{row-gap:clamp(20px,4vw,64px);align-items:start}
-.ap-battery-steps span{border-top:0;padding-top:0}
+
 .ap-battery-steps li{gap:12px}
 /* The colours hang from one line, each as long as its share. */
 .ap-palette{margin-bottom:clamp(56px,8vw,140px)}
@@ -289,7 +273,6 @@
   .ap-hero-film{margin-top:-3vw}
   .ap-statement{grid-column:1/11}
   .ap-story-copy{grid-column:6/12;margin-top:2.5vw;max-width:none}
-  .ap-lineup-names a:nth-child(2){margin-top:1.8vw}
 
   /* 30: the aircraft floats in front of its number. */
   .ap-craft-name{grid-column:1/-1;grid-row:1;margin-left:-.06em}
@@ -323,9 +306,8 @@
   .ap-battery-steps li:nth-child(2){margin-top:9vw}
   .ap-battery-steps li:nth-child(3){margin-top:3vw}
   .ap-rotor{margin-top:clamp(80px,8vw,140px)!important;align-items:start}
-  .ap-rotor-main{grid-column:1/9;grid-row:1;margin-left:var(--out)}
-  .ap-rotor-main figcaption{padding-left:var(--grid-margin)}
-  .ap-rotor-side{grid-column:9/13;grid-row:1;margin:17vw 0 0 -2.5vw;gap:3vw;position:relative;z-index:1}
+  .ap-rotor-main{grid-column:1/7;grid-row:1;margin-left:var(--out)}
+  .ap-rotor-side{grid-column:7/13;grid-row:1;margin:14vw 0 0 -4vw;gap:3vw;position:relative;z-index:1}
   .ap-rotor-side figure:first-child{margin-right:22%}
   .ap-decision{margin-top:clamp(80px,8vw,140px)!important}
   .ap-decision span{grid-column:4/13}
@@ -367,7 +349,6 @@
   .ap-craft-head>div{order:3}
   .ap-craft-close{order:4}
   .ap-plate-hub{margin-top:28px}
-  .ap-plate-svc figcaption{padding-left:var(--grid-margin)}
   .ap-craft-close{margin-inline:var(--out)}
   .ap-craft-low{width:66%;margin:-14vw 0 0 auto;z-index:2}
   .ap-craft:nth-of-type(even) .ap-craft-low{margin-left:0}
@@ -388,3 +369,6 @@
   .ap-bar .meta strong{display:block}
   .ap-bar .meta{font-size:10px}
 }
+.ap-clips-picks button{grid-template-columns:1fr;padding:0 0 6px}
+
+@media(min-width:901px){.ap-clips-stage{grid-column:1/11}.ap-clips-picks{grid-column:11/13}}

@@ -72,7 +72,7 @@ export function UmojaLockup() {
 }
 
 /** Two takes of one composition. A round lens follows the cursor and shows the second one through it. */
-export function UmojaLens({ base, alt, label }: { base: { name: string; alt: string }; alt: { name: string }; label: string }) {
+export function UmojaLens({ base, alt }: { base: { name: string; alt: string }; alt: { name: string } }) {
   const node = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = node.current;
@@ -85,7 +85,6 @@ export function UmojaLens({ base, alt, label }: { base: { name: string; alt: str
     <div ref={node} className="um-lens">
       <img src={a.src} srcSet={a.srcSet} sizes="(max-width: 900px) 100vw, 45vw" width={a.width} height={a.height} alt={base.alt} fetchPriority="high" decoding="async" />
       <img className="um-lens-alt" src={b.src} srcSet={b.srcSet} sizes="(max-width: 900px) 100vw, 45vw" width={b.width} height={b.height} alt="" aria-hidden="true" decoding="async" />
-      <span className="um-lens-label meta" aria-hidden="true">{label}</span>
     </div>
   );
 }
@@ -195,8 +194,6 @@ export function UmojaMaterials() {
                 return <img key={material} src={image.small} width={image.width} height={image.height} alt="" data-on={picked[index] === m || undefined} loading="lazy" decoding="async" />;
               })}
             </span>
-            <span className="um-materials-name">{shape.name}</span>
-            <span className="um-materials-ticks meta" aria-hidden="true">{materials.map((material, m) => <span key={material} data-on={picked[index] === m || undefined}>{material}</span>)}</span>
           </button>
         </li>
       ))}
@@ -206,9 +203,9 @@ export function UmojaMaterials() {
 
 /**
  * The work in one sideways row, grouped by where it is used. Drag with the mouse, scroll, or use the keyboard.
- * A counter and a hairline under the row say where you are; a small label rides with the cursor.
+ * A counter and a hairline under the row say where you are.
  */
-export function UmojaGallery({ items }: { items: { group?: string; name: string; alt: string; caption: string }[] }) {
+export function UmojaGallery({ items }: { items: { group?: string; name: string; alt: string }[] }) {
   const frame = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
@@ -278,9 +275,7 @@ export function UmojaGallery({ items }: { items: { group?: string; name: string;
           const image = umojaSource(item.name);
           return (
             <figure key={item.name} data-group={item.group ? '' : undefined} data-on={index === at || undefined}>
-              <p className="um-gallery-group meta" aria-hidden={!item.group || undefined}>{item.group ?? '\u00a0'}</p>
               <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 80vw, 66vw" width={image.width} height={image.height} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
-              <figcaption className="meta"><span>{pad(index + 1)}</span>{item.caption}</figcaption>
             </figure>
           );
         })}
@@ -290,7 +285,6 @@ export function UmojaGallery({ items }: { items: { group?: string; name: string;
         <span className="um-gallery-line"><span /></span>
         <span className="meta um-gallery-hint">Drag or scroll</span>
       </div>
-      <span className="um-gallery-cursor" aria-hidden="true">Drag</span>
     </div>
   );
 }

@@ -124,8 +124,8 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
 
       <Chapter id="sc-mark" title="From a roof to a mountain." at="right" intro="The first logo was made in 2023 for a young developer. By 2026 Schlepp had completed homes across Lagos and started a hospitality brand and a building management company. The logo no longer looked like the business. People knew the small roof above the letters, so I kept it and built the new mark from it.">
         <div className="grid-12 sc-evolve">
-          <figure data-drift="-40"><img src={schleppProcess['previous-logo'].src} alt="Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent." width={schleppProcess['previous-logo'].width} height={schleppProcess['previous-logo'].height} loading="lazy" decoding="async" /><figcaption className="meta">2023. The roof sits on the name. Design by Rasaq Ganiyu.</figcaption></figure>
-          <figure data-drift="50"><img src={schleppProcess['roof-exploration'].src} alt="Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges." width={schleppProcess['roof-exploration'].width} height={schleppProcess['roof-exploration'].height} loading="lazy" decoding="async" /><figcaption className="meta">2026. The roof starts to stand up by itself.</figcaption></figure>
+          <figure data-drift="-40"><img src={schleppProcess['previous-logo'].src} alt="Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent." width={schleppProcess['previous-logo'].width} height={schleppProcess['previous-logo'].height} loading="lazy" decoding="async" /></figure>
+          <figure data-drift="50"><img src={schleppProcess['roof-exploration'].src} alt="Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges." width={schleppProcess['roof-exploration'].width} height={schleppProcess['roof-exploration'].height} loading="lazy" decoding="async" /></figure>
         </div>
         <div className="grid-12 sc-mark"><SchleppConstruction /></div>
         <SchleppReveal className="grid-12 sc-meaning">

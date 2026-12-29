@@ -42,21 +42,21 @@ const voices = [
 ];
 
 const gallery = [
-  { group: 'Staff identification', name: 'id-clay', alt: 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.', caption: 'Staff ID' },
-  { name: 'id-sage', alt: 'Sage staff ID with the same portrait inside an olive shape and a Be Still badge.', caption: 'Staff ID, sage' },
-  { group: 'Institute prospectus', name: 'prospectus-sage', alt: 'Ivory prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.', caption: 'Prospectus' },
-  { name: 'prospectus-clay', alt: 'Clay prospectus: Foundations of professional wellness practice, with stacked material slabs.', caption: 'Prospectus, clay' },
-  { group: 'Presentations', name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.', caption: 'Presentation, title' },
-  { name: 'slide-content', alt: 'Ivory content slide, Building the guest experience, with a sage Gather shape.', caption: 'Presentation, content' },
-  { group: 'Posters and social', name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.', caption: 'Poster' },
-  { name: 'post-hands', alt: 'Photograph of a hand treatment with the Be Still badge.', caption: 'Social' },
-  { name: 'post-question', alt: 'Rose poster asking What does it mean to prepare a space with care?, above a clay textile shape.', caption: 'Poster' },
-  { name: 'post-candle', alt: 'Folded towels and a candle in low light, with the Umoja logo.', caption: 'Social' },
-  { group: 'Out of home', name: 'billboard-statement', alt: 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.', caption: 'Billboard' },
-  { name: 'poster-series', alt: 'Three posters on a ribbed wall.', caption: 'Poster series' },
-  { group: 'Things people keep', name: 'tote', alt: 'An ivory tote reading Better care, built in, hung on a wooden chair.', caption: 'Tote' },
-  { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.', caption: 'Caps' },
-  { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.', caption: 'Pin' },
+  { group: 'Staff identification', name: 'id-clay', alt: 'Ivory staff ID for a wellness trainer, her portrait cropped inside the clay Gather shape.' },
+  { name: 'id-sage', alt: 'Sage staff ID with the same portrait inside an olive shape and a Be Still badge.' },
+  { group: 'Institute prospectus', name: 'prospectus-sage', alt: 'Ivory prospectus: Wellness practice, everything you need to know, with a ceramic ring and a sage pill.' },
+  { name: 'prospectus-clay', alt: 'Clay prospectus: Foundations of professional wellness practice, with stacked material slabs.' },
+  { group: 'Presentations', name: 'slide-title', alt: 'Plum title slide reading Be Still, with a clay ceramic crescent.' },
+  { name: 'slide-content', alt: 'Ivory content slide, Building the guest experience, with a sage Gather shape.' },
+  { group: 'Posters and social', name: 'post-standard-glass', alt: 'Olive poster: Good care is not a luxury. It is a standard, over a glass hook shape.' },
+  { name: 'post-hands', alt: 'Photograph of a hand treatment with the Be Still badge.' },
+  { name: 'post-question', alt: 'Rose poster asking What does it mean to prepare a space with care?, above a clay textile shape.' },
+  { name: 'post-candle', alt: 'Folded towels and a candle in low light, with the Umoja logo.' },
+  { group: 'Out of home', name: 'billboard-statement', alt: 'Plum billboard against a blue sky: We prepare your spaces, people and operations for opening.' },
+  { name: 'poster-series', alt: 'Three posters on a ribbed wall.' },
+  { group: 'Things people keep', name: 'tote', alt: 'An ivory tote reading Better care, built in, hung on a wooden chair.' },
+  { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.' },
+  { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.' },
 ];
 
 export function UmojaCase({ project, next }: { project: Project; next?: Project }) {
@@ -71,7 +71,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
             <p className="um-lede">Identity for a wellness consultancy and training institute that designs, staffs and runs spas. I built it on a single gesture and the idea that good care is prepared, not installed.</p>
           </div>
           <div className="um-hero-media">
-            <UmojaLens base={{ name: 'ring-sage', alt: 'A speckled ceramic ring holding a sage textile pill, beside a small brass disc.' }} alt={{ name: 'ring-plum' }} label="Sage / Plum" />
+            <UmojaLens base={{ name: 'ring-sage', alt: 'A speckled ceramic ring holding a sage textile pill, beside a small brass disc.' }} alt={{ name: 'ring-plum' }} />
           </div>
           <dl className="um-facts meta">
             <div><dt>Work</dt><dd>Brand identity and guidelines</dd></div>
@@ -128,7 +128,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
 
       <section className="um-section" aria-labelledby="um-shapes">
         <Head id="um-shapes" num="05" name="Shapes" title="Care takes shape.">
-          <p>I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects in three materials. Move across one, or tap it, to change the material.</p>
+          <p>I drew five open forms for holding, connection, gathering, guidance and shelter. They work as graphics, as image masks and as objects in ceramic, textile and glass. Move across one, or tap it, to change the material.</p>
         </Head>
         <div className="grid-12"><UmojaMaterials /></div>
       </section>

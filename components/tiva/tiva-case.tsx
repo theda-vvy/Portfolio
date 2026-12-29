@@ -76,7 +76,6 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
           <p>Tiva gives wallets and exchanges the physical and virtual cards that remove this step. Their users pay by card, straight from the balance they already have.</p>
         </Note>
         <div className="tv-two" data-step=""><Photo name="photo1" alt="A customer holds a card over a reader in a shop." /><Photo name="photo17" alt="A shopkeeper in an apron takes a card from a customer." /></div>
-        <p className="tv-caption">In the shop it works like any other card.</p>
         <Pic name="o1" className="tv-after" height={1080} alt="A smiling shopkeeper hands a card reader to a customer." />
       </section>
 

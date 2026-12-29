@@ -55,21 +55,21 @@ const concepts: [string, string][] = [
 /** The current aircraft, each told the same way: standing, lowering its pod, and one part up close. */
 const family = [
   {
-    cls: '30', concept: 'Halo. The small one.', size: '3.34 × 3.28 × 0.94 m',
+    cls: '30', size: '3.34 × 3.28 × 0.94 m',
     line: 'Six rotors inside one ring. The pod docks right in the middle, under a frosted canopy.',
     main: ['brand/aplomb30-06-end-on-16mm', 'The 30 in the air, tilted to show the rotors inside its ring.'],
     low: ['current/low30', 'The 30 in the air, lowering its round pod on an orange line.'],
     close: ['current/close30', 'The hub of the 30: a frosted canopy ring with the equipment showing through.'],
   },
   {
-    cls: '150', concept: 'Crane. The medium one.', size: '3.54 × 4.80 × 1.6 m',
+    cls: '150', size: '3.54 × 4.80 × 1.6 m',
     line: 'Four guarded rotors around a flat deck. Its legs reach down and take hold of the pod.',
     main: ['brand/aplomb150-06-end-on-16mm', 'The 150 seen head on, its rotors spreading out to both sides.'],
     low: ['current/low150', 'The 150 in the air, lowering its pod on an orange line.'],
     close: ['current/close150', 'The deck of the 150: frosted covers over the frame, either side of the spine.'],
   },
   {
-    cls: '400', concept: 'Tandem. The large one.', size: '6.76 × 2.97 × 2.48 m',
+    cls: '400', size: '6.76 × 2.97 × 2.48 m',
     line: 'Two rotor towers on one long body. The pod hangs level between them, on two lines.',
     main: ['brand/aplomb400-05-dutch-18mm', 'The 400 standing on its four legs, one rotor reaching towards the camera.'],
     low: ['current/low400', 'The 400 in the air, lowering its long pod on two lines.'],
@@ -142,9 +142,6 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
         <figure className="ap-lineup">
           <Pic name="current/family" alt="The three APLOMB aircraft side by side in the studio, each holding its pod: the 30, the 150 and the 400." />
-          <figcaption className="ap-lineup-names">
-            {family.map((craft) => <a key={craft.cls} href={`#aplomb-${craft.cls}`}><span className="meta">APLOMB {craft.cls}</span><strong>{craft.concept}</strong></a>)}
-          </figcaption>
         </figure>
       </section>
 
@@ -166,15 +163,14 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
       <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="I spent the most care on the parts you would open, hold or fix.">
         <AplombScrub
           frames={gripFrames.map((index) => still(`current/grip/grip${String(index).padStart(2, '0')}`, index < 12 ? 'The pod rising on its line between the open legs of the 150.' : 'The legs of the 150 closing around the pod.'))}
-          readout={{ from: 12, before: 'Pod coming up', during: 'Grip' }}
         >
           <h3 className="ap-h3">The legs are the gripper.</h3>
           <p>On the 150, the legs do two jobs: they stand it on the ground, and they close around the pod once the line has pulled it up.</p>
         </AplombScrub>
         <div className="grid-12 ap-plates">
-          <figure className="ap-plate-tall" data-drift="-30"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /><figcaption className="meta">The lift line, reinforced where it bends</figcaption></figure>
+          <figure className="ap-plate-tall" data-drift="-30"><Pic name="details/aplomb-04-lifting-connection" alt="The lifting connection: a jacketed line, an orange bend restrictor and a socket on top of the pod." sizes="(max-width: 700px) 100vw, 42vw" /></figure>
           <figure className="ap-plate-hub" data-drift="60"><Pic name="details/aplomb-03-rotor-detail" alt="A rotor hub in the dark, its carbon blades fading to plain moulded roots." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
-          <figure className="ap-plate-svc" data-drift="-45"><Pic name="current/svc30" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">On the 30, I moved the batteries from the hub to the ring, where a hand can reach them</figcaption></figure>
+          <figure className="ap-plate-svc" data-drift="-45"><Pic name="current/svc30" alt="A hinged lip segment open on the ring of the 30, with battery B1 underneath." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
         </div>
         <div className="grid-12 ap-battery">
           <div className="ap-battery-copy">
@@ -182,13 +178,13 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             <p>The battery covers on the 400 open into the path of the rotors, so the blades park out of the way first. Each pack then lifts straight out by its orange handle.</p>
           </div>
           <ol className="ap-battery-steps">
-            <li data-drift="-20"><Pic name="details/aplomb400-bc1-3-open34" alt="The battery cover open on the 400, packs B3 and B4 inside." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Open</span></li>
-            <li data-drift="20"><Pic name="details/aplomb400-bm1-4-removal" alt="A pack lifted out by its orange handle." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Lift</span></li>
-            <li data-drift="60"><Pic name="details/aplomb400-bm1-6b-released" alt="The orange latch released beside the pack." sizes="(max-width: 700px) 100vw, 22vw" /><span className="meta">Release</span></li>
+            <li data-drift="-20"><Pic name="details/aplomb400-bc1-3-open34" alt="The battery cover open on the 400, packs B3 and B4 inside." sizes="(max-width: 700px) 100vw, 22vw" /></li>
+            <li data-drift="20"><Pic name="details/aplomb400-bm1-4-removal" alt="A pack lifted out by its orange handle." sizes="(max-width: 700px) 100vw, 22vw" /></li>
+            <li data-drift="60"><Pic name="details/aplomb400-bm1-6b-released" alt="The orange latch released beside the pack." sizes="(max-width: 700px) 100vw, 22vw" /></li>
           </ol>
         </div>
         <div className="grid-12 ap-rotor">
-          <figure className="ap-rotor-main" data-drift="-30"><Pic name="details/aplomb150-v10-exploded-labelled" alt="The rotor station of the 150 exploded into its parts, each labelled." sizes="(max-width: 700px) 100vw, 58vw" /><figcaption className="meta">The rotor, taken apart</figcaption></figure>
+          <figure className="ap-rotor-main" data-drift="-30"><Pic name="details/aplomb150-v10-exploded" alt="The rotor station of the 150 exploded into its parts." sizes="(max-width: 700px) 100vw, 58vw" /></figure>
           <div className="ap-rotor-side">
             <figure data-drift="40"><Pic name="details/aplomb150-v10-blade-root" alt="A blade fading into its plain moulded root." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
             <figure data-drift="75"><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
@@ -201,19 +197,17 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <ul className="grid-12 ap-concepts">
           {concepts.map(([name, line], index) => (
             <li key={name} data-drift={[-30, 45, 10, 40, -25, 60][index]} data-sway="0.7">
-              <AplombSwap a={still(`origin/r1-${name}-hero`, '')} b={still(`origin/r1-${name}-dock`, '')} aLabel={`${name[0].toUpperCase()}${name.slice(1)}, flying`} bLabel="Docked" className="ap-concept" sizes="(max-width: 700px) 100vw, 33vw" />
-              <p><strong>{name[0].toUpperCase() + name.slice(1)}.</strong> {line}</p>
+              <AplombSwap a={still(`origin/r1-${name}-hero`, '')} b={still(`origin/r1-${name}-dock`, '')} aLabel={`${name[0].toUpperCase()}${name.slice(1)}, flying. ${line}`} bLabel="Docked" className="ap-concept" sizes="(max-width: 700px) 100vw, 33vw" />
             </li>
           ))}
         </ul>
         <div className="grid-12 ap-family">
-          <p className="ap-side">Halo, Crane and Tandem stayed, as a small, medium and large family. Then came the parts they share, then the colour and the name. The orange bumpers went later.</p>
+          <p className="ap-side">Three stayed, as a small, medium and large family. Then came the parts they share, then the colour and the name. The orange bumpers went later.</p>
           <AplombCompare
             className="ap-family-compare"
             before={still('origin/r2-family-lineup', 'The Round 2 family lineup, all white.')}
             after={still('origin/r3-family-lineup', 'The Round 3 family lineup, with graphite parts, orange bumpers and class numerals.')}
             beforeLabel="Round 2"
-            afterLabel="Round 3"
             label="Round 2 against Round 3"
           />
         </div>
@@ -228,7 +222,6 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             before={still('build/f150-block-elevated', 'The 150 from above with its panels blocked out in solid blue.')}
             after={still('build/f150-frost-elevated', 'The 150 from above with frosted panels over the frame.')}
             beforeLabel="Blocked out"
-            afterLabel="Frost"
             label="Panels blocked out in blue against the frosted skin"
             sizes="(max-width: 700px) 100vw, 58vw"
           />
@@ -239,7 +232,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
       </Section>
 
       <Section title="Out of the studio." id="ap-expressions" tone="ink" intro="Same aircraft, very different places.">
-        <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
+        <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /></figure>
         <header className="grid-12 ap-sub">
           <h3 className="ap-h3">Worlds built for it.</h3>
           <p>I built four places for the 400, each from a single material, and sketched every camera position before rendering it.</p>

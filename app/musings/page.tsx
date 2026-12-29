@@ -32,7 +32,7 @@ export default function MusingsPage() {
                 <div className="dw-body">
                   <h3 className="mu-card-title">{post.title}</h3>
                   <p className="mu-card-excerpt">{post.excerpt}</p>
-                  <MusingFigure figure={post.figures[0]} no={pad(index + 1)} />
+                  <MusingFigure figure={post.figures[0]} />
                 </div>
               </a>
             </li>

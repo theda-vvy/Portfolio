@@ -340,7 +340,6 @@ export function SchleppGallery({ items: all, label, className = '' }: { items: (
             <SchleppReveal as="figure" threshold={0.12}>
               <button type="button" className="sc-plate" onClick={(event) => show(index, event.currentTarget)} aria-label={`Open full size: ${item.caption}`}>
                 <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 900px) 100vw, 60vw" alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" draggable={false} />
-                <span className="sc-plate-tag meta" aria-hidden="true">{item.caption}</span>
               </button>
             </SchleppReveal>
           </div>
@@ -366,7 +365,7 @@ export function SchleppGallery({ items: all, label, className = '' }: { items: (
           <>
             <figure key={open} className="sc-viewer-figure" data-dir={direction}>
               <img src={current.src} srcSet={current.srcSet} sizes="92vw" alt={current.alt} width={current.width} height={current.height} draggable={false} />
-              <figcaption className="meta"><span>{String(open + 1).padStart(2, '0')} / {String(all.length).padStart(2, '0')}</span><span>{current.caption}</span></figcaption>
+              <figcaption className="meta"><span>{String(open + 1).padStart(2, '0')} / {String(all.length).padStart(2, '0')}</span></figcaption>
             </figure>
             <div className="sc-viewer-controls">
               <button type="button" className="sc-viewer-step" onClick={() => step(-1)} aria-label="Previous image"><span className="sc-viewer-prev" aria-hidden="true"><LinkArrow /></span></button>
@@ -459,7 +458,6 @@ export function SchleppDrift({ items }: { items: GalleryImage[] }) {
       {items.map((item) => (
         <li key={item.src}>
           <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 60vw, 24vw" alt={hidden ? '' : item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" draggable={false} />
-          <span className="meta">{item.caption}</span>
         </li>
       ))}
     </ul>
@@ -518,8 +516,7 @@ export function SchleppFamily({ items }: { items: FamilyItem[] }) {
                   return <svg key={state} className={`sc-family-${state}`} viewBox={drawing.viewBox}><path d={drawing.d} /></svg>;
                 })}
             </span>
-            <span className="sc-family-name">{item.name}</span>
-            <span className="meta">{item.role}</span>
+            <span className="sr-only">{item.name}</span>
           </li>
         ))}
       </ul>

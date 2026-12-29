@@ -101,7 +101,7 @@ body:has(.pg-contact) .footer-bottom{margin-top:0;border-top:0;padding-top:0}
 .case-page .case-chapter-heading>div{grid-column:5/13}
 .case-page .case-chapter-heading h3{max-width:22ch;margin:0 0 var(--sp-2);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
 .case-page .case-copy{max-width:62ch;font-size:var(--fs-body);line-height:var(--lh-body)}
-.case-page .media-caption{font-family:var(--mono);font-size:var(--fs-caption);letter-spacing:.02em}
+
 /* Smaller artwork lines up with the text column instead of floating in the middle. */
 @media(min-width:901px){
   .case-page .identity-figure,.case-page .chapter-inset .media-stack,.case-page .chapter-object .media-stack{width:calc((100% + var(--grid-gap)) * 2 / 3 - var(--grid-gap));max-width:none;margin-inline:auto 0}
@@ -132,7 +132,6 @@ body:has(.pg-contact) .footer-bottom{margin-top:0;border-top:0;padding-top:0}
 /* About: a second, smaller photo under the text. */
 .ab-second{width:min(100%,220px);margin:var(--sp-3) 0 0}
 .ab-second img{display:block;width:100%;height:auto}
-.ab-second figcaption{margin-top:10px}
 
 /* Work: earlier projects are a short, small-type list under the case studies. */
 .wk-earlier .parts-row{padding-block:14px}
