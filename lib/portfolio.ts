@@ -172,7 +172,6 @@ export const projects: Project[] = [
       intro: 'The roof accent in the old wordmark was the thread. It connected the new identity to the one customers already knew.',
       steps: [
         { label: 'Existing wordmark', media: media(schleppProcess['previous-logo'], 'Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent.'), note: 'The roof sat inside the name.' },
-        { label: 'Proposal study', media: media(schleppProcess['roof-exploration'], 'Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges.'), note: 'One route took it out of the name and explored it as a symbol in its own right.' },
         { label: 'Final lockups', media: media(schleppAssets['17-logo-lockups'], 'Final Schlepp symbol and wordmark shown in five lockup arrangements.'), note: 'The final mark, an opened mountain with a path through it, stands alone or beside the name.' },
       ],
     },
@@ -191,18 +190,10 @@ export const projects: Project[] = [
       question: 'How could the brand express both a place to live and the care that makes living easier?',
       learning: 'The ambition went beyond helping people find a property. It was about taking care of what surrounds where they live, so they have more time and attention for life itself.',
       decision: 'Boxless Studio developed the verbal identity around “Focus on Life”. I translated that idea into the visual identity: a system that connects property, hospitality and everyday care.',
-      creativeIdea: 'The roof accent gave the exploration a connection to the existing identity. The proposal brought it out of the wordmark and explored how it could work as a symbol in its own right.',
+      creativeIdea: 'The roof in the old wordmark was the part people knew. The new mark keeps its angle, brings it out of the name and opens it into a mountain.',
       outcome: 'The final guidelines bring the mark, colour, typography and voice into one system. They cover the main brand, its related services and room for a future addition. The applications shown here demonstrate the intended use of that system; they are design presentations, not evidence of a live rollout.',
     },
     chapters: [
-      {
-        label: 'The exploration', presentation: 'inset',
-        title: 'Give the roof its own presence.',
-        body: 'One proposal route developed the two-part roof into an independent symbol. In the final guidelines, the mark is described as an opened mountain: a form that suggests permanence, with a path through it.',
-        layout: 'wide', media: [
-          media(schleppProcess['roof-exploration'], 'Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges.', 'Proposal exploration · One of three routes presented.'),
-        ],
-      },
       {
         label: 'The final identity', presentation: 'inset',
         title: 'One mark, different ways to use it.',

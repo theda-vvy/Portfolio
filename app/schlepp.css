@@ -298,9 +298,6 @@
 .sc-promise-note{grid-column:1/-1;color:var(--muted)}
 .sc-promise .sc-statement{grid-column:1/-1;margin:0 calc(var(--out) * .5);font-size:min(16.8vw,340px);line-height:.95;letter-spacing:-.065em;white-space:nowrap}
 
-.sc-evolve{row-gap:clamp(40px,6vw,80px);margin-bottom:clamp(72px,9vw,160px);align-items:start}
-.sc-evolve>figure{grid-column:1/-1}
-.sc-evolve img{border-radius:4px;background:#f1ece3}
 
 .sc-meaning{margin-top:clamp(64px,8vw,140px)}
 .sc-meaning-big.sc-meaning-big{font-size:clamp(32px,4.6vw,82px);line-height:1.02;letter-spacing:-.04em}
@@ -340,8 +337,6 @@
   .sc-name .sc-intro{grid-column:6/12}
   .sc-name .sc-say{font-size:clamp(38px,7.2vw,132px)}
   .sc-promise-note{grid-column:2/8}
-  .sc-evolve>figure:first-child{grid-column:1/8;margin-left:var(--out)}
-  .sc-evolve>figure:last-child{grid-column:7/12;margin-top:-13vw;z-index:1}
   .sc-meaning>div:first-child{grid-column:1/6}
   .sc-meaning>div:last-child{grid-column:7/13;margin-top:6vw}
   .sc-family-copy p{grid-column:7/13}
@@ -377,8 +372,6 @@
 @media(max-width:900px){
   .sc-loose>*,.sc-sheets>*,.sc-say,.sc-arm-title,.sc-credit>*{grid-column:1/-1}
   .sc-world-shots>:nth-child(7).sc-loose-item{width:62%;margin:-8vw 0 0;z-index:2}
-  .sc-evolve>figure:first-child{margin-inline:var(--out)}
-  .sc-evolve>figure:last-child{margin-left:18%}
   .sc-loose>:nth-child(odd){margin-inline:var(--out)}
   .sc-loose>:nth-child(even){width:66%;margin:-12vw 0 0 auto;z-index:1}
   .sc-loose>:nth-child(4n){margin-left:0}
@@ -388,3 +381,13 @@
   .sc-sheets>:nth-child(3){margin:-6vw 14% 0 0;z-index:2}
 }
 @media(max-width:700px){.sc-bar{height:auto}}
+
+/* The 2023 logo turning into the 2026 one. */
+.sc-evolve{margin-bottom:clamp(72px,9vw,160px);row-gap:clamp(20px,3vw,44px)}
+.sc-evolve svg{grid-column:1/-1;display:block;width:100%;height:auto;overflow:visible}
+.sc-evolve-guides line{stroke:var(--orange);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.sc-evolve input{grid-column:1/-1;justify-self:center;appearance:none;-webkit-appearance:none;width:min(360px,72vw);height:44px;margin:0;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;cursor:grab;touch-action:pan-y}
+.sc-evolve input:active{cursor:grabbing}
+.sc-evolve input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:40px;border:0;border-radius:20px;background:var(--evergreen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12' fill='none' stroke='%23FFFAF3' stroke-width='1.6'%3E%3Cpath d='M7 1 2 6l5 5M21 1l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.sc-evolve input::-moz-range-thumb{width:64px;height:40px;border:0;border-radius:20px;background:var(--evergreen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12' fill='none' stroke='%23FFFAF3' stroke-width='1.6'%3E%3Cpath d='M7 1 2 6l5 5M21 1l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat}
+.sc-evolve input:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:22px}

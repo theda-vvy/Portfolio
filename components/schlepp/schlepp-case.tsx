@@ -4,11 +4,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { schleppSizes } from '@/lib/schlepp-sizes';
 import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
-import schleppProcess from '@/lib/project-assets/schlepp-process.json';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { Loose } from '@/components/loose';
 import { SchleppArms, SchleppConstruction, SchleppDrift, SchleppFamily, SchleppGallery, SchleppHeroImage, SchleppHeroLockup, SchleppLockup, SchleppReveal, type Arm, type GalleryImage } from '@/components/schlepp/schlepp-interactive';
+import { SchleppEvolution } from '@/components/schlepp/schlepp-evolution';
 import { schleppMark } from '@/lib/schlepp-marks';
 
 const base = '/projects/schlepp/guide/';
@@ -123,10 +123,7 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
       </section>
 
       <Chapter id="sc-mark" title="From a roof to a mountain." at="right" intro="The first logo was made in 2023 for a young developer. By 2026 Schlepp had completed homes across Lagos and started a hospitality brand and a building management company. The logo no longer looked like the business. People knew the small roof above the letters, so I kept it and built the new mark from it.">
-        <div className="grid-12 sc-evolve">
-          <figure data-drift="-40"><img src={schleppProcess['previous-logo'].src} alt="Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent." width={schleppProcess['previous-logo'].width} height={schleppProcess['previous-logo'].height} loading="lazy" decoding="async" /></figure>
-          <figure data-drift="50"><img src={schleppProcess['roof-exploration'].src} alt="Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges." width={schleppProcess['roof-exploration'].width} height={schleppProcess['roof-exploration'].height} loading="lazy" decoding="async" /></figure>
-        </div>
+        <SchleppEvolution />
         <div className="grid-12 sc-mark"><SchleppConstruction /></div>
         <SchleppReveal className="grid-12 sc-meaning">
           <div><p className="sc-meaning-big">A mountain,</p><p>because it feels solid and lasting, the way people want a building to feel.</p></div>
