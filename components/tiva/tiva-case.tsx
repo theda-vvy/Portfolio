@@ -185,7 +185,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
       </section>
 
       <footer className="tv-foot">
-        <p>{project.credits.join(' ')} {project.role}, all done independently. I was also there to help when the team went out to raise. {project.projectStatus}</p>
+        <p>{project.credits.join(' ')} {project.role}.</p>
         <a href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
       </footer>
       {next && next.slug !== project.slug && <NextProject next={next} className="tv-next" />}
