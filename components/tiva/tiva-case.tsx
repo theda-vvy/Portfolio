@@ -50,15 +50,25 @@ function Cards() {
   ))}</div>;
 }
 
+const scope = [
+  ['Strategy', 'Brand strategy, verbal strategy'],
+  ['Identity', 'Logo, colour, patterns, illustration'],
+  ['3D and motion', 'Structures, coins, cards, films'],
+  ['Team', 'Just me'],
+];
+
 export function TivaCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="tv">
       <header className="tv-top">
         <a href="/work" className="tv-back"><span aria-hidden="true"><LinkArrow /></span>All work</a>
-        <h1>Tiva</h1>
-        <div><p>Tiva helps crypto apps give their users a payment card. I designed the brand around it.</p><MotionToggle /></div>
+        <h1><Logo /></h1>
+        <div><p>Tiva helps crypto apps give their users a payment card. I built the brand on my own, from the strategy to the 3D.</p><MotionToggle /></div>
       </header>
       <Cover />
+      <dl className="tv-scope">
+        {scope.map(([label, items]) => <div key={label}><dt>{label}</dt><dd>{items}</dd></div>)}
+      </dl>
 
       <section className="tv-part" aria-labelledby="tv-service">
         <Note id="tv-service" label="The service" title="Crypto is easy to hold and hard to spend.">
@@ -130,7 +140,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
 
       <section className="tv-part" aria-labelledby="tv-3d">
         <Note id="tv-3d" label="3D" title="The steps, built in 3D.">
-          <p>This is one structure at three stages. First there is only a steel frame. Then clear gel starts to fill it. When it is full, a coin sits on top. The steel stands for Tiva: it stays inside and carries the weight.</p>
+          <p>I built one structure at three stages. First there is only a steel frame. Then clear gel starts to fill it. When it is full, a coin sits on top. The steel stands for Tiva: it stays inside and carries the weight.</p>
           <p>The coins all share one shape and one finish, so naira, dollars and bitcoin look like parts of the same set.</p>
         </Note>
         <Terrace />
@@ -138,31 +148,31 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
       </section>
 
       <section className="tv-part tv-world" aria-labelledby="tv-world">
-        <Note id="tv-world" label="Applications" title="Out in the world."><p>The same few parts, on posters, cards, clothes and stationery.</p></Note>
+        <Note id="tv-world" label="Applications" title="Out in the world."><p>I carried the same few parts across posters, cards, clothes and stationery.</p></Note>
         <Pic name="m2" className="tv-wide" height={1280} alt="Three Tiva posters on a street kiosk at sunset." />
 
-        <Say>The card comes first, because it is the part people carry.</Say>
+        <Say>The card is the part people carry, so it leads the campaign.</Say>
         <Spread><Poster id="7r" col="1/span 5" /><Poster id="9l" col="8/span 4" drop={13} /></Spread>
         <Pic name="s13" alt="A dark Tiva card in front of a folded paper fan: Cards with your name. Infrastructure with ours." />
         <Climb ids={['38r', '35r', '12l']} />
         <div className="tv-two" data-step=""><Pic half name="s19" alt="A person carries a Tiva tote bag with the pattern in soft yellow." /><Pic half name="s30" alt="A white hoodie with lilac sleeves and stickers on the chest." /></div>
 
-        <Say>Some posters show people at work and in shops.</Say>
+        <Say>I kept the photography with shopkeepers and customers, where the payment happens.</Say>
         <Spread><Poster id="10r" col="2/span 4" drop={11} /><Poster id="12r" col="8/span 5" /></Spread>
 
-        <Say>Others use a single illustration and very few words.</Say>
+        <Say>One drawing and a few words are enough to carry a poster.</Say>
         <Spread><Poster id="14l" col="1/span 5" /><Poster id="33r" col="8/span 4" drop={13} /></Spread>
         <Vault />
         <Climb ids={['1l', '5l', '17l']} />
         <Pic name="s20" alt="White T-shirts. The back reads We lift. You launch. over a drawn crane." />
 
-        <Say>The coins and the steel structures get posters of their own.</Say>
+        <Say>The coins and steel structures take the 3D work out onto the street.</Say>
         <Spread><Poster id="8r" col="1/span 4" drop={18} /><Cutout name="helix" width={2928} height={3448} style={{ '--col': '6/span 7' } as CSSProperties} alt="A chain of currency coins turns around a periwinkle Tiva coin." /></Spread>
         <Climb ids={['5r', '27l', '33l']} />
         <Reel />
         <div className="tv-behind"><Cutout name="momentum" width={3840} height={2400} alt="A line of silver coins rolls up and out of the page." /><Pic name="m3" className="tv-wide" height={1280} alt="A lit billboard on a dark wall: Built for how money moves here." /></div>
 
-        <Say>And here is the stationery.</Say>
+        <Say>On paper I kept it quieter: one strip and a faint drawing.</Say>
         <div className="tv-two tv-paper"><img src={`${APP}/s2-c.webp`} srcSet={`${APP}/s2-c-s.webp 892w, ${APP}/s2-c.webp 1785w`} sizes="(max-width: 760px) 90vw, 34vw" alt="Letterhead with the orange band across the top and a faint drawing in the paper." width={1785} height={2526} loading="lazy" /><div><img src={`${APP}/s2-a.webp`} srcSet={`${APP}/s2-a-s.webp 756w, ${APP}/s2-a.webp 1513w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The cream side of a business card: Gilchrist Emeremgini, CEO, Co Founder." width={1513} height={878} loading="lazy" /><img src={`${APP}/s2-b.webp`} srcSet={`${APP}/s2-b-s.webp 757w, ${APP}/s2-b.webp 1515w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The near-black side of a business card: Enable More." width={1515} height={876} loading="lazy" /></div></div>
         <Pic name="s18" alt="Cream and near-black business cards on a rough piece of timber." />
         <Spread><Poster id="3l" col="1/span 5" /><Poster id="3r" col="8/span 4" drop={10} /></Spread>
@@ -175,7 +185,7 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
       </section>
 
       <footer className="tv-foot">
-        <p>{project.credits.join(' ')} {project.role}. {project.projectStatus}</p>
+        <p>{project.credits.join(' ')} {project.role}, all done independently. I was also there to help when the team went out to raise. {project.projectStatus}</p>
         <a href="/contact">Have something similar in mind? Let’s talk <span aria-hidden="true"><LinkArrow /></span></a>
       </footer>
       {next && next.slug !== project.slug && <NextProject next={next} className="tv-next" />}

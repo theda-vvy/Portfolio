@@ -65,7 +65,7 @@ export default function Home() {
 
       {/* Selected work as a drawing set: one sheet per project. */}
       <section id="work" className="dw" aria-labelledby="dw-title">
-        <SheetHead no="Sheet 02" id="dw-title" title="Selected work" note={`Drawings 01–${pad(sheets.length)}`} link={{ label: 'All work', href: '/work' }} />
+        <SheetHead no="Sheet 02" id="dw-title" title="Selected work" link={{ label: 'All work', href: '/work' }} />
         <ol className="dw-sheets">
           {sheets.map((project, index) => {
             const image = poster(project);
@@ -96,12 +96,12 @@ export default function Home() {
             );
           })}
         </ol>
-        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and earlier identities are on the work page.</MoreRow>
+        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and more</MoreRow>
       </section>
 
       {/* Three ways to work together, written as the situations founders arrive with. */}
       <section className="ww" aria-labelledby="ww-title">
-        <SheetHead no="Sheet 03" id="ww-title" title="Ways to work together" note={`Situations 01–${pad(content.offers.length)}`} link={{ label: 'How I work', href: '/about#approach' }} />
+        <SheetHead no="Sheet 03" id="ww-title" title="Ways to work together" link={{ label: 'How I work', href: '/about#approach' }} />
         <div className="ww-intro grid-12">
           <p className="ww-lead">Where you might be starting from.</p>
           <p className="ww-note">{content.capabilityNote}</p>

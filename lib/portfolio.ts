@@ -118,10 +118,10 @@ export const projects: Project[] = [
     year: null,
     summary: 'A brand for the company that helps crypto apps give their users a payment card, so they can spend what they hold on everyday things.',
     question: 'How do you make a brand for something that works best when nobody notices it?',
-    role: 'Visual identity, 3D and motion',
+    role: 'Brand and verbal strategy, logo, pattern, illustration, 3D and motion',
     collaboration: '',
     credits: ['Oluwaseyi David.'],
-    disciplines: ['Visual identity', '3D and motion', 'Illustration', 'Pattern', 'Cards', 'Applications'],
+    disciplines: ['Brand strategy', 'Verbal strategy', 'Logo', 'Pattern', 'Illustration', '3D and motion'],
     projectStatus: 'Applications are shown as mockups. Other company marks belong to their owners and do not suggest a partnership.',
     cover: { src: '/projects/tiva/cover.webp', width: 1600, height: 2000, alt: 'A Tiva poster: Built for how money moves here. Seven currency coins stand in a ring above a yellow and orange strip.' },
     hero: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' },
@@ -319,6 +319,7 @@ export const projects: Project[] = [
     situationTitle: 'Helping founders build for the long term.',
     decisionTitle: 'Start with strong foundations.',
     identityTitle: 'A mark made from connected parts.',
+    outcomeTitle: 'One idea, from a poster to a T-shirt.',
     story: {
       situation: 'Afriforge helps African founders build stronger businesses. The identity needed to communicate that support clearly and give the brand a recognisable presence.',
       problem: 'Words like support and growth can mean almost anything. The challenge was to show what Afriforge stands for without relying on generic business imagery.',
@@ -377,6 +378,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · Independent work'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'Room for every flavour.',
     story: {
       situation:
         'Punchin’ is a Caribbean-inspired punch mixer brand built around the pleasure of sharing a drink. Its ready-to-serve format brings the craft of punch into an easier, more spontaneous setting.',
@@ -448,6 +450,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'From street posters to phone screens.',
     story: {
       situation:
         'Gidigroove connects people with the culture, events and experiences of Lagos. The platform makes room for locals, visitors and the diaspora, bringing discovery and practical support into the same experience.',
@@ -531,6 +534,7 @@ export const projects: Project[] = [
     ],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'The wave now runs through all of it.',
     story: {
       situation:
         'WATTFLEX is a lifestyle product brand spanning lighting, small appliances and everyday essentials. Its positioning brings durability, appearance and useful performance together for the Nigerian market.',
@@ -565,13 +569,13 @@ export const projects: Project[] = [
         media: [
           media(
             wattflexAssets.pattern,
-            'WATTFLEX \u2014 pattern design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Repeating WATTFLEX wave pattern in black and grey.',
+            'The wave as a pattern.',
           ),
           media(
             wattflexAssets.packaging,
-            'WATTFLEX \u2014 packaging design presentation.',
-            'Design presentation from the brand guidelines.',
+            'WATTFLEX blender box with a clear product name and photo.',
+            'Blender packaging.',
           ),
         ],
       },
@@ -583,13 +587,13 @@ export const projects: Project[] = [
         media: [
           media(
             wattflexAssets.campaign,
-            'WATTFLEX \u2014 campaign design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Three WATTFLEX posters on a wall as someone walks past.',
+            'Street posters.',
           ),
           media(
             wattflexAssets.tote,
-            'WATTFLEX \u2014 tote design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Yellow WATTFLEX tote bag hanging on a wooden chair.',
+            'Tote bag.',
           ),
         ],
       },
@@ -614,6 +618,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · Independent work'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'The welcome carries through.',
     story: {
       situation:
         'Nabata is a contemporary African fashion house rooted in culture, storytelling and wholeness. The brand’s starting point is a welcome: clothing that receives the person wearing it.',
@@ -645,13 +650,13 @@ export const projects: Project[] = [
         media: [
           media(
             nabataAssets.pattern,
-            'Nabata \u2014 pattern design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Repeating Nabata compound pattern.',
+            'The compound pattern.',
           ),
           media(
             nabataAssets.fold,
-            'Nabata \u2014 fold design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Nabata artwork made of overlapping folds.',
+            'The overlapping folds.',
           ),
         ],
       },
@@ -663,13 +668,13 @@ export const projects: Project[] = [
         media: [
           media(
             nabataAssets.editorial,
-            'Nabata \u2014 editorial design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Nabata lookbook with a portrait on the cover.',
+            'Lookbook.',
           ),
           media(
             nabataAssets.campaign,
-            'Nabata \u2014 campaign design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Two Nabata campaign portraits in patterned clothing.',
+            'Campaign portraits.',
           ),
         ],
       },

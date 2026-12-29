@@ -135,7 +135,7 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
 
       <section className="um-section um-oat um-use" aria-labelledby="um-use">
         <Head id="um-use" num="06" name="In use" title="Prepared for different moments of use.">
-          <p>Learning, campaigns and the things people keep. These are design presentations, not a record of a live rollout.</p>
+          <p>I designed for the classroom, for campaigns and for the things people keep.</p>
         </Head>
         <UmojaGallery items={gallery} />
       </section>

@@ -39,7 +39,7 @@ export default function About() {
       </section>
 
       <section className="dw" aria-labelledby="ab-what">
-        <SheetHead no="Sheet 03" id="ab-what" title="What I do" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
+        <SheetHead no="Sheet 03" id="ab-what" title="What I do" link={{ label: 'See the work', href: '/work' }} />
         <div className="ww-intro grid-12">
           <p className="ww-lead">What I can help with.</p>
         </div>
@@ -55,8 +55,8 @@ export default function About() {
       </section>
 
       <section id="approach" className="dw" aria-labelledby="ab-how">
-        <SheetHead no="Sheet 04" id="ab-how" title="How I work" note={`Steps 01–${pad(content.approach.length)}`} />
-        <p className="pg-lead pg-lead-open">Four steps, start to finish.</p>
+        <SheetHead no="Sheet 04" id="ab-how" title="How I work" />
+        <p className="pg-lead pg-lead-open">It starts with a conversation.</p>
         <ol className="pg-rows">
           {content.approach.map(({ title, body }, index) => (
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>
@@ -70,7 +70,7 @@ export default function About() {
           <p className="pg-lead pg-side">Serious about the work. Easy to work with.</p>
           <ul className="pg-main pg-lines">{content.relationship.map((line) => <li key={line}>{line}</li>)}</ul>
         </div>
-        <MoreRow label="CV" href="/hire">Where I’ve worked and what I’ve done.</MoreRow>
+        <MoreRow label="CV" href="/hire">My experience so far</MoreRow>
       </section>
     </main>
   );

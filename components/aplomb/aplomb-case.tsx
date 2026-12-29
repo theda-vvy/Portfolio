@@ -2,6 +2,7 @@
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
+import { aplombLogo } from '@/lib/aplomb-logo';
 import { aplombSizes } from '@/lib/aplomb-sizes';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
@@ -23,6 +24,11 @@ function Pic({ name, alt, sizes = '100vw', className, eager = false }: { name: s
 
 function Loop({ name, label, className, eager, frame = 'f0001' }: { name: string; label: string; className?: string; eager?: boolean; frame?: string }) {
   return <AplombLoop src={`${base}motion/${name}.mp4`} poster={`${base}motion/${name}-${frame}-shell.jpg`} label={label} className={className} eager={eager} />;
+}
+
+/** The wordmark carried on the side of every aircraft. */
+function AplombLogo() {
+  return <svg viewBox={aplombLogo.viewBox} role="img" aria-label="APLOMB" fill="currentColor" fillRule="evenodd">{aplombLogo.paths.map((path) => <path key={path.slice(0, 24)} d={path} />)}</svg>;
 }
 
 function Section({ title, id, intro, tone = 'shell', children }: { title: string; id: string; intro?: ReactNode; tone?: 'shell' | 'ink' | 'datum'; children: ReactNode }) {
@@ -119,7 +125,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
       <section className="ap-hero" aria-labelledby="ap-title">
         <div className="grid-12 ap-hero-top">
           <p className="meta ap-hero-label"><a href="/work" className="ap-back"><span aria-hidden="true" className="ap-back-arrow"><LinkArrow /></span>All work</a></p>
-          <h1 id="ap-title" className="ap-title">APLOMB</h1>
+          <h1 id="ap-title" className="ap-title"><AplombLogo /></h1>
           <div className="ap-hero-copy">
             <p className="ap-deck"><strong>Designed around the load.</strong> A family of three lifting drones, each built around a cargo pod that hangs on a line beneath it.</p>
             <dl className="ap-block meta">
@@ -148,7 +154,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </figure>
       </section>
 
-      <Section title="Three sizes, one language." id="ap-product" intro="Three aircraft at real 1:1 scale, drawn from one set of rules. Each is shown the same way: standing, lowering its pod, and one part up close.">
+      <Section title="Three sizes, one language." id="ap-product" intro="I modelled three aircraft at real 1:1 scale, all from one set of rules.">
         {family.map((craft) => (
           <article key={craft.cls} id={`aplomb-${craft.cls}`} className="grid-12 ap-craft" aria-labelledby={`aplomb-${craft.cls}-name`}>
             <header className="ap-craft-head">
@@ -164,7 +170,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <p className="grid-12 ap-craft-foot meta"><span>Sizes are concept figures.</span></p>
       </Section>
 
-      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="These are the parts a person would open, hold or fix.">
+      <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="I spent the most care on the parts a person would open, hold or fix.">
         <AplombScrub
           frames={gripFrames.map((index) => still(`current/grip/grip${String(index).padStart(2, '0')}`, index < 12 ? 'The pod rising on its line between the open legs of the 150.' : 'The legs of the 150 closing around the pod.'))}
           readout={{ from: 12, before: 'Pod coming up', during: 'Grip' }}
@@ -198,7 +204,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <Decision>Service panels go where a person can stand. On these aircraft that means the ends, not the sides.</Decision>
       </Section>
 
-      <Section title="How it got here." id="ap-origin" intro="It started with one question: what if the cargo were the main character? Six ideas, each holding the load a different way. Hover or tap one to see it docked.">
+      <Section title="How it got here." id="ap-origin" intro="It started with one question: what if the cargo were the main character? I drew six ideas, each holding the load a different way.">
         <ul className="grid-12 ap-concepts">
           {concepts.map(([name, line]) => (
             <li key={name}>
@@ -208,7 +214,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           ))}
         </ul>
         <div className="grid-12 ap-family">
-          <p className="ap-side">Halo, Crane and Tandem went forward as a small, medium and large family. Next they got the parts they share: a hitch, a dock ring and a fan. Last came the colour and the name. These are early drawings: the orange bumpers on Round 3 are gone from the finished aircraft.</p>
+          <p className="ap-side">Halo, Crane and Tandem went forward as a small, medium and large family. Next they got the parts they share: a hitch, a dock ring and a fan. Last came the colour and the name. I later took the orange bumpers off.</p>
           <AplombCompare
             className="ap-family-compare"
             before={still('origin/r2-family-lineup', 'The Round 2 family lineup, all white.')}
@@ -243,7 +249,7 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
         <header className="grid-12 ap-sub">
           <h3 className="ap-h3">Worlds built for it.</h3>
-          <p>Four places built for the 400, each sketched before it was rendered. Each is made of one material, with a person for scale. Hover or tap to see the sketch.</p>
+          <p>I built four places for the 400, each from a single material. I sketched every camera position before rendering it.</p>
         </header>
         <div className="ap-worlds">
           {[worlds.slice(0, 2), worlds.slice(2)].map((row, index) => (
@@ -275,10 +281,10 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           </ul>
         </div>
         <figure className="ap-brand-hero"><Pic name="brand/aplomb400-04-fisheye-plunge" alt="The 400 cut out on the page, plunging towards the camera through a fisheye lens." /></figure>
-        <div className="grid-12 ap-brand-note"><p className="ap-side">The marketing shots push the angles. Each aircraft is cut out, so it can sit on any layout.</p></div>
+        <div className="grid-12 ap-brand-note"><p className="ap-side">For marketing I pushed the angles and cut the aircraft out, so it can sit on any layout.</p></div>
       </Section>
 
-      <Section title="The pod system, moving." id="ap-motion" intro="Five short films of the 400 doing its one job: lifting, carrying and lowering a pod. The rotors were slowed so the blades read as blades, not a blur.">
+      <Section title="The pod system, moving." id="ap-motion" intro="I animated the 400 doing its one job: lifting, carrying and lowering a pod. I slowed the rotors so the blades read as blades, not a blur.">
         <div className="grid-12">
           <AplombClips clips={clips.map(([name, title, label]) => ({ src: `${base}motion/aplomb400-${name}.mp4`, poster: `${base}motion/aplomb400-${name}.jpg`, name: title, label }))} />
         </div>

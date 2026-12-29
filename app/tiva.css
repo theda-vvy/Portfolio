@@ -13,7 +13,9 @@
 .tv-top{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);padding:clamp(120px,11vw,200px) var(--grid-margin) clamp(40px,4vw,76px);align-items:end}
 .tv-back{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:16px;margin-bottom:clamp(56px,7vw,130px)}
 .tv-back span{display:inline-flex;transform:rotate(-135deg)}
-.tv-top h1{font-size:clamp(64px,8vw,150px);line-height:.9;letter-spacing:-.055em}
+.tv-top h1 svg{display:block;width:clamp(210px,25vw,460px);height:auto}
+.tv-scope{display:grid;grid-template-columns:repeat(4,1fr);gap:24px var(--gap);margin:clamp(28px,3vw,48px) var(--grid-margin) 0}
+.tv-scope dt{color:var(--quiet);margin-bottom:.2em}
 .tv-top>div{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .tv-top>div p{max-width:23em;font-size:clamp(19px,1.55vw,26px);line-height:1.35;letter-spacing:-.025em}
 .tv-toggle{flex:none;border:0;background:none;color:var(--quiet);font:inherit;font-size:16px;padding:10px 0;margin-bottom:-6px;cursor:pointer}
@@ -233,6 +235,7 @@ html .tv-vault>svg:last-child path{animation:none}
   .tv-top{grid-template-columns:1fr;gap:28px;padding-top:104px}
   .tv-back{margin-bottom:28px}
   .tv-top>div{flex-direction:column;align-items:start;gap:8px}
+  .tv-scope{grid-template-columns:1fr 1fr}
   .tv-note{grid-template-columns:1fr;gap:12px}
   .tv-two{grid-template-columns:1fr}
   .tv-two>div:empty{display:none}

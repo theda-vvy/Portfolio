@@ -194,7 +194,7 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
         </SchleppGuideRail>
       </section>
 
-      <Chapter id="sc-world" title="In use." intro="Campaigns, print and merchandise. Click any image to see it bigger. These are design mockups, not photos of a live rollout.">
+      <Chapter id="sc-world" title="In use." intro="I carried the system into campaigns, print and merchandise.">
         <SchleppGallery label="Schlepp in the world" rows={[
           { caption: 'Development marketing', items: shots(['development', 'A Midnight banner over a lit rooftop pool, reading Focus on Life.', 'Development marketing']) },
           { caption: 'Posters', items: shots(['built-around-life', 'A Midnight poster reading Built around life. Everything else follows.', 'Built around life'], ['press-poster', 'An Evergreen poster reading Designed with everyday living in mind.', 'Designed with everyday living in mind'], ['suite-cream', 'A cream panel reading For the way you live.', 'For the way you live']) },

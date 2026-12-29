@@ -15,7 +15,7 @@ export default function MusingsPage() {
     <main id="main" className="pg">
       <PageTitle title="Musings"><p>Things I’m thinking about, in and around the work.</p></PageTitle>
       <section className="dw" aria-labelledby="mu-title">
-        <SheetHead no="Sheet 02" id="mu-title" title="Notes from the practice" note={`Essays 01–${pad(musings.length)}`} />
+        <SheetHead no="Sheet 02" id="mu-title" title="Notes from the practice" />
         <ol className="dw-sheets">
           {musings.map((post, index) => (
             <li key={post.slug} className="dw-sheet">

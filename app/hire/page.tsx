@@ -21,7 +21,7 @@ const toolkit = [
 export default function CvPage() {
   return (
     <main id="main" className="pg">
-      <PageTitle title="CV"><p>Where I’ve worked, how I contribute and what I work with.</p></PageTitle>
+      <PageTitle title="CV"><p>Independent since 2022, with time in-house and as a co-founder.</p></PageTitle>
 
       <section className="dw" aria-labelledby="hr-who">
         <SheetHead no="Sheet 02" id="hr-who" title="In brief" />
@@ -30,7 +30,7 @@ export default function CvPage() {
           <div className="pg-main">
             <p className="pg-lead">More than seven years of working closely with people on their brands.</p>
             <div className="pg-copy">
-              <p>I sit down with the people who run a business, work out how their brand should look and feel, and look after it through the identity, campaigns and images. I’ve worked independently, in an in-house team and as a co-founder.</p>
+              <p>I sit down with the people who run a business, work out how their brand should look and feel, and look after it through the identity, campaigns and images.</p>
             </div>
             <div className="hire-actions">
               <a className="pill-link" href="/downloads/oluwaseyi-david-cv.pdf" download>Download my CV <span aria-hidden="true"><LinkArrow /></span></a>
@@ -41,7 +41,7 @@ export default function CvPage() {
       </section>
 
       <section className="dw" aria-labelledby="hr-experience">
-        <SheetHead no="Sheet 03" id="hr-experience" title="Experience" note={`Roles 01–${pad(experience.length)}`} />
+        <SheetHead no="Sheet 03" id="hr-experience" title="Experience" />
         <ol className="pg-rows">
           {experience.map((role) => (
             <li key={role.company}><span className="meta">{role.date}</span><h3>{role.title}<span className="meta">{role.company}</span></h3><p>{role.scope}</p></li>
@@ -60,7 +60,7 @@ export default function CvPage() {
 
       <section className="dw" aria-labelledby="hr-tools">
         <SheetHead no="Sheet 05" id="hr-tools" title="Practice and tools" link={{ label: 'See the work', href: '/work' }} />
-        <p className="pg-lead pg-lead-open">What I use, and what I studied.</p>
+        <p className="pg-lead pg-lead-open">I trained as a marine engineer.</p>
         <ol className="pg-rows">
           {toolkit.map(({ title, body }, index) => (
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>

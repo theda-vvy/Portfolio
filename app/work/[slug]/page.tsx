@@ -119,7 +119,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <section className="dw cs-close" aria-labelledby="cs-outcome">
       <SheetHead no={project.gallery ? 'Sheet 06' : 'Sheet 05'} id="cs-outcome" title="What changed" />
       <div className="pg-row">
-        <h3 className="pg-lead pg-side">{project.outcomeTitle ?? 'A system to carry forward.'}</h3>
+        <h3 className="pg-lead pg-side">{project.outcomeTitle ?? project.identityTitle}</h3>
         <div className="pg-main pg-copy">
           <p>{story.outcome}</p>
           {project.testimonial && <figure className="case-testimonial"><blockquote>“{project.testimonial.quote}”</blockquote><figcaption className="meta">{project.testimonial.name} · {project.testimonial.role}</figcaption></figure>}

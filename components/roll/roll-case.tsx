@@ -172,7 +172,7 @@ export function RollCase({ project, next }: { project: Project; next?: Project }
         </div>
       </Section>
 
-      <Section title="Read by a finger, or by light." id="roll-details" intro="Each part had one job. This is what I chose and why.">
+      <Section title="Read by a finger, or by light." id="roll-details" intro="I gave each part one job.">
         <RollParts parts={parts} />
         <figure className="grid-12 roll-drawing">
           <Pic name="v3/exploded-labelled" width={1584} height={1200} alt="An exploded line drawing of ROLL in five layers, labelled: top shell, aluminium roller, light line, main board and LED strip, 1200 mAh cell, magnet and sensor, bottom shell, USB-C port and two LED state dots." />

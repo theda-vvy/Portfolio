@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata(
   'Work',
   '/work',
-  'Brands, products and experiences. A collection of work by Oluwaseyi David.',
+  'Brands, products and experiences by Oluwaseyi David, for property, finance, hospitality and culture.',
 );
 
 
@@ -32,11 +32,11 @@ export default function WorkPage() {
     <main id="main" className="wk">
       <header className="grid-12 wk-hero">
         <h1 className="wk-title">Work</h1>
-        <p className="wk-line">Brands, products and experiences. The seven bigger projects come first.</p>
+        <p className="wk-line">Brands, products and experiences, for property, finance, hospitality and culture.</p>
       </header>
       <WorkBoard projects={projects} filters={filters} />
       <section className="dw wk-earlier" aria-labelledby="wk-earlier">
-        <SheetHead no="Also" id="wk-earlier" title="Earlier work" note={`${pad(earlierWork.length)} identities`} />
+        <SheetHead no="Also" id="wk-earlier" title="Earlier work" />
         <PartsList
           parts={earlierWork.map((project, index) => ({
             no: pad(caseStudies.length + index + 1),

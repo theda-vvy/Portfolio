@@ -179,7 +179,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
         <div className="grid-12"><ColourPairs pairs={pairs} /></div>
         <Arc className="grid-12 ev-spark">
           <span className="ev-spark-chip ev-arc" aria-hidden="true" />
-          <p className="ev-arc">Orange, <span className="meta">#EC6E00</span>, is for small things that need to stand out: a label, a button, a number. It never takes up more than a tenth of a layout. On this page it only marks the section numbers.</p>
+          <p className="ev-arc">Orange, <span className="meta">#EC6E00</span>, is for small things that need to stand out: a label, a button, a number. It never takes up more than a tenth of a layout.</p>
         </Arc>
       </section>
 
@@ -215,7 +215,7 @@ export function EvoqueCase({ project, next }: { project: Project; next?: Project
 
       <section className="ev-section ev-white" aria-labelledby="ev-use">
         <Head id="ev-use" num="07" title="From a business card to a stage.">
-          <p>Stationery, clothing, print and social, built from the same few parts. These are design presentations, not a record of a live rollout.</p>
+          <p>I built the stationery, clothing, print and social from the same few parts.</p>
         </Head>
         <div className="grid-12 ev-uses">
           {uses.map((item) => (

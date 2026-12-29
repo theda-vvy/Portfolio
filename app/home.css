@@ -101,12 +101,11 @@
 .hx-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:var(--sp-4) var(--grid-margin) calc(var(--sp-5) + 4svh);cursor:crosshair;overflow:hidden}
 .hx-name{display:block;position:relative;font-family:'Grenze Gotisch',var(--display);font-size:calc((100vw - 2 * var(--grid-margin)) * .171);line-height:.9;letter-spacing:-.01em;white-space:nowrap;padding:.2em .06em;margin:-.2em -.06em -.2em -.08em}
 .hx-name>[data-l]{display:inline-block;font-variation-settings:"wght" 480}
-/* The dots gather into the name on arrival, so the solid name waits for them. If they never come, it shows by itself. */
-@media (prefers-reduced-motion:no-preference) and (scripting:enabled){.hx-stage:not([data-ink]) .hx-name{animation:hx-wait 1.8s step-end}}
+/* The dots gather into the name on arrival, so the plain name stays hidden. Only if they never come does it show. */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){.hx-stage:not([data-ink]) .hx-name{animation:hx-wait 5s step-end}}
 @keyframes hx-wait{from,99%{opacity:0}to{opacity:1}}
 .hx-ink{position:absolute;inset:0;pointer-events:none}.hx-ink canvas{display:block;width:100%;height:100%}
-.hx-stage[data-ink=on] .hx-name{animation:none}
-.hx-stage[data-ink=on] .hx-name[data-cut]{--hole:0px;--front:100%;--left:#000;--right:#000;mask-image:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--hole) * .5),#000 var(--hole)),linear-gradient(90deg,var(--left) calc(var(--front) - 5%),var(--right) calc(var(--front) + 5%));mask-composite:intersect}
+.hx-stage[data-ink=on] .hx-name{animation:none;opacity:0}
 .hx-foot{position:absolute;left:var(--grid-margin);right:var(--grid-margin);bottom:var(--sp-3);display:none;justify-content:space-between;align-items:center;color:var(--muted-foreground)}
 .hx-stage[data-ink=on] .hx-foot{display:flex}
 .hx-now{display:inline-flex;gap:.6em;align-items:center;min-height:44px;color:var(--foreground);visibility:hidden;opacity:0;transition:opacity var(--dur-medium) var(--ease),visibility 0s var(--dur-medium)}
