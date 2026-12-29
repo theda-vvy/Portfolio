@@ -171,7 +171,7 @@ export function PuddleCase({ project, next }: { project: Project; next?: Project
           <header className="pc-uses-head pc-in">
             <p className="pc-num meta">07</p>
             <h2 id="pc-use" className="pc-h2">Out in Whitby</h2>
-            <p className="meta">Mockups. The photography is placeholder.</p>
+            <p className="meta">Mockups for a concept brand.</p>
           </header>
         </Land>
         <Street>

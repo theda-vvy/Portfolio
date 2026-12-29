@@ -46,37 +46,6 @@ export function AplombCompare({ before, after, beforeLabel, afterLabel, label, s
   );
 }
 
-/** The two sketch sets, aircraft by aircraft and view by view, in one wipe. */
-export function AplombSketches({ aircraft, views, sets }: { aircraft: string[]; views: string[]; sets: Record<string, { concept: Still[]; current: Still[] }> }) {
-  const [craft, setCraft] = useState(aircraft[1] ?? aircraft[0]);
-  const [view, setView] = useState(1);
-  return (
-    <div className="ap-sketches">
-      <div className="ap-sketch-controls">
-        <div className="ap-chips" aria-label="Aircraft">
-          {aircraft.map((item) => <button key={item} type="button" aria-pressed={item === craft} onClick={() => setCraft(item)}>{`APLOMB ${item}`}</button>)}
-        </div>
-        <div className="ap-chips ap-chips-quiet" aria-label="View">
-          {views.map((item, index) => <button key={item} type="button" aria-pressed={index === view} onClick={() => setView(index)}>{item}</button>)}
-        </div>
-      </div>
-      <AplombCompare
-        key={`${craft}-${view}`}
-        before={sets[craft].concept[view]}
-        after={sets[craft].current[view]}
-        beforeLabel="Concept sketch"
-        afterLabel="Drawn from the model"
-        label={`APLOMB ${craft}, ${views[view]}: concept sketch against the drawing from the finished model`}
-        className="ap-sketch-compare"
-      />
-    </div>
-  );
-}
-
-/**
- * A frame sequence held on screen while the page scrolls through it: the pod comes up, then the legs close on it.
- * Under reduced motion nothing is held and it rests on its last frame.
- */
 export function AplombScrub({ frames, readout, children }: { frames: Still[]; readout: { from: number; before: string; during: string }; children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const track = useRef<HTMLDivElement>(null);
@@ -111,27 +80,6 @@ export function AplombScrub({ frames, readout, children }: { frames: Still[]; re
           <div className="ap-grip-copy">{children}</div>
         </div>
       </div>
-    </div>
-  );
-}
-
-/** One stage and a row of versions under it: hover, focus or tap a version to see it. */
-export function AplombVersions({ items }: { items: { label: string; still: Still }[] }) {
-  const [active, setActive] = useState(items.length - 1);
-  return (
-    <div className="ap-versions">
-      <div className="ap-versions-stage" style={{ aspectRatio: `${items[0].still.width} / ${items[0].still.height}` }}>
-        {items.map((item, index) => <Img key={item.label} still={{ ...item.still, alt: index === active ? item.still.alt : '' }} className={index === active ? 'is-on' : ''} />)}
-      </div>
-      <ol className="ap-versions-rail" aria-label="Versions">
-        {items.map((item, index) => (
-          <li key={item.label}>
-            <button type="button" aria-pressed={index === active} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)}>
-              <span className="meta">{item.label}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }
@@ -210,43 +158,6 @@ export function AplombClips({ clips }: { clips: { src: string; poster: string; l
 /**
  * The marketing cutouts on the page ground. Each column drifts at its own rate as the
  * section passes, and the cursor nudges the field. Off under reduced motion and on touch.
- */
-export function AplombDrift({ children }: { children: ReactNode }) {
-  const field = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const node = field.current;
-    if (!node || reduceMotion()) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const box = node.getBoundingClientRect();
-      const progress = (window.innerHeight - box.top) / (window.innerHeight + box.height);
-      node.style.setProperty('--drift', Math.max(0, Math.min(1, progress)).toFixed(4));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const fine = window.matchMedia('(pointer: fine)').matches;
-    const onMove = (event: PointerEvent) => {
-      const box = node.getBoundingClientRect();
-      node.style.setProperty('--mx', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
-      node.style.setProperty('--my', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
-    };
-    update();
-    node.dataset.live = 'true';
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if (fine) node.addEventListener('pointermove', onMove);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      node.removeEventListener('pointermove', onMove);
-    };
-  }, []);
-  return <div ref={field} className="ap-drift">{children}</div>;
-}
-
-/**
- * The lift line, dropped through the closing list. Scrolling pays it out; the bob at its end swings with the
- * scroll and comes to rest plumb. Each idea comes up to full strength as the bob reaches it. Under reduced
- * motion the line hangs at full length and nothing moves.
  */
 export function AplombPlumb({ children }: { children: ReactNode }) {
   const node = useRef<HTMLDivElement>(null);

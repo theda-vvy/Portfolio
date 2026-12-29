@@ -65,10 +65,9 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
   const [hover, setHover] = useState<number | null>(null);
   const board = useRef<HTMLDivElement>(null);
   const cross = useRef<HTMLDivElement>(null);
-  const read = useRef<HTMLSpanElement>(null);
 
   // Cursor: every sheet drifts by its depth, so the board reads as layers; the
-  // crosshair and its readout follow the pointer like a drafting machine.
+  // crosshair follows the pointer like a drafting machine.
   useEffect(() => {
     const node = board.current;
     if (!node || view !== 'board') return;
@@ -94,7 +93,6 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
       const y = event.clientY - box.top;
       target = { x: x / box.width - 0.5, y: (event.clientY / window.innerHeight) - 0.5 };
       if (cross.current) cross.current.style.transform = `translate(${x}px, ${y}px)`;
-      if (read.current) read.current.textContent = `X ${String(Math.round((x / box.width) * 1000)).padStart(4, '0')}  Y ${String(Math.round((y / box.height) * 1000)).padStart(4, '0')}`;
       if (!frame) frame = requestAnimationFrame(tick);
     };
     const onLeave = () => {
@@ -152,7 +150,7 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
 
       {view === 'board' ? (
         <div ref={board} className="wb-board" data-hover={hover !== null} style={{ '--h': height } as CSSProperties}>
-          <div ref={cross} className="wb-cross" aria-hidden="true"><span ref={read} className="meta wb-read" /></div>
+          <div ref={cross} className="wb-cross" aria-hidden="true" />
           <ol className="wb-sheets">
             {projects.map((project, index) => {
               const place = places[index];

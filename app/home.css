@@ -148,21 +148,13 @@
 .dw-link:hover .dw-block-open dd,.dw-link:hover .dw-block-open dt,.dw-link:focus-visible .dw-block-open dd,.dw-link:focus-visible .dw-block-open dt{color:var(--accent-ink);border-color:transparent}
 .dw-body{grid-column:5/13}
 .dw-sentence{margin:0 0 var(--sp-5);max-width:22ch;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2);text-wrap:balance}
-/* Dimension lines with arrowheads, labelled with the image's true size. */
-.dw-fig{position:relative;margin:0;padding:28px 34px 0 0}
+.dw-fig{position:relative;margin:0}
 .dw-frame{overflow:hidden;background:var(--soft-grey)}
 .dw-frame img{display:block;width:100%;height:auto}
 .dw-frame .roll-film{margin:0}.dw-frame video{display:block;width:100%;height:auto;background:#1C1C1E}
 /* APLOMB hovers on the sky ground; multiply drops the film's own pale ground into it. */
 .dw-frame-aplomb{background:#CED7DE}
 .dw-frame-aplomb video{background:none;mix-blend-mode:multiply;transform:scale(1.3);transform-origin:50% 74%}
-.dw-dim{position:absolute;color:var(--muted-foreground);--line:var(--stone)}
-.dw-dim i{font-style:normal;background:var(--background);padding:0 8px;position:relative;font-size:11px}
-.dw-dim-x{top:0;left:0;right:34px;height:16px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) right center/1px 100% no-repeat}
-.dw-dim-y{top:28px;bottom:28px;right:0;width:16px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center top/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center bottom/100% 1px no-repeat}
-.dw-dim-y i{writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 0}
 .dw-figno{margin-top:10px;color:var(--muted-foreground)}
 
 /* Parts list */
@@ -195,13 +187,9 @@
   @supports (animation-timeline: view()){
     .dw-frame{animation:hx-rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
     .dw-sentence{animation:hx-rise linear both;animation-timeline:view();animation-range:entry 5% entry 80%}
-    .dw-dim-x{animation:dw-draw-x linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
-    .dw-dim-y{animation:dw-draw-y linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
-    .hx-stage[data-ink=off] .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 80svh}
+            .hx-stage[data-ink=off] .hx-name{animation:hx-name linear both;animation-timeline:scroll(root);animation-range:0 80svh}
   }
 }
-@keyframes dw-draw-x{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
-@keyframes dw-draw-y{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes hx-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 @keyframes hx-name{to{letter-spacing:-.075em;opacity:.15}}
 
@@ -232,7 +220,6 @@ body:has(.hx) .site-header .lagos-clock{display:none}
 .caliper-scale{position:relative;justify-self:stretch;width:auto;margin-inline:calc(-1 * var(--gutter));height:15px;overflow:hidden;border-top:1px solid var(--tick)}
 /* Vernier: nine-tenths the pitch of the rule above, sliding as the page scrolls. */
 .caliper-vernier{position:absolute;inset:0 -72px 0 -72px;background:linear-gradient(90deg,var(--mark) 1px,transparent 1px) 0 0/36px 10px repeat-x,linear-gradient(90deg,var(--tick) 1px,transparent 1px) 0 0/7.2px 5px repeat-x;transform:translateX(calc(var(--travel,0) * -360px))}
-.caliper-readout{position:absolute;right:var(--gutter);bottom:0;padding:0 0 1px 8px;background:var(--background);font-size:11px;line-height:13px;color:var(--muted-foreground)}
 /* The needle breaks around the link, so it never strikes through a word. */
 .caliper-needle{position:absolute;top:0;bottom:0;left:var(--needle,0);width:1px;background:linear-gradient(var(--accent),var(--accent)) top/100% 22px no-repeat,linear-gradient(var(--accent),var(--accent)) bottom/100% 32px no-repeat;opacity:0;transition:left 560ms cubic-bezier(.34,1.45,.64,1),opacity var(--dur-medium) var(--ease)}
 .caliper[data-ready=true] .caliper-needle{opacity:1}

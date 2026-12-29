@@ -430,7 +430,7 @@ export function MaskWindow({ masks, fill }: { masks: { key: string; name: string
           <div key={item.key} className="pc-mask-shape" data-on={index === active || undefined} style={{ clipPath: `url(#${clipId('mask', item.key)})`, aspectRatio: String(item.ratio), '--r': item.ratio, backgroundImage: `url(${fill})` } as CSSProperties} />
         ))}
         <p className="pc-mask-name" aria-live="polite" key={mask.key}>{mask.name}</p>
-        <p className="pc-mask-note meta">Placeholder photo</p>
+        <p className="pc-mask-note meta">Concept photo</p>
       </div>
       <ul className="pc-mask-list" aria-label="Pastry masks">
         {masks.map((item, index) => (

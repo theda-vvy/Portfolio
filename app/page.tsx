@@ -55,11 +55,11 @@ export default function Home() {
       {/* The name is the brand. It comes apart into dots, and the dots draw the work. */}
       <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
-          <p className="hx-line">I design brands, products and experiences, and help businesses decide what to keep when they change.</p>
+          <p className="hx-line">I’m an art director. I decide how brands, products and campaigns should look, and direct the work until it’s finished.</p>
           <p className="meta hx-where"><LagosClock /></p>
           <a className="meta hx-count" href="#work">{pad(sheets.length)} projects <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
         </div>
-        <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
+        <h1 id="hx-title" className="sr-only">{founder.name}, {founder.shortRole.toLowerCase()}</h1>
         <HeroName name={founder.name} projects={sheets.map(({ slug, title }) => ({ slug, title }))} />
       </section>
 
@@ -83,13 +83,11 @@ export default function Home() {
                   <div className="dw-body">
                     <p className="dw-sentence">{project.question ?? project.summary}</p>
                     <figure className="dw-fig">
-                      <span className="dw-dim dw-dim-x meta" aria-hidden="true"><i>{image.width} px</i></span>
                       <div className={`dw-frame dw-frame-${project.slug}`} data-carry>
                         {image.video
                           ? <RollFilm src={image.video} poster={image.src} width={image.width} height={image.height} label={image.alt} eager={index === 0} />
                           : <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />}
                       </div>
-                      <span className="dw-dim dw-dim-y meta" aria-hidden="true"><i>{image.height} px</i></span>
                       <figcaption className="meta dw-figno">Fig. {pad(index + 1)}</figcaption>
                     </figure>
                   </div>

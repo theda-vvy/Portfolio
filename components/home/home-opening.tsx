@@ -3,11 +3,11 @@ import { ProjectCover } from '@/components/project-cover';
 import { findProject, type Project } from '@/lib/portfolio';
 
 // Three openings to test against the same lead project.
-// a: clear line + creative director (recommended). b and c: from the external review.
+// a: clear line + art director (recommended). b and c: from the external review.
 export const openings = {
   a: {
     headline: 'I design brands, products and experiences.',
-    context: 'I’m Oluwaseyi David, an independent designer and creative director. When a business changes, I help decide what to keep, what to change and how to carry it through to launch.',
+    context: 'I’m Oluwaseyi David, an art director. When a business changes, I help decide what to keep, what to change and how to carry it through to launch.',
   },
   b: {
     headline: 'I design brand identities, packaging and websites.',
@@ -15,7 +15,7 @@ export const openings = {
   },
   c: {
     headline: 'When a business changes, I start with what people still recognise.',
-    context: 'I’m Oluwaseyi David, an independent designer and creative director in Lagos. I design identities, packaging and websites.',
+    context: 'I’m Oluwaseyi David, an art director in Lagos. I design identities, packaging and websites.',
   },
 } as const;
 

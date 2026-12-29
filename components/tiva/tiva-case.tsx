@@ -144,49 +144,28 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
         <Say>The card comes first, because it is the part people carry.</Say>
         <Spread><Poster id="7r" col="1/span 5" /><Poster id="9l" col="8/span 4" drop={13} /></Spread>
         <Pic name="s13" alt="A dark Tiva card in front of a folded paper fan: Cards with your name. Infrastructure with ours." />
-        <Spread><Pic name="trio" className="tv-clear" col="1/span 7" width={1924} height={1558} alt="Three metal cards side by side: dark, sky and white pattern, and dark." /><Poster id="37l" col="9/span 4" drop={16} /></Spread>
-        <Climb ids={['6l', '39l', '38l', '6r']} />
+        <Climb ids={['38r', '35r', '12l']} />
         <div className="tv-two" data-step=""><Pic half name="s19" alt="A person carries a Tiva tote bag with the pattern in soft yellow." /><Pic half name="s30" alt="A white hoodie with lilac sleeves and stickers on the chest." /></div>
 
-        <Say>These posters show people at work and in shops. The strip always sits along the bottom.</Say>
+        <Say>Some posters show people at work and in shops.</Say>
         <Spread><Poster id="10r" col="2/span 4" drop={11} /><Poster id="12r" col="8/span 5" /></Spread>
-        <Climb ids={['1r', '17r', '4l']} />
-        <Pic name="m1" height={1280} alt="Three line-drawing posters on a wall in dappled light: a ship, a crane and an abacus." />
 
-        <Say>Some posters use a single illustration and very few words.</Say>
+        <Say>Others use a single illustration and very few words.</Say>
         <Spread><Poster id="14l" col="1/span 5" /><Poster id="33r" col="8/span 4" drop={13} /></Spread>
         <Vault />
         <Climb ids={['1l', '5l', '17l']} />
-        <Spread><Pic half name="s22" col="5/span 8" alt="A lilac jersey with an enlarged drawing across the front." /></Spread>
-        <Climb ids={['n17', 'n18', 'n19', '16r']} />
         <Pic name="s20" alt="White T-shirts. The back reads We lift. You launch. over a drawn crane." />
-        <Reel />
 
-        <Say>Others use the coins.</Say>
+        <Say>The coins and the steel structures get posters of their own.</Say>
         <Spread><Poster id="8r" col="1/span 4" drop={18} /><Cutout name="helix" width={2928} height={3448} style={{ '--col': '6/span 7' } as CSSProperties} alt="A chain of currency coins turns around a periwinkle Tiva coin." /></Spread>
-        <Climb ids={['40r', '11r', '16l']} />
-        <Spread><Pic name="s32" col="1/span 10" alt="Large silver coins line up on purple: Every currency. One centre." /></Spread>
-        <Spread><Poster id="5r" col="2/span 4" /><Poster id="37r" col="8/span 4" drop={9} /></Spread>
-        <Spread><Pic name="bill" col="3/span 10" alt="A roadside billboard with a navy Tiva coin turning in seven positions: Issue Verve, Visa and Mastercard cards under your brand." /></Spread>
-        <div className="tv-two" data-step="up"><Pic half className="tv-long" name="s25" alt="A wide poster above an escalator: Built for how money moves here." /><Pic half className="tv-long" name="s24" alt="A lit billboard with silver coins: Built for how money moves here." /></div>
+        <Climb ids={['5r', '27l', '33l']} />
+        <Reel />
         <div className="tv-behind"><Cutout name="momentum" width={3840} height={2400} alt="A line of silver coins rolls up and out of the page." /><Pic name="m3" className="tv-wide" height={1280} alt="A lit billboard on a dark wall: Built for how money moves here." /></div>
-
-        <Say>The steel and gel structures appear on posters too.</Say>
-        <Spread><Poster id="27l" col="1/span 5" /><Poster id="33l" col="8/span 4" drop={13} /></Spread>
-        <Climb ids={['7l', '39r', '8l']} />
-        <div className="tv-two" data-step=""><Pic half className="tv-long" name="s29" alt="Two pavement signs in evening light, one with the crane drawing and one with a customer." /><Pic half className="tv-long" name="s21" alt="An orange card folded like a tent: Issue Verve, Visa and Mastercard cards under your brand." /></div>
-        <Climb ids={['40l', '11l', '27r']} />
-        <Spread><Poster id="n1" col="2/span 4" /><Poster id="14r" col="8/span 5" drop={8} /></Spread>
-        <Spread><Pic name="s26" col="3/span 10" alt="Five coins in a row, from Apple Pay to Google Pay: Built for how money moves here." /></Spread>
-        <Climb ids={['38r', '35l', '10l']} />
-        <Spread><Poster id="35r" col="1/span 4" drop={11} /><Poster id="12l" col="7/span 5" /></Spread>
 
         <Say>And here is the stationery.</Say>
         <div className="tv-two tv-paper"><img src={`${APP}/s2-c.webp`} srcSet={`${APP}/s2-c-s.webp 892w, ${APP}/s2-c.webp 1785w`} sizes="(max-width: 760px) 90vw, 34vw" alt="Letterhead with the orange band across the top and a faint drawing in the paper." width={1785} height={2526} loading="lazy" /><div><img src={`${APP}/s2-a.webp`} srcSet={`${APP}/s2-a-s.webp 756w, ${APP}/s2-a.webp 1513w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The cream side of a business card: Gilchrist Emeremgini, CEO, Co Founder." width={1513} height={878} loading="lazy" /><img src={`${APP}/s2-b.webp`} srcSet={`${APP}/s2-b-s.webp 757w, ${APP}/s2-b.webp 1515w`} sizes="(max-width: 760px) 90vw, 34vw" alt="The near-black side of a business card: Enable More." width={1515} height={876} loading="lazy" /></div></div>
         <Pic name="s18" alt="Cream and near-black business cards on a rough piece of timber." />
         <Spread><Poster id="3l" col="1/span 5" /><Poster id="3r" col="8/span 4" drop={10} /></Spread>
-        <div className="tv-two" data-step=""><Pic half className="tv-long" name="s34" alt="A stack of partner books on a leather chair." /><Pic half className="tv-long" name="s28" alt="A periwinkle Tiva coin with silver currency coins around it: Every currency. One centre." /></div>
-        <Spread><Poster id="9r" col="2/span 4" drop={9} /><Poster id="4r" col="8/span 4" /></Spread>
         <Pic name="s23" className="tv-wide" alt="A bus shelter at night with a lit poster: One pool. Every card." />
       </section>
 

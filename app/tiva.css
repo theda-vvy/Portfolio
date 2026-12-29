@@ -58,14 +58,12 @@
 
 /* Pictures */
 .tv-part>.tv-pic.tv-after{margin-top:var(--air)}
-.tv-pic.tv-clear{background:none}
 .tv-pic{overflow:hidden;background:var(--soft)}
 .tv-pic img{width:100%;height:auto}
 .tv-part>.tv-pic.tv-wide{margin-inline:0}
 .tv-wide img{max-height:104vh;object-fit:cover}
 .tv-two .tv-pic{aspect-ratio:4/3}
 .tv-two .tv-pic img{height:100%;object-fit:cover}
-.tv-two .tv-pic.tv-long{aspect-ratio:16/9}
 .tv-pic[data-tone=lilac]{background:var(--lilac)}
 .tv-film{position:relative;overflow:hidden;background:var(--soft)}
 .tv-film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

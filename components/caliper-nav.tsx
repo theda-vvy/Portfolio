@@ -96,7 +96,6 @@ export function CaliperNav({ items }: { items: Item[] }) {
       </nav>
       <div className="caliper-scale" aria-hidden="true">
         <div className="caliper-vernier" />
-        <span className="caliper-readout meta">{(progress * 100).toFixed(1).padStart(5, '0')} mm</span>
       </div>
       <span className="caliper-needle" aria-hidden="true"><span className="caliper-tip meta">{reading}</span></span>
     </div>

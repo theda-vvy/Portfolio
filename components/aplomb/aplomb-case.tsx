@@ -5,7 +5,7 @@ import type { Project } from '@/lib/portfolio';
 import { aplombSizes } from '@/lib/aplomb-sizes';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
-import { AplombClips, AplombCompare, AplombDrift, AplombLoop, AplombPlumb, AplombScrub, AplombSketches, AplombSwap, AplombVersions, type Still } from '@/components/aplomb/aplomb-interactive';
+import { AplombClips, AplombCompare, AplombLoop, AplombPlumb, AplombScrub, AplombSwap, type Still } from '@/components/aplomb/aplomb-interactive';
 
 const base = '/projects/aplomb/';
 
@@ -50,9 +50,6 @@ const concepts: [string, string][] = [
   ['totem', 'Everything on one axis: a coaxial column for narrow streets.'],
 ];
 
-const views = ['¾ front high', 'Side', 'Front', 'Plan', 'Worm’s-eye', '¾ rear low'];
-const viewFiles = ['01-34-front-high', '02-side-elevation', '03-front-elevation', '04-plan-top', '05-worms-eye-wide', '06-rear34-low'];
-
 /** The current aircraft, each told the same way: standing, lowering its pod, and one part up close. */
 const family = [
   {
@@ -83,35 +80,11 @@ const family = [
 
 const gripFrames = Array.from({ length: 36 }, (_, index) => index);
 
-const progression: [string, string][] = [
-  ['v3', 'build/aplomb150-hero'],
-  ['v4.1', 'build/aplomb150-v4-1-hero'],
-  ['v6.1', 'build/aplomb150-v6-1-hero'],
-  ['v12', 'build/aplomb150-v12-hero'],
-  ['v16', 'build/aplomb150-v16-hero'],
-  ['v21', 'build/insp-v21-hero-final'],
-  ['v26', 'build/insp-v26-hero-final'],
-  ['v30', 'build/insp-v30-hero-final'],
-  ['v31', 'build/insp-hero31-hero31'],
-  ['Now', 'current/v150'],
-];
-
 const worlds: { name: string; render: string; sketch: [string, number, number]; alt: string }[] = [
   { name: 'Threshold', render: 'expressions/aplomb400-real-a-threshold-post', sketch: ['a1-threshold-28mm-hero', 1280, 1664], alt: 'The 400 hovering inside a tall stone arch, two people standing on the wet floor below.' },
   { name: 'Drift', render: 'expressions/aplomb400-real-b-drift-post', sketch: ['b1-drift-45mm-chase', 1280, 1664], alt: 'The 400 low over rippled sand, its hard shadow cast beside it.' },
   { name: 'Fog Shore', render: 'expressions/aplomb400-real-c-fogshore-post', sketch: ['c1-fogshore-85mm-profile', 1600, 1344], alt: 'The 400 in profile, hovering over a grey shoreline in fog.' },
   { name: 'Warehouse', render: 'expressions/aplomb400-real-d-warehouse-post', sketch: ['d1-warehouse-50mm-profile', 1600, 1664], alt: 'The 400 hovering in an empty warehouse over a wet concrete floor.' },
-];
-
-const shots: [string, string][] = [
-  ['01-fisheye-belly', 'fisheye, from under the belly'],
-  ['02-fisheye-close34', 'fisheye, close three-quarter'],
-  ['03-wormseye-14mm', 'worm’s-eye, 14 mm'],
-  ['04-fisheye-plunge', 'fisheye, plunging'],
-  ['05-dutch-18mm', 'dutch angle, 18 mm'],
-  ['06-end-on-16mm', 'end on, 16 mm'],
-  ['07-fisheye-pod-drop', 'fisheye, dropping the pod'],
-  ['08-tele-up-135mm', 'telephoto, looking up, 135 mm'],
 ];
 
 const palette = [
@@ -189,13 +162,6 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
           </article>
         ))}
         <p className="grid-12 ap-craft-foot meta"><span>Sizes are concept figures.</span></p>
-        <ol className="grid-12 ap-states">
-          {[
-            ['02-cargo-system-daylight', 'Cargo system', 'The 400 beside its pod in daylight.'],
-            ['03-first-clearance-dark', 'First clearance', 'The 400 just off the ground in the dark.'],
-            ['04-in-transit-dark', 'In transit', 'The 400 in flight in the dark.'],
-          ].map(([name, label, alt]) => <li key={name}><Pic name={`product_design/aplomb400-standard-${name}`} alt={alt} sizes="(max-width: 700px) 100vw, 33vw" /><span className="meta">{label}</span></li>)}
-        </ol>
       </Section>
 
       <Section title="Details you could put a hand on." id="ap-details" tone="ink" intro="These are the parts a person would open, hold or fix.">
@@ -229,11 +195,6 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             <figure><Pic name="details/aplomb150-v10-material-board" alt="The material board: a row of graphite, grey, white and orange samples." sizes="(max-width: 700px) 100vw, 40vw" /></figure>
           </div>
         </div>
-        <div className="grid-12 ap-pair">
-          <figure><Pic name="details/tr4-2-junction" alt="The frosted shoulder panel of the 400, with the frame and an orange run behind it." sizes="(max-width: 700px) 100vw, 50vw" /></figure>
-          <figure><Pic name="details/tr4-3-connections" alt="Connectors and an orange handle seen through the frosted panel." sizes="(max-width: 700px) 100vw, 50vw" /></figure>
-          <p className="ap-pair-note meta">The frosted panels let the frame and the orange power runs show through.</p>
-        </div>
         <Decision>Service panels go where a person can stand. On these aircraft that means the ends, not the sides.</Decision>
       </Section>
 
@@ -260,44 +221,9 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <Decision>Each one holds the load differently. All of them connect to it the same way. The family comes from that shared connection, not from styling.</Decision>
       </Section>
 
-      <Section title="What survived." id="ap-sketches" intro="The last concept sketches against drawings of the finished models, from the same six views. Drag across to see what held and what changed.">
-        <div className="grid-12">
-          <AplombSketches
-            aircraft={['30', '150', '400']}
-            views={views}
-            sets={Object.fromEntries(['30', '150', '400'].map((craft) => [craft, {
-              concept: viewFiles.map((file, view) => still(`sketches/aplomb${craft}-${file}`, `APLOMB ${craft}, ${views[view].toLowerCase()} view, as a concept sketch.`)),
-              current: viewFiles.map((file, view) => still(`sketches/aplomb${craft}-tr4-${file}`, `APLOMB ${craft}, ${views[view].toLowerCase()} view, drawn from the finished model.`)),
-            }]))}
-          />
-        </div>
-      </Section>
-
-      <Section title="Compared side by side." id="ap-build" intro="Each aircraft was built to scale and changed one version at a time, always under the same light and camera. That way every change could be judged side by side, not from memory. The versions with an orange band are earlier ones; the last is the aircraft as it is now.">
-        <div className="grid-12">
-          <AplombVersions items={progression.map(([label, name]) => ({ label, still: still(name, label === 'Now' ? 'The 150 as it is now, without the bands.' : `The 150 at ${label}, an earlier version.`) }))} />
-        </div>
-        <div className="grid-12 ap-pair ap-swaps">
-          <figure><AplombSwap a={still('current/v30', 'The 30 as it is now.')} b={still('build/insp-a30v1-a30-hero', 'The 30 at v1.')} aLabel="The 30 now" bLabel="v1" sizes="(max-width: 700px) 100vw, 50vw" /></figure>
-          <figure><AplombSwap a={still('current/v400', 'The 400 as it is now.')} b={still('build/insp-a400v1-a400-hero', 'The 400 at v1.')} aLabel="The 400 now" bLabel="v1" sizes="(max-width: 700px) 100vw, 50vw" /></figure>
-        </div>
-        <div className="grid-12 ap-clay">
-          {['30', '150', '400'].map((cls) => <figure key={cls}><AplombSwap a={still(`current/h${cls}clay`, '')} b={still(`current/h${cls}`, '')} aLabel={`The ${cls} in clay`} bLabel="In material" sizes="(max-width: 700px) 100vw, 33vw" /></figure>)}
-        </div>
-        <div className="grid-12 ap-rules">
-          <h3 className="ap-h3">One machine, one scale.</h3>
-          <ul>
-            <li>Three fastener sizes across all three aircraft</li>
-            <li>One shape for every mounting base</li>
-            <li>Texture you only see up close</li>
-            <li>Lights off by default</li>
-          </ul>
-        </div>
+      <Section title="A skin you can see through." id="ap-build" intro="Part of the shell became frosted, so the frame and equipment inside show through. The frost had to be just enough: too much hid everything, too little read as glass.">
         <div className="grid-12 ap-translucent">
-          <div className="ap-translucent-copy">
-            <h3 className="ap-h3">A skin you can see through.</h3>
-            <p>Part of the shell became frosted, so the frame and equipment inside show through. The frost had to be just enough: too much hid everything, too little read as glass. The layout was settled on the 400 first, then carried to the other two.</p>
-          </div>
+          <p className="ap-side">The layout was settled on the 400 first, then carried to the other two.</p>
           <AplombCompare
             className="ap-translucent-compare"
             before={still('build/f150-block-elevated', 'The 150 from above with its panels blocked out in solid blue.')}
@@ -311,20 +237,10 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         <div className="ap-assemble">
           <Loop name="aplomb400-assemble" label="The 400’s shoulder panels, battery hatches, packs and cargo doors flying apart and settling back." />
         </div>
-        <div className="grid-12 ap-pair">
-          <figure><Pic name="build/tr400-0-before-opaque" alt="The 400 with its opaque shell, before the translucent pass." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Before: opaque</figcaption></figure>
-          <figure><Pic name="build/tr4-1-shoulder34" alt="The frosted shoulder of the 400, with the frame and equipment showing through." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">After: frosted shoulder</figcaption></figure>
-        </div>
       </Section>
 
       <Section title="Different settings." id="ap-expressions" tone="ink" intro="With the product settled, I tested how far its look could stretch without changing the product.">
         <figure className="ap-bleed"><Pic name="expressions/aplomb400-breakaway-a2-detail-4k" alt="The 400 at dusk over a maritime pod station, lifting its pod clear of the deck." /><figcaption className="grid-12 meta"><span>Breakaway, a pod station at sea</span></figcaption></figure>
-        <div className="grid-12 ap-moods">
-          <figure><Pic name="expressions/aplomb400-ice1-1-complete" alt="The 400 in a pale, luminous polymer." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Ice</figcaption></figure>
-          <figure><Pic name="expressions/aplomb400-dr3-finishing-v2" alt="A close, soft-focus view of the 400’s translucent rotor tower in cool light." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Dream, the 400</figcaption></figure>
-          <figure><Pic name="current/dream150" alt="The 150 in a see-through, ice-blue skin." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Dream, the 150</figcaption></figure>
-          <figure><Pic name="current/dream30" alt="The 30 in a see-through, ice-blue skin, from just above the ring." sizes="(max-width: 700px) 100vw, 50vw" /><figcaption className="meta">Dream, the 30</figcaption></figure>
-        </div>
         <header className="grid-12 ap-sub">
           <h3 className="ap-h3">Worlds built for it.</h3>
           <p>Four places built for the 400, each sketched before it was rendered. Each is made of one material, with a person for scale. Hover or tap to see the sketch.</p>
@@ -344,14 +260,6 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
             </div>
           ))}
         </div>
-        <div className="grid-12 ap-shoot">
-          {[
-            ['four-rings', 'Four Rings', 'The 150’s four guard rings casting their shadow on sand.'],
-            ['downwash', 'Downwash', 'The 150 over dark water, its downwash rippling the surface.'],
-            ['the-stack', 'The Stack', 'The 150 above a field of pods.'],
-          ].map(([name, label, alt]) => <figure key={name}><Pic name={`expressions/aplomb150-${name}-45`} alt={alt} sizes="(max-width: 700px) 100vw, 33vw" /><figcaption className="meta">{label}</figcaption></figure>)}
-        </div>
-        <Decision>Every scene for the 150 comes from something it does: its four rings, its downwash, its pods.</Decision>
       </Section>
 
       <Section title="Orange means touch here." id="ap-brand" intro="The brand uses the product’s own rules: off-white and graphite, a class number, and one orange that only ever marks something a person touches.">
@@ -368,23 +276,11 @@ export function AplombCase({ project, next }: { project: Project; next?: Project
         </div>
         <figure className="ap-brand-hero"><Pic name="brand/aplomb400-04-fisheye-plunge" alt="The 400 cut out on the page, plunging towards the camera through a fisheye lens." /></figure>
         <div className="grid-12 ap-brand-note"><p className="ap-side">The marketing shots push the angles. Each aircraft is cut out, so it can sit on any layout.</p></div>
-        <AplombDrift>
-          {['30', '150', '400'].map((cls) => (
-            <ul key={cls} className="ap-drift-col" aria-label={`APLOMB ${cls}`}>
-              <li className="meta ap-drift-label" aria-hidden="true">APLOMB {cls}</li>
-              {shots.map(([shot, alt]) => <li key={shot}><Pic name={`brand/aplomb${cls}-${shot}`} alt={`The ${cls}, ${alt}.`} sizes="(max-width: 700px) 50vw, 30vw" /></li>)}
-            </ul>
-          ))}
-        </AplombDrift>
       </Section>
 
       <Section title="The pod system, moving." id="ap-motion" intro="Five short films of the 400 doing its one job: lifting, carrying and lowering a pod. The rotors were slowed so the blades read as blades, not a blur.">
         <div className="grid-12">
           <AplombClips clips={clips.map(([name, title, label]) => ({ src: `${base}motion/aplomb400-${name}.mp4`, poster: `${base}motion/aplomb400-${name}.jpg`, name: title, label }))} />
-        </div>
-        <div className="ap-loops">
-          <figure className="ap-loop-pass"><Loop name="aplomb400-pass" frame="f0091" label="The 400 crossing the frame in flight." /></figure>
-          <figure className="ap-loop-breathe"><Loop name="aplomb150-turntable" label="The 150 turning a full circle." /></figure>
         </div>
       </Section>
 

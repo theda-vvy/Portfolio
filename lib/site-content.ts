@@ -6,12 +6,12 @@ export const founder = {
   bookingUrl: 'https://calendly.com/hello-oluwaseyidavid/30min',
   city: 'Lagos',
   country: 'Nigeria',
-  role: 'Independent Designer and Creative Director',
-  shortRole: 'Independent designer & creative director',
+  role: 'Art Director',
+  shortRole: 'Art director',
   siteUrl: 'https://oluwaseyidavid.com',
   portrait: { src: '/images/about/portrait.webp', alt: 'Oluwaseyi David on a terrace in a brown cap and a pale blue shirt, holding a red iced drink.', width: 1200, height: 1500 },
   portraitPlaceholder: '[PORTRAIT]',
-  socialLinks: [] as { label: string; url: string }[],
+  socialLinks: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/oluwaseydavid/' }] as { label: string; url: string }[],
 };
 
 export const navigation = [
@@ -26,23 +26,23 @@ export const letsTalk = { label: 'Let’s talk', href: '/contact' };
 
 export const content = {
   positioning:
-    'I help growing businesses become easier to understand, trust and choose.',
+    'I work out how a brand should look, then direct the images, type and motion that get it there.',
   description:
-    'Independent designer and creative director in Lagos. Brand strategy and identity, product design and visualisation, and digital experiences.',
+    'Art director in Lagos. I direct how brands, products and campaigns look, from the first idea to the finished work.',
   hero: {
     headline: 'You’ve put a lot into this.',
     emphasis: 'Let’s help people see it.',
-    supporting: `I’m ${founder.name}, an independent designer and strategist in Lagos. I help founders clarify what they mean, express it properly and carry it across identity, digital and everything in between.`,
+    supporting: `I’m ${founder.name}, an art director in Lagos. I help founders clarify what they mean, express it properly and carry it across identity, digital and everything in between.`,
   },
   introduction: {
     headline: 'Sometimes the business is good, but people cannot see it yet.',
     body: 'The message is unclear. The identity says one thing. The website says another. Or the business has simply outgrown the version people still meet. That is usually where I come in.',
   },
   about: {
-    introduction: `I’m ${founder.name}, an independent designer and creative director working from Lagos.`,
+    introduction: `I’m ${founder.name}, an art director working from Lagos.`,
     paragraphs: [
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
-      'We work together to find a direction, then I turn it into an identity, website or experience that feels right for your business and the people you want to reach. I lead the work and bring in trusted specialists when we need them.',
+      'We agree on a direction together. Then I direct how it looks: the pictures, the type, the colour, the layout and the way it moves. I make the key pieces myself and bring in trusted specialists when we need them.',
     ],
     personal:
       'Away from the screen, I value good conversations, community, family, time alone and the kind of observation that usually becomes useful later.',
@@ -51,19 +51,27 @@ export const content = {
   capabilities: [
     {
       title: 'Brand',
-      body: 'Strategy, positioning, naming, verbal identity, visual identity and guidelines.',
+      body: 'Visual identity and guidelines, with the strategy, naming and words behind them.',
     },
     {
       title: 'Product',
-      body: 'Product concepts, industrial design explorations, furniture, 3D and product visualisation.',
+      body: 'Product concepts, furniture, 3D and the images that show how something works.',
     },
     {
       title: 'Experience',
-      body: 'Websites, digital experiences, campaigns, motion and art direction.',
+      body: 'Campaigns, films and motion, websites and digital experiences.',
     },
   ],
   // Three ways to work together, written as situations. No prices on the site.
   offers: [
+    {
+      id: 'art-direction',
+      title: 'Art direction',
+      situation: 'Our team needs an art director.',
+      body: 'I set how a campaign, launch or website should look, make the key pieces and guide your team through the rest. For a single project or ongoing.',
+      example: { label: 'See EVOQUE', href: '/work/evoque' },
+      discipline: 'experience',
+    },
     {
       id: 'brand-development',
       title: 'Brand development',
@@ -80,14 +88,6 @@ export const content = {
       example: { label: 'Talk about a launch', href: '/contact' },
       discipline: 'object',
     },
-    {
-      id: 'creative-direction',
-      title: 'Creative direction',
-      situation: 'Our team needs a design lead.',
-      body: 'I set the direction for a website or campaign, make the key pieces and work with your team as the rest takes shape. For a single project or ongoing.',
-      example: { label: 'See EVOQUE', href: '/work/evoque' },
-      discipline: 'experience',
-    },
   ],
   capabilityNote:
     'Some projects need everything. Others need one thing done well. I plan the work around what you need.',
@@ -102,7 +102,7 @@ export const content = {
     },
     {
       title: 'Make it real.',
-      body: 'I turn the direction into words, an identity and the things you need. We look at the work together and refine it.',
+      body: 'I make the key pieces and direct the rest, so it all looks like one brand. We look at the work together and refine it.',
     },
     {
       title: 'Put it to work.',

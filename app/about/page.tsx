@@ -16,11 +16,11 @@ export default function About() {
       <section className="dw" aria-labelledby="ab-who">
         <SheetHead no="Sheet 02" id="ab-who" title="Who I am" />
         <div className="pg-row">
-          <TitleBlock rows={[['Name', founder.name], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')]]} />
+          <TitleBlock rows={[['Name', founder.name], ['Role', founder.shortRole], ['Based in', `${founder.city}, ${founder.country}`], ['Practice', content.capabilities.map(({ title }) => title).join(', ')]]} />
           <div className="pg-main">
             <p className="pg-lead">I ask questions early, so there is less guessing later.</p>
             <div className="ab-bio">
-              <DrawnFigure width={portrait.width} height={portrait.height} caption={`Fig. 01 · ${founder.city}`}>
+              <DrawnFigure caption={`Fig. 01 · ${founder.city}`}>
                 <Image unoptimized src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} decoding="async" />
               </DrawnFigure>
               <div className="pg-copy">
@@ -41,7 +41,7 @@ export default function About() {
       <section className="dw" aria-labelledby="ab-what">
         <SheetHead no="Sheet 03" id="ab-what" title="What I do" note={`Disciplines 01–${pad(content.capabilities.length)}`} link={{ label: 'See the work', href: '/work' }} />
         <div className="ww-intro grid-12">
-          <p className="ww-lead">What I can help with.</p>
+          <p className="ww-lead">What I direct.</p>
         </div>
         <ol className="ww-list">
           {content.capabilities.map(({ title, body }, index) => (

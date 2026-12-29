@@ -4,7 +4,7 @@ import { MoreRow, PageTitle, SheetHead } from '@/components/sheet';
 import { content, founder } from '@/lib/site-content';
 import { pageMetadata } from '@/lib/metadata';
 
-export const metadata = pageMetadata('Contact', '/contact', `Start a conversation with ${founder.name}, an independent designer and creative director based in Lagos.`);
+export const metadata = pageMetadata('Contact', '/contact', `Start a conversation with ${founder.name}, an art director based in Lagos.`);
 
 export default function Contact() {
   return (

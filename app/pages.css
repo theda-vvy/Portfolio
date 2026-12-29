@@ -37,7 +37,6 @@
 .pg-halves p{margin:0;max-width:52ch;color:var(--muted-foreground)}
 
 /* Figures without a single true size go without dimension lines. */
-.dw-fig-plain{padding:0}
 
 /* About */
 .ab-bio{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--grid-gap);row-gap:var(--sp-4);padding-top:var(--sp-5)}

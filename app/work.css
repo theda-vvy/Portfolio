@@ -41,14 +41,12 @@
 .wb-sheet[data-off=true]{visibility:hidden;pointer-events:none;transition-delay:0s,0s,0s,0s,var(--glide),0s,0s}
 .wb-link:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 
-/* Crosshair: two hairlines and a coordinate readout that follow the pointer. */
+/* Crosshair: two hairlines that follow the pointer. */
 .wb-cross{position:absolute;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none;opacity:0;transition:opacity var(--dur-short) var(--ease)}
 .wb-board:hover .wb-cross{opacity:1}
 .wb-cross::before,.wb-cross::after{content:'';position:absolute;background:var(--accent);opacity:.55}
 .wb-cross::before{left:-200vw;width:400vw;top:0;height:1px}
 .wb-cross::after{top:-200vh;height:400vh;left:0;width:1px}
-.wb-read{position:absolute;left:10px;top:8px;white-space:pre;color:var(--accent)!important;font-size:10px;letter-spacing:.06em}
-.wb-board[data-hover=true] .wb-read{opacity:0}
 
 .wb-index{margin-top:var(--sp-4)}
 

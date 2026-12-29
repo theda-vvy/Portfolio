@@ -806,7 +806,7 @@ export const projects: Project[] = [
     collaboration: 'Self-initiated',
     credits: ['Oluwaseyi David · Strategy, verbal identity, logo, mascot, illustration system, patterns, image masks and website'],
     disciplines: ['Strategy', 'Verbal identity', 'Logo', 'Mascot', 'Illustration system', 'Patterns', 'Image masks', 'Website'],
-    projectStatus: 'Self-initiated concept. Puddle & Crumb is not a real business, and the photography is placeholder.',
+    projectStatus: 'Self-initiated concept. Puddle & Crumb is not a real business.',
     cover: { src: '/projects/puddle-and-crumb/cover.webp', width: 1600, height: 2000, alt: 'Puddle, a duck in yellow wellies, stomping through a puddle on Welly Yellow.' },
     hero: { src: '/projects/puddle-and-crumb/il/04-website/hero-stomp.webp', width: 900, height: 900, alt: 'Puddle stomping through a puddle with a croissant under her wing.' },
     identity: { src: '/projects/puddle-and-crumb/mock/instagram-post-17.webp', width: 1800, height: 2250, alt: 'Two Puddle & Crumb menus with Puddle by the oven and on her swing.' },
