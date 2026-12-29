@@ -18,11 +18,6 @@ const ease = (n: number) => (n < 0.5 ? 4 * n ** 3 : 1 - (-2 * n + 2) ** 3 / 2);
 const phase = (t: number, start: number, end: number) => ease(clamp((t - start) / (end - start)));
 const at = (shape: Pair[], k: number): Point[] => shape.map(([x0, y0, x1, y1]) => [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k]);
 const draw = (points: Point[]) => `M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`;
-const mix = (from: number[], to: number[], k: number) => `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * k)).join(' ')})`;
-
-const black = [0, 0, 0];
-const oldOrange = [255, 146, 51];
-const evergreen = [1, 62, 40];
 
 /** The line through two points, run on past both of them. */
 function through([x0, y0]: Point, [x1, y1]: Point, by: number) {
@@ -52,10 +47,10 @@ function frameAt(t: number) {
   const [left, right] = slopes;
   const show = clamp(Math.min((t - 0.36) / 0.16, (0.99 - t) / 0.12));
   return {
-    roof: slopes.map((points, i) => ({ d: k === 1 ? (i ? '' : joined) : draw(points), fill: mix(i ? oldOrange : black, evergreen, k) })),
+    roof: slopes.map((points, i) => (k === 1 ? (i ? '' : joined) : draw(points))),
     letters: letters.map((contours, i) => {
       const l = phase(t, 0.02 + (6 - i) * 0.02, 0.4 + (6 - i) * 0.02);
-      return { d: contours.map(shape => draw(at(shape, l))).join(''), fill: mix(black, evergreen, l) };
+      return contours.map(shape => draw(at(shape, l))).join('');
     }),
     guides: [through(left[0], left[1], 70 * show), through(left[2], left[3], 70 * show), through(left[4], left[3], 70 * show), through(right[7], right[8], 70 * show), through(left[5], [right[9][0], left[5][1]], 70 * show)],
     show,
@@ -65,26 +60,41 @@ function frameAt(t: number) {
 
 const first = frameAt(0);
 
+/** The logo itself. It is drawn twice, once in each logo's colours, and the handle decides how much of each shows. */
+function Logo() {
+  return (
+    <svg viewBox="40 0 920 300" aria-hidden="true">
+      <g className="sc-evolve-guides" data-guides opacity={0}>{first.guides.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}</g>
+      {first.letters.map((d, i) => <path key={i} data-letter={i} d={d} fillRule="evenodd" />)}
+      {first.roof.map((d, i) => <path key={i} data-roof={i} d={d} />)}
+      <path data-registered d={evolutionRegistered} fillRule="evenodd" />
+    </svg>
+  );
+}
+
 /**
- * The old logo turning into the new one. It plays once when it comes into view; the handle moves it back and forth.
- * With reduced motion it rests on the new logo and only the handle moves it.
+ * The old logo turning into the new one as a handle crosses from the old white ground to the new green one.
+ * It plays once when it comes into view, then the handle moves it back and forth. With reduced motion it rests
+ * on the new logo and only the handle moves it.
  */
 export function SchleppEvolution() {
   const root = useRef<HTMLDivElement>(null);
-  const svg = useRef<SVGSVGElement>(null);
   const range = useRef<HTMLInputElement>(null);
   const running = useRef(0);
   const touched = useRef(false);
 
   const paint = useCallback((t: number) => {
-    const stage = svg.current;
+    const stage = root.current;
     if (!stage) return;
     const now = frameAt(t);
-    stage.querySelectorAll('[data-roof]').forEach((path, i) => { path.setAttribute('d', now.roof[i].d); path.setAttribute('fill', now.roof[i].fill); path.setAttribute('stroke', now.roof[i].fill); });
-    stage.querySelectorAll('[data-letter]').forEach((path, i) => { path.setAttribute('d', now.letters[i].d); path.setAttribute('fill', now.letters[i].fill); });
-    stage.querySelectorAll('line').forEach((line, i) => ['x1', 'y1', 'x2', 'y2'].forEach((name, n) => line.setAttribute(name, now.guides[i][n].toFixed(2))));
-    stage.querySelector('[data-guides]')?.setAttribute('opacity', String(now.show));
-    stage.querySelector('[data-registered]')?.setAttribute('opacity', String(now.registered));
+    stage.style.setProperty('--t', t.toFixed(4));
+    stage.querySelectorAll('svg').forEach(svg => {
+      svg.querySelectorAll('[data-roof]').forEach((path, i) => path.setAttribute('d', now.roof[i]));
+      svg.querySelectorAll('[data-letter]').forEach((path, i) => path.setAttribute('d', now.letters[i]));
+      svg.querySelectorAll('line').forEach((line, i) => ['x1', 'y1', 'x2', 'y2'].forEach((name, n) => line.setAttribute(name, now.guides[i][n].toFixed(2))));
+      svg.querySelector('[data-guides]')?.setAttribute('opacity', String(now.show));
+      svg.querySelector('[data-registered]')?.setAttribute('opacity', String(now.registered));
+    });
     range.current?.setAttribute('aria-valuetext', t < 0.05 ? '2023 logo' : t > 0.95 ? '2026 logo' : 'Between the two');
   }, []);
 
@@ -100,12 +110,12 @@ export function SchleppEvolution() {
       const start = performance.now() + 900;
       const tick = (time: number) => {
         if (touched.current) return;
-        const t = clamp((time - start) / 3600);
+        const t = clamp((time - start) / 4400);
         set(t);
         if (t < 1) running.current = requestAnimationFrame(tick);
       };
       running.current = requestAnimationFrame(tick);
-    }, { threshold: 0.75 });
+    }, { threshold: 0.6 });
     observer.observe(element);
     return () => { observer.disconnect(); cancelAnimationFrame(running.current); };
   }, [paint]);
@@ -113,15 +123,14 @@ export function SchleppEvolution() {
   const stop = () => { touched.current = true; cancelAnimationFrame(running.current); };
 
   return (
-    <div ref={root} className="grid-12 sc-evolve">
-      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An inline SVG drawing needs role="img" for its label. */}
-      <svg ref={svg} viewBox="40 0 920 300" role="img" aria-label="The 2023 Schlepp logo, a lowercase name with a small roof over the e, turning into the 2026 logo, where the roof has become a mountain beside the name.">
-        <g className="sc-evolve-guides" data-guides opacity={0}>{first.guides.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}</g>
-        {first.letters.map((letter, i) => <path key={i} data-letter d={letter.d} fill={letter.fill} fillRule="evenodd" />)}
-        {first.roof.map((part, i) => <path key={i} data-roof d={part.d} fill={part.fill} stroke={part.fill} strokeWidth={0.4} />)}
-        <path data-registered d={evolutionRegistered} fillRule="evenodd" />
-      </svg>
-      <input ref={range} type="range" min={0} max={1} step={0.005} defaultValue={0} aria-label="Move between the 2023 logo and the 2026 logo" aria-valuetext="2023 logo" onPointerDown={stop} onKeyDown={stop} onInput={event => { stop(); paint(Number(event.currentTarget.value)); }} />
+    <div className="grid-12 sc-evolve">
+      <div ref={root} className="sc-evolve-stage">
+        <p className="sr-only">The 2023 Schlepp logo, a lowercase name with a small roof over the e, turns into the 2026 logo, where the roof has become a mountain beside the name.</p>
+        <div className="sc-evolve-new"><Logo /></div>
+        <div className="sc-evolve-old"><Logo /></div>
+        <span className="sc-evolve-edge" aria-hidden="true" />
+        <input ref={range} dir="rtl" type="range" min={0} max={1} step={0.005} defaultValue={0} aria-label="Move between the 2023 logo and the 2026 logo" aria-valuetext="2023 logo" onPointerDown={stop} onKeyDown={stop} onInput={event => { stop(); paint(Number(event.currentTarget.value)); }} />
+      </div>
     </div>
   );
 }
