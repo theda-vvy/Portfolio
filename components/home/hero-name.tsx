@@ -162,8 +162,7 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
       if (event.pointerType === 'touch') return;
       area.dataset.pointer = pointer.on ? 'on' : 'off';
       mark.style.transform = `translate(${pointer.toX}px, ${pointer.toY}px)`;
-      const pad = (value: number) => String(Math.round(value)).padStart(4, '0');
-      mark.dataset.read = phase === 'project' ? `Open ${at(played).title}` : `x ${pad(pointer.toX)}  y ${pad(pointer.toY)}`;
+      mark.dataset.read = phase === 'project' ? `Open ${at(played).title}` : '';
     };
     const leave = () => { pointer.on = false; onFoot = false; area.dataset.pointer = 'off'; };
     // Clicking the name moves on to a project; clicking a project opens it.
