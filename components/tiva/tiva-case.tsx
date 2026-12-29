@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
-import { Band, Draw, Film, Logo, MotionToggle, Pattern, Vault } from '@/components/tiva/tiva-motion';
+import { Band, Draw, Film, Logo, LogoBuild, MotionToggle, Pattern, Vault } from '@/components/tiva/tiva-motion';
 import { Cover, Cutout, Field, Poster, Reel, Responses, Terrace, Viewer } from '@/components/tiva/tiva-craft';
 
 /*
@@ -54,7 +54,7 @@ const scope = [
   ['Strategy', 'Brand strategy, verbal strategy'],
   ['Identity', 'Logo, colour, patterns, illustration'],
   ['3D and motion', 'Structures, coins, cards, films'],
-  ['Team', 'Just me'],
+  ['Role', 'Sole designer and strategist'],
 ];
 
 export function TivaCase({ project, next }: { project: Project; next?: Project }) {
@@ -62,8 +62,8 @@ export function TivaCase({ project, next }: { project: Project; next?: Project }
     <main id="main" className="tv">
       <header className="tv-top">
         <a href="/work" className="tv-back"><span aria-hidden="true"><LinkArrow /></span>All work</a>
-        <h1><Logo /></h1>
-        <div><p>Tiva helps crypto apps give their users a payment card. I built the brand on my own, from the strategy to the 3D.</p><MotionToggle /></div>
+        <h1><LogoBuild /></h1>
+        <div><p>Tiva helps crypto apps give their users a payment card. I was responsible for the full brand, from strategy and voice to identity, illustration and 3D.</p><MotionToggle /></div>
       </header>
       <Cover />
       <dl className="tv-scope">

@@ -26,9 +26,19 @@ function Loop({ name, label, className, eager, frame = 'f0001' }: { name: string
   return <AplombLoop src={`${base}motion/${name}.mp4`} poster={`${base}motion/${name}-${frame}-shell.jpg`} label={label} className={className} eager={eager} />;
 }
 
-/** The wordmark carried on the side of every aircraft. */
+/** Where each letter's line is tied: across, down. */
+const TIES = [[214, 4], [399, 4], [582, 4], [931, 4], [1205, 92], [1483, 4]];
+
+/** The wordmark carried on the side of every aircraft. Its letters are lowered on lines, and swing until they hang true. */
 function AplombLogo() {
-  return <svg viewBox={aplombLogo.viewBox} role="img" aria-label="APLOMB" fill="currentColor" fillRule="evenodd">{aplombLogo.paths.map((path) => <path key={path.slice(0, 24)} d={path} />)}</svg>;
+  return <svg viewBox={aplombLogo.viewBox} role="img" aria-label="APLOMB" fill="currentColor" fillRule="evenodd">{aplombLogo.paths.map((path, index) => {
+    const [x, y] = TIES[index];
+    return (
+      <g key={path.slice(0, 24)} className="ap-letter" style={{ '--n': index, '--x': `${x}px` } as CSSProperties}>
+        <g><g><rect className="ap-tie" x={x - 2} y="-300" width="4" height={300 + y} /><path d={path} /></g></g>
+      </g>
+    );
+  })}</svg>;
 }
 
 function Section({ title, id, intro, tone = 'shell', children }: { title: string; id: string; intro?: ReactNode; tone?: 'shell' | 'ink' | 'datum'; children: ReactNode }) {
