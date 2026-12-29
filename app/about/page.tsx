@@ -62,14 +62,6 @@ export default function About() {
             <li key={title}><span className="meta">{pad(index + 1)}</span><h3>{title}</h3><p>{body}</p></li>
           ))}
         </ol>
-      </section>
-
-      <section className="dw" aria-labelledby="ab-with">
-        <SheetHead no="Sheet 05" id="ab-with" title="Working together" />
-        <div className="pg-row">
-          <p className="pg-lead pg-side">Serious about the work. Easy to work with.</p>
-          <ul className="pg-main pg-lines">{content.relationship.map((line) => <li key={line}>{line}</li>)}</ul>
-        </div>
         <MoreRow label="CV" href="/hire">My experience so far</MoreRow>
       </section>
     </main>

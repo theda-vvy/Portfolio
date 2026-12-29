@@ -109,13 +109,6 @@ export const content = {
       body: 'You leave with the files and guidance to use the brand confidently, from your website to everyday communication.',
     },
   ],
-  relationship: [
-    'I ask before I prescribe.',
-    'I explain why a decision matters.',
-    'I prefer honest conversations to impressive presentations.',
-    'I keep the next step clear.',
-    'When a project needs another specialist, I build the right team around it.',
-  ],
   contact: {
     headline: 'Tell me what you’re building.',
     body: 'You don’t need a perfect brief. Tell me what you’re building, what feels stuck, or what you’d like to do differently.',
