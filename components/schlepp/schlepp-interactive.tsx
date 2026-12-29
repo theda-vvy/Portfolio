@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { LinkArrow } from '@/components/link-arrow';
-import { familyMarks, lockups, loadwaysMark, nookMark, schleppLetters, schleppMark } from '@/lib/schlepp-marks';
+import { familyMarks, lockups, schleppLetters, schleppMark } from '@/lib/schlepp-marks';
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -43,7 +43,7 @@ export function SchleppPointer({ children, className = '', style }: { children: 
 }
 
 /** Writes how far the element has travelled through the viewport as --p (0 when its top meets the bottom, 1 when its bottom meets the top). */
-function useScrollProgress<T extends HTMLElement>(span: 'through' | 'pinned' = 'through') {
+function useScrollProgress<T extends HTMLElement>() {
   const node = useRef<T>(null);
   useEffect(() => {
     const element = node.current;
@@ -54,7 +54,7 @@ function useScrollProgress<T extends HTMLElement>(span: 'through' | 'pinned' = '
       frame = 0;
       const box = element.getBoundingClientRect();
       const vh = window.innerHeight;
-      const p = span === 'pinned' ? -box.top / Math.max(1, box.height - vh) : (vh - box.top) / (vh + box.height);
+      const p = (vh - box.top) / (vh + box.height);
       element.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -62,7 +62,7 @@ function useScrollProgress<T extends HTMLElement>(span: 'through' | 'pinned' = '
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
-  }, [span]);
+  }, []);
   return node;
 }
 
@@ -199,68 +199,23 @@ export function SchleppLockup({ name, mark, word, className, label }: { name: Lo
   );
 }
 
-/**
- * One mark, three states in one frame: a dashed shape, one colour, then its colour on its ground.
- * It steps on its own while on screen; the step buttons, or hovering them, take over.
- */
-export function SchleppMarkStates({ name, steps }: { name: 'nook' | 'loadways'; steps: { label: string; ground: string; ink: string; body: string }[] }) {
-  const mark = name === 'nook' ? nookMark : loadwaysMark;
-  const [step, setStep] = useState(0);
-  const [held, setHeld] = useState(false);
-  const node = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const element = node.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!visible || held || reduceMotion()) return;
-    const timer = window.setInterval(() => setStep((value) => (value + 1) % steps.length), 2400);
-    return () => window.clearInterval(timer);
-  }, [visible, held, steps.length]);
-  const current = steps[step];
-  return (
-    <div ref={node} className="sc-states" style={{ '--g': current.ground, '--ink': current.ink } as CSSProperties} data-step={step}>
-      <SchleppPointer className="sc-states-panel">
-        <svg viewBox={mark.viewBox} aria-hidden="true">
-          <path className="sc-states-shape" d={mark.d} fillRule={name === 'nook' ? 'evenodd' : 'nonzero'} pathLength={1} />
-        </svg>
-      </SchleppPointer>
-      <ol className="sc-states-steps" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
-        {steps.map((item, index) => (
-          <li key={item.label}>
-            <button type="button" aria-pressed={index === step} onClick={() => { setStep(index); setHeld(true); }} onPointerEnter={() => setStep(index)} onFocus={() => { setStep(index); setHeld(true); }}>
-              <span className="meta">0{index + 1}</span>
-              <span className="sc-states-label">{item.label}</span>
-              <span className="sc-states-body">{item.body}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 export type Arm = {
   id: string;
   name: string;
-  role: string;
-  line: string;
-  horizon: string;
+  /** What it does, in a word or two. */
+  field: string;
+  /** What it gives back. */
+  gives: string;
+  body: string;
+  tagline: string;
   ground: string;
-  groundName: string;
   text: string;
   muted: string;
-  alt: string;
-  altName: string;
   lockup?: { name: Lockup; mark: string; word: string };
 };
 
 /**
- * Four arms, one house. The new ground wipes in from where you clicked, and Orange does the same job on every one.
+ * Four brands and what each gives back. The new ground wipes in from where you clicked.
  * While on screen and untouched, it walks through the arms by itself.
  */
 export function SchleppArms({ arms }: { arms: Arm[] }) {
@@ -324,44 +279,27 @@ export function SchleppArms({ arms }: { arms: Arm[] }) {
           >
             <span className="sc-arms-swatch" aria-hidden="true" />
             <span className="sc-arms-name">{item.name}</span>
-            <span className="sc-arms-ground meta">{item.groundName}</span>
+            <span className="sc-arms-ground meta">{item.field}</span>
             <span className="sc-arms-timer" aria-hidden="true" data-run={index === active && visible && !held ? '' : undefined} />
           </button>
         ))}
       </div>
       <SchleppPointer className="sc-arms-pointer">
         <div ref={stage} className="sc-arms-stage" style={{ '--before': before.ground } as CSSProperties}>
-          <div key={arm.id} className="sc-arms-wipe" style={{ '--ground': arm.ground, '--on': arm.text, '--mute': arm.muted, '--alt': arm.alt, '--ox': origin.x, '--oy': origin.y } as CSSProperties} role="tabpanel" id="sc-arm-panel" aria-labelledby={`sc-arm-tab-${arm.id}`}>
-            <div className="sc-arms-top meta"><span>{arm.name}</span><span>{arm.horizon}</span></div>
+          <div key={arm.id} className="sc-arms-wipe" style={{ '--ground': arm.ground, '--on': arm.text, '--mute': arm.muted, '--ox': origin.x, '--oy': origin.y } as CSSProperties} role="tabpanel" id="sc-arm-panel" aria-labelledby={`sc-arm-tab-${arm.id}`}>
+            <div className="sc-arms-top meta"><span>{arm.field}</span><span>{arm.tagline}</span></div>
             <div className="sc-arms-lockup">
               {arm.lockup
                 ? <SchleppLockup name={arm.lockup.name} mark={arm.lockup.mark} word={arm.lockup.word} className="sc-arms-svg" label={`${arm.name} logo`} />
-                : <div className="sc-arms-reserved"><span aria-hidden="true">?</span><p>Mark reserved</p></div>}
+                : <div className="sc-arms-reserved"><span aria-hidden="true">?</span><p>No logo yet</p></div>}
             </div>
             <div className="sc-arms-foot">
-              <p className="sc-arms-line">{arm.line}</p>
-              <p className="sc-arms-role">{arm.role}</p>
-              <div className="sc-arms-chips" aria-label={`Accents on ${arm.name}`}>
-                <span className="sc-chip sc-chip-action">Action · Orange</span>
-                <span className="sc-chip sc-chip-alt">Alt · {arm.altName}</span>
-              </div>
+              <p className="sc-arms-line"><span className="meta">Gives you back</span>{arm.gives}</p>
+              <p className="sc-arms-role">{arm.body}</p>
             </div>
           </div>
         </div>
       </SchleppPointer>
-    </div>
-  );
-}
-
-/** A tall section whose pages slide sideways while it is pinned, so vertical scrolling walks through the guide. */
-export function SchleppGuideRail({ children, count }: { children: ReactNode; count: number }) {
-  const node = useScrollProgress<HTMLDivElement>('pinned');
-  return (
-    <div ref={node} className="sc-rail" style={{ '--count': count } as CSSProperties}>
-      <div className="sc-rail-sticky">
-        {children}
-        <div className="sc-rail-bar" aria-hidden="true"><span /></div>
-      </div>
     </div>
   );
 }
@@ -372,8 +310,7 @@ export type GalleryImage = { src: string; srcSet?: string; width: number; height
  * Rows of applications. Within a row the image under the pointer opens wider and its neighbours give way;
  * any image opens full size in a viewer that steps through the whole set by arrow key, button or swipe.
  */
-export function SchleppGallery({ rows, label }: { rows: { caption?: string; items: GalleryImage[] }[]; label: string }) {
-  const all = rows.flatMap((row) => row.items);
+export function SchleppGallery({ items: all, label, className = '' }: { items: (GalleryImage & { drift?: number })[]; label: string; className?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const [direction, setDirection] = useState<'next' | 'prev' | 'open'>('open');
   const dialog = useRef<HTMLDialogElement>(null);
@@ -394,32 +331,20 @@ export function SchleppGallery({ rows, label }: { rows: { caption?: string; item
     if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
   };
-  let count = 0;
   const current = open === null ? null : all[open];
   return (
     <>
-      <div className="sc-plates">
-        {rows.map((row, rowIndex) => {
-          const ratio = row.items.reduce((sum, item) => sum + item.width / item.height, 0);
-          return (
-            <SchleppReveal key={rowIndex} className="sc-row-wrap" threshold={0.15}>
-              <SchleppPointer className="sc-row" style={{ '--ratio': ratio.toFixed(3), '--n': row.items.length } as CSSProperties}>
-                {row.items.map((item, index) => {
-                  const position = count++;
-                  return (
-                    <figure key={item.src} style={{ '--i': index, '--ar': (item.width / item.height).toFixed(3) } as CSSProperties}>
-                      <button type="button" className="sc-plate" onClick={(event) => show(position, event.currentTarget)} aria-label={`Open full size: ${item.caption}`}>
-                        <img src={item.src} srcSet={item.srcSet} sizes={`(max-width: 700px) 100vw, ${Math.round(100 / row.items.length) + 10}vw`} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" draggable={false} />
-                        <span className="sc-plate-tag meta" aria-hidden="true">{item.caption}</span>
-                      </button>
-                    </figure>
-                  );
-                })}
-              </SchleppPointer>
-              {row.caption && <p className="sc-row-caption meta">{row.caption}</p>}
+      <div className={`grid-12 sc-loose ${className}`}>
+        {all.map((item, index) => (
+          <div key={item.src} className="sc-loose-item" data-drift={item.drift}>
+            <SchleppReveal as="figure" threshold={0.12}>
+              <button type="button" className="sc-plate" onClick={(event) => show(index, event.currentTarget)} aria-label={`Open full size: ${item.caption}`}>
+                <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 900px) 100vw, 60vw" alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" draggable={false} />
+                <span className="sc-plate-tag meta" aria-hidden="true">{item.caption}</span>
+              </button>
             </SchleppReveal>
-          );
-        })}
+          </div>
+        ))}
       </div>
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- A modal dialog: arrow keys step, a backdrop click closes, a swipe steps. */}
       <dialog

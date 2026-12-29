@@ -153,10 +153,9 @@ export const projects: Project[] = [
       'Bringing property, hospitality and everyday care under one clear promise.',
     category: 'Property & hospitality',
     role: 'Visual identity & guidelines',
-    credits: ['Oluwaseyi David · Visual identity and guidelines', 'Boxless Studio · Verbal identity'],
+    credits: ['Oluwaseyi David · Visual identity and guidelines, 2026', 'David ’Tobi Oyawoye · Strategy and design direction', 'Rasaq Ganiyu · Design, 2023', 'Boxless Studio · Verbal identity'],
     theme: 'lime',
     disciplines: [
-      'Brand strategy',
       'Brand architecture',
       'Visual identity',
       'Guidelines',
