@@ -1,14 +1,14 @@
 /* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { umojaLockup, umojaShapes } from '@/lib/umoja-marks';
 import { umojaSource } from '@/lib/umoja-source';
 
 /*
- * Umoja is presented quietly: a few large images, generous space, and cursor work that reveals something
- * real about the system each time (a colour swap, a part of the mark, a material, an application) rather
- * than decoration. Movement is short and eased; everything has a still version under reduced motion.
+ * The things Umoja is made of carry the page: the open hand, the five shapes in their three materials, and the
+ * words after “Be”. They move on their own, slowly, and stop when they are off screen or clicked. Everything has
+ * a still version under reduced motion.
  */
 
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,202 +89,174 @@ export function UmojaLens({ base, alt }: { base: { name: string; alt: string }; 
   );
 }
 
-/** The mark in its three parts. Pointing at a part, or at its line in the list, picks it out. */
-export function UmojaMarkParts({ parts }: { parts: { id: 'left' | 'right' | 'heart'; title: string; body: string }[] }) {
-  const [active, setActive] = useState<string | null>(null);
+/** True while the element is on screen and motion is welcome, for things that move on their own. */
+function usePlaying<T extends HTMLElement>(threshold = 0.2) {
+  const node = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const element = node.current;
+    if (!element || reduceMotion()) return;
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [threshold]);
+  return { node, playing: seen && !paused, paused, setPaused };
+}
+
+const materials = ['ceramic', 'textile', 'glass'] as const;
+type Material = (typeof materials)[number];
+
+/**
+ * One shape as an object. `step` moves it on through ceramic, textile and glass, starting from the material it is
+ * given. All three pictures share the box, so the change reads as one object turning into another.
+ */
+function Shape({ name, step, start = 0, sizes = '40vw', eager = false }: { name: string; step: number; start?: number; sizes?: string; eager?: boolean }) {
   return (
-    <div className="um-parts" data-active={active ?? undefined} onPointerLeave={() => setActive(null)}>
-      <div className="um-parts-figure">
-        <svg viewBox="-4 -6 99 62" aria-hidden="true">
-          <circle className="um-part um-part-heart" cx="44" cy="40" r="7" onPointerEnter={() => setActive('heart')} />
-          <path className="um-part um-part-left" d={umojaLockup.left} onPointerEnter={() => setActive('left')} />
-          <path className="um-part um-part-right" d={umojaLockup.right} onPointerEnter={() => setActive('right')} />
-        </svg>
-      </div>
-      <ol className="um-parts-list">
-        {parts.map((part, index) => (
-          <li key={part.id}>
-            <button type="button" aria-pressed={active === part.id} onPointerEnter={() => setActive(part.id)} onFocus={() => setActive(part.id)} onBlur={() => setActive(null)} onClick={() => setActive(active === part.id ? null : part.id)}>
-              <span className="meta">0{index + 1}</span>
-              <span className="um-parts-title">{part.title}</span>
-              <span className="um-parts-body">{part.body}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
+    <span className="um-shape">
+      {materials.map((material: Material, index) => {
+        const image = umojaSource(`3d/${name}-${material}`);
+        return <img key={material} src={image.src} srcSet={image.srcSet} sizes={sizes} width={image.width} height={image.height} alt="" data-on={(step + start) % 3 === index || undefined} loading={eager ? undefined : 'lazy'} decoding="async" draggable={false} />;
+      })}
+    </span>
+  );
+}
+
+const heroShapes = [
+  { name: 'guide', start: 1, depth: 14 },
+  { name: 'hold', start: 0, depth: 34 },
+  { name: 'shelter', start: 2, depth: 22 },
+  { name: 'gather', start: 1, depth: 46 },
+  { name: 'connect', start: 0, depth: 28 },
+];
+
+/** The five shapes, loose in the opening. They float, lean away from the cursor, and change material one at a time. */
+export function UmojaHeroShapes() {
+  const { node, playing } = usePlaying<HTMLDivElement>(0.1);
+  const [beat, setBeat] = useState(0);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => setBeat((value) => value + 1), 1500);
+    return () => clearInterval(timer);
+  }, [playing]);
+  useEffect(() => {
+    const element = node.current;
+    const hero = element?.closest('section');
+    if (!element || !hero || !finePointer() || reduceMotion()) return;
+    const move = (event: PointerEvent) => {
+      const box = hero.getBoundingClientRect();
+      element.style.setProperty('--px', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+      element.style.setProperty('--py', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+    };
+    hero.addEventListener('pointermove', move);
+    return () => hero.removeEventListener('pointermove', move);
+  }, [node]);
+  return (
+    <div ref={node} className="um-float" data-playing={playing || undefined} aria-hidden="true">
+      {heroShapes.map((shape, index) => (
+        <span key={shape.name} className={`um-float-${shape.name}`} style={{ '--depth': shape.depth, '--i': index } as CSSProperties}>
+          <span className="um-float-bob"><Shape name={shape.name} start={shape.start} step={Math.floor((beat + 4 - index) / 5)} sizes="(max-width: 900px) 50vw, 32vw" eager /></span>
+        </span>
+      ))}
     </div>
   );
 }
 
-/** The palette as a list. Pointing at a colour turns the whole section to it, with its own ink. */
-export function UmojaColour({ colours, children }: { colours: { name: string; hex: string; role: string; share: number; ink: string }[]; children: ReactNode }) {
-  const [active, setActive] = useState<number | null>(null);
-  const colour = active === null ? null : colours[active];
+/** The clip paths of the five shapes, sized to whatever box they are used on. */
+export function UmojaClips() {
   return (
-    <section className="um-section um-colour" aria-labelledby="um-colour" style={colour ? { '--ground': colour.hex, '--ink': colour.ink } as CSSProperties : undefined} onPointerLeave={() => setActive(null)}>
-      {children}
-      <div className="grid-12 um-colour-body">
-        <div className="um-colour-bar" aria-hidden="true">
-          {colours.map((item, index) => <span key={item.name} style={{ '--c': item.hex, flexGrow: item.share } as CSSProperties} data-on={active === index || undefined} />)}
-        </div>
-        <ul className="um-colour-list">
-          {colours.map((item, index) => (
-            <li key={item.name}>
-              <button type="button" aria-pressed={active === index} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(active === index ? null : index)}>
-                <span className="um-colour-chip" style={{ '--c': item.hex } as CSSProperties} aria-hidden="true" />
-                <span className="um-colour-name">{item.name}</span>
-                <span className="meta">{item.role}</span>
-                <span className="meta">{item.hex}</span>
-                <span className="meta um-colour-share">{item.share}%</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+      <defs>
+        {umojaShapes.map((shape) => {
+          const [, , width, height] = shape.viewBox.split(' ').map(Number);
+          return <clipPath key={shape.name} id={`um-clip-${shape.name.toLowerCase()}`} clipPathUnits="objectBoundingBox"><path d={shape.d} transform={`scale(${1 / width} ${1 / height})`} /></clipPath>;
+        })}
+      </defs>
+    </svg>
   );
 }
 
-/** “Be” stays; the second word follows whoever is listening. Pointing at a listener changes it. */
-export function UmojaVoice({ states }: { states: { word: string; who: string }[] }) {
-  const [step, setStep] = useState(0);
+/** A photograph held inside one of the shapes. */
+export function UmojaFramed({ shape, name, alt, turn = false, sizes = '50vw' }: { shape: string; name: string; alt: string; turn?: boolean; sizes?: string }) {
+  const image = umojaSource(name);
+  const [, , width, height] = (umojaShapes.find((item) => item.name.toLowerCase() === shape)?.viewBox ?? '0 0 1 1').split(' ').map(Number);
   return (
-    <div className="um-voice">
-      <p className="um-voice-line" aria-live="polite">
-        <span>Be</span>{' '}
+    <div className="um-framed" data-turn={turn || undefined} style={{ aspectRatio: `${width} / ${height}`, clipPath: `url(#um-clip-${shape})` }}>
+      <img src={image.src} srcSet={image.srcSet} sizes={sizes} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
+/** The mark made in front of you: one hand opens, turns over to meet itself, and the space between them warms. */
+export function UmojaMarkFilm() {
+  const { node, playing, paused, setPaused } = usePlaying<HTMLDivElement>(0.3);
+  return (
+    <div ref={node} className="um-film" data-playing={playing || undefined}>
+      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An inline SVG drawing needs role="img" for its label. */}
+      <svg viewBox="-4 -4 99 58" role="img" aria-label="The Umoja mark: one open hand, turned over to meet itself, with a heart in the space between.">
+        <circle className="um-film-heart" cx="44" cy="40" r="7" />
+        <path className="um-film-left" d={umojaLockup.left} />
+        <path className="um-film-right" d={umojaLockup.right} />
+      </svg>
+      <button type="button" className="um-cover-button" aria-label={paused ? 'Play the mark animation' : 'Pause the mark animation'} onClick={() => setPaused(!paused)} />
+    </div>
+  );
+}
+
+/** “Be” stays; the second word and the ground change with whoever is listening. It runs by itself until a word is picked. */
+export function UmojaVoice({ states, children }: { states: { word: string; who: string; ground: string; ink: string; accent: string }[]; children: ReactNode }) {
+  const { node, playing, setPaused } = usePlaying<HTMLElement>(0.35);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => setStep((value) => (value + 1) % states.length), 2400);
+    return () => clearInterval(timer);
+  }, [playing, states.length]);
+  const now = states[step];
+  return (
+    <section ref={node} className="um-voice" aria-labelledby="um-voice" style={{ '--ground': now.ground, '--ink': now.ink, '--accent': now.accent } as CSSProperties}>
+      {children}
+      <p className="um-voice-line" aria-hidden="true">
+        <span>Be</span>
         <span className="um-voice-slot">
-          {states.map((state, index) => <span key={state.word} data-on={index === step || undefined} data-before={index < step || undefined} aria-hidden={index !== step}>{state.word}.</span>)}
+          {states.map((state, index) => <span key={state.word} data-on={index === step || undefined} data-before={index < step || undefined}>{state.word}.</span>)}
         </span>
       </p>
       <ul className="um-voice-list">
         {states.map((state, index) => (
           <li key={state.word}>
-            <button type="button" aria-pressed={index === step} onPointerEnter={() => setStep(index)} onFocus={() => setStep(index)} onClick={() => setStep(index)}>
-              <span>{state.who}</span><span className="meta">Be {state.word}.</span>
+            <button type="button" aria-pressed={index === step} onClick={() => { setPaused(true); setStep(index); }}>
+              <span className="sr-only">Be {state.word}, for </span>{state.who}
             </button>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
-const materials = ['ceramic', 'textile', 'glass'] as const;
-
-/**
- * The five shapes, one card each. Moving across a card turns it through the three materials, left to right.
- * A tap or a key press steps through them.
- */
-export function UmojaMaterials() {
-  const [picked, setPicked] = useState<number[]>(umojaShapes.map(() => 0));
-  const set = (index: number, material: number) => setPicked((list) => list.map((value, i) => (i === index ? material : value)));
-  const scrub = (index: number) => (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType !== 'mouse') return;
-    const box = event.currentTarget.getBoundingClientRect();
-    set(index, Math.min(2, Math.max(0, Math.floor(((event.clientX - box.left) / box.width) * 3))));
-  };
+/** The five shapes at full size. One at a time they change from ceramic to textile to glass; a click moves one on. */
+export function UmojaShapes() {
+  const { node, playing } = usePlaying<HTMLUListElement>(0.05);
+  const [steps, setSteps] = useState<number[]>(umojaShapes.map((_, index) => index));
+  const next = (index: number) => setSteps((list) => list.map((value, i) => (i === index ? value + 1 : value)));
+  useEffect(() => {
+    if (!playing) return;
+    let turn = 0;
+    const order = [0, 3, 1, 4, 2];
+    const timer = setInterval(() => { next(order[turn % 5]); turn += 1; }, 1100);
+    return () => clearInterval(timer);
+  }, [playing]);
+  const drift = [70, -60, 40, 90, -40];
   return (
-    <ul className="um-materials">
+    <ul ref={node} className="um-shapes">
       {umojaShapes.map((shape, index) => (
-        <li key={shape.name}>
-          <button type="button" aria-label={`${shape.name}, shown in ${materials[picked[index]]}. Show the next material.`} onPointerMove={scrub(index)} onClick={() => set(index, (picked[index] + 1) % 3)}>
-            <span className="um-materials-stage">
-              {materials.map((material, m) => {
-                const image = umojaSource(`3d/${shape.name.toLowerCase()}-${material}`);
-                return <img key={material} src={image.small} width={image.width} height={image.height} alt="" data-on={picked[index] === m || undefined} loading="lazy" decoding="async" />;
-              })}
-            </span>
+        <li key={shape.name} className={`um-shapes-${shape.name.toLowerCase()}`} data-drift={drift[index]}>
+          <button type="button" aria-label={`${shape.name}, shown in ${materials[steps[index] % 3]}. Show the next material.`} onClick={() => next(index)}>
+            <Shape name={shape.name.toLowerCase()} step={steps[index]} sizes="(max-width: 900px) 60vw, 42vw" />
           </button>
         </li>
       ))}
     </ul>
-  );
-}
-
-/**
- * The work in one sideways row, grouped by where it is used. Drag with the mouse, scroll, or use the keyboard.
- * A counter and a hairline under the row say where you are.
- */
-export function UmojaGallery({ items }: { items: { group?: string; name: string; alt: string }[] }) {
-  const frame = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLElement>(null);
-  const [at, setAt] = useState(0);
-  useEffect(() => {
-    const row = track.current;
-    if (!row) return;
-    const figures = Array.from(row.querySelectorAll<HTMLElement>('figure'));
-    const update = () => {
-      const max = Math.max(1, row.scrollWidth - row.clientWidth);
-      frame.current?.style.setProperty('--seen', (row.scrollLeft / max).toFixed(4));
-      const edge = row.getBoundingClientRect().left + row.clientWidth * 0.25;
-      let index = 0;
-      figures.forEach((figure, i) => { if (figure.getBoundingClientRect().left <= edge) index = i; });
-      setAt(row.scrollLeft >= max - 2 ? figures.length - 1 : index);
-    };
-    const first = requestAnimationFrame(update);
-    row.addEventListener('scroll', update, { passive: true });
-    return () => { cancelAnimationFrame(first); row.removeEventListener('scroll', update); };
-  }, []);
-  useEffect(() => {
-    const element = frame.current;
-    const row = track.current;
-    if (!element || !row || !finePointer()) return;
-    const stop = reduceMotion() ? () => {} : follow(element);
-    let start: { x: number; left: number } | null = null;
-    let velocity = 0;
-    let last = 0;
-    let glide = 0;
-    const down = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0 || !row.contains(event.target as Node)) return;
-      cancelAnimationFrame(glide);
-      start = { x: event.clientX, left: row.scrollLeft };
-      last = event.clientX;
-      velocity = 0;
-      element.dataset.drag = '';
-    };
-    const move = (event: PointerEvent) => {
-      if (!start) return;
-      event.preventDefault();
-      row.scrollLeft = start.left - (event.clientX - start.x);
-      velocity = event.clientX - last;
-      last = event.clientX;
-    };
-    const up = () => {
-      if (!start) return;
-      start = null;
-      delete element.dataset.drag;
-      if (reduceMotion()) return;
-      const coast = () => {
-        velocity *= 0.92;
-        row.scrollLeft -= velocity;
-        if (Math.abs(velocity) > 0.4) glide = requestAnimationFrame(coast);
-      };
-      glide = requestAnimationFrame(coast);
-    };
-    element.addEventListener('pointerdown', down);
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', up);
-    return () => { stop(); element.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); cancelAnimationFrame(glide); };
-  }, []);
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return (
-    <div ref={frame} className="um-gallery">
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scrolling region must be reachable by keyboard. */}
-      <section ref={track} className="um-gallery-track" tabIndex={0} aria-label="Applications, scrolls sideways">
-        {items.map((item, index) => {
-          const image = umojaSource(item.name);
-          return (
-            <figure key={item.name} data-group={item.group ? '' : undefined} data-on={index === at || undefined}>
-              <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 80vw, 66vw" width={image.width} height={image.height} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
-            </figure>
-          );
-        })}
-      </section>
-      <div className="grid-12 um-gallery-foot" aria-hidden="true">
-        <span className="meta um-gallery-count">{pad(at + 1)} / {pad(items.length)}</span>
-        <span className="um-gallery-line"><span /></span>
-        <span className="meta um-gallery-hint">Drag or scroll</span>
-      </div>
-    </div>
   );
 }
