@@ -60,17 +60,17 @@ const limit = (value: number, most: number) => Math.max(-most, Math.min(most, va
 const DEGREES = 180 / Math.PI;
 
 /** Where each letter's line is tied: across, down. */
-const TIES = [[214, 4], [399, 4], [582, 4], [931, 4], [1205, 92], [1483, 4]];
-const REACH = 300;
+const TIES = [[77, 1.4], [143, 1.4], [209, 1.4], [334, 1.4], [432.6, 32.8], [532, 1.4]];
+const REACH = 108, DROP = 90;
 
-/** The wordmark from the side of the aircraft, lowered on lines the way the pod is. */
+/** The original wordmark, lowered on lines the way the pod is. */
 export function AplombLogo() {
   const ref = useRef<SVGSVGElement>(null);
   useMotion(ref, (svg) => {
     const letters = [...svg.querySelectorAll<SVGPathElement>('[data-letter]')];
     const lines = [...svg.querySelectorAll<SVGPathElement>('[data-line]')];
     // a: the line's lean. b: the letter's own lean, which trails it. up: how far it still has to come down.
-    const all = TIES.map((_, index) => ({ a: 0.17 - index * 0.012, va: 0, b: 0.26, vb: 0, up: 250, vup: 0, shown: 0, line: 0 }));
+    const all = TIES.map((_, index) => ({ a: 0.17 - index * 0.012, va: 0, b: 0.26, vb: 0, up: DROP, vup: 0, shown: 0, line: 0 }));
     let quiet = 0;
     return {
       step(dt, time) {
@@ -87,7 +87,7 @@ export function AplombLogo() {
           one.vup += (-17 * one.up - 6.1 * one.vup) * dt;
           one.up += one.vup * dt;
           one.shown += (1 - one.shown) * dt * 5;
-          energy = Math.max(energy, Math.abs(one.a) + Math.abs(one.va) * 0.25 + Math.abs(one.b) * 0.5 + Math.abs(one.up) / 250);
+          energy = Math.max(energy, Math.abs(one.a) + Math.abs(one.va) * 0.25 + Math.abs(one.b) * 0.5 + Math.abs(one.up) / DROP);
         });
         // The lines show while there is something to hold, and fade as the word comes to rest.
         const wanted = Math.min(1, Math.max(0, (energy - 0.012) / 0.05));
@@ -99,28 +99,28 @@ export function AplombLogo() {
         all.forEach((one, index) => {
           const [x, y] = TIES[index], length = REACH + y;
           const tieX = x - Math.sin(one.a) * length, tieY = -REACH - one.up + Math.cos(one.a) * length;
-          letters[index].setAttribute('transform', done ? '' : `translate(${tieX.toFixed(2)} ${tieY.toFixed(2)}) rotate(${(one.b * DEGREES).toFixed(3)}) translate(${-x} ${-y})`);
+          letters[index].setAttribute('transform', done ? '' : `translate(${tieX.toFixed(3)} ${tieY.toFixed(3)}) rotate(${(one.b * DEGREES).toFixed(3)}) translate(${-x} ${-y})`);
           letters[index].style.opacity = done ? '' : one.shown.toFixed(3);
           // The line bows away from the way it is travelling.
-          const bow = limit(one.va * 26 + (one.b - one.a) * 130, 60);
-          lines[index].setAttribute('d', `M${x} ${(-REACH - one.up).toFixed(1)}Q${((x + tieX) / 2 + bow).toFixed(1)} ${((tieY - REACH - one.up) / 2).toFixed(1)} ${tieX.toFixed(1)} ${tieY.toFixed(1)}`);
+          const bow = limit(one.va * 9.4 + (one.b - one.a) * 47, 22);
+          lines[index].setAttribute('d', `M${x} ${(-REACH - one.up).toFixed(2)}Q${((x + tieX) / 2 + bow).toFixed(2)} ${((tieY - REACH - one.up) / 2).toFixed(2)} ${tieX.toFixed(2)} ${tieY.toFixed(2)}`);
           lines[index].style.opacity = done ? '0' : (one.line * one.shown).toFixed(3);
         });
       },
       still: () => quiet > 0.1,
       push({ x, y, dx }) {
-        if (y < -120 || y > 300) return;
+        if (y < -43 || y > 108) return;
         quiet = 0;
         all.forEach((one, index) => {
-          const near = Math.exp(-(((x - TIES[index][0]) / 230) ** 2));
-          one.va = limit(one.va - limit(dx, 120) * near * 0.0045, 0.9);
+          const near = Math.exp(-(((x - TIES[index][0]) / 83) ** 2));
+          one.va = limit(one.va - limit(dx, 43) * near * 0.0125, 0.9);
         });
       },
     };
   });
   return (
     <svg ref={ref} className="logo-motion" viewBox={aplombLogo.viewBox} role="img" aria-label="APLOMB" fill="currentColor" fillRule="evenodd">
-      {TIES.map(([x]) => <path key={x} data-line="" fill="none" stroke="currentColor" strokeWidth="4" style={{ opacity: 0 }} />)}
+      {TIES.map(([x]) => <path key={x} data-line="" fill="none" stroke="currentColor" strokeWidth="1.4" style={{ opacity: 0 }} />)}
       {aplombLogo.paths.map((path) => <path key={path.slice(0, 24)} data-letter="" d={path} />)}
     </svg>
   );

@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { CSSProperties } from 'react';
+import { LinkArrow } from '@/components/link-arrow';
 import { Counter } from '@/components/motion/counter';
 import { PartsList, type Part } from '@/components/home/parts-list';
 
@@ -20,29 +21,38 @@ export type BoardProject = {
 };
 
 /**
- * Where each sheet sits on the open board. Left, top and width are all in % of the
- * board's width; depth sets how far the sheet drifts with the cursor.
- * The slots repeat for longer lists, one board-height further down.
+ * How each sheet sits on the open board: left and width in % of the board's width, and the space above it.
+ * Depth sets how far the sheet drifts with the cursor. A sheet goes below whatever already covers its columns,
+ * so covers of any shape can follow one another. The slots repeat for longer lists.
  */
 const slots = [
-  { x: 2, y: 3, w: 29, d: 0.9, r: -1.5 },
-  { x: 36, y: 9, w: 24, d: 0.5, r: 1 },
-  { x: 66, y: 2, w: 30, d: 1.1, r: -0.5 },
-  { x: 3, y: 49, w: 42, d: 0.6, r: 1 },
-  { x: 56, y: 50, w: 29, d: 0.9, r: -1 },
-  { x: 7, y: 83, w: 40, d: 0.4, r: -0.5 },
-  { x: 60, y: 94, w: 27, d: 0.8, r: 1 },
+  { x: 2, w: 29, up: 3, d: 0.9, r: -1.5 },
+  { x: 36, w: 24, up: 9, d: 0.5, r: 1 },
+  { x: 66, w: 30, up: 2, d: 1.1, r: -0.5 },
+  { x: 3, w: 42, up: 7, d: 0.6, r: 1 },
+  { x: 56, w: 29, up: 8, d: 0.9, r: -1 },
+  { x: 7, w: 38, up: 6, d: 0.4, r: -0.5 },
+  { x: 60, w: 29, up: 7, d: 0.8, r: 1 },
+  { x: 52, w: 40, up: 7, d: 0.6, r: -1 },
+  { x: 12, w: 30, up: 8, d: 0.9, r: 1 },
+  { x: 14, w: 30, up: 8, d: 0.5, r: -0.5 },
 ];
-const boardHeight = 136;
+/** Room for the label under a sheet, in % of the board's width. */
+const tag = 4;
 
 type Place = { x: number; y: number; w: number; r: number; d: number; off: boolean };
 
 /** Every sheet's place for a filter. "All" is the loose board; otherwise the chosen sheets square up in columns and the rest leave by the nearer side. */
 function arrange(projects: BoardProject[], filter: string): { places: Place[]; height: number } {
-  const open = projects.map((_, index): Place => ({ ...slots[index % slots.length], y: slots[index % slots.length].y + Math.floor(index / slots.length) * boardHeight, off: false }));
-  if (filter === 'all') return { places: open, height: Math.ceil(projects.length / slots.length) * boardHeight };
+  const laid: { x: number; w: number; end: number }[] = [];
+  const open = projects.map(({ cover }, index): Place => {
+    const { up, ...slot } = slots[index % slots.length];
+    const y = Math.max(0, ...laid.filter((one) => one.x < slot.x + slot.w && slot.x < one.x + one.w).map((one) => one.end)) + up;
+    laid.push({ x: slot.x, w: slot.w, end: y + (slot.w * cover.height) / cover.width + tag });
+    return { ...slot, y, off: false };
+  });
+  if (filter === 'all') return { places: open, height: Math.max(...laid.map((one) => one.end)) + 6 };
   const gap = 3;
-  const tag = 5;
   const count = projects.filter((project) => project.category === filter).length;
   const columns = Math.min(4, Math.max(1, count));
   const w = Math.min(30, (94 - (columns - 1) * gap) / columns);
@@ -52,7 +62,7 @@ function arrange(projects: BoardProject[], filter: string): { places: Place[]; h
     if (project.category !== filter) return { ...open[index], x: open[index].x + open[index].w / 2 < 50 ? -open[index].w - 8 : 108, off: true };
     const column = heights.indexOf(Math.min(...heights));
     const place = { x: left + column * (w + gap), y: heights[column], w, r: 0, d: 0.25, off: false };
-    heights[column] += (w * project.cover.height) / project.cover.width + tag + gap;
+    heights[column] += (w * project.cover.height) / project.cover.width + tag + 1 + gap;
     return place;
   });
   return { places, height: Math.max(...heights) + gap };
@@ -175,6 +185,12 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
                   >
                     <span className="wb-frame" data-carry>
                       <img src={project.cover.src.replace(/\.webp$/, '-960.webp')} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="eager" decoding="async" />
+                    </span>
+                    <span className="wb-tag meta">
+                      <span className="wb-no">{project.no}</span>
+                      <span className="wb-name">{project.title}</span>
+                      <span className="wb-kind">{project.discipline}</span>
+                      <span className="wb-go" aria-hidden="true"><LinkArrow /></span>
                     </span>
                   </a>
                 </li>

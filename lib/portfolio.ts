@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven' | 'voyyo' | 'oseyi' | 'afriforge' | 'punchin' | 'gidigroove' | 'wattflex' | 'nabata';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
+    ...shared, custom: 'afriforge', slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
     summary: 'An identity for a business helping African founders build companies that last.',
     category: 'Founder support', theme: 'pink',
     disciplines: ['Brand direction', 'Verbal identity', 'Visual identity', 'Guidelines'],
@@ -351,6 +351,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'punchin',
+    custom: 'punchin',
     title: 'Punchin’',
     category: 'Food & drink',
     theme: 'lime',
@@ -423,6 +424,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gidigroove',
+    custom: 'gidigroove',
     title: 'Gidigroove',
     category: 'Culture & experiences',
     theme: 'pink',
@@ -504,6 +506,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wattflex',
+    custom: 'wattflex',
     title: 'WATTFLEX',
     category: 'Lifestyle & appliances',
     theme: 'blue',
@@ -591,6 +594,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nabata',
+    custom: 'nabata',
     title: 'Nabata',
     category: 'Fashion & culture',
     theme: 'lime',
@@ -784,6 +788,119 @@ export const projects: Project[] = [
   },
   {
     ...shared,
+    slug: 'oseyi-adams',
+    aliases: [],
+    number: '16',
+    title: 'Oseyi Adams',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'oseyi',
+    category: 'Menswear & tailoring',
+    theme: 'pink',
+    year: '2026',
+    summary: 'Identity for a menswear tailor making suits for the days that get remembered.',
+    question: 'How do you dress a tailor?',
+    role: 'Brand identity & guidelines',
+    collaboration: 'Boxless Studio',
+    credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
+    disciplines: ['Visual identity', 'Pattern design', 'Packaging', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/oseyi-adams/cover.webp', width: 1112, height: 1064, alt: 'A smiling man in a wine pinstripe suit and dark glasses on a red poster, with the Oseyi Adams logo across his chest.' },
+    hero: { src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' },
+    identity: { src: '/projects/oseyi-adams/box.webp', width: 3200, height: 1800, alt: 'A wine red sliding box with the logo and a green patterned lining.' },
+    situationTitle: 'Suits for the days that matter.',
+    decisionTitle: 'A horse and a rope.',
+    identityTitle: 'The horse stands inside the O.',
+    story: {
+      situation: 'Oseyi Adams makes suits and formal wear for men, worn at weddings, celebrations and other milestones.',
+      problem: 'The identity had to feel ceremonial and still be easy to live with.',
+      question: 'How do you dress a tailor?',
+      learning: 'People remember what they wore on the days that mattered to them.',
+      decision: 'A horse inside the O carries nobility, discipline and strength. A twisted rope stands for what is handed down.',
+      creativeIdea: 'The horse and the rope become patterns for linings, ties, boxes and a silk scarf.',
+      outcome: 'A logo, colours, three patterns, type, packaging and guidelines.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'The horse stands inside the O.', body: 'The horse and the rope carry the brand from a garment tag to a billboard.', layout: 'wide', media: [{ src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' }] },
+    ],
+  },
+  {
+    ...shared,
+    slug: 'voyyo',
+    aliases: [],
+    number: '15',
+    title: 'Voyyo',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'voyyo',
+    category: 'Healthcare transport',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a transport service that takes people to and from medical appointments.',
+    question: 'How do you look trustworthy and still feel like good company?',
+    role: 'Brand identity and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and motion'],
+    disciplines: ['Visual identity', 'Brand voice', 'Motion', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/voyyo/cover.webp', width: 1600, height: 2000, alt: 'Lilac Voyyo poster: a woman in a pink headwrap laughs in front of a pale star. There with you.' },
+    hero: { src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' },
+    identity: { src: '/projects/voyyo/phone.webp', width: 2000, height: 2000, alt: 'The Voyyo wheel as an app icon on a phone.' },
+    situationTitle: 'Getting there can be the hard part.',
+    decisionTitle: 'One letter makes everything.',
+    identityTitle: 'A V that turns into a wheel.',
+    story: {
+      situation: 'Voyyo is non-emergency medical transportation for people who can’t easily make their own way to a hospital or clinic.',
+      problem: 'It had to look professional enough to trust with someone’s health and still feel like good company.',
+      question: 'How do you look trustworthy and still feel like good company?',
+      learning: 'People travelling to an appointment want to arrive on time and would rather not be alone.',
+      decision: 'The V of the name turns four times and becomes a wheel. The star and the pattern follow from it.',
+      creativeIdea: 'A block of colour goes behind the words that matter most, like a marker on a page.',
+      outcome: 'A logo, colours, pattern, voice, type, guidelines and a one-minute brand film.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A V that turns into a wheel.', body: 'The wheel, the star and the highlight carry the brand from an app icon to a poster.', layout: 'wide', media: [{ src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' }] },
+    ],
+  },
+  {
+    slug: 'the-raven-house',
+    aliases: ['trh', 'raven-house'],
+    number: '14',
+    title: 'The Raven House',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'raven',
+    category: 'Arts & culture',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a cultural archive and library that preserves Africa’s written memory.',
+    question: 'How do you make an archive serious about its records and warm to its readers?',
+    role: 'Brand identity and art direction',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and art direction'],
+    disciplines: ['Visual identity', 'Brand voice', 'Print', 'Signage', 'Website design direction'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/raven-house/poster-written.webp', width: 1500, height: 2000, alt: 'Oxblood poster with a large pink raven: Someone wrote it down.' },
+    hero: { src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' },
+    identity: { src: '/projects/raven-house/boxes.webp', width: 3200, height: 2000, alt: 'Three Raven House archive boxes in cobalt, green and oxblood.' },
+    situationTitle: 'An archive can feel closed.',
+    decisionTitle: 'Three parts, three pairs of colour.',
+    identityTitle: 'A raven cut from straight lines.',
+    story: {
+      situation: 'The Raven House is a cultural archive and library that observes, preserves and interprets Africa’s recorded history and stories.',
+      problem: 'It needed to be serious about the records and warm towards the person who came to read them.',
+      question: 'How do you make an archive serious about its records and warm to its readers?',
+      learning: 'Ravens are known for remembering. An archive has the same job.',
+      decision: 'The house, the library and the archive each have a dark colour and one that speaks on top of it.',
+      creativeIdea: 'Every record rests on the ones before it, so pictures are laid over sheets of colour.',
+      outcome: 'A mark, monogram, colours, voice, boxes, tickets, posters, signs and a website direction.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A raven cut from straight lines.', body: 'The mark, the colours and the stack carry the brand from a box label to a building.', layout: 'wide', media: [{ src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' }] },
+    ],
+  },
+  {
+    ...shared,
     slug: 'puddle-and-crumb',
     aliases: ['puddle'],
     number: '12',
@@ -870,7 +987,7 @@ export function isProjectReady(project: Project): boolean {
 export const publishedProjects = projects.filter(isProjectReady);
 
 /** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
-const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'evoque', 'puddle-and-crumb'];
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'voyyo', 'oseyi-adams', 'evoque', 'puddle-and-crumb'];
 export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
 /** Everything else: still published, but listed quietly after the case studies. */
 export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));

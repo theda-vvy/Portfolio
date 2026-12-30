@@ -1,0 +1,62 @@
+/* Voyyo. Layout is shared with The Raven House (.rv); everything here belongs to the wheel, the star and the highlight. */
+.vy .rv-head h1{color:#17191C}
+.vy-logo svg{display:block;width:min(76vw,400px);height:auto;overflow:visible;fill:currentColor}
+.vy [data-wheel],.vy-fan,.vy [data-hub],.vy [data-arm]{transform-origin:0 0;transform-box:view-box}
+.vy-fan{transform:rotate(var(--turn))}
+@media(prefers-reduced-motion:no-preference){
+  .vy-fan{animation:vy-fan 1.15s cubic-bezier(.5,0,.2,1) .35s backwards}
+  .vy-roll-home{animation:vy-home 1.7s cubic-bezier(.62,0,.16,1) .6s backwards,vy-in .3s ease backwards}
+  .vy-roll-turn{animation:vy-turn 1.7s cubic-bezier(.62,0,.16,1) .6s backwards}
+  .vy-behind{animation:vy-behind 1.7s cubic-bezier(.62,0,.16,1) .6s backwards}
+}
+@keyframes vy-in{from{opacity:0}}
+@keyframes vy-fan{from{transform:rotate(0)}}
+@keyframes vy-home{from{transform:translateX(475px)}}
+/* 475 units of road under a wheel of radius 71.2. */
+@keyframes vy-turn{from{transform:rotate(382.2deg)}}
+@keyframes vy-behind{from{transform:translateX(475px)}}
+
+.vy-lockup{display:block;fill:currentColor}
+.vy-hero{position:relative;overflow:hidden;color:#fff;background:#4a3b22}
+.vy .vy-hero>img{aspect-ratio:16/9;object-fit:cover}
+.vy-hero::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(20 16 8/.5))}
+.vy-hero .vy-lockup{position:absolute;z-index:1;top:10%;right:8%;width:17.5%}
+.vy-hero .vy-highlight{position:absolute;z-index:1;left:8%;bottom:7.5%;width:45.6%}
+.vy-highlight svg{display:block;width:100%;height:auto;overflow:visible}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){.vy-highlight:not([data-run]) :is([data-block],[clip-path]){opacity:0}}
+
+.vy-turning{display:grid;place-items:center;aspect-ratio:1;background:#D3FB00;fill:#17191C}
+.vy-turning svg{width:78%;height:auto}
+.vy-ghost{opacity:.09}
+
+.vy-track{position:relative;overflow:hidden;container-type:inline-size;display:grid;place-items:center}
+.vy-track-wide{aspect-ratio:16/8}
+.vy-track-thin{aspect-ratio:16/5}
+.vy-track .vy-lockup{position:relative;width:36%;color:#fff}
+
+.vy-person{position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate}
+.vy-person .vy-star{position:absolute;z-index:-1;width:122%;left:-11%;top:9%;fill:currentColor;transform:rotate(calc(var(--px,0)*16deg)) scale(calc(1 + var(--on,0)*.06))}
+.vy .vy-person img{position:absolute;bottom:-1px;height:auto;transform:translateX(calc(var(--px,0)*-1.2%)) scale(1.03);transform-origin:50% 100%}
+.vy .vy-person-woman img{width:104%;left:-2%}
+.vy .vy-person-man img{width:98%;left:7%}
+.vy-person .vy-lockup{position:absolute;left:6%;top:5.5%;width:25%}
+.vy-there{position:absolute;right:6%;top:5.5%;width:29%}
+
+.vy-line{display:grid;place-items:center;padding:clamp(72px,11vw,190px) 6%}
+.vy-line-sand{background:#E1DAC7;color:#17191C}
+.vy-line .vy-highlight{width:min(82%,1080px)}
+
+.vy-colour{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.vy-colour .vy-wheel{width:46%;fill:currentColor;overflow:visible}
+.vy-colour .meta{position:absolute;left:clamp(14px,1.4vw,24px);bottom:clamp(12px,1.3vw,22px);color:inherit;line-height:1.5}
+
+@media(max-width:700px){
+  .vy .vy-hero>img{aspect-ratio:4/5;object-position:36% 50%}
+  .vy-hero .vy-lockup{width:32%;top:4.5%}
+  .vy-hero .vy-highlight{width:82%;left:6.5%;bottom:6%}
+  .vy-hero::after{inset:50% 0 0}
+  .vy-colours>:first-child{grid-column:auto}
+  .vy-track-wide{aspect-ratio:1}
+  .vy-track-thin{aspect-ratio:2}
+  .vy-track .vy-lockup{width:56%}
+}
