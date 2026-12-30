@@ -1,6 +1,6 @@
 import type { Project } from '@/lib/portfolio';
 import { Full, half, pictures, Say, ShowPage, Two } from '@/components/show/kit';
-import { Cavalry, Colours, OseyiLogo, Rope, Scarf } from '@/components/oseyi/oseyi-interactive';
+import { Cavalry, Colours, Equestrian, LegacyBind, OseyiLogo, Scarf } from '@/components/oseyi/oseyi-interactive';
 
 const Pic = pictures('oseyi-adams');
 const colours = [
@@ -30,15 +30,18 @@ export function OseyiCase({ project, next }: { project: Project; next?: Project 
       </Two>
 
       <Say>Put two of them back to back and they make a pattern for linings, ties and socks.</Say>
-      <Full><Cavalry /></Full>
+      <Full><Equestrian /></Full>
       <Two>
         <Pic name="tie" sizes={half} className="sh-wide" alt="A rolled tie and a pair of socks in navy with blue horses, with green and wine details." />
         <Pic name="tag" sizes={half} className="sh-wide" alt="A wine red garment tag with dark horses, hanging on a pale wool jacket in slatted light." />
       </Two>
       <Full><Pic name="portrait" alt="A man in a black dinner suit sits in a garden chair. The wordmark runs across the photograph, framed by green horses." /></Full>
 
-      <Say>The rope stands for what is handed down. One strand is weak, and several twisted together hold.</Say>
-      <Full><Rope ground="#FBE3D8" ink="#A81D43" /></Full>
+      <Say>The rope stands for what is handed down. One strand is weak, and several twisted together hold. The small ovals come from cavalry uniforms and tailoring stripes.</Say>
+      <Two>
+        <LegacyBind />
+        <Cavalry />
+      </Two>
       <Full><Pic name="box" alt="A wine red sliding box with the logo, open to show a green patterned lining." /></Full>
 
       <Say>The rope and the horses meet on a silk scarf.</Say>

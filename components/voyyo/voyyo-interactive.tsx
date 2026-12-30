@@ -2,7 +2,9 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { voyyoArm, voyyoTrack, voyyoWord } from '@/lib/voyyo-marks';
+import { Original } from '@/components/show/original';
+import { road } from '@/lib/originals/voyyo';
+import { voyyoArm, voyyoWord } from '@/lib/voyyo-marks';
 
 type Word = { line: number; box: number[]; d: string };
 const TURNS = [0, 90, 180, 270];
@@ -132,32 +134,9 @@ export function Turning() {
   );
 }
 
-const TILE = { w: 776, h: 596.1 };
-const track = (colour: string) => {
-  const shapes = [-1, 0, 1].flatMap((x) => [-1, 0, 1].flatMap((y) => voyyoTrack.map((d) => `<path transform="translate(${x * TILE.w} ${y * TILE.h})" d="${d}"/>`))).join('');
-  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${TILE.w}" height="${TILE.h}" viewBox="0 0 ${TILE.w} ${TILE.h}" fill="${colour}">${shapes}</svg>`)}")`;
-};
-
-/** The pattern drives past. It gathers speed with the pointer. */
-export function Track({ ground, colour, size = 0.36, className = '', children }: { ground: string; colour: string; size?: number; className?: string; children?: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useFrames(ref, (box) => {
-    const road = box.querySelector<HTMLElement>('.vy-road')!;
-    let x = 0, speed = 0.03, last: number | null = null;
-    const move = (event: PointerEvent) => { if (event.pointerType === 'touch') return; if (last !== null) speed = clamp(speed + ((event.clientX - last) / box.clientWidth) * 1.6, -0.9, 0.9); last = event.clientX; };
-    const leave = () => { last = null; };
-    box.addEventListener('pointermove', move); box.addEventListener('pointerleave', leave);
-    return {
-      frame(_, dt) {
-        speed += (0.03 - speed) * (1 - Math.exp(-dt * 1.3));
-        const tile = box.clientWidth * size;
-        x = (((x + speed * box.clientWidth * dt) % tile) + tile) % tile;
-        road.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      },
-      stop() { box.removeEventListener('pointermove', move); box.removeEventListener('pointerleave', leave); },
-    };
-  });
-  return <div ref={ref} className={`vy-track ${className}`} style={{ background: ground, '--tile': `${size * 100}cqw`, '--high': `${((size * TILE.h) / TILE.w) * 100}cqw` } as CSSProperties}><div className="vy-road" aria-hidden="true" style={{ backgroundImage: track(colour) }} />{children}</div>;
+/** The pattern file drives past. It gathers speed with the pointer. */
+export function Track({ ground, colour, lit, span, small, className = '', children }: { ground: string; colour: string; lit: string; span: number; small?: number; className?: string; children?: ReactNode }) {
+  return <div className={`vy-track ${className}`}><Original art={road} label="The road pattern: the arms of the wheel, one after another in two rows." span={span} small={small} from={[60, -2]} ground={ground} ink={colour} lit={lit} light="glow" drift={[22, 0]} push={900} />{children}</div>;
 }
 
 /** Wheels set in colour. Passing the pointer over one gives it a push, and it rolls to a stop. */

@@ -2,8 +2,10 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useRef, type CSSProperties } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { Sketch, watchPointer } from '@/components/show/motion';
-import { gidiMark, gidiSpin, gidiWord } from '@/lib/marks/gidigroove';
+import { watchPointer } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
+import { gidiCloud, gidiMark, gidiSpin, gidiWord } from '@/lib/marks/gidigroove';
+import { echo } from '@/lib/originals/gidigroove';
 
 /** A shape turned flat on its own tilted plane, the way a record turns when you look at it from the side. */
 function Record({ d, cx, cy, tilt, flat, className = '' }: { d: string; cx: number; cy: number; tilt: number; flat: number; className?: string }) {
@@ -40,71 +42,45 @@ export function GidiLogo() {
   );
 }
 
-/** The sound wave as a turntable. It turns by itself, and the pointer drives it forwards or back. */
+/** The sound wave file, turning by itself as one piece. The pointer drives it forwards or back. */
 export function Turntable({ ground, ink }: { ground: string; ink: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useFrames(ref, (box) => {
     const plate = box.querySelector<SVGGElement>('[data-record]')!, pointer = watchPointer(box);
-    let angle = 0, speed = 34;
+    let angle = 0, speed = 14;
     return {
-      frame(_, dt) { speed += pointer.at.dx * 700; pointer.at.dx = 0; speed = Math.max(-700, Math.min(700, speed + (34 - speed) * (1 - Math.exp(-dt * 0.9)))); angle += speed * dt; plate.style.transform = `rotate(${(angle % 360).toFixed(2)}deg)`; },
+      frame(_, dt) { speed += pointer.at.dx * 420; pointer.at.dx = 0; speed = Math.max(-420, Math.min(420, speed + (14 - speed) * (1 - Math.exp(-dt * 0.9)))); angle += speed * dt; plate.style.transform = `rotate(${(angle % 360).toFixed(2)}deg)`; },
       stop() { pointer.stop(); },
     };
   });
-  return <div ref={ref} className="gi-table" style={{ background: ground, color: ink }}><svg viewBox="-70 -110 1014 922" role="img" aria-label="The spiral sound wave turning like a record."><g fill="currentColor"><Record d={gidiSpin} cx={437} cy={351} tilt={32.3} flat={0.574} /></g></svg></div>;
+  return <div ref={ref} className="gi-table" style={{ background: ground, color: ink }}><svg viewBox="-113 -199 1100 1100" role="img" aria-label="The spiral sound wave, turning."><g data-record="" className="gi-plate" fill="currentColor"><path d={gidiSpin} /></g></svg></div>;
 }
 
-/** The echo pattern as an equaliser: a row of ovals that rise and fall with a beat, and answer the pointer. */
-export function Equaliser({ ground, ink, high = '#FFD9CC' }: { ground: string; ink: string; high?: string }) {
-  return (
-    <Sketch className="gi-equaliser" label="A row of tall ovals rising and falling like the bars of an equaliser." start={() => {
-      const bars = Array.from({ length: 40 }, () => ({ h: 0.4, v: 0, near: 0 }));
-      return (paint, wide, tall, time, dt, at) => {
-        paint.fillStyle = ground; paint.fillRect(0, 0, wide, tall);
-        const count = wide < 620 ? 11 : 21, gap = wide / count, beat = time * 2.05;
-        const kick = Math.exp(-((beat % 1) * 4.2)) * 0.2;
-        for (let index = 0; index < count; index += 1) {
-          const bar = bars[index], x = (index + 0.5) / count;
-          const song = 0.44 + 0.17 * Math.sin(time * 1.7 + index * 0.55) + 0.12 * Math.sin(time * 2.9 - index * 0.93) + 0.07 * Math.sin(time * 5.1 + index * 1.7) + kick * (0.5 + 0.5 * Math.cos(index * 0.9));
-          const near = at.near ? Math.exp(-(((x - at.x) / 0.1) ** 2)) : 0;
-          const goal = song * (1 - near) + near * (1.02 - Math.max(0, Math.min(1, at.y)) * 0.75);
-          if (dt) for (let k = 0; k < 3; k += 1) { bar.v += ((120 * (goal - bar.h) - 13 * bar.v) * dt) / 3; bar.h += (bar.v * dt) / 3; } else if (time) bar.h = goal;
-          bar.near += (near - bar.near) * (1 - Math.exp(-dt * 7));
-          const height = Math.max(0.06, bar.h) * tall * 0.96;
-          paint.beginPath(); paint.ellipse((index + 0.5) * gap, tall / 2, gap * 0.4, height / 2, 0, 0, Math.PI * 2);
-          paint.fillStyle = ink; paint.fill();
-          if (bar.near > 0.004) { paint.globalAlpha = Math.min(1, bar.near); paint.fillStyle = high; paint.fill(); paint.globalAlpha = 1; }
-        }
-      };
-    }} />
-  );
+/** The echo file: a row of equal ovals passing by like a steady beat. A sweep of the pointer speeds it up. */
+export function Echo() {
+  return <Original className="gi-echo" art={echo} label="The echo: a row of tall ovals, side by side." span={1525} small={1144} from={[0, -7]} ground="#F76B44" ink="#FF8A67" lit="#FFD9CC" drift={[46, 0]} push={1100} />;
 }
 
-const forms = [{ x: 0.24, y: 0.45, rx: 0.17, ry: 0.4 }, { x: 0.5, y: 0.55, rx: 0.19, ry: 0.42 }, { x: 0.76, y: 0.5, rx: 0.16, ry: 0.35 }];
-/** The flow form as a window onto a photograph. Its three ovals stretch and shrink, and make room for the pointer. */
+/** The flow form as a window onto a photograph. The outline stays as drawn, and the picture moves behind it. */
 export function Flow({ src, label, ground }: { src: string; label: string; ground: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useFrames(ref, (box) => {
-    const ovals = [...box.querySelectorAll('ellipse')], pointer = watchPointer(box), now = forms.map((form) => ({ ...form, v: 0, vw: 0 }));
+    const picture = box.querySelector('image')!, pointer = watchPointer(box);
+    let x = 0, y = 0;
     return {
       frame(time, dt) {
-        const { at } = pointer;
-        forms.forEach((form, index) => {
-          const one = now[index], near = at.near ? Math.exp(-(((form.x - at.x) / 0.2) ** 2)) : 0;
-          const ry = form.ry * (1 + Math.sin(time * 1.15 + index * 2.1) * 0.13 + near * 0.18), rx = form.rx * (1 - Math.sin(time * 1.15 + index * 2.1) * 0.05 + near * 0.3);
-          for (let k = 0; k < 3; k += 1) { one.v += ((50 * (ry - one.ry) - 8 * one.v) * dt) / 3; one.ry += (one.v * dt) / 3; one.vw += ((50 * (rx - one.rx) - 8 * one.vw) * dt) / 3; one.rx += (one.vw * dt) / 3; }
-          const y = form.y + Math.sin(time * 0.8 + index * 1.4) * 0.03;
-          ovals[index].setAttribute('ry', (one.ry * 900).toFixed(2)); ovals[index].setAttribute('rx', (one.rx * 1600).toFixed(2)); ovals[index].setAttribute('cy', (y * 900).toFixed(2));
-        });
+        const { at } = pointer, soft = 1 - Math.exp(-dt * 3), gx = at.near ? (0.5 - at.x) * 190 : Math.sin(time * 0.35) * 80, gy = at.near ? (0.5 - at.y) * 60 : Math.cos(time * 0.27) * 22;
+        x += (gx - x) * soft; y += (gy - y) * soft;
+        picture.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
       },
       stop() { pointer.stop(); },
     };
   });
   return (
     <div ref={ref} className="gi-flow" style={{ background: ground }}>
-      <svg viewBox="0 0 1600 900" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
-        <defs><clipPath id="gi-flow">{forms.map((form) => <ellipse key={form.x} cx={form.x * 1600} cy={form.y * 900} rx={form.rx * 1600} ry={form.ry * 900} />)}</clipPath></defs>
-        <g clipPath="url(#gi-flow)"><image href={src} width="1600" height="1050" y="-80" preserveAspectRatio="xMidYMid slice" /></g>
+      <svg viewBox="55 -30 1200 1200" role="img" aria-label={label}>
+        <defs><clipPath id="gi-flow"><path d={gidiCloud} /></clipPath></defs>
+        <g clipPath="url(#gi-flow)"><image href={src} x="-300" y="-20" width="1900" height="1190" preserveAspectRatio="xMidYMid slice" /></g>
       </svg>
     </div>
   );

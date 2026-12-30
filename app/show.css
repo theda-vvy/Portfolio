@@ -36,15 +36,6 @@
 .oa-colour svg{width:58%;fill:currentColor;overflow:visible;transform:rotate(calc(var(--a,0)*-9deg)) scale(calc(1 + var(--a,0)*.13))}
 .oa-colour .oa-star{transform:scale(calc(1 + var(--a,0)*.7)) rotate(calc(var(--a,0)*90deg))}
 
-.oa-cavalry{aspect-ratio:16/9;display:grid;grid-template-columns:repeat(8,13%);grid-auto-rows:1fr;background:#1E301C;color:#468F3D;padding:1.6% 1.4%;align-items:center;gap:0 1.3%}
-.oa-pair svg{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
-.oa-pair:nth-child(16n+9),.oa-pair:nth-child(16n+10),.oa-pair:nth-child(16n+11),.oa-pair:nth-child(16n+12),.oa-pair:nth-child(16n+13),.oa-pair:nth-child(16n+14),.oa-pair:nth-child(16n+15),.oa-pair:nth-child(16n+16){translate:-55% 0}
-.oa-pair{color:color-mix(in srgb,#FFECD6 calc(var(--a,0)*88%),#468F3D)}
-.oa-pair svg{transform:translateY(calc(var(--a,0)*-8%))}
-.oa-part{transform-box:view-box;transform-origin:87px 88px}
-.oa-part-1{transform:rotate(calc(var(--a,0)*9deg))}
-.oa-part-3{transform:rotate(calc(var(--a,0)*-9deg))}
-.oa-rope{aspect-ratio:16/8;background:#FBE3D8}
 .oa-scarf{position:relative;aspect-ratio:1;overflow:hidden;background:linear-gradient(#e9dfd9,#d8cbc4);display:grid;place-items:center}
 .oa .oa-scarf img{width:84%;height:84%}
 .oa-scarf canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -52,10 +43,6 @@
 @media(max-width:700px){
   .oa-colours{grid-template-columns:repeat(3,minmax(0,1fr))}
   .oa-colour{aspect-ratio:1}
-  .oa-cavalry{grid-template-columns:repeat(5,24%);aspect-ratio:1;padding:3%}
-  .oa-pair:nth-child(n){translate:0 0}
-  .oa-pair:nth-child(10n+6),.oa-pair:nth-child(10n+7),.oa-pair:nth-child(10n+8),.oa-pair:nth-child(10n+9),.oa-pair:nth-child(10n+10){translate:-55% 0}
-  .oa-rope{aspect-ratio:4/3}
 }
 
 /* Afriforge */
@@ -68,19 +55,6 @@
 }
 @keyframes af-beam{from{stroke-dashoffset:1.01}}
 @keyframes sh-rise{from{opacity:0;transform:translateY(9px)}}
-.af-blocks{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;background:#FFE3D2;perspective:150cqw;--s:13.4cqw;touch-action:pan-y}
-.af-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(38deg);--open:.7;will-change:transform}
-.af-cube{position:absolute;transform-style:preserve-3d;--far:calc(var(--s)*(.505 + var(--open)*.3));transform:translate3d(calc(var(--x)*var(--far)),calc(var(--y)*var(--far)),calc(var(--z)*var(--far)))}
-.af-cube i{position:absolute;width:var(--s);height:var(--s);left:calc(var(--s)*-.5);top:calc(var(--s)*-.5);backface-visibility:hidden;background:url('/projects/afriforge/cut/concrete.webp') 0 0/100% var(--tint);background-blend-mode:multiply;border-radius:.35cqw}
-.af-front{--c:#E87A40;transform:translateZ(calc(var(--s)*.5))}
-.af-back{--c:#D96B30;transform:rotateY(180deg) translateZ(calc(var(--s)*.5))}
-.af-left{--c:#F39158;transform:rotateY(-90deg) translateZ(calc(var(--s)*.5))}
-.af-right{--c:#C65A22;transform:rotateY(90deg) translateZ(calc(var(--s)*.5))}
-.af-top{--c:#FFC7A1;transform:rotateX(90deg) translateZ(calc(var(--s)*.5))}
-.af-under{--c:#B95322;transform:rotateX(-90deg) translateZ(calc(var(--s)*.5))}
-.af-cube i{background:url('/projects/afriforge/cut/concrete.webp') 0 0/cover var(--c);background-blend-mode:multiply}
-.af-glass{--s:10.6cqw;transform:none}
-.af-glass i{backface-visibility:visible;background:linear-gradient(135deg,rgb(255 255 255/.72),rgb(120 150 190/.3) 42%,rgb(90 70 90/.22) 70%,rgb(255 170 220/.42));border:1px solid rgb(255 255 255/.75)}
 .af-float{aspect-ratio:16/8;background:#DCD9FF}
 
 /* Punchin’ */
@@ -98,12 +72,6 @@
 .pu-line span{display:block;flex:none;padding-right:5cqw}
 .pu-line svg{display:block;height:auto;overflow:visible}
 .pu-line-0,.pu-line-3{fill:#FF8400}.pu-line-1,.pu-line-2{fill:#6E4C38}
-.pu-pineapple{aspect-ratio:16/8;background:#FF8200;display:grid;grid-template-columns:repeat(11,10%);grid-auto-rows:16.4%;align-content:start}
-.pu-scale{position:relative}
-.pu-scale svg{position:absolute;left:-4%;width:108%;top:0;overflow:visible;transform-origin:50% 100%;transform:scaleY(calc(1 + var(--a,0)*.13))}
-.pu-flesh{fill:color-mix(in srgb,#FFD21F calc(var(--a,0)*100%),#FF8200)}
-.pu-rind{fill:none;stroke:#FFB400;stroke-width:4.6;stroke-linecap:round}
-.pu-scale:nth-child(22n+12),.pu-scale:nth-child(22n+13),.pu-scale:nth-child(22n+14),.pu-scale:nth-child(22n+15),.pu-scale:nth-child(22n+16),.pu-scale:nth-child(22n+17),.pu-scale:nth-child(22n+18),.pu-scale:nth-child(22n+19),.pu-scale:nth-child(22n+20),.pu-scale:nth-child(22n+21),.pu-scale:nth-child(22n+22){translate:-50% 0}
 .pu-menus figure{aspect-ratio:auto}
 
 /* Gidigroove */
@@ -117,9 +85,7 @@
 @keyframes gi-turn{from{transform:rotate(-1080deg)}}
 @keyframes gi-letter{0%{transform:scaleY(0)}18%{transform:scaleY(1.14)}34%{transform:scaleY(.72)}50%{transform:scaleY(1.07)}66%{transform:scaleY(.9)}82%{transform:scaleY(1.025)}100%{transform:none}}
 .gi-table{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
-.gi-table svg{width:104%;height:auto;overflow:visible}
-.gi-equaliser{aspect-ratio:16/8;background:#F76B44}
-.gi-flow{aspect-ratio:16/9;overflow:hidden}
+.gi-flow{aspect-ratio:1;overflow:hidden}
 .gi-flow svg{display:block;width:100%;height:100%}
 .gi .gi-poster{aspect-ratio:104/199}
 .gi .gi-poster img{width:100%;height:100%;object-fit:cover}
@@ -137,7 +103,6 @@
 }
 @keyframes wf-surge{0%{transform:scale(0,.03)}22%{transform:scale(1,.03)}40%{transform:scaleY(1.3)}54%{transform:scaleY(.76)}68%{transform:scaleY(1.13)}81%{transform:scaleY(.94)}92%{transform:scaleY(1.02)}100%{transform:none}}
 @keyframes wf-letter{from{opacity:0;transform:translateX(-10px)}}
-.wf-current .sh-sketch{aspect-ratio:16/8;background:#03E4D3}
 .wf .wf-bag-flat img{object-fit:contain}
 .wf .wf-bag-flat{background:#fff;border:1px solid #ececf0}
 .wf-float{aspect-ratio:16/8;background:#8639E3}
@@ -166,26 +131,31 @@
 .nb-forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .nb-form{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
 .nb-form svg{width:80%;height:auto;overflow:visible}
-.nb-compound{aspect-ratio:16/9;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:1.1%;padding:1.1%;background:#3F4A0C;fill:#84951E}
-.nb-tile{display:grid;place-items:center;min-width:0;min-height:0}
-.nb-tile svg{width:100%;height:100%;overflow:visible}
-.nb-tile path{transform-box:fill-box;transform-origin:50% 50%;fill:color-mix(in srgb,#E0F2C0 calc(var(--a,0)*100%),#84951E);transform:scale(calc(1 - var(--a,0)*var(--ring)*.085))}
-.nb-breathe{aspect-ratio:16/8;background:#5A2C05}
 .nb .nb-print{aspect-ratio:145/177}
 .nb .nb-print img{width:100%;height:100%;object-fit:cover}
 .nb .nb-card img{width:100%;height:auto}
 
 @media(max-width:700px){
-  .af-blocks{aspect-ratio:1;--s:18.6cqw}.af-glass{--s:15cqw}
   .af-float,.gi-float,.wf-float{aspect-ratio:4/3}
-  .gi-equaliser,.wf-current .sh-sketch,.nb-breathe{aspect-ratio:4/3}
-  .pu-pineapple{aspect-ratio:4/3;grid-template-columns:repeat(11,20%);grid-auto-rows:19.6%}
   .pu-line svg{zoom:1.7}
   .pu-menus,.gi-posters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wf .sh-three,.nb .sh-three,.gi .sh-three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wf .sh-three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nb-forms{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nb-form{aspect-ratio:1}
-  .nb-compound{aspect-ratio:1;grid-template-columns:repeat(5,minmax(0,1fr))}
-  .nb-tile:nth-child(n+26){display:none}
+}
+
+/* Brand pattern files, drawn edge to edge */
+.oa-equestrian{aspect-ratio:16/9}
+.oa-tile{aspect-ratio:1051/1080}
+.nb-pattern,.wf-current,.pu-pineapple{aspect-ratio:16/8}
+.gi-echo{aspect-ratio:16/9}
+.gi-stickers{aspect-ratio:1;background:#2F0068}
+.gi-table svg{width:92%;height:auto;overflow:visible}
+.gi-plate{transform-box:fill-box;transform-origin:50% 50%}
+.vy-track .sh-sketch{position:absolute;inset:0}
+.ev-pattern.sh-sketch{aspect-ratio:1000/440;border-radius:24px}
+@media(max-width:700px){
+  .oa-equestrian,.nb-pattern,.wf-current,.pu-pineapple{aspect-ratio:1}
+  .gi-echo,.ev-pattern.sh-sketch{aspect-ratio:4/3}
 }

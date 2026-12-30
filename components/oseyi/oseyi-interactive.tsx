@@ -3,8 +3,10 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useRef, type CSSProperties } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { Field, Sketch, clamp, watchPointer } from '@/components/show/motion';
-import { oseyiHorse, oseyiInner, oseyiLetters, oseyiPair, oseyiRing, oseyiStar } from '@/lib/marks/oseyi';
+import { Field, watchPointer } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
+import { oseyiHorse, oseyiInner, oseyiLetters, oseyiRing, oseyiStar } from '@/lib/marks/oseyi';
+import { cavalry, equestrian, legacyBind } from '@/lib/originals/oseyi';
 
 const oval = ([cx, cy, rx, ry, turn]: number[], grow = 0) => ({ cx, cy, rx: rx + grow, ry: ry + grow, transform: `rotate(${((turn * 180) / Math.PI).toFixed(2)} ${cx} ${cy})` });
 const middle = oseyiRing.map((value, index) => (value + oseyiInner[index]) / 2);
@@ -53,67 +55,19 @@ export function OseyiLogo() {
   );
 }
 
-/** The cavalry pattern. The two horses rear as the pointer rides past. */
-export function Cavalry() {
-  return (
-    <Field className="oa-cavalry" label="Pattern of paired horses, back to back, in green." reach={0.13} pace={0.17}>
-      {Array.from({ length: 40 }, (_, index) => <div key={index} data-cell="" className="oa-pair"><svg viewBox="-6 -12 187 116" aria-hidden="true">{oseyiPair.map((d, part) => <path key={d.slice(0, 20)} className={`oa-part oa-part-${part}`} d={d} />)}</svg></div>)}
-    </Field>
-  );
+/** Two horses back to back, from the Equestrian pattern file. Each pair rises as the pointer rides past. */
+export function Equestrian() {
+  return <Original className="oa-equestrian" art={equestrian} label="The equestrian pattern: pairs of blue horses, back to back, on navy." span={1900} small={1000} from={[0, 40]} ground="#02254B" ink="#0662C6" lit="#D4DEF2" lift={16} reach={0.12} />;
 }
 
-type Dot = { x: number; y: number; vx: number; vy: number };
-/** A length of rope with three loops in it. It is laid down from left to right, keeps turning slowly, and gives way to the pointer. */
-export function Rope({ ground, ink, className = '' }: { ground: string; ink: string; className?: string }) {
-  return (
-    <Sketch className={`oa-rope ${className}`} label="A twisted rope tied in loops, drawn in wine red on pink." start={() => {
-      const dots: Dot[] = Array.from({ length: 220 }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }));
-      let laid = 0, age = 0;
-      const rest = (t: number, wide: number, high: number, time: number) => {
-        const loops = wide < 620 ? 2 : 3, turn = t * loops * Math.PI * 2, big = high * 0.27, breath = Math.sin(time * 0.5 + t * 7) * high * 0.012;
-        const arch = Math.sin(t * Math.PI);
-        return [wide * (-0.06 + t * 1.12) - Math.sin(turn) * big * 0.98 * Math.min(1, arch * 2.6), high * 0.52 + Math.cos(turn) * big * (0.35 + 0.65 * Math.min(1, arch * 2.4)) + breath] as const;
-      };
-      return (paint, wide, high, time, dt, at) => {
-        age += dt; if (dt) laid = 1 - (1 - clamp(age / 3.2)) ** 3; else if (time) laid = 1;
-        const steps = 3, part = dt / steps, px = at.x * wide, py = at.y * high, reach = high * 0.22;
-        dots.forEach((dot, index) => { if (!dot.x && !dot.y) [dot.x, dot.y] = rest(index / 219, wide, high, time); });
-        for (let k = 0; k < steps; k += 1) dots.forEach((dot, index) => {
-          const [gx, gy] = rest(index / 219, wide, high, time);
-          let fx = 60 * (gx - dot.x), fy = 60 * (gy - dot.y);
-          const before = dots[index - 1], after = dots[index + 1];
-          if (before && after) { const [bx, by] = rest((index - 1) / 219, wide, high, time), [ax, ay] = rest((index + 1) / 219, wide, high, time); fx += 900 * ((before.x + after.x) / 2 - dot.x - ((bx + ax) / 2 - gx)); fy += 900 * ((before.y + after.y) / 2 - dot.y - ((by + ay) / 2 - gy)); }
-          if (at.near) { const dx = dot.x - px, dy = dot.y - py, far = Math.hypot(dx, dy) || 1, push = Math.exp(-((far / reach) ** 2)) * 7200 * (high / 700); fx += (dx / far) * push; fy += (dy / far) * push; }
-          dot.vx += (fx - 9 * dot.vx) * part; dot.vy += (fy - 9 * dot.vy) * part;
-          dot.x += dot.vx * part; dot.y += dot.vy * part;
-        });
-        paint.fillStyle = ground; paint.fillRect(0, 0, wide, high);
-        // Walk along the rope and place one strand after another, each slightly over the last.
-        const thick = clamp(high * 0.066, 22, 66), gap = thick * 0.4, turning = ((time * 0.16) % 1) * gap;
-        const run: { x: number; y: number; tx: number; ty: number }[] = [];
-        let along = -turning, total = 0;
-        for (let index = 1; index < dots.length; index += 1) total += Math.hypot(dots[index].x - dots[index - 1].x, dots[index].y - dots[index - 1].y);
-        let passed = 0;
-        for (let index = 1; index < dots.length; index += 1) {
-          const a = dots[index - 1], b = dots[index], length = Math.hypot(b.x - a.x, b.y - a.y) || 0.001;
-          while (along < length) { const t = Math.max(0, along / length); if ((passed + along) / total < laid) run.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, tx: (b.x - a.x) / length, ty: (b.y - a.y) / length }); along += gap; }
-          along -= length; passed += length;
-        }
-        for (let start = 0; start < run.length; start += 5) {
-          const piece = run.slice(start, start + 5);
-          paint.strokeStyle = ground; paint.lineWidth = thick * 1.28; paint.lineCap = 'butt'; paint.lineJoin = 'round';
-          paint.beginPath(); run.slice(start, start + 6).forEach((dot, index) => (index ? paint.lineTo(dot.x, dot.y) : paint.moveTo(dot.x, dot.y))); paint.stroke();
-          paint.fillStyle = ink;
-          for (const { x, y, tx, ty } of piece) {
-            const w = thick / 2, nx = -ty, ny = tx;
-            const spot = (u: number, v: number) => [x + tx * u * thick + nx * v * w, y + ty * u * thick + ny * v * w] as const;
-            const from = spot(-0.5, -0.96), to = spot(0.5, 0.96), a = spot(-0.12, -0.98), b = spot(0.2, 0.02), c = spot(0.14, 0.98), d = spot(-0.2, 0.02);
-            paint.beginPath(); paint.moveTo(...from); paint.bezierCurveTo(...a, ...b, ...to); paint.bezierCurveTo(...c, ...d, ...from); paint.fill();
-          }
-        }
-      };
-    }} />
-  );
+/** The Cavalry pattern file: rows of small ovals, with the horse in every eighth. */
+export function Cavalry() {
+  return <Original className="oa-tile" art={cavalry} label="The cavalry pattern: rows of small green ovals, some holding the horse." span={900} small={620} from={[0, 0]} ground="#334F30" ink="#436E3E" lit="#CFE3B4" grow={0.22} />;
+}
+
+/** The rope, from THE LEGACY BIND file. The strands catch the light one after another. */
+export function LegacyBind() {
+  return <Original className="oa-tile" art={legacyBind} label="A thick twisted rope, looping across a wine red ground." span={1051} small={1051} ground="#751D36" ink="#4D0016" lit="#D9476B" />;
 }
 
 const vertex = `attribute vec2 p;uniform float t,s;uniform vec2 m,scale;varying vec2 uv;varying vec3 n;

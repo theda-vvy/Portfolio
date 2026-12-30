@@ -1,9 +1,11 @@
 'use client';
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { Sketch, watchPointer } from '@/components/show/motion';
-import { wattBottom, wattMark, wattTop, wattWord } from '@/lib/marks/wattflex';
+import { watchPointer } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
+import { wattMark, wattWord } from '@/lib/marks/wattflex';
+import { waves } from '@/lib/originals/wattflex';
 
 const left = (d: string) => Number(d.match(/-?[\d.]+/)![0]);
 /** A flat line. The power comes on and it becomes the wave. The pointer turns the current up. */
@@ -31,36 +33,7 @@ export function WattLogo() {
   );
 }
 
-const SIDE = wattTop.length, middle = wattTop.map((top, index) => (top + wattBottom[index]) / 2), level = middle.reduce((sum, value) => sum + value, 0) / SIDE;
-/** The brand’s wave, row after row, with a current running through it. It swells around the pointer. */
-export function Current({ ground, ink, className = '', children }: { ground: string; ink: string; className?: string; children?: ReactNode }) {
-  return (
-    <div className={`wf-current ${className}`}>
-      <Sketch label="Rows of the WattFlex wave, flowing from left to right." start={() => {
-        let px = 0.5, py = 0.5, power = 0, run = 0;
-        return (paint, wide, tall, time, dt, at) => {
-          const soft = 1 - Math.exp(-dt * 6);
-          if (at.near) { px += (at.x - px) * soft; py += (at.y - py) * soft; }
-          power += ((at.near ? 1 : 0) - power) * (1 - Math.exp(-dt * 3.5));
-          run += dt * (0.1 + power * 0.22); if (!dt && time) run = 0.3;
-          const long = Math.max(150, wide / 8), row = long * 1.4, rows = Math.ceil(tall / row) + 2, step = long / 60;
-          paint.fillStyle = ground; paint.fillRect(0, 0, wide, tall); paint.fillStyle = ink;
-          for (let line = -1; line < rows; line += 1) {
-            const base = line * row + row * 0.45, shift = run * long + line * long * 0.34;
-            const swell = (x: number) => {
-              const pulse = Math.exp(-((((x / wide) - ((time * 0.17 + line * 0.06) % 1.7) + 0.35) / 0.16) ** 2)) * (1 - power);
-              const near = Math.exp(-(((x - px * wide) ** 2 + (base - py * tall) ** 2) / (long * 1.7) ** 2)) * power;
-              return 0.3 + 0.7 * (1 - power * 0.55) * 0.9 + pulse * 0.35 + near * 0.75;
-            };
-            const at2 = (x: number, edge: number[]) => { const u = ((((x - shift) / long) % 1) + 1) % 1 * SIDE, i = Math.floor(u), f = u - i; const mix = (list: number[]) => list[i % SIDE] * (1 - f) + list[(i + 1) % SIDE] * f; const mid = mix(middle) - level, half = mix(edge) - mix(middle); return base + (mid * swell(x) + half) * long; };
-            paint.beginPath();
-            for (let x = -step; x <= wide + step; x += step) { const y = at2(x, wattTop); if (x < 0) paint.moveTo(x, y); else paint.lineTo(x, y); }
-            for (let x = wide + step; x >= -step; x -= step) paint.lineTo(x, at2(x, wattBottom));
-            paint.closePath(); paint.fill();
-          }
-        };
-      }} />
-      {children}
-    </div>
-  );
+/** The pattern file, flowing from left to right. The waves keep their shape, and a sweep of the pointer carries them along. */
+export function Current() {
+  return <Original className="wf-current" art={waves} label="The WattFlex wave pattern in turquoise, flowing from left to right." span={1160} small={560} ground="#03E4D3" ink="#9BFFF7" lit="#FFFFFF" light="glow" drift={[34, 0]} push={900} />;
 }

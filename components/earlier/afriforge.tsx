@@ -2,8 +2,9 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useRef, type CSSProperties } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { watchPointer } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
 import { afriforgeMark, afriforgeWord } from '@/lib/marks/afriforge';
+import { rebar, seamless } from '@/lib/originals/afriforge';
 
 const [low, high] = afriforgeMark[0].split(/(?=M)/);
 /** The three pillars of the mark, and the middle line of each beam in them, in the order they go up. */
@@ -41,36 +42,12 @@ export function AfriforgeLogo() {
   );
 }
 
-const corners = [-1, 1].flatMap((y) => [-1, 1].flatMap((z) => [-1, 1].map((x) => ({ x, y, z }))));
-/** Eight blocks around a glass one. They close into a single cube and open again, and the pointer turns them. */
-export function Blocks() {
-  const ref = useRef<HTMLDivElement>(null);
-  useFrames(ref, (box) => {
-    const scene = box.querySelector<HTMLElement>('.af-scene')!;
-    const pointer = watchPointer(box);
-    let rx = -26, ry = 38, open = 0, vx = 0, vy = 0, vo = 0;
-    return {
-      frame(time, dt) {
-        const { at } = pointer, beat = Math.min(1, Math.max(0, Math.sin(time * 0.75 - 1.4) * 1.5 + 0.5)), ease = beat * beat * (3 - 2 * beat);
-        const gx = at.near ? -26 - (at.y - 0.5) * 60 : -26 + Math.sin(time * 0.3) * 5, gy = at.near ? 38 + (at.x - 0.5) * 120 : 38 + Math.sin(time * 0.24) * 26;
-        const go = at.near ? 0.35 + Math.hypot(at.x - 0.5, at.y - 0.5) * 1.9 : ease;
-        for (let k = 0; k < 3; k += 1) {
-          const part = dt / 3;
-          vx += (26 * (gx - rx) - 8.5 * vx) * part; rx += vx * part; vy += (26 * (gy - ry) - 8.5 * vy) * part; ry += vy * part; vo += (34 * (go - open) - 9 * vo) * part; open += vo * part;
-        }
-        scene.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        scene.style.setProperty('--open', open.toFixed(4));
-      },
-      stop() { pointer.stop(); },
-    };
-  });
-  const faces = ['front', 'back', 'left', 'right', 'top', 'under'];
-  return (
-    <div ref={ref} className="af-blocks" role="img" aria-label="Eight orange blocks around a clear glass block, moving apart and closing up again.">
-      <div className="af-scene">
-        <div className="af-cube af-glass">{faces.map((face) => <i key={face} className={`af-${face}`} />)}</div>
-        {corners.map(({ x, y, z }) => <div key={`${x}${y}${z}`} className="af-cube" style={{ '--x': x, '--y': y, '--z': z } as CSSProperties}>{faces.map((face) => <i key={face} className={`af-${face}`} />)}</div>)}
-      </div>
-    </div>
-  );
+/** The rebar pattern file: the steel that goes inside concrete, as a drawing. */
+export function Rebar() {
+  return <Original className="oa-tile" art={rebar} label="The rebar pattern: thin straight lines crossing in three directions." span={440} small={440} from={[22, 12]} ground="#F6F8FE" ink="#C5C8F4" lit="#4B4FE0" light="glow" line={1.35} />;
+}
+
+/** The seamless pattern file: the three pillars of the mark, locked together. */
+export function Seamless() {
+  return <Original className="oa-tile" art={seamless} label="The seamless pattern: the bars of the mark repeated in orange, without gaps." span={502} small={400} ground="#FEF9F6" ink="#FA5E13" lit="#3E0000" />;
 }

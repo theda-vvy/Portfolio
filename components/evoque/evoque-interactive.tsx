@@ -2,7 +2,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { Original } from '@/components/show/original';
 import { evoqueMarks } from '@/lib/evoque-marks';
+import { squircles } from '@/lib/originals/evoque';
 import { evoqueSource } from '@/lib/evoque-source';
 
 /*
@@ -170,46 +172,9 @@ export function Tagline() {
   );
 }
 
-/**
- * The squircle motif as a background pattern. The guide keeps it at 5–15% opacity; the pointer shows the
- * full line in a soft circle around it.
- */
+/** The brand pattern file, faint as the guide asks. The lines near the pointer come up to full strength. */
 export function PatternField() {
-  const node = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const element = node.current;
-    if (!element || !finePointer() || reduceMotion()) return;
-    const move = (event: PointerEvent) => {
-      const box = element.getBoundingClientRect();
-      element.style.setProperty('--px', `${event.clientX - box.left}px`);
-      element.style.setProperty('--py', `${event.clientY - box.top}px`);
-      element.dataset.hover = '';
-    };
-    const leave = () => { delete element.dataset.hover; };
-    element.addEventListener('pointermove', move);
-    element.addEventListener('pointerleave', leave);
-    return () => { element.removeEventListener('pointermove', move); element.removeEventListener('pointerleave', leave); };
-  }, []);
-  // Overlapping squircles, placed by hand the way the posters cluster them: a few large frames with smaller ones
-  // locked through them, never an even grid.
-  const cells = [
-    [40, 40, 220, 170], [150, 120, 150, 220], [230, 30, 120, 120], [-40, 250, 200, 160], [120, 300, 260, 120],
-    [420, 60, 180, 260], [520, 20, 260, 140], [560, 150, 150, 150], [470, 260, 240, 140], [660, 230, 120, 190],
-    [760, 40, 200, 200], [840, 160, 180, 120], [800, 280, 140, 170], [900, 10, 140, 260], [340, 200, 130, 130],
-  ].map(([x, y, w, h]) => ({ x, y, w, h }));
-  const art = (
-    <svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {cells.map((cell, index) => (
-        <path key={index} d={evoqueMarks.squircle} transform={`translate(${cell.x} ${cell.y}) scale(${cell.w / 92.4} ${cell.h / 92.4})`} vectorEffect="non-scaling-stroke" />
-      ))}
-    </svg>
-  );
-  return (
-    <div ref={node} className="ev-pattern">
-      <div className="ev-pattern-quiet">{art}</div>
-      <div className="ev-pattern-full">{art}</div>
-    </div>
-  );
+  return <Original className="ev-pattern" art={squircles} label="The EVOQUE pattern: outlined squircles, overlapping in an even grid." span={900} small={420} from={[28, 20]} ground="#111111" ink="#47343A" lit="#FFB3CA" reach={0.14} />;
 }
 
 /** The campaign lines. Pointing at a line brings its poster forward; the list is the index, the poster the answer. */

@@ -1,11 +1,11 @@
 import type { Project } from '@/lib/portfolio';
 import { Full, half, pictures, Say, ShowPage, third, Three, Two } from '@/components/show/kit';
 import { Float, type Thing } from '@/components/show/motion';
-import { AfriforgeLogo, Blocks } from '@/components/earlier/afriforge';
+import { AfriforgeLogo, Rebar, Seamless } from '@/components/earlier/afriforge';
 import { Lines, Pineapple, PunchinLogo, Sun } from '@/components/earlier/punchin';
-import { Equaliser, Flow, GidiLogo, Turntable } from '@/components/earlier/gidigroove';
+import { Echo, Flow, GidiLogo, Turntable } from '@/components/earlier/gidigroove';
 import { Current, WattLogo } from '@/components/earlier/wattflex';
-import { Breathe, Compound, Forms, NabataLogo } from '@/components/earlier/nabata';
+import { Breathe, Compound, Fold, Forms, NabataLogo } from '@/components/earlier/nabata';
 
 type Props = { project: Project; next?: Project };
 const cut = (slug: string, name: string, w: number, h: number, x: number, y: number, size: number, turn = 0, deep = 1): Thing => ({ src: `/projects/${slug}/cut/${name}.webp`, w, h, x, y, size, turn, deep });
@@ -17,12 +17,15 @@ export function AfriforgeCase({ project, next }: Props) {
       about={[
         'Afriforge backs African founders. It wants their businesses to be resilient, sustainable and ready to shape the continent’s progress.',
         'The voice is bold and supportive, and it stays grounded. Founders shouldn’t have to build alone, so the photographs show people deciding, making and working together.',
-        'The visual language comes from construction. The mark is made of three pillars, one pattern copies the steel bars that go inside concrete, and the main shapes are modelled in 3D with a concrete and marble finish.',
+        'The visual language comes from construction. The mark is made of three pillars, one pattern copies the steel bars that go inside concrete, another repeats the pillars, and the main shapes are modelled in 3D with a concrete and marble finish.',
       ]}>
       <Full><Af first name="billboard" alt="A wide billboard against the sky with a group of founders around a laptop. We provide the structure for African founders to scale confidently." /></Full>
 
       <Say>Three pillars stand for structure, strategy and support. The mark only holds when they lock together.</Say>
-      <Full><Blocks /></Full>
+      <Two>
+        <Rebar />
+        <Seamless />
+      </Two>
       <Two>
         <Af name="tomorrow" sizes={half} className="sh-wide" alt="Peach artwork with orange blocks around a glass cube. Shape Tomorrow." />
         <Af name="test" sizes={half} className="sh-wide" alt="Lilac artwork with floating purple blocks. Turn uncertainty into opportunities that stand the test of time." />
@@ -141,14 +144,20 @@ export function GidigrooveCase({ project, next }: Props) {
       <Full><Gi name="compass" alt="A wide orange billboard with a photograph inside three ovals. Your compass for the best vibes in Lagos." /></Full>
 
       <Say>The second is an echo, a row of ovals that keeps time.</Say>
-      <Full><Equaliser ground="#F76B44" ink="#FF8A67" /></Full>
+      <Full><Echo /></Full>
       <Two>
         <Gi name="rhythm" sizes={half} className="sh-wide" alt="Orange artwork with the oval pattern. Stay in rhythm with the city of Lagos." />
         <Gi name="plug" sizes={half} className="sh-wide" alt="An orange billboard among trees. Your plug for a good nightlife experience." />
       </Two>
 
       <Say>The third stretches around whatever is happening in the picture.</Say>
-      <Full><Flow src="/projects/gidigroove/guide/crowd-m.webp" ground="#EDE1F5" label="Friends dancing at a night event, seen through three soft ovals that stretch and shrink." /></Full>
+      <Two>
+        <Flow src="/projects/gidigroove/guide/crowd-m.webp" ground="#EDE1F5" label="Friends dancing at a night event, seen through a shape made of three soft ovals." />
+        <Float className="gi-stickers" label="Four stickers: a blue arch that says Groove Mode, a lilac card with the oval shape, an orange circle and a blue square that says Live It Up." things={[
+          { src: '/projects/gidigroove/original/sticker-4.svg', w: 306, h: 500, x: 29, y: 30, size: 27, turn: -7 }, { src: '/projects/gidigroove/original/sticker-3.svg', w: 302, h: 500, x: 72, y: 28, size: 25, turn: 6 },
+          { src: '/projects/gidigroove/original/sticker-2.svg', w: 500, h: 500, x: 30, y: 73, size: 36, turn: 8 }, { src: '/projects/gidigroove/original/sticker-1.svg', w: 389, h: 500, x: 72, y: 74, size: 28, turn: -5 },
+        ]} />
+      </Two>
       <Three>
         <Gi name="poster-beat" sizes={third} className="gi-poster" alt="Lilac poster with a man in glasses inside the spiral. Every beat. Every vibe. Every groove." />
         <Gi name="poster-ball" sizes={third} className="gi-poster" alt="Dark red poster with a large disco ball. Live It Up." />
@@ -199,7 +208,7 @@ export function WattflexCase({ project, next }: Props) {
       <Full><Wf first name="brick" alt="A violet billboard on a brick wall: a man ironing a shirt. What you use daily should serve you beautifully." /></Full>
 
       <Say>The logo is a wave of energy. Keep it going and it becomes the pattern.</Say>
-      <Full><Current ground="#03E4D3" ink="#5CF0E4" /></Full>
+      <Full><Current /></Full>
       <Two>
         <Wf name="bag-flat" sizes={half} className="rv-square wf-bag-flat" alt="Drawing of a yellow tote bag covered in the wave pattern." />
         <Wf name="bag" sizes={half} className="rv-square" alt="The yellow tote bag hanging on a wooden chair." />
@@ -275,8 +284,11 @@ export function NabataCase({ project, next }: Props) {
       <Full><Compound /></Full>
       <Full><Nb name="green" alt="A woman with copper hair in a pale green suit beside the compound pattern on deep green. Held. Always." /></Full>
 
-      <Say>Another one breathes: open, hold, release, return.</Say>
-      <Full><Breathe ground="#5A2C05" ink="#965F2C" /></Full>
+      <Say>The second folds one line over itself, so it looks woven.</Say>
+      <Full><Fold /></Full>
+
+      <Say>The third breathes: open, hold, release, return.</Say>
+      <Full><Breathe /></Full>
       <Two>
         <Nb name="tag" sizes={half} className="sh-wide" alt="A cream and brown garment tag with the wave. Clothing that creates comfort." />
         <Nb name="bags" sizes={half} className="sh-wide" alt="A red and a green shopping bag. You are already welcome." />

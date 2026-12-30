@@ -32,7 +32,6 @@
 .vy-track{position:relative;overflow:hidden;container-type:inline-size;display:grid;place-items:center}
 .vy-track-wide{aspect-ratio:16/8}
 .vy-track-thin{aspect-ratio:16/5}
-.vy-road{position:absolute;inset:0 0 0 calc(var(--tile)*-1);background-size:var(--tile) var(--high);will-change:transform}
 .vy-track .vy-lockup{position:relative;width:36%;color:#fff}
 
 .vy-person{position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate}

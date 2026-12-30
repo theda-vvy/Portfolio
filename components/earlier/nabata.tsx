@@ -2,9 +2,9 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useRef, type CSSProperties } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { Field, Sketch } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
 import { nabataForms, nabataMark, nabataWord } from '@/lib/marks/nabata';
-import { nabataTiles } from '@/lib/marks/nabata-patterns';
+import { breath, compound, fold } from '@/lib/originals/nabata';
 
 const left = (d: string) => Number(d.match(/-?[\d.]+/)![0]);
 /** One line folds around itself until it holds a space. Then the name follows. */
@@ -65,44 +65,16 @@ export function Forms() {
   );
 }
 
-/** The compound: homes inside homes. Each one opens a little when the pointer comes near. */
+/** The three pattern files. The compound lights up home by home. */
 export function Compound() {
-  return (
-    <Field className="nb-compound" label="Pattern of nested arches, like a compound seen from above." reach={0.15} pace={0.16} slant={0.4}>
-      {Array.from({ length: 40 }, (_, index) => {
-        const tile = nabataTiles[(index + Math.floor(index / 8)) % 2];
-        return <div key={index} data-cell="" className="nb-tile"><svg viewBox={`${tile.x} ${tile.y} ${tile.w} ${tile.h}`} aria-hidden="true">{tile.d.map((d, ring) => <path key={d.slice(0, 24)} d={d} style={{ '--ring': ring } as CSSProperties} />)}</svg></div>;
-      })}
-    </Field>
-  );
+  return <Original className="nb-pattern" art={compound} label="The compound pattern: nested arches that share their walls." span={2020} small={900} from={[14, 14]} ground="#49530E" ink="#E0F2C0" lit="#A1B044" />;
 }
 
-/** Open, hold, release, return. The lines breathe together, about six times a minute. */
-export function Breathe({ ground, ink }: { ground: string; ink: string }) {
-  return (
-    <Sketch className="nb-breathe" label="Wavy lines that widen and settle like slow breathing." start={() => {
-      let px = 0.5, py = 0.5, power = 0;
-      return (paint, wide, tall, time, dt, at) => {
-        const soft = 1 - Math.exp(-dt * 5);
-        if (at.near) { px += (at.x - px) * soft; py += (at.y - py) * soft; }
-        power += ((at.near ? 1 : 0) - power) * (1 - Math.exp(-dt * 3));
-        const beat = (time % 9.5) / 9.5, smooth = (t: number) => t * t * (3 - 2 * t);
-        const breath = beat < 0.38 ? smooth(beat / 0.38) : beat < 0.52 ? 1 : beat < 0.92 ? 1 - smooth((beat - 0.52) / 0.4) : 0;
-        const lines = wide < 620 ? 7 : 10, gap = tall / lines, long = Math.max(200, wide / 4.4);
-        paint.fillStyle = ground; paint.fillRect(0, 0, wide, tall);
-        paint.strokeStyle = ink; paint.lineJoin = 'round'; paint.lineCap = 'round';
-        for (let line = -2; line < lines + 2; line += 1) {
-          const base = (line + 0.5) * gap;
-          paint.lineWidth = gap * (0.4 + breath * 0.1);
-          paint.beginPath();
-          for (let x = -10; x <= wide + 10; x += 8) {
-            const near = power * Math.exp(-(((x - px * wide) ** 2 + (base - py * tall) ** 2) / (long * 0.75) ** 2));
-            const y = base + Math.sin((x / long) * Math.PI * 2 + time * 0.22) * gap * (0.3 + breath * 0.5 + near * 0.55);
-            if (x < 0) paint.moveTo(x, y); else paint.lineTo(x, y);
-          }
-          paint.stroke();
-        }
-      };
-    }} />
-  );
+export function Fold() {
+  return <Original className="nb-pattern" art={fold} label="The overlapping fold: one line looping up and down in rows." span={2120} small={930} ground="#560900" ink="#8B0F00" lit="#FFDFDB" />;
+}
+
+/** Open, hold, release, return. The lines travel along themselves and come back, about six times a minute. */
+export function Breathe() {
+  return <Original className="nb-pattern" art={breath} label="The breathe sequence: tall wavy lines, side by side, moving like slow breathing." span={2060} small={1030} ground="#4B2502" ink="#965F2C" lit="#E2B07A" light="glow" breathe={[0, 210]} />;
 }

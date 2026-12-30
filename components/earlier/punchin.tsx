@@ -2,9 +2,11 @@
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline drawings are labelled as images. */
 import { useRef } from 'react';
 import { useFrames } from '@/components/raven/raven-interactive';
-import { Field, watchPointer } from '@/components/show/motion';
+import { watchPointer } from '@/components/show/motion';
+import { Original } from '@/components/show/original';
 import { punchinLines, punchinWord } from '@/lib/marks/punchin';
 import { punchinSun } from '@/lib/marks/punchin-sun';
+import { pineapple } from '@/lib/originals/punchin';
 
 const surface = (flat: number, tilt: number, time: number) => {
   let d = 'M-60 420';
@@ -120,11 +122,7 @@ export function Lines() {
   );
 }
 
-/** Pineapple skin. Each scale ripens under the pointer. */
+/** Pineapple skin, from the pattern file, kept inside the edges of the original. The lines catch the light. */
 export function Pineapple() {
-  return (
-    <Field className="pu-pineapple" label="Orange pattern of pointed arches, like the skin of a pineapple." reach={0.17} pace={0.22} slant={0.5}>
-      {Array.from({ length: 66 }, (_, index) => <div key={index} data-cell="" className="pu-scale"><svg viewBox="-54 -66 108 132" aria-hidden="true"><path className="pu-flesh" d="M-54 130V66C-46 -4 -28 -58 0 -58C28 -58 46 -4 54 66V130Z" /><path className="pu-rind" d="M-54 66C-46 -4 -28 -58 0 -58C28 -58 46 -4 54 66" /></svg></div>)}
-    </Field>
-  );
+  return <Original className="pu-pineapple" art={pineapple} label="The Punchin’ pattern: loose hand-drawn arches, like the skin of a pineapple." span={1480} small={1050} from={[70, 640]} ground="#FF8400" ink="#FFBF00" lit="#FFF2D0" light="glow" breathe={[70, 0]} />;
 }

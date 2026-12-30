@@ -75,7 +75,7 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
 
       <Say>The logo starts with the V. Turned four times about its centre, it becomes a wheel.</Say>
       <div className="rv-blocks">
-        <Track ground="#17191C" colour="#24282C" size={0.4} className="vy-track-wide"><Lockup /></Track>
+        <Track ground="#17191C" colour="#22272B" lit="#3A4249" span={685} small={343} className="vy-track-wide"><Lockup /></Track>
       </div>
 
       <Say>The gap in the middle of the wheel is a star, and people stand in front of it.</Say>
@@ -129,7 +129,7 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
         <RollFilm src={`${base}film.mp4`} poster={`${base}film-poster.webp`} width={1920} height={1080} label="A one-minute film without sound: the wheel turns into the logo, then the colours, pattern, posters, badges and signs follow." />
       </div>
       <div className="rv-blocks">
-        <Track ground="#CCC3F3" colour="#DDD7F7" size={0.3} className="vy-track-wide vy-track-thin" />
+        <Track ground="#CCC3F3" colour="#DDD7F7" lit="#FFFFFF" span={1097} small={685} className="vy-track-wide vy-track-thin" />
       </div>
 
       <section className="grid-12 rv-about" aria-labelledby="vy-about">
