@@ -298,7 +298,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
+    ...shared, custom: 'afriforge', slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
     summary: 'An identity for a business helping African founders build companies that last.',
     category: 'Founder support', theme: 'pink',
     disciplines: ['Brand direction', 'Verbal identity', 'Visual identity', 'Guidelines'],
@@ -351,6 +351,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'punchin',
+    custom: 'punchin',
     title: 'Punchin’',
     category: 'Food & drink',
     theme: 'lime',
@@ -423,6 +424,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gidigroove',
+    custom: 'gidigroove',
     title: 'Gidigroove',
     category: 'Culture & experiences',
     theme: 'pink',
@@ -504,6 +506,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'wattflex',
+    custom: 'wattflex',
     title: 'WATTFLEX',
     category: 'Lifestyle & appliances',
     theme: 'blue',
@@ -591,6 +594,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nabata',
+    custom: 'nabata',
     title: 'Nabata',
     category: 'Fashion & culture',
     theme: 'lime',
@@ -801,7 +805,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
     disciplines: ['Visual identity', 'Pattern design', 'Packaging', 'Guidelines'],
     projectStatus: 'Applications are shown as design presentations.',
-    cover: { src: '/projects/oseyi-adams/cover.webp', width: 1440, height: 1800, alt: 'A smiling man in a wine pinstripe suit and dark glasses on a red poster, with the Oseyi Adams logo across his chest.' },
+    cover: { src: '/projects/oseyi-adams/cover.webp', width: 1112, height: 1064, alt: 'A smiling man in a wine pinstripe suit and dark glasses on a red poster, with the Oseyi Adams logo across his chest.' },
     hero: { src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' },
     identity: { src: '/projects/oseyi-adams/box.webp', width: 3200, height: 1800, alt: 'A wine red sliding box with the logo and a green patterned lining.' },
     situationTitle: 'Suits for the days that matter.',

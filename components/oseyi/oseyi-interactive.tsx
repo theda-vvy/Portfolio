@@ -138,6 +138,7 @@ export function Scarf({ src, srcSet }: { src: string; srcSet: string }) {
     for (const [kind, text] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, pixel]] as const) { const shader = gl.createShader(kind)!; gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(program, shader); }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return { frame() {} };
+    // oxlint-disable-next-line react/react-compiler -- A WebGL call, not a React hook.
     gl.useProgram(program);
     const side = 110, points = new Float32Array((side + 1) ** 2 * 2), order = new Uint16Array(side * side * 6);
     for (let y = 0, k = 0; y <= side; y += 1) for (let x = 0; x <= side; x += 1) { points[k++] = x / side; points[k++] = y / side; }

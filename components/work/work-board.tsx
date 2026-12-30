@@ -35,7 +35,7 @@ const slots = [
   { x: 60, w: 29, up: 7, d: 0.8, r: 1 },
   { x: 52, w: 40, up: 7, d: 0.6, r: -1 },
   { x: 12, w: 30, up: 8, d: 0.9, r: 1 },
-  { x: 55, w: 31, up: 7, d: 0.5, r: -0.5 },
+  { x: 14, w: 30, up: 8, d: 0.5, r: -0.5 },
 ];
 /** Room for the label under a sheet, in % of the board's width. */
 const tag = 4;
