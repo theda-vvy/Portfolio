@@ -15,6 +15,7 @@ import { UmojaCase } from '@/components/umoja/umoja-case';
 import { SchleppCase } from '@/components/schlepp/schlepp-case';
 import { EvoqueCase } from '@/components/evoque/evoque-case';
 import { PuddleCase } from '@/components/puddle/puddle-case';
+import { RavenCase } from '@/components/raven/raven-case';
 import { TivaCase } from '@/components/tiva/tiva-case';
 
 export function generateStaticParams() {
@@ -39,6 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (project.custom === 'aplomb') return <AplombCase project={project} next={next} />;
   if (project.custom === 'umoja') return <UmojaCase project={project} next={next} />;
   if (project.custom === 'evoque') return <EvoqueCase project={project} next={next} />;
+  if (project.custom === 'raven') return <RavenCase project={project} next={next} />;
   if (project.custom === 'tiva') return <TivaCase project={project} next={next} />;
   if (project.custom === 'puddle') return <PuddleCase project={project} next={next} />;
   if (project.custom === 'schlepp') return <SchleppCase project={project} next={next} />;

@@ -32,8 +32,9 @@ const slots = [
   { x: 56, y: 50, w: 29, d: 0.9, r: -1 },
   { x: 7, y: 83, w: 40, d: 0.4, r: -0.5 },
   { x: 60, y: 94, w: 27, d: 0.8, r: 1 },
+  { x: 55, y: 124, w: 33, d: 0.6, r: -1 },
 ];
-const boardHeight = 136;
+const boardHeight = 176;
 
 type Place = { x: number; y: number; w: number; r: number; d: number; off: boolean };
 

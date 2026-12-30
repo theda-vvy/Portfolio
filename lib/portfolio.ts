@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -783,6 +783,43 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'the-raven-house',
+    aliases: ['trh', 'raven-house'],
+    number: '14',
+    title: 'The Raven House',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'raven',
+    category: 'Arts & culture',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a cultural archive and library that preserves Africa’s written memory.',
+    question: 'How do you make an archive serious about its records and warm to its readers?',
+    role: 'Brand identity and art direction',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and art direction'],
+    disciplines: ['Visual identity', 'Brand voice', 'Print', 'Signage', 'Website design direction'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/raven-house/poster-written.webp', width: 1500, height: 2000, alt: 'Oxblood poster with a large pink raven: Someone wrote it down.' },
+    hero: { src: '/projects/raven-house/banners.webp', width: 2400, height: 1349, alt: 'Three Raven House banners between white columns.' },
+    identity: { src: '/projects/raven-house/boxes.webp', width: 2016, height: 1260, alt: 'Three Raven House archive boxes in cobalt, green and oxblood.' },
+    situationTitle: 'An archive can feel closed.',
+    decisionTitle: 'Three parts, three pairs of colour.',
+    identityTitle: 'A raven cut from straight lines.',
+    story: {
+      situation: 'The Raven House is a cultural archive and library that observes, preserves and interprets Africa’s recorded history and stories.',
+      problem: 'It needed to be serious about the records and warm towards the person who came to read them.',
+      question: 'How do you make an archive serious about its records and warm to its readers?',
+      learning: 'Ravens are known for remembering. An archive has the same job.',
+      decision: 'The house, the library and the archive each have a dark colour and one that speaks on top of it.',
+      creativeIdea: 'Every record rests on the ones before it, so pictures are laid over sheets of colour.',
+      outcome: 'A mark, monogram, colours, voice, boxes, tickets, posters, signs and a website direction.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A raven cut from straight lines.', body: 'The mark, the colours and the stack carry the brand from a box label to a building.', layout: 'wide', media: [{ src: '/projects/raven-house/banners.webp', width: 2400, height: 1349, alt: 'Three Raven House banners between white columns.' }] },
+    ],
+  },
+  {
     ...shared,
     slug: 'puddle-and-crumb',
     aliases: ['puddle'],
@@ -870,7 +907,7 @@ export function isProjectReady(project: Project): boolean {
 export const publishedProjects = projects.filter(isProjectReady);
 
 /** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
-const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'evoque', 'puddle-and-crumb'];
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'evoque', 'puddle-and-crumb'];
 export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
 /** Everything else: still published, but listed quietly after the case studies. */
 export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));

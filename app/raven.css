@@ -1,0 +1,82 @@
+/* The Raven House. The page stays out of the way: white ground, one column, narrow gutters, pictures at full width,
+   and one sentence at a time set to the right between them. All the colour belongs to the brand. */
+.rv{--gap:clamp(8px,.9vw,14px);--say:clamp(26px,2.9vw,46px);background:#fff;color:#111;overflow:clip}
+:where(.rv) figure{margin:0;min-width:0}
+:where(.rv) p{margin:0}
+:where(.rv) img,:where(.rv) video{display:block;width:100%;height:auto}
+
+.rv-head{padding:clamp(28px,3vw,48px) var(--grid-margin) clamp(40px,4vw,64px)}
+.rv-back{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;min-height:44px}
+.rv-back span{display:inline-flex;transform:rotate(-135deg)}
+.rv-head h1{font-family:var(--display);font-weight:500;font-size:var(--fs-display);line-height:1.02;letter-spacing:-.035em;margin:clamp(40px,5vw,88px) 0 clamp(20px,2vw,32px)}
+.rv-deck{font-size:var(--fs-lead);line-height:1.45;max-width:36ch}
+
+.rv-blocks{display:grid;gap:var(--gap);padding-inline:var(--grid-margin)}
+.rv-blocks+.rv-blocks{margin-top:var(--gap)}
+.rv-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv-square{aspect-ratio:1}
+.rv-square img{height:100%;object-fit:cover}
+.rv-panel{position:relative;display:grid;place-items:center;overflow:hidden}
+.rv-wide{aspect-ratio:16/9}
+
+.rv-say{padding-block:clamp(72px,8vw,136px)}
+.rv-say h2{grid-column:7/13;font-family:var(--display);font-weight:500;font-size:var(--say);line-height:1.16;letter-spacing:-.025em;margin:0;text-wrap:pretty}
+
+.rv-lockup{background:#396DEF;fill:#fff;align-content:center;justify-items:center;row-gap:clamp(20px,2.6vw,44px)}
+.rv-lockup .rv-raven{width:24%}
+.rv-lockup .rv-word{width:52%}
+.rv-film video{aspect-ratio:1;object-fit:cover}
+
+.rv-drawing{background:#00362C}
+.rv-line{position:absolute;top:11%;left:11%;width:78%;height:78%;overflow:visible}
+.rv-line path{fill:transparent;stroke:#7ABD20;stroke-width:.35;stroke-dasharray:1;stroke-dashoffset:1}
+.rv-line[data-drawn] path{animation:rv-draw 3.4s cubic-bezier(.6,0,.3,1) forwards,rv-fill 1s ease 3.1s forwards}
+@keyframes rv-draw{to{stroke-dashoffset:0}}
+@keyframes rv-fill{to{fill:#7ABD20}}
+
+.rv-crop{background:#73170A;fill:#E48FD1}
+.rv-crop .rv-monogram{width:210%;max-width:none;justify-self:start;margin-left:-62%}
+
+.rv-pair{background:var(--ground);color:var(--ink);padding:clamp(18px,1.8vw,30px);display:flex;flex-direction:column;min-height:clamp(440px,46vw,780px)}
+.rv-pair-mark{flex:1;display:grid;place-items:center;padding-block:32px;fill:var(--mark)}
+.rv-pair-mark .rv-raven{width:62%}
+.rv-pair h3{font-family:var(--display);font-weight:500;font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.rv-pair p{line-height:1.45;max-width:32ch}
+.rv-pair .meta{margin-top:20px;color:inherit}
+
+/* The stack: depth 0 is the picture, deeper sheets keep only their colour. */
+.rv-stack{position:relative;background:#F1F0EC;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.rv-stack-pile{position:relative;height:72%;aspect-ratio:4/5;translate:-7% 6%}
+.rv-sheet{position:absolute;inset:0;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.rv-sheet img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease .25s}
+.rv-sheet[data-depth='0']{z-index:5}
+.rv-sheet[data-depth='1']{z-index:4;transform:translate(8%,-6.4%)}
+.rv-sheet[data-depth='2']{z-index:3;transform:translate(16%,-12.8%)}
+.rv-sheet[data-depth='3']{z-index:2;transform:translate(24%,-19.2%);opacity:0}
+.rv-sheet[data-depth='4']{z-index:1;opacity:0;transition:none}
+.rv-sheet:not([data-depth='0']) img{opacity:0}
+.rv-sheet[data-depth='0'] img,.rv-sheet[data-depth='4'] img{transition:none}
+.rv-stack-pile[data-moved] .rv-sheet[data-depth='0']{animation:rv-lay .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes rv-lay{from{transform:translate(-14%,18%) rotate(-3deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+.rv .rv-cover-button{position:absolute;inset:0;z-index:6;width:100%;background:none;border:0;padding:0;cursor:pointer}
+.rv .rv-cover-button:focus-visible{outline:2px solid #396DEF;outline-offset:-8px}
+
+.rv-about{padding-block:clamp(96px,10vw,176px) clamp(80px,8vw,136px)}
+.rv-about h2{grid-column:1/6;font-family:var(--display);font-weight:500;font-size:var(--say);line-height:1.16;letter-spacing:-.025em;margin:0}
+.rv-about-text{grid-column:7/13;display:grid;gap:20px;font-size:var(--fs-lead);line-height:1.6}
+.rv-about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--grid-gap);margin:36px 0 20px;font-size:var(--fs-body);line-height:1.45}
+.rv-about dt{color:#666}
+.rv-about dd{margin:0}
+
+@media(max-width:700px){
+  .rv-say h2,.rv-about h2,.rv-about-text{grid-column:1/-1}
+  .rv-about h2{margin-bottom:28px}
+  .rv-two,.rv-three{grid-template-columns:minmax(0,1fr)}
+  .rv-wide{aspect-ratio:1}
+  .rv-pair{min-height:420px}
+  .rv-pair-mark .rv-raven{width:50%}
+  .rv-stack{aspect-ratio:1}
+  .rv-hero img{aspect-ratio:4/3;object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){.rv-line path{stroke-dashoffset:0;fill:#7ABD20}}
