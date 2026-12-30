@@ -61,7 +61,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
       <header className="grid-12 rv-head">
         <p className="meta rv-head-back"><a href="/work" className="rv-back"><span aria-hidden="true"><LinkArrow /></span>All work</a><PauseMotion /></p>
         <h1><RavenLogo /></h1>
-        <p className="rv-deck">Identity for a cultural archive and library that preserves Africa’s written memory. Its raven faces forward and looks back.</p>
+        <p className="rv-deck">Identity for a cultural archive and library that preserves Africa’s written memory.</p>
       </header>
 
       <div className="rv-blocks">
@@ -71,7 +71,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
       <Say>Ravens are known for remembering. An archive has the same job.</Say>
       <div className="rv-blocks">
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Many small drawings form one labelled picture. */}
-        <div className="rv-flock" data-watch="" role="img" aria-label="Rows of lime ravens on dark green, turning their heads.">{Array.from({ length: 32 }, (_, index) => <Bird key={index} />)}</div>
+        <div className="rv-flock" data-watch="" role="img" aria-label="Rows of ravens drawn in fine lime lines on dark green.">{Array.from({ length: 32 }, (_, index) => <Bird key={index} index={index} />)}</div>
       </div>
       <div className="rv-blocks rv-two rv-apart">
         <div className="rv-panel rv-square rv-lockup" data-watch=""><Bird /><Word /></div>

@@ -2,7 +2,6 @@
 /* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { ravenPath } from '@/lib/raven-marks';
-import { ravenPose } from '@/lib/raven-pose';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paused = (node: Element) => node.closest('main')?.hasAttribute('data-paused') ?? false;
@@ -46,14 +45,15 @@ export function PauseMotion() {
   return <button ref={button} type="button" className="rv-pause" onClick={toggle}>{off ? 'Play motion' : 'Pause motion'}</button>;
 }
 
-/** One raven. Stir bends its outline to turn the head. */
-export function Bird() {
-  return <svg className="rv-bird" viewBox="0 0 87 82" aria-hidden="true"><path d={ravenPath} /></svg>;
+/** One raven, drawn as a line. Stir fills and empties it. */
+export function Bird({ index = 0 }: { index?: number }) {
+  return <svg className="rv-bird" viewBox="0 0 87 82" aria-hidden="true" style={{ '--i': index } as CSSProperties}><path d={ravenPath} pathLength={1} /></svg>;
 }
 
 /**
  * Everything on the page that answers the pointer.
- * [data-watch] holds ravens: their heads follow the pointer, and they look back once it has gone.
+ * [data-watch] holds ravens. They are drawn when they come into view. In a flock the pointer fills the ones around it,
+ * and a slow wave does so when it is away. A raven by itself is solid, and opens into its outline while the pointer is there.
  * [data-stir] leans towards the pointer through --px and --py (-1 to 1), and sways a little when left alone.
  */
 export function Stir() {
@@ -63,10 +63,8 @@ export function Stir() {
     if (!main || reduceMotion()) return;
     const visible = new Set<Element>();
     const flocks = [...main.querySelectorAll<HTMLElement>('[data-watch]')].map((area) => ({
-      area, next: 0,
-      birds: [...area.querySelectorAll<SVGElement>('.rv-bird')].map((node, index) => ({
-        node, path: node.querySelector('path')!, pace: 4.6 + ((index * 7) % 5) * 0.7, turn: 0, vt: 0, nod: 0, vn: 0, lean: 0, vl: 0, until: 0, drawn: '',
-      })),
+      area, since: 0,
+      birds: [...area.querySelectorAll<SVGElement>('.rv-bird')].map((node) => ({ node, ink: 0, drawn: '' })),
     }));
     const stirred = [...main.querySelectorAll<HTMLElement>('[data-stir]')].map((node, index) => ({ node, index, own: Number(node.dataset.stir || 0.5), x: 0, y: 0, vx: 0, vy: 0 }));
     let pointer: { x: number; y: number } | null = null, frame = 0, last = 0, time = 0;
@@ -92,31 +90,28 @@ export function Stir() {
       });
       flocks.forEach((flock) => {
         if (!visible.has(flock.area)) return;
-        const near = inside(flock.area.getBoundingClientRect()), alone = flock.birds.length === 1;
-        if (!near && time > flock.next) {
-          // Left alone, one or two of them glance ahead for a moment.
-          flock.next = time + (alone ? 4 + Math.random() * 3 : 0.7);
-          flock.birds[Math.floor(Math.random() * flock.birds.length)].until = time + 1.3 + Math.random();
+        const area = flock.area.getBoundingClientRect(), alone = flock.birds.length === 1;
+        if (!flock.since) {
+          if (Math.min(area.bottom, window.innerHeight) - Math.max(area.top, 0) < Math.min(area.height, window.innerHeight) * 0.35) return;
+          flock.since = time;
+          flock.area.dataset.drawn = '';
         }
-        flock.birds.forEach((bird, index) => {
-          let turn = time < bird.until ? 1 : 0, nod = 0, lean = 0;
-          if (near && pointer) {
-            const box = bird.node.getBoundingClientRect(), dx = (pointer.x - box.left) / box.width - 0.68, dy = (pointer.y - box.top) / box.height - 0.22;
-            const part = Math.max(0, Math.min(1, (dx + 0.2) / 0.75));
-            turn = part * part * (3 - 2 * part);
-            nod = Math.max(-8, Math.min(8, (dy / (Math.abs(dx) + 0.9)) * 8));
-            lean = Math.max(-1.8, Math.min(1.8, dx * 0.8));
-            bird.until = 0;
+        const near = inside(area), age = time - flock.since;
+        const wave = ((age - 2.6) * 0.24) % 1.9 - 0.4;
+        flock.birds.forEach((bird) => {
+          let goal = 0;
+          if (alone) goal = age < 1.9 || near ? 0 : 1;
+          else if (age > 2.6) {
+            const box = bird.node.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+            goal = near && pointer
+              ? Math.exp(-(((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / (box.width * 1.7) ** 2))
+              : Math.exp(-(((((x - area.left) / area.width) * 0.75 + ((y - area.top) / area.height) * 0.25 - wave) / 0.13) ** 2));
           }
-          for (let k = 0; k < steps; k += 1) {
-            bird.vt += (bird.pace ** 2 * (turn - bird.turn) - 2 * bird.pace * bird.vt) * part; bird.turn += bird.vt * part;
-            bird.vn += (30 * (nod - bird.nod) - 11 * bird.vn) * part; bird.nod += bird.vn * part;
-            bird.vl += (16 * (lean - bird.lean) - 8 * bird.vl) * part; bird.lean += bird.vl * part;
-          }
-          const state = `${bird.turn.toFixed(3)} ${bird.nod.toFixed(1)} ${bird.lean.toFixed(2)}`;
-          if (!alone && state === bird.drawn) return;
-          bird.drawn = state;
-          bird.path.setAttribute('d', ravenPose({ turn: bird.turn, nod: bird.nod, lean: bird.lean, breath: alone ? 0.5 - 0.5 * Math.cos(time * 1.5 + index) : 0 }));
+          bird.ink += (goal - bird.ink) * (1 - Math.exp(-dt * (goal > bird.ink ? 7 : 3)));
+          const drawn = bird.ink.toFixed(3);
+          if (drawn === bird.drawn) return;
+          bird.drawn = drawn;
+          bird.node.style.setProperty('--filled', drawn);
         });
       });
     };
