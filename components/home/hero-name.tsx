@@ -11,13 +11,14 @@ type Phase = 'name' | 'out' | 'project' | 'back';
 const drawn = new Set(['tiva', 'aplomb', 'roll', 'schlepp', 'umoja']);
 const LENGTH: Record<Phase, number> = { name: 3600, out: 1900, project: 3400, back: 1900 };
 const GATHER = 2000;
+const REST = 0.1;
 const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 
 /**
  * The name, printed in dots of ink. It gathers on arrival, then comes apart and the same dots draw one
- * project after another, returning to the name each time. The cursor parts the ink. The solid name is
- * real text on top of the dots, so it stays sharp, and it is all there is without WebGL or with reduced
- * motion.
+ * project after another, returning to the name each time. The cursor parts the ink. The real text only
+ * measures the letters and stays unseen, except without WebGL or with reduced motion, where it is all
+ * there is.
  */
 export function HeroName({ name, projects }: { name: string; projects: Project[] }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -122,7 +123,8 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
       if (gone || !visible || document.hidden) { last = 0; return; }
       const passed = Math.min(48, last ? now - last : 16);
       last = now;
-      clock += passed / 1000;
+      // Pausing also stops the drift, once the dots have landed.
+      if (!held.current || phase === 'out' || phase === 'back' || gather > 0) clock += passed / 1000;
 
       const scrolled = clamp(window.scrollY / (window.innerHeight * 0.75));
       if (gather > 0) gather = Math.max(0, gather - passed / GATHER);
@@ -143,23 +145,8 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
 
       const loose = Math.max(gather, scrolled);
       const reach = clamp(width * 0.075, 34, 105);
-      const still = phase === 'name' && !pointer.press && !loose;
-      // Solid ink sits over the dots wherever they are at rest in the name.
-      canvas.style.opacity = still ? '0' : '1';
-      const solid = clamp(1 - loose / 0.07);
-      text.style.opacity = phase === 'project' ? '0' : String(solid);
-      if (still || phase === 'project') delete text.dataset.cut;
-      else {
-        text.dataset.cut = '';
-        text.style.setProperty('--mx', `${pointer.x - box.left}px`);
-        text.style.setProperty('--my', `${pointer.y - box.top}px`);
-        text.style.setProperty('--hole', `${pointer.press * reach * 1.7}px`);
-        const front = phase === 'out' ? (part - 0.06) / 0.41 : phase === 'back' ? (part - 0.57) / 0.41 : 0;
-        text.style.setProperty('--front', `${clamp(front, -0.1, 1.1) * 100}%`);
-        text.style.setProperty('--left', phase === 'out' ? 'transparent' : '#000');
-        text.style.setProperty('--right', phase === 'back' ? 'transparent' : '#000');
-      }
-      if (!still) ink.draw({ mix: turn, time: clock, press: pointer.press, loose, reach, scale: clamp(width * 0.12, 46, 170), solid, pointer: [pointer.x, pointer.y] });
+      // At rest the name is still loose ink: a few dots sit just outside the letters, and drift.
+      ink.draw({ mix: turn, time: clock, press: pointer.press, loose, reach, scale: clamp(width * 0.12, 46, 170), rest: REST, pointer: [pointer.x, pointer.y] });
       frame = window.requestAnimationFrame(tick);
     };
     const run = () => { if (!frame && ready && !gone) frame = window.requestAnimationFrame(tick); };
@@ -175,8 +162,6 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
       if (event.pointerType === 'touch') return;
       area.dataset.pointer = pointer.on ? 'on' : 'off';
       mark.style.transform = `translate(${pointer.toX}px, ${pointer.toY}px)`;
-      const pad = (value: number) => String(Math.round(value)).padStart(4, '0');
-      mark.dataset.read = phase === 'project' ? `Open ${at(played).title}` : `x ${pad(pointer.toX)}  y ${pad(pointer.toY)}`;
     };
     const leave = () => { pointer.on = false; onFoot = false; area.dataset.pointer = 'off'; };
     // Clicking the name moves on to a project; clicking a project opens it.
@@ -191,8 +176,6 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
       gone = true;
       window.cancelAnimationFrame(frame);
       canvas.remove();
-      delete text.dataset.cut;
-      text.style.opacity = '';
       setShown(null);
       area.dataset.ink = 'off';
       area.dataset.showing = 'name';
@@ -202,7 +185,7 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
     const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) run(); });
     const start = () => {
       if (gone) return;
-      // A slow connection may already be showing the solid name; do not take it away again.
+      // A slow connection may already be showing the plain name; the dots then take its place directly.
       if (getComputedStyle(text).opacity === '1') gather = 0;
       measure();
       ready = true;
@@ -247,9 +230,9 @@ export function HeroName({ name, projects }: { name: string; projects: Project[]
           <span key={index} data-l className={char === ' ' ? 'hx-space' : undefined}>{char === ' ' ? '\u00a0' : char}</span>
         ))}
       </span>
-      <div ref={cross} className="hx-cross" aria-hidden="true" data-read="" />
+      <div ref={cross} className="hx-cross" aria-hidden="true" />
       <div className="hx-foot meta">
-        <a ref={link} className="hx-now" data-on={shown?.on ?? false} href={shown ? `/work/${shown.project.slug}` : '#work'}>
+        <a ref={link} className="hx-now" href={shown ? `/work/${shown.project.slug}` : '#work'}>
           {shown?.project.title ?? 'Work'}, case study <span aria-hidden="true"><LinkArrow /></span>
         </a>
         <button type="button" className="hx-pause" onClick={toggle} aria-label={paused ? 'Play the name animation' : 'Pause the name animation'}>{paused ? 'Play' : 'Pause'}</button>

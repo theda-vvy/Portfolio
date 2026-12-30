@@ -9,7 +9,7 @@ const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(
  * A silent film that plays only while it is on screen. Under reduced motion it
  * stays on its poster.
  */
-export function RollFilm({ src, poster, width, height, label, caption, className = '', eager = false }: { src: string; poster: string; width: number; height: number; label: string; caption?: string; className?: string; eager?: boolean }) {
+export function RollFilm({ src, poster, width, height, label, className = '', eager = false }: { src: string; poster: string; width: number; height: number; label: string; className?: string; eager?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const node = video.current;
@@ -26,14 +26,13 @@ export function RollFilm({ src, poster, width, height, label, caption, className
       <video ref={video} muted loop playsInline preload={eager ? 'auto' : 'none'} poster={poster} aria-label={label} width={width} height={height}>
         <source src={src} type="video/mp4" />
       </video>
-      {caption && <figcaption className="meta">{caption}</figcaption>}
     </figure>
   );
 }
 
 /** The web loops and gesture clips, square, with their webp posters. */
 export function RollLoop({ name, label, note }: { name: string; label: string; note?: string }) {
-  return <RollFilm src={`/projects/roll/${name}.mp4`} poster={`/projects/roll/${name}-poster.webp`} width={900} height={900} label={note ? `${label}: ${note}` : `${label} loop`} caption={note ? `${label}. ${note}` : label} className="roll-loop" />;
+  return <RollFilm src={`/projects/roll/${name}.mp4`} poster={`/projects/roll/${name}-poster.webp`} width={900} height={900} label={note ? `${label}: ${note}` : `${label} loop`} className="roll-loop" />;
 }
 
 export type RollPart = { part: string; decision: string; why: string; image: { src: string; alt: string } };
@@ -47,7 +46,6 @@ export function RollParts({ parts }: { parts: RollPart[] }) {
         {parts.map((item, index) => (
           <img key={item.part} src={item.image.src} alt="" width={1000} height={750} loading="lazy" decoding="async" data-on={index === active} />
         ))}
-        <span className="meta roll-parts-readout">{parts[active].part}</span>
       </div>
       <table className="roll-table">
         <caption className="sr-only">ROLL parts, the decision on each and why</caption>
@@ -223,7 +221,7 @@ export function RollSite({ screens }: { screens: { src: string; label: string; a
         <div className="roll-site-control" aria-hidden="true">
           <RollerFace />
           <div className="roll-site-glow"><span /></div>
-          <p className="meta"><span>{String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> {screens[active].label}</p>
+          <p className="meta"><span>{String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span></p>
         </div>
       </div>
     </div>
@@ -301,7 +299,7 @@ export function RollReel({ items }: { items: ReelItem[] }) {
         <div ref={track} className="roll-reel-track">
           {items.map((item) => (
             <figure key={item.src} className="roll-reel-item" onPointerMove={tilt} onPointerLeave={rest}>
-              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 70vw, 40vh" alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+              <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 70vw, 54vh" alt={item.alt} width={1080} height={1350} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>

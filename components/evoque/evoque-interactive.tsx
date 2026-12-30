@@ -92,7 +92,6 @@ export function WingStage() {
   return (
     <div ref={node} className="ev-stage">
       <Mark className="ev-stage-symbol" />
-      <p className="ev-stage-caption"><span>The wing moves.</span><span>The squircle holds.</span></p>
     </div>
   );
 }
@@ -127,7 +126,6 @@ export function HoldScrub() {
           <span className="sr-only">Hold the wing in its squircle</span>
           <input type="range" min={0} max={100} value={value} onChange={(event) => setValue(Number(event.target.value))} aria-valuetext={value < 50 ? 'The wing on its own' : 'The wing held in its squircle'} />
         </label>
-        <div className="ev-hold-ends meta" aria-hidden="true"><span>Gesture alone</span><span>Feeling, with direction</span></div>
       </div>
       <div className="ev-hold-text">
         {words.map((word) => (
@@ -210,7 +208,6 @@ export function PatternField() {
     <div ref={node} className="ev-pattern">
       <div className="ev-pattern-quiet">{art}</div>
       <div className="ev-pattern-full">{art}</div>
-      <p className="ev-pattern-note meta">At 10% on the page. Move across it to see the line.</p>
     </div>
   );
 }

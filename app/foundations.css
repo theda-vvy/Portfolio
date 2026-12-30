@@ -229,7 +229,7 @@ body{font-size:var(--fs-body);line-height:var(--lh-body)}
 .project-caption h3,.capability-list h3,.approach-list h3,.process-panel h3,.contact-email,.email-placeholder{font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
 .case-deck,.intro-summary,.placeholder-copy{font-size:var(--fs-lead);line-height:1.5}
 .project-caption .project-summary,.project-details dd,.process-panel p,.about-bio>p:not(.eyebrow),.approach-list p,.relationship-section ul,.perspective-section p:not(.eyebrow),.footer-invitation,.work-empty-description[data-slot='empty-description']{font-size:var(--fs-body);line-height:var(--lh-body)}
-.eyebrow,.project-caption p,.media-caption,.credits p,.process-description,.project-details dt,.capability-list>div>span,.step-number,.location-note,.footer-location,.footer-bottom nav,.cover-meta,.cover-bottom,.draft-tag,.header-note,.menu-index{font-size:var(--fs-caption)}
+.eyebrow,.project-caption p,.credits p,.process-description,.project-details dt,.capability-list>div>span,.step-number,.location-note,.footer-location,.footer-bottom nav,.cover-meta,.cover-bottom,.draft-tag,.header-note,.menu-index{font-size:var(--fs-caption)}
 .menu-links>a{padding-block:var(--sp-1)}
 .collection-intro h1,.opening-heading h1{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--ls-display)}
 .home-section-lead h2,.case-chapter-heading h2{font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
@@ -237,7 +237,6 @@ body{font-size:var(--fs-body);line-height:var(--lh-body)}
 .collection-intro{margin-bottom:var(--sp-5)}
 .page-intro{padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
 .site-footer{padding-top:var(--sp-6)}.footer-bottom{margin-top:var(--sp-6)}
-
 
 /* Headings: one weight, no synthetic italic accents (the sans faces carry no italics). */
 h1,h2,h3,.statement,[class*=title],.hm-headline,.xv-sentence,.hm-offer-situation,.case-testimonial blockquote{font-weight:var(--display-weight)}

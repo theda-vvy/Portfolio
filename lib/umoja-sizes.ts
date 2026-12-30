@@ -51,4 +51,8 @@ export const umojaSizes: Record<string, [number, number, number]> = {
   '3d/shelter-glass': [1085, 837, 560],
   'ring-sage': [1254, 1254, 960],
   'ring-plum': [1254, 1254, 960],
+  'care-hands': [950, 1100, 720],
+  'care-towels': [1629, 940, 720],
+  'care-candle': [1150, 1600, 720],
+  'care-foot': [1250, 1330, 720],
 };

@@ -47,7 +47,7 @@ export default async function MusingPage({
                 <Fragment key={i}>
                   {/* A paragraph of a few words is a turn in the argument, so it gets room. */}
                   <p className={paragraph.length < 80 ? 'mu-turn' : undefined}>{paragraph}</p>
-                  {at >= 0 && <MusingFigure figure={post.figures[at]} no={pad(at + 1)} />}
+                  {at >= 0 && <MusingFigure figure={post.figures[at]} />}
                 </Fragment>
               );
             })}

@@ -7,7 +7,7 @@ import { projects, nextProject, isProjectReady, findProject, isWebsiteCase, isPr
 import { ProjectCover, ProjectFigure } from '@/components/project-cover';
 import { ProjectGallery } from '@/components/project-gallery';
 import { ProcessPanel } from '@/components/process-panel';
-import { pageMetadata } from '@/lib/metadata';
+import { pageMetadata, shareImage } from '@/lib/metadata';
 import { ExplodedView } from '@/components/exploded-view';
 import { RollCase } from '@/components/roll/roll-case';
 import { AplombCase } from '@/components/aplomb/aplomb-case';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = findProject(slug);
   if (!project || !isProjectReady(project)) return { title: 'Case study unavailable', robots: { index: false, follow: false } };
-  return pageMetadata(project.title, `/work/${project.slug}`, project.summary);
+  return pageMetadata(project.title, `/work/${project.slug}`, project.summary, shareImage(project.slug, project.title));
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -119,7 +119,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <section className="dw cs-close" aria-labelledby="cs-outcome">
       <SheetHead no={project.gallery ? 'Sheet 06' : 'Sheet 05'} id="cs-outcome" title="What changed" />
       <div className="pg-row">
-        <h3 className="pg-lead pg-side">{project.outcomeTitle ?? 'A system to carry forward.'}</h3>
+        <h3 className="pg-lead pg-side">{project.outcomeTitle ?? project.identityTitle}</h3>
         <div className="pg-main pg-copy">
           <p>{story.outcome}</p>
           {project.testimonial && <figure className="case-testimonial"><blockquote>“{project.testimonial.quote}”</blockquote><figcaption className="meta">{project.testimonial.name} · {project.testimonial.role}</figcaption></figure>}

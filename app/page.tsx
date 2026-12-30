@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { publishedProjects, categoryLabels, displayCategory, type Project } from '@/lib/portfolio';
 import { founder, content } from '@/lib/site-content';
+import { shareImage } from '@/lib/metadata';
 import { HeroName } from '@/components/home/hero-name';
 import { MoreRow, SheetHead, pad } from '@/components/sheet';
 import { LinkArrow } from '@/components/link-arrow';
@@ -15,11 +16,12 @@ export const metadata = {
     description: content.description,
     url: founder.siteUrl,
     type: 'website' as const,
+    images: [shareImage()],
   },
 };
 
-// Tiva leads, then four more. Everything else lives on /work.
-const featured = ['tiva', 'aplomb', 'roll', 'schlepp', 'umoja'];
+// Tiva leads, then four more, in the same order and with the same numbers as /work.
+const featured = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja'];
 const sheets: Project[] = featured
   .map((slug) => publishedProjects.find((project) => project.slug === slug))
   .filter((project): project is Project => !!project);
@@ -53,17 +55,17 @@ export default function Home() {
       {/* The name is the brand. It comes apart into dots, and the dots draw the work. */}
       <section className="hx-hero" aria-labelledby="hx-title">
         <div className="grid-12 hx-hero-row">
-          <p className="hx-line">I design brands, products and experiences, and help businesses decide what to keep when they change.</p>
-          <p className="meta hx-where"><LagosClock /></p>
+          <p className="hx-line">Before I decide how something should look, I like to understand the people behind it.</p>
+          <p className="meta hx-where">{founder.shortRole}<br /><LagosClock /></p>
           <a className="meta hx-count" href="#work">{pad(sheets.length)} projects <span className="hx-down" aria-hidden="true"><LinkArrow /></span></a>
         </div>
-        <h1 id="hx-title" className="sr-only">{founder.name}, designer</h1>
+        <h1 id="hx-title" className="sr-only">{founder.name}, {founder.shortRole.toLowerCase()}</h1>
         <HeroName name={founder.name} projects={sheets.map(({ slug, title }) => ({ slug, title }))} />
       </section>
 
       {/* Selected work as a drawing set: one sheet per project. */}
       <section id="work" className="dw" aria-labelledby="dw-title">
-        <SheetHead no="Sheet 02" id="dw-title" title="Selected work" note={`Drawings 01–${pad(sheets.length)}`} link={{ label: 'All work', href: '/work' }} />
+        <SheetHead no="Sheet 02" id="dw-title" title="Selected work" link={{ label: 'All work', href: '/work' }} />
         <ol className="dw-sheets">
           {sheets.map((project, index) => {
             const image = poster(project);
@@ -81,14 +83,11 @@ export default function Home() {
                   <div className="dw-body">
                     <p className="dw-sentence">{project.question ?? project.summary}</p>
                     <figure className="dw-fig">
-                      <span className="dw-dim dw-dim-x meta" aria-hidden="true"><i>{image.width} px</i></span>
                       <div className={`dw-frame dw-frame-${project.slug}`} data-carry>
                         {image.video
                           ? <RollFilm src={image.video} poster={image.src} width={image.width} height={image.height} label={image.alt} eager={index === 0} />
                           : <Image unoptimized src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" sizes="(max-width: 900px) 100vw, 75vw" />}
                       </div>
-                      <span className="dw-dim dw-dim-y meta" aria-hidden="true"><i>{image.height} px</i></span>
-                      <figcaption className="meta dw-figno">Fig. {pad(index + 1)}</figcaption>
                     </figure>
                   </div>
                 </a>
@@ -96,12 +95,12 @@ export default function Home() {
             );
           })}
         </ol>
-        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and earlier identities are on the work page.</MoreRow>
+        <MoreRow label="More work" href="/work">EVOQUE, Puddle & Crumb and more</MoreRow>
       </section>
 
       {/* Three ways to work together, written as the situations founders arrive with. */}
       <section className="ww" aria-labelledby="ww-title">
-        <SheetHead no="Sheet 03" id="ww-title" title="Ways to work together" note={`Situations 01–${pad(content.offers.length)}`} link={{ label: 'How I work', href: '/about#approach' }} />
+        <SheetHead no="Sheet 03" id="ww-title" title="Ways to work together" link={{ label: 'How I work', href: '/about#approach' }} />
         <div className="ww-intro grid-12">
           <p className="ww-lead">Where you might be starting from.</p>
           <p className="ww-note">{content.capabilityNote}</p>

@@ -4,7 +4,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { CSSProperties } from 'react';
-import { LinkArrow } from '@/components/link-arrow';
 import { Counter } from '@/components/motion/counter';
 import { PartsList, type Part } from '@/components/home/parts-list';
 
@@ -29,12 +28,12 @@ const slots = [
   { x: 2, y: 3, w: 29, d: 0.9, r: -1.5 },
   { x: 36, y: 9, w: 24, d: 0.5, r: 1 },
   { x: 66, y: 2, w: 30, d: 1.1, r: -0.5 },
-  { x: 3, y: 48, w: 40, d: 0.6, r: 1 },
-  { x: 49, y: 46, w: 41, d: 1, r: -1 },
-  { x: 10, y: 79, w: 27, d: 0.4, r: 1 },
-  { x: 52, y: 77, w: 29, d: 0.8, r: -0.5 },
+  { x: 3, y: 49, w: 42, d: 0.6, r: 1 },
+  { x: 56, y: 50, w: 29, d: 0.9, r: -1 },
+  { x: 7, y: 83, w: 40, d: 0.4, r: -0.5 },
+  { x: 60, y: 94, w: 27, d: 0.8, r: 1 },
 ];
-const boardHeight = 121;
+const boardHeight = 136;
 
 type Place = { x: number; y: number; w: number; r: number; d: number; off: boolean };
 
@@ -65,10 +64,9 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
   const [hover, setHover] = useState<number | null>(null);
   const board = useRef<HTMLDivElement>(null);
   const cross = useRef<HTMLDivElement>(null);
-  const read = useRef<HTMLSpanElement>(null);
 
   // Cursor: every sheet drifts by its depth, so the board reads as layers; the
-  // crosshair and its readout follow the pointer like a drafting machine.
+  // crosshair follows the pointer like a drafting machine.
   useEffect(() => {
     const node = board.current;
     if (!node || view !== 'board') return;
@@ -94,7 +92,6 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
       const y = event.clientY - box.top;
       target = { x: x / box.width - 0.5, y: (event.clientY / window.innerHeight) - 0.5 };
       if (cross.current) cross.current.style.transform = `translate(${x}px, ${y}px)`;
-      if (read.current) read.current.textContent = `X ${String(Math.round((x / box.width) * 1000)).padStart(4, '0')}  Y ${String(Math.round((y / box.height) * 1000)).padStart(4, '0')}`;
       if (!frame) frame = requestAnimationFrame(tick);
     };
     const onLeave = () => {
@@ -152,7 +149,7 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
 
       {view === 'board' ? (
         <div ref={board} className="wb-board" data-hover={hover !== null} style={{ '--h': height } as CSSProperties}>
-          <div ref={cross} className="wb-cross" aria-hidden="true"><span ref={read} className="meta wb-read" /></div>
+          <div ref={cross} className="wb-cross" aria-hidden="true" />
           <ol className="wb-sheets">
             {projects.map((project, index) => {
               const place = places[index];
@@ -178,12 +175,6 @@ export function WorkBoard({ projects, filters }: { projects: BoardProject[]; fil
                   >
                     <span className="wb-frame" data-carry>
                       <img src={project.cover.src.replace(/\.webp$/, '-960.webp')} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="eager" decoding="async" />
-                    </span>
-                    <span className="wb-tag meta">
-                      <span className="wb-no">{project.no}</span>
-                      <span className="wb-name">{project.title}</span>
-                      <span className="wb-kind">{project.discipline}</span>
-                      <span className="wb-go" aria-hidden="true"><LinkArrow /></span>
                     </span>
                   </a>
                 </li>

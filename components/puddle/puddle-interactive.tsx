@@ -163,7 +163,7 @@ export function PoseBook({ sets }: { sets: { name: string; poses: Pose[] }[] }) 
             onPointerEnter={event => { if (event.pointerType === 'mouse') { setActing(index); setHeld(true); } }}>
             <figure>
               <div className="pc-pose-art">{pose.art}</div>
-              <figcaption className="meta">{pose.name}</figcaption>
+              <figcaption className="sr-only">{pose.name}</figcaption>
             </figure>
           </li>
         ))}
@@ -196,7 +196,6 @@ export function Grounds({ swatches, light, blue }: { swatches: Swatch[]; light: 
       <div className={`pc-grounds-stage${inView ? ' is-live' : ''}`} data-blue={swatch.blue || undefined} style={{ '--ground': swatch.hex, '--ground-ink': swatch.ink } as CSSProperties}>
         <div className="pc-grounds-art pc-grounds-light">{light}</div>
         <div className="pc-grounds-art pc-grounds-blue">{blue}</div>
-        <span className="pc-grounds-label meta" aria-live="polite">{swatch.name} · {swatch.hex}{swatch.blue ? ' · on-blue artwork' : ''}</span>
       </div>
     </div>
   );
@@ -387,7 +386,7 @@ export function PatternStage({ patterns, colourways }: { patterns: { key: string
         </div>
         <div className="pc-ways" role="group" aria-label="Colourway">
           {colourways.map((item, index) => (
-            <button key={item.key} type="button" aria-pressed={index === c} aria-label={item.name} title={item.name} onClick={() => choose({ c: index })} style={{ '--pg': item.ground, '--pi': item.ink } as CSSProperties}><span aria-hidden="true" /></button>
+            <button key={item.key} type="button" aria-pressed={index === c} aria-label={item.name} onClick={() => choose({ c: index })} style={{ '--pg': item.ground, '--pi': item.ink } as CSSProperties}><span aria-hidden="true" /></button>
           ))}
         </div>
       </div>
@@ -402,7 +401,6 @@ export function PatternStage({ patterns, colourways }: { patterns: { key: string
           </svg>
         )}
       </div>
-      <p className="pc-pattern-note meta"><span>{pattern.name}</span> · {way.name}. {pattern.note}</p>
     </div>
   );
 }
@@ -422,15 +420,12 @@ export function ClipDefs({ filters }: { filters: string }) {
 
 export function MaskWindow({ masks, fill }: { masks: { key: string; name: string; ratio: number }[]; fill: string }) {
   const [active, setActive] = useState(0);
-  const mask = masks[active];
   return (
     <div className="pc-masks">
       <div className="pc-mask-stage">
         {masks.map((item, index) => (
           <div key={item.key} className="pc-mask-shape" data-on={index === active || undefined} style={{ clipPath: `url(#${clipId('mask', item.key)})`, aspectRatio: String(item.ratio), '--r': item.ratio, backgroundImage: `url(${fill})` } as CSSProperties} />
         ))}
-        <p className="pc-mask-name" aria-live="polite" key={mask.key}>{mask.name}</p>
-        <p className="pc-mask-note meta">Placeholder photo</p>
       </div>
       <ul className="pc-mask-list" aria-label="Pastry masks">
         {masks.map((item, index) => (
@@ -478,7 +473,6 @@ export function PhoneStory() {
         <div className="pc-phone"><div className="pc-screen">
           <img className="pc-scroll pc-scroll-home" src={web('m-tall-home')} alt="The mobile site scrolling from the hero to the counter and the three steps." width={520} height={4244} loading="lazy" decoding="async" />
         </div></div>
-        <p className="meta"><span>01</span>Browse the hut</p>
       </li>
       <li>
         <div className="pc-phone"><div className="pc-screen">
@@ -486,7 +480,6 @@ export function PhoneStory() {
           <img className="pc-bar" src={web('m-bar')} alt="The bag bar: 3 items, £8.50, Checkout." width={520} height={90} loading="lazy" decoding="async" />
           <span className="pc-tap pc-tap-add" aria-hidden="true" />
         </div></div>
-        <p className="meta"><span>02</span>Fill the bag</p>
       </li>
       <li>
         <div className="pc-phone"><div className="pc-screen">
@@ -495,7 +488,6 @@ export function PhoneStory() {
           <span className="pc-tap pc-tap-time" aria-hidden="true" />
           <span className="pc-tap pc-tap-place" aria-hidden="true" />
         </div></div>
-        <p className="meta"><span>03</span>Pick a time</p>
       </li>
     </ul>
   );

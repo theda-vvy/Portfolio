@@ -9,7 +9,7 @@ attribute vec3 home;   // place in the name: x, y, radius
 attribute vec3 away;   // place in the project drawing: x, y, radius
 attribute vec4 tone;   // colour in the project drawing
 uniform vec2 view; uniform vec2 pointer;
-uniform float ratio, mix_, time, press, reach, loose, scale, solid;
+uniform float ratio, mix_, time, press, reach, loose, scale, rest;
 uniform vec3 ink, accent;
 varying vec4 colour; varying float size;
 float ease(float x){ x = clamp(x, 0., 1.); return x*x*x*(x*(x*6. - 15.) + 10.); }
@@ -28,8 +28,8 @@ void main(){
   vec3 c = mix(ink, tone.rgb, smoothstep(.15, .85, e));
   c = mix(c, accent, step(.86, seed.w)*flight);
 
-  // Loose: before the first gathering, and again as the page scrolls away.
-  float l = ease(clamp(loose*1.5 - .5*seed.y, 0., 1.));
+  // Loose: before the first gathering, again as the page scrolls away, and a touch while the name rests.
+  float l = ease(clamp(max(loose, rest*(1. - e))*1.5 - .5*seed.y, 0., 1.));
   float a = seed.z*6.2831853 + time*.12 + l*1.6;
   vec2 far = vec2(cos(a)*view.x*(.12 + .5*seed.w), sin(a)*view.y*(.10 + .46*seed.y));
   p = mix(p, view*.5 + far, l);
@@ -42,9 +42,7 @@ void main(){
   c = mix(c, accent, min(1., near*1.9));
   radius *= 1. - .25*near;
 
-  // Dots at rest under the solid name are hidden, so its edges stay sharp.
-  float under = solid*(1. - smoothstep(0., .006, e))*(1. - smoothstep(.03, .16, near));
-  colour = vec4(c, (1. - .45*l)*(1. - under)*smoothstep(0., 60., p.y)); // fades out at the top edge
+  colour = vec4(c, (1. - .45*l)*smoothstep(0., 60., p.y)); // fades out at the top edge
   size = max(radius, 0.)*2.*ratio;
   gl_PointSize = size + 2.;
   gl_Position = vec4(p.x/view.x*2. - 1., 1. - p.y/view.y*2., 0., 1.);
@@ -61,7 +59,7 @@ void main(){
 }`;
 
 export type Dots = { count: number; place: Float32Array; tone: Uint8Array };
-export type Frame = { mix: number; time: number; press: number; loose: number; reach: number; scale: number; solid: number; pointer: [number, number] };
+export type Frame = { mix: number; time: number; press: number; loose: number; reach: number; scale: number; rest: number; pointer: [number, number] };
 
 /** Deterministic noise, so a resize does not reshuffle the dots. */
 function random(start: number) {
@@ -184,7 +182,7 @@ export function createInk(canvas: HTMLCanvasElement, count: number, ink: string,
   const setAway = attribute('away', 3, gl.FLOAT, false);
   const setTone = attribute('tone', 4, gl.UNSIGNED_BYTE, true);
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const at = Object.fromEntries(['view', 'pointer', 'ratio', 'mix_', 'time', 'press', 'reach', 'loose', 'scale', 'solid', 'ink', 'accent'].map((name) => [name, uniform(name)]));
+  const at = Object.fromEntries(['view', 'pointer', 'ratio', 'mix_', 'time', 'press', 'reach', 'loose', 'scale', 'rest', 'ink', 'accent'].map((name) => [name, uniform(name)]));
 
   const noise = random(11);
   const seed = new Float32Array(count * 4);
@@ -218,7 +216,7 @@ export function createInk(canvas: HTMLCanvasElement, count: number, ink: string,
       gl.uniform1f(at.reach, frame.reach);
       gl.uniform1f(at.loose, frame.loose);
       gl.uniform1f(at.scale, frame.scale);
-      gl.uniform1f(at.solid, frame.solid);
+      gl.uniform1f(at.rest, frame.rest);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, count);

@@ -39,15 +39,11 @@ export function TitleBlock({ rows, open }: { rows: [string, ReactNode][]; open?:
   );
 }
 
-/** A figure with dimension lines. Give width and height only when they are the picture's true size. */
-export function DrawnFigure({ children, width, height, caption }: { children: ReactNode; width?: number; height?: number; caption: ReactNode }) {
-  const drawn = Boolean(width && height);
+/** A framed figure. */
+export function DrawnFigure({ children }: { children: ReactNode }) {
   return (
-    <figure className={`dw-fig ${drawn ? '' : 'dw-fig-plain'}`}>
-      {drawn && <span className="dw-dim dw-dim-x meta" aria-hidden="true"><i>{width} px</i></span>}
+    <figure className="dw-fig">
       <div className="dw-frame">{children}</div>
-      {drawn && <span className="dw-dim dw-dim-y meta" aria-hidden="true"><i>{height} px</i></span>}
-      <figcaption className="meta dw-figno">{caption}</figcaption>
     </figure>
   );
 }

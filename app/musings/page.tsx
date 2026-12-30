@@ -15,7 +15,7 @@ export default function MusingsPage() {
     <main id="main" className="pg">
       <PageTitle title="Musings"><p>Things I’m thinking about, in and around the work.</p></PageTitle>
       <section className="dw" aria-labelledby="mu-title">
-        <SheetHead no="Sheet 02" id="mu-title" title="Notes from the practice" note={`Essays 01–${pad(musings.length)}`} />
+        <SheetHead no="Sheet 02" id="mu-title" title="Notes from the practice" />
         <ol className="dw-sheets">
           {musings.map((post, index) => (
             <li key={post.slug} className="dw-sheet">
@@ -32,7 +32,7 @@ export default function MusingsPage() {
                 <div className="dw-body">
                   <h3 className="mu-card-title">{post.title}</h3>
                   <p className="mu-card-excerpt">{post.excerpt}</p>
-                  <MusingFigure figure={post.figures[0]} no={pad(index + 1)} />
+                  <MusingFigure figure={post.figures[0]} />
                 </div>
               </a>
             </li>

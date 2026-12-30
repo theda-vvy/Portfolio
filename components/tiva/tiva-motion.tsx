@@ -47,6 +47,32 @@ export function Logo({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox={tivaLogo.viewBox} role="img" aria-label="Tiva" fill="currentColor">{tivaLogo.paths.map(path => <path key={path.slice(0, 24)} d={path} />)}</svg>;
 }
 
+const [symbol, t, i, v, a] = tivaLogo.paths;
+const [dot, stem] = i.split(/(?=M)/);
+/** The top of each bar, from the ground up on the left and from the top down on the right. */
+const STAIRS = [21.16, 13.31, 5.46];
+const TURNED = [9.29, 17.14, 25];
+
+/**
+ * The logo at the top of the page, put together the way it was designed: a staircase, its right half turned
+ * over, then the letters and the dot. After that the half turns back to stairs for a moment, now and then.
+ */
+export function LogoBuild() {
+  return (
+    <svg className="tv-build" viewBox={tivaLogo.viewBox} role="img" aria-label="Tiva" fill="currentColor">
+      <defs>
+        {STAIRS.map((y, step) => <clipPath key={y} id={`tv-stair-${step}`}><rect x="-1" y={y - .05} width="18.08" height="4.44" /></clipPath>)}
+        <clipPath id="tv-half">{TURNED.map(y => <rect key={y} x="17.08" y={y - .05} width="18" height="4.44" />)}</clipPath>
+        <clipPath id="tv-letters"><rect x="38" y="-1" width="67" height="31" /></clipPath>
+      </defs>
+      {STAIRS.map((y, step) => <g key={y} className="tv-stair" style={{ '--n': step } as CSSProperties}><path d={symbol} clipPath={`url(#tv-stair-${step})`} /></g>)}
+      <g className="tv-half"><path d={symbol} clipPath="url(#tv-half)" /></g>
+      <g clipPath="url(#tv-letters)">{[t, stem, v, a].map((path, letter) => <path key={path.slice(0, 24)} className="tv-letter" style={{ '--n': letter } as CSSProperties} d={path} />)}</g>
+      <path className="tv-dot" d={dot} />
+    </svg>
+  );
+}
+
 /** A seamless 60 frames a second film with a still first frame. */
 export function Film({ name, alt, width, height, eager }: { name: string; alt: string; width: number; height: number; eager?: boolean }) {
   const ref = useRef<HTMLElement>(null);
