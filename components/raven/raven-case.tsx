@@ -7,7 +7,7 @@ import { ravenSizes } from '@/lib/raven-sizes';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { RollFilm } from '@/components/roll/roll-interactive';
-import { RavenLine, RecordStack } from '@/components/raven/raven-interactive';
+import { RecordStack } from '@/components/raven/raven-interactive';
 
 const base = '/projects/raven-house/';
 function source(name: string) {
@@ -19,8 +19,10 @@ function Pic({ name, alt, sizes = '100vw', first = false }: { name: string; alt:
   return <img {...source(name)} sizes={sizes} alt={alt} loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" />;
 }
 
-const half = '(max-width: 700px) 100vw, 50vw';
-const third = '(max-width: 700px) 100vw, 33vw';
+const half = '50vw';
+const third = '(max-width: 700px) 50vw, 33vw';
+/** Wide pictures that are cropped closer on a phone, so they are drawn wider than the screen there. */
+const close = '(max-width: 700px) 150vw, 100vw';
 
 /** One line of thinking, set to the right between the pictures. */
 function Say({ children }: { children: ReactNode }) {
@@ -36,6 +38,17 @@ function Monogram({ label }: { label?: string }) {
 function Word() {
   // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An inline SVG needs role="img" for its label.
   return <svg className="rv-word" viewBox="0 0 409 42" role="img" aria-label="The Raven House">{ravenWord.map((d) => <path key={d.slice(0, 24)} d={d} />)}</svg>;
+}
+
+/** The page opens on the logo: the bird is drawn as one line and fills, then the name rises letter by letter. */
+function Opening() {
+  return (
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Two inline SVGs form one labelled logo.
+    <div className="rv-open" role="img" aria-label="The Raven House logo: a raven above the name.">
+      <svg className="rv-open-bird" viewBox="-1 -1 89 84" aria-hidden="true"><path d={ravenPath} pathLength={1} /></svg>
+      <svg className="rv-open-word" viewBox="0 0 409 42" aria-hidden="true">{ravenWord.map((d, index) => <path key={d.slice(0, 24)} d={d} style={{ '--i': index } as CSSProperties} />)}</svg>
+    </div>
+  );
 }
 
 const pairs = [
@@ -55,6 +68,8 @@ const records = [
 export function RavenCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="rv">
+      <Opening />
+
       <header className="rv-head">
         <p className="meta"><a href="/work" className="rv-back"><span aria-hidden="true"><LinkArrow /></span>All work</a></p>
         <h1>The Raven House</h1>
@@ -62,20 +77,19 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
       </header>
 
       <div className="rv-blocks">
-        <figure className="rv-hero"><Pic name="banners" first alt="Three tall banners between white columns: Books passed between hands, The Raven House, and We choose to remember slowly and well." /></figure>
+        <figure className="rv-close"><Pic name="banners" sizes={close} first alt="Three tall banners between white columns: Books passed between hands, The Raven House, and We choose to remember slowly and well." /></figure>
       </div>
 
       <Say>Ravens are known for remembering. An archive has the same job.</Say>
-      <div className="rv-blocks rv-two">
+      <div className="rv-blocks rv-two rv-apart">
         <div className="rv-panel rv-square rv-lockup"><Raven /><Word /></div>
         <RollFilm src={`${base}raven.mp4`} poster={`${base}raven-poster.webp`} width={1200} height={1200} label="A raven in silhouette turns its head, with the logo in white on its chest." className="rv-film" />
       </div>
 
       <Say>The bird is cut from straight lines, and its longest edges all sit at 45 degrees. It keeps its shape on a card or on a building.</Say>
       <div className="rv-blocks">
-        <div className="rv-panel rv-wide rv-drawing"><RavenLine /></div>
         <figure><Pic name="wall" alt="The raven and the name in dark green letters on a pale plaster wall, under the shadow of leaves." /></figure>
-        <figure><Pic name="outline-egungun" alt="The raven’s outline, very large, running over a photograph of a masquerade in patterned cloth." /></figure>
+        <figure className="rv-close rv-close-outline-egungun"><Pic name="outline-egungun" sizes={close} alt="The raven’s outline, very large, running over a photograph of a masquerade in patterned cloth." /></figure>
       </div>
 
       <Say>Three pairs of colour, one for each part of the house.</Say>
@@ -90,7 +104,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
         ))}
       </div>
       <div className="rv-blocks">
-        <figure><Pic name="boxes" alt="Three archive boxes stacked: cobalt for the house, green for the library and oxblood for the archive, each with a numbered label." /></figure>
+        <figure className="rv-close"><Pic name="boxes" sizes={close} alt="Three archive boxes stacked: cobalt for the house, green for the library and oxblood for the archive, each with a numbered label." /></figure>
       </div>
 
       <Say>Every record rests on the ones before it, so a picture is always laid on top of something.</Say>
@@ -102,13 +116,13 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
         <figure><Pic name="poster-man" sizes={half} alt="White poster with a portrait of an older man laid over blue and grey sheets." /></figure>
       </div>
       <div className="rv-blocks">
-        <figure><Pic name="billboard" alt="A framed billboard on a tiled wall: A cultural archive and library preserving Africa’s written memory." /></figure>
+        <figure className="rv-close"><Pic name="billboard" sizes={close} alt="A framed billboard on a tiled wall: A cultural archive and library preserving Africa’s written memory." /></figure>
         <figure><Pic name="tickets" alt="Three reader’s tickets in green, oxblood and cobalt, laid one on another on a lime ground." /></figure>
       </div>
 
       <Say>On the shelf, the boxes draw the raven together. Take one down and you can see that something is missing.</Say>
       <div className="rv-blocks">
-        <figure><Pic name="shelf" alt="A shelf of oxblood archive boxes whose spines form one large pink raven. One box is pulled forward." /></figure>
+        <figure className="rv-close rv-close-shelf"><Pic name="shelf" sizes={close} alt="A shelf of oxblood archive boxes whose spines form one large pink raven. One box is pulled forward." /></figure>
       </div>
       <div className="rv-blocks rv-two">
         <figure className="rv-square"><Pic name="folder" sizes={half} alt="An oxblood document folder with a small pink raven." /></figure>
@@ -120,7 +134,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
 
       <Say>The voice is patient. It speaks to people who came to read.</Say>
       <div className="rv-blocks rv-three">
-        <figure><Pic name="poster-written" sizes={third} alt="Oxblood poster with a large pink raven: Someone wrote it down." /></figure>
+        <figure><Pic name="poster-written" sizes="(max-width: 700px) 100vw, 33vw" alt="Oxblood poster with a large pink raven: Someone wrote it down." /></figure>
         <figure><Pic name="poster-slowly" sizes={third} alt="Cobalt poster with an enlarged TRH monogram: Read it slowly." /></figure>
         <figure><Pic name="poster-page" sizes={third} alt="Green poster with the raven in outline: Keep the page." /></figure>
       </div>
@@ -138,7 +152,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
 
       <Say>The first thing on the website is what the place is for.</Say>
       <div className="rv-blocks">
-        <figure><Pic name="imac" alt="The Raven House homepage on a desktop screen: A cultural archive and library preserving Africa’s written memory." /></figure>
+        <figure className="rv-close"><Pic name="imac" sizes={close} alt="The Raven House homepage on a desktop screen: A cultural archive and library preserving Africa’s written memory." /></figure>
         <figure><Pic name="stationery" alt="Letterhead, envelope and cards in cobalt, navy and white." /></figure>
         <figure><Pic name="book" alt="An open book on Fela Kuti beside its green cover, titled Hero or?" /></figure>
       </div>

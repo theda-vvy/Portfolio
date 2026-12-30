@@ -1,9 +1,22 @@
 /* The Raven House. The page stays out of the way: white ground, one column, narrow gutters, pictures at full width,
    and one sentence at a time set to the right between them. All the colour belongs to the brand. */
-.rv{--gap:clamp(8px,.9vw,14px);--say:clamp(26px,2.9vw,46px);background:#fff;color:#111;overflow:clip}
+.rv{--gap:clamp(8px,.9vw,14px);--say:clamp(26px,calc(1.6vw + 20px),60px);background:#fff;color:#111;overflow:clip}
 :where(.rv) figure{margin:0;min-width:0}
 :where(.rv) p{margin:0}
 :where(.rv) img,:where(.rv) video{display:block;width:100%;height:auto}
+
+/* The opening: one screen of green, sized by width and by height so the logo is whole on any screen, upright or on its side. */
+.rv-open{--bird:min(58vw,46svh);height:calc(100svh - var(--header-h));min-height:260px;display:grid;align-content:center;justify-items:center;row-gap:calc(var(--bird)*.13);background:#00362C}
+.rv-open-bird{width:var(--bird);overflow:visible}
+.rv-open-word{width:calc(var(--bird)*1.3);fill:#fff}
+.rv-open-bird path{fill:#7ABD20;stroke:#7ABD20;stroke-width:.35}
+@media(prefers-reduced-motion:no-preference){
+  .rv-open-bird path{stroke-dasharray:1;animation:rv-draw 2.2s cubic-bezier(.6,0,.3,1) .35s both,rv-fill .8s ease 2.2s both}
+  .rv-open-word path{animation:rv-rise .9s cubic-bezier(.22,1,.36,1) calc(2.5s + var(--i)*45ms) both}
+}
+@keyframes rv-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rv-fill{from{fill:transparent}}
+@keyframes rv-rise{from{transform:translateY(44px)}}
 
 .rv-head{padding:clamp(28px,3vw,48px) var(--grid-margin) clamp(40px,4vw,64px)}
 .rv-back{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;min-height:44px}
@@ -18,7 +31,6 @@
 .rv-square{aspect-ratio:1}
 .rv-square img{height:100%;object-fit:cover}
 .rv-panel{position:relative;display:grid;place-items:center;overflow:hidden}
-.rv-wide{aspect-ratio:16/9}
 
 .rv-say{padding-block:clamp(72px,8vw,136px)}
 .rv-say h2{grid-column:7/13;font-family:var(--display);font-weight:500;font-size:var(--say);line-height:1.16;letter-spacing:-.025em;margin:0;text-wrap:pretty}
@@ -27,13 +39,6 @@
 .rv-lockup .rv-raven{width:24%}
 .rv-lockup .rv-word{width:52%}
 .rv-film video{aspect-ratio:1;object-fit:cover}
-
-.rv-drawing{background:#00362C}
-.rv-line{position:absolute;top:11%;left:11%;width:78%;height:78%;overflow:visible}
-.rv-line path{fill:transparent;stroke:#7ABD20;stroke-width:.35;stroke-dasharray:1;stroke-dashoffset:1}
-.rv-line[data-drawn] path{animation:rv-draw 3.4s cubic-bezier(.6,0,.3,1) forwards,rv-fill 1s ease 3.1s forwards}
-@keyframes rv-draw{to{stroke-dashoffset:0}}
-@keyframes rv-fill{to{fill:#7ABD20}}
 
 .rv-crop{background:#73170A;fill:#E48FD1}
 .rv-crop .rv-monogram{width:210%;max-width:none;justify-self:start;margin-left:-62%}
@@ -69,14 +74,25 @@
 .rv-about dt{color:#666}
 .rv-about dd{margin:0}
 
+@media(max-width:1000px){
+  .rv-say h2{grid-column:5/13}
+  .rv-about h2{grid-column:1/5}
+  .rv-about-text{grid-column:5/13}
+  .rv-pair{min-height:clamp(380px,56vw,560px)}
+}
+/* Phone: pictures run edge to edge, wide ones are cropped closer, posters stay in pairs and the colours become rows. */
 @media(max-width:700px){
+  .rv-blocks{padding-inline:0}
   .rv-say h2,.rv-about h2,.rv-about-text{grid-column:1/-1}
   .rv-about h2{margin-bottom:28px}
-  .rv-two,.rv-three{grid-template-columns:minmax(0,1fr)}
-  .rv-wide{aspect-ratio:1}
-  .rv-pair{min-height:420px}
-  .rv-pair-mark .rv-raven{width:50%}
+  .rv-apart{grid-template-columns:minmax(0,1fr)}
+  .rv-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-three>:first-child,.rv-pair{grid-column:1/-1}
+  .rv-close img{aspect-ratio:5/4;object-fit:cover}
+  .rv-close-shelf img{aspect-ratio:1;object-position:48% 50%}
+  .rv-close-outline-egungun img{object-position:88% 50%}
+  .rv-pair{min-height:0;display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:24px;align-content:center;padding:32px var(--grid-margin)}
+  .rv-pair-mark{grid-row:1/4;padding-block:0}
+  .rv-pair-mark .rv-raven{width:100%}
   .rv-stack{aspect-ratio:1}
-  .rv-hero img{aspect-ratio:4/3;object-fit:cover}
 }
-@media(prefers-reduced-motion:reduce){.rv-line path{stroke-dashoffset:0;fill:#7ABD20}}
