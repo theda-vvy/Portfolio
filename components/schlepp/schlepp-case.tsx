@@ -7,7 +7,7 @@ import schleppAssets from '@/lib/project-assets/schlepp-updated.json';
 import { LinkArrow } from '@/components/link-arrow';
 import { NextProject } from '@/components/next-project';
 import { Loose } from '@/components/loose';
-import { SchleppArms, SchleppConstruction, SchleppDrift, SchleppFamily, SchleppGallery, SchleppHeroImage, SchleppHeroLockup, SchleppLockup, SchleppReveal, type Arm, type GalleryImage } from '@/components/schlepp/schlepp-interactive';
+import { SchleppArms, SchleppConstruction, SchleppFamily, SchleppHeroLockup, SchleppLockup, SchleppReveal, type Arm } from '@/components/schlepp/schlepp-interactive';
 import { SchleppEvolution } from '@/components/schlepp/schlepp-evolution';
 import { schleppMark } from '@/lib/schlepp-marks';
 
@@ -47,9 +47,21 @@ function Chapter({ id, title, intro, at = 'left', tone = 'cream', label, childre
   );
 }
 
-/** Resolves [file, alt, caption, drift] into gallery images. */
-function shots(...items: [string, string, string, number?][]): (GalleryImage & { drift?: number })[] {
-  return items.map(([name, alt, caption, drift]) => ({ ...source(name), alt, caption, drift }));
+/** Pictures lying loosely on the page. Each is [file, alt text, how far it trails the scroll]; schlepp.css places them by order. */
+function Scatter({ items, className }: { items: [string, string, number][]; className: string }) {
+  return (
+    <div className={`grid-12 sc-loose ${className}`}>
+      {items.map(([name, alt, drift]) => (
+        <div key={name} className="sc-loose-item" data-drift={drift}>
+          <SchleppReveal as="figure" threshold={0.12} className="sc-plate"><Pic name={name} alt={alt} sizes="(max-width: 900px) 100vw, 60vw" /></SchleppReveal>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Mark({ name, alt = '', className }: { name: string; alt?: string; className?: string }) {
+  return <img className={className} src={`/projects/schlepp/marks/${name}.svg`} alt={alt} loading="lazy" decoding="async" />;
 }
 
 const arms: Arm[] = [
@@ -66,18 +78,6 @@ const palette: { name: string; hex: string; role: string; light?: boolean; ink?:
   { name: 'Clay', hex: '#D68C11', role: 'Warmth', ink: true, share: 12 },
   { name: 'Orange', hex: '#F5411B', role: 'Buttons', ink: true, share: 10 },
 ];
-
-const objects = shots(
-  ['pin-orange', 'The mark as a cream pin on orange fabric.', 'Pin'],
-  ['cap', 'An Evergreen cap with the mark.', 'Cap'],
-  ['keyring', 'Enamel keyrings reading Focus on Life and Live Well.', 'Keyrings'],
-  ['pin-lapel', 'The mark as a gold pin on a green lapel.', 'Lapel pin'],
-  ['sweatshirt', 'A sweatshirt printed with Focus on Life on the back.', 'Sweatshirt'],
-  ['tote-charm', 'A green tote with a mountain-shaped charm.', 'Charm'],
-  ['roundel', 'A black enamel roundel pin reading Schlepp around the mark.', 'Roundel'],
-  ['tee', 'A cream tee with a small Schlepp script patch.', 'Tee'],
-  ['pin-box', 'The mark as a pin in a blue box.', 'Boxed pin'],
-);
 
 /** The family, at one height: Schlepp's mountain, then the two extensions it grew. */
 const family: { name: string; role: string; ground: string; mark: string; text: string; kind: 'schlepp' | 'nook' | 'loadways' }[] = [
@@ -105,9 +105,9 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
             </dl>
           </div>
         </div>
-        <SchleppHeroImage>
+        <div className="sc-hero-image"><div className="sc-hero-frame">
           <img src={schleppAssets.header.src} alt="Wide Schlepp site hoarding reading Life Looks Better Here beside a warmly lit pool." width={schleppAssets.header.width} height={schleppAssets.header.height} loading="eager" fetchPriority="high" decoding="async" />
-        </SchleppHeroImage>
+        </div></div>
       </section>
 
       <section className="sc-chapter sc-evergreen sc-name" aria-labelledby="sc-name">
@@ -129,6 +129,14 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <div><p className="sc-meaning-big">A mountain,</p><p>because it feels solid and lasting, the way people want a building to feel.</p></div>
           <div><p className="sc-meaning-big">and a path through it,</p><p>because that is what a property company does: opening up land so people can live on it.</p></div>
         </SchleppReveal>
+        <div className="grid-12 sc-lockups">
+          <div data-drift="-30"><Mark name="logo" alt="The Schlepp logo in cream on Evergreen." /></div>
+          <div data-drift="50"><Mark name="logo-boxed" alt="The Schlepp logo with the mountain in a box, on limestone." /></div>
+          <div data-drift="30"><Mark name="mark" alt="The mountain alone, in ink on orange." /></div>
+          <div data-drift="-40"><Mark name="logo-accent" alt="The Schlepp name with a small mountain sitting on the e, on Midnight." /></div>
+          <div data-drift="60"><Mark name="mark-boxed" alt="The mountain in a box, on brick red." /></div>
+          <p>It works at any size, down to the small mountain on the e, close to where the old roof used to be.</p>
+        </div>
       </Chapter>
 
       <Chapter id="sc-family" title="Each brand gives something back." tone="limestone" intro="Schlepp also runs The Nook and Loadways, and Dwelling is on its way. Each one takes a different load off, and says so in its own version of the same line.">
@@ -144,12 +152,15 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <h2 id="sc-nook" className="sc-arm-title"><SchleppLockup name="nook" mark={c.cream} word={c.cream} label="The Nook" /></h2>
           <p className="sc-intro">The arch is a doorway, and also a person standing in it. The Nook is the friendliest of the four, so it is the only one allowed this much orange.</p>
         </SchleppReveal>
-        <SchleppGallery label="The Nook" className="sc-nook-shots" items={shots(
-          ['nook-keycard', 'Two hands holding an orange Nook key card in its sleeve, in a hotel room.', 'Key card and sleeve', -40],
-          ['nook-poster', 'A Nook poster reading Room for one more in orange.', 'Room for one more', 60],
-          ['nook-room', 'A guest room with a small Nook card on the bed.', 'Room card', -30],
-          ['nook-sticker', 'An orange Nook sticker reading quietly yours on a kitchen cabinet.', 'Sticker', 50],
-        )} />
+        <Scatter className="sc-nook-shots" items={[
+          ['nook-keycard', 'Two hands holding an orange Nook key card in its sleeve, in a hotel room.', -40],
+          ['nook-poster', 'A Nook poster reading Room for one more in orange.', 60],
+          ['nook-room', 'A guest room with a small Nook card on the bed.', -30],
+          ['nook-sticker', 'An orange Nook sticker reading quietly yours on a kitchen cabinet.', 50],
+          ['nook-badges', 'Six Nook badges, among them quietly yours, stay a while and welcome to The Nook.', -30],
+          ['nook-hangers', 'Two door hangers reading Please do not disturb and Ready to be cleaned.', 40],
+          ['nook-pin', 'A small orange Nook pin on a pale collar.', -50],
+        ]} />
       </section>
 
       <section className="sc-chapter sc-midnight sc-loadways" aria-labelledby="sc-loadways">
@@ -157,10 +168,10 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
           <h2 id="sc-loadways" className="sc-arm-title"><SchleppLockup name="loadways" mark={c.orange} word={c.cream} label="Loadways" /></h2>
           <p className="sc-intro">The ring is the daily round of running a building. The line through it is the standard it is kept to. On midnight blue the orange is easy to find, which helps when something needs fixing.</p>
         </SchleppReveal>
-        <SchleppGallery label="Loadways" className="sc-loadways-shots" items={shots(
-          ['loadways-sign', 'A Midnight Loadways wayfinding sign for the plant room, beside a dark door.', 'Wayfinding', -40],
-          ['loadways-plate', 'A Midnight Loadways asset tag with a QR code, fixed to a piece of plant equipment.', 'Asset tag', 60],
-        )} />
+        <Scatter className="sc-loadways-shots" items={[
+          ['loadways-sign', 'A Midnight Loadways wayfinding sign for the plant room, beside a dark door.', -40],
+          ['loadways-plate', 'A Midnight Loadways asset tag with a QR code, fixed to a piece of plant equipment.', 60],
+        ]} />
       </section>
 
       <Chapter id="sc-colour" title="Told apart by colour." at="middle" intro="You know which brand you are with by its background. Orange does the same job on all of them: it marks what you can press or act on. The rest is in a 94-page guide, from type and layout to buttons and badges.">
@@ -181,23 +192,68 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
         </div>
       </Chapter>
 
-      <Chapter id="sc-world" title="On the street, and in the hand." intro="Some of it has to be read from a moving car. Some of it is small enough to keep: an owner’s card, a wax seal, a pin on a lapel.">
-        <SchleppGallery label="Schlepp" className="sc-world-shots" items={shots(
-          ['development', 'A Midnight banner over a lit rooftop pool, reading Focus on Life.', 'Development marketing', -30],
-          ['built-around-life', 'A Midnight poster reading Built around life. Everything else follows.', 'Built around life', 50],
-          ['environmental', 'A brick-red billboard by a street reading A place that feels ready for your next chapter.', 'Billboard', -30],
-          ['press-poster', 'An Evergreen poster reading Designed with everyday living in mind.', 'Designed with everyday living in mind', 40],
-          ['signage', 'An Evergreen Schlepp sign on a black pole.', 'Signage', -40],
-          ['seal', 'A red wax seal pressed with the Schlepp roundel on an envelope.', 'Wax seal', -30],
-          ['property-card', 'A brick-red PropertyCard for a resident.', 'PropertyCard', 60],
-          ['business-cards', 'A stack of Evergreen business cards on a dark surface.', 'Business cards', -30],
-          ['letterhead', 'A Schlepp letterhead in a dark presentation box.', 'Letterhead', 50],
-        )} />
-        <SchleppReveal className="sc-objects">
-          <p className="grid-12 sc-objects-head"><span className="sc-h3">Small enough to keep.</span></p>
-          <SchleppDrift items={objects} />
-        </SchleppReveal>
+      <Chapter id="sc-world" title="On the street." intro="Some of it has to be read from a moving car, so each one says a single thing and leaves the rest to the building.">
+        <Scatter className="sc-world-shots" items={[
+          ['development', 'A Midnight banner over a lit rooftop pool, reading Focus on Life.', -30],
+          ['built-around-life', 'A Midnight poster reading Built around life. Everything else follows.', 50],
+          ['environmental', 'A brick-red billboard by a street reading A place that feels ready for your next chapter.', -30],
+          ['press-poster', 'An Evergreen poster reading Designed with everyday living in mind.', 40],
+          ['signage', 'An Evergreen Schlepp sign on a black pole.', -40],
+          ['wide-format', 'A brick-red banner beside a bright bedroom, reading Thoughtfully designed spaces and property experiences.', -30],
+        ]} />
       </Chapter>
+
+      <Chapter id="sc-photos" title="The home first, then the life in it." at="right" tone="limestone" intro="The photographs stay close to how a place feels: the light at the end of the day, water nobody has touched yet, a bed someone has just made. One line is usually enough.">
+        <Scatter className="sc-photo-shots" items={[
+          ['focus-life', 'A still pool under palm trees with the words Focus on Life.', -40],
+          ['focus-family', 'A white apartment building against a clear sky with the words Focus on Family.', 70],
+          ['tower', 'A curved apartment building in warm evening light, stamped with the Schlepp roundel.', -40],
+          ['dusk', 'A white apartment building at dusk with the Focus on Life badge.', 60],
+          ['story-bed', 'A made bed with the Focus on Life badge in Midnight.', -20],
+          ['story-bath', 'A bathroom with the Live Well badge.', 50],
+          ['story-games', 'A games room with a pool table and the Focus on Life badge in brick red.', -20],
+        ]} />
+      </Chapter>
+
+      <Chapter id="sc-hand" title="In the hand, at the door." intro="An owner’s card, a welcome note, a wax seal. The small things people are handed should feel as considered as the home they come with.">
+        <Scatter className="sc-hand-shots" items={[
+          ['id-cards', 'Two staff cards hanging from lanyards, one Evergreen and one Midnight.', -30],
+          ['staff', 'A staff card design with a portrait above an Evergreen panel.', 50],
+          ['business-cards', 'A stack of Evergreen business cards on a dark surface.', -30],
+          ['webinar-property', 'A cream webinar poster reading Why you should invest in Real Estate in Nigeria.', -20],
+          ['webinar-hospitality', 'An Evergreen webinar poster reading Hospitality and everything you need to know.', 40],
+          ['welcome-note', 'The Evergreen cover of a welcome note, with a photograph of a bedroom.', -50],
+          ['brochure', 'A folded welcome note lying open, with the badges inside.', -30],
+          ['property-card', 'A brick-red PropertyCard for a resident.', 60],
+          ['seal', 'A red wax seal pressed with the Schlepp roundel on an envelope.', -30],
+          ['letterhead', 'A Schlepp letterhead in a dark presentation box.', 50],
+        ]} />
+      </Chapter>
+
+      <section className="sc-chapter sc-midnight" aria-labelledby="sc-keep">
+        <SchleppReveal className="grid-12 sc-head">
+          <h2 id="sc-keep" className="sc-h2">Small enough to keep.</h2>
+          <p className="sc-intro">Where the logo would feel stiff, these step in: four badges for a key, a tee, the inside of a door. The script is the only place the name is drawn by hand.</p>
+        </SchleppReveal>
+        <SchleppReveal className="grid-12 sc-badges" threshold={0.15}>
+          <div data-drift="-30"><Mark name="badge-script" alt="The Schlepp name drawn by hand in gold on brick red." /></div>
+          <div data-drift="50"><Mark name="badge-focus" alt="An Evergreen arch badge reading Focus on Life above the mountain." /></div>
+          <div data-drift="30"><Mark name="badge-live-well" alt="A waving cream ribbon badge reading Live Well." /></div>
+          <div data-drift="-50" className="sc-badge-roundel"><Mark name="badge-roundel" alt="A gold roundel with Schlepp repeated around the mountain." /><Mark name="badge-roundel" /></div>
+        </SchleppReveal>
+        <Scatter className="sc-object-shots" items={[
+          ['sweatshirt', 'A sweatshirt printed with Focus on Life on the back.', -40],
+          ['tee', 'A cream tee with a small Schlepp script patch.', 50],
+          ['keyring', 'Enamel keyrings reading Focus on Life and Live Well.', -20],
+          ['pin-orange', 'The mark as a cream pin on orange fabric.', 40],
+          ['tote-chair', 'A canvas Schlepp tote standing on a black leather chair.', -40],
+          ['cap', 'An Evergreen cap with the mark.', 50],
+          ['pin-lapel', 'The mark as a gold pin on a green lapel.', -30],
+          ['tote-charm', 'A green tote with a mountain-shaped charm.', 40],
+          ['pin-box', 'The mark as a pin in a blue box.', -40],
+          ['roundel', 'A black enamel roundel pin reading Schlepp around the mark.', 30],
+        ]} />
+      </section>
 
       <section className="sc-chapter sc-evergreen sc-close" aria-labelledby="sc-close">
         <div className="grid-12 sc-credit">
