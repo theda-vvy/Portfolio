@@ -7,7 +7,7 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const paused = (node: Element) => node.closest('main')?.hasAttribute('data-paused') ?? false;
 
 /** Runs a frame loop only while the element is on screen and the page is not paused. */
-function useFrames(ref: RefObject<HTMLElement | null>, start: (node: HTMLElement) => { frame: (time: number, dt: number) => void; stop?: () => void }) {
+export function useFrames(ref: RefObject<HTMLElement | null>, start: (node: HTMLElement) => { frame: (time: number, dt: number) => void; stop?: () => void }) {
   const make = useRef(start);
   useEffect(() => {
     const node = ref.current;

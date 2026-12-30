@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven' | 'voyyo';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -783,6 +783,44 @@ export const projects: Project[] = [
     ],
   },
   {
+    ...shared,
+    slug: 'voyyo',
+    aliases: [],
+    number: '15',
+    title: 'Voyyo',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'voyyo',
+    category: 'Healthcare transport',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a transport service that takes people to and from medical appointments.',
+    question: 'How do you look trustworthy and still feel like good company?',
+    role: 'Brand identity and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and motion'],
+    disciplines: ['Visual identity', 'Brand voice', 'Motion', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/voyyo/cover.webp', width: 1600, height: 2000, alt: 'Lilac Voyyo poster: a woman in a pink headwrap laughs in front of a pale star. There with you.' },
+    hero: { src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' },
+    identity: { src: '/projects/voyyo/phone.webp', width: 2000, height: 2000, alt: 'The Voyyo wheel as an app icon on a phone.' },
+    situationTitle: 'Getting there can be the hard part.',
+    decisionTitle: 'One letter makes everything.',
+    identityTitle: 'A V that turns into a wheel.',
+    story: {
+      situation: 'Voyyo is non-emergency medical transportation for people who can’t easily make their own way to a hospital or clinic.',
+      problem: 'It had to look professional enough to trust with someone’s health and still feel like good company.',
+      question: 'How do you look trustworthy and still feel like good company?',
+      learning: 'People travelling to an appointment want to arrive on time and would rather not be alone.',
+      decision: 'The V of the name turns four times and becomes a wheel. The star, the pattern and the highlight follow from it.',
+      creativeIdea: 'The wheel rolls over the word that matters most and leaves its colour behind.',
+      outcome: 'A logo, colours, pattern, voice, type, guidelines and a one-minute brand film.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A V that turns into a wheel.', body: 'The wheel, the star and the highlight carry the brand from an app icon to a poster.', layout: 'wide', media: [{ src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' }] },
+    ],
+  },
+  {
     slug: 'the-raven-house',
     aliases: ['trh', 'raven-house'],
     number: '14',
@@ -907,7 +945,7 @@ export function isProjectReady(project: Project): boolean {
 export const publishedProjects = projects.filter(isProjectReady);
 
 /** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
-const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'evoque', 'puddle-and-crumb'];
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'voyyo', 'evoque', 'puddle-and-crumb'];
 export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
 /** Everything else: still published, but listed quietly after the case studies. */
 export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));
