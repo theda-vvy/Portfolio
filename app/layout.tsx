@@ -27,7 +27,13 @@ export const metadata: Metadata = {
   description: content.description,
   // Only the public hosting build should be indexed.
   robots: { index: process.env.PORTFOLIO_PUBLIC_BUILD === 'true', follow: true },
-  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   authors: [{ name: founder.name }],
   openGraph: { title, description: content.description, type: 'website', siteName: founder.name, locale: 'en_NG', images: [shareImage()] },
   twitter: { card: 'summary_large_image', title, description: content.description, images: [shareImage()] },
