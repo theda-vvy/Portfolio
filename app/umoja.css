@@ -61,14 +61,10 @@
 .um-film{position:relative;background:var(--olive);height:clamp(320px,40vw,600px);margin-inline:var(--grid-margin);border-radius:4px;display:grid;place-items:center;overflow:hidden}
 .um-film svg{width:min(26vw,400px);height:auto;overflow:visible}
 .um-film path{fill:#F5EDE4}
-.um-film-left{transform-origin:45px 46px;transform-box:view-box}
-.um-film-right{transform-origin:45.4px 30px;transform-box:view-box}
-.um-film path{animation:9s cubic-bezier(.65,0,.35,1) infinite both paused}
-.um-film .um-film-left{animation-name:um-film-left}
-.um-film .um-film-right{animation-name:um-film-right}
-.um-film .um-film[data-playing] path{animation-play-state:running}
-@keyframes um-film-left{0%{opacity:0;transform:rotate(-38deg) scale(.9)}14%,88%{opacity:1;transform:none}100%{opacity:0;transform:rotate(-38deg) scale(.9)}}
-@keyframes um-film-right{0%,16%{opacity:0;transform:perspective(200px) rotateY(180deg)}18%{opacity:1;transform:perspective(200px) rotateY(178deg)}36%,76%{opacity:1;transform:perspective(200px) rotateY(0)}90%{opacity:1;transform:perspective(200px) rotateY(178deg)}91%,100%{opacity:0;transform:perspective(200px) rotateY(180deg)}}
+/* One hand stays. The other turns over from it, rests, and folds back. Each animation is written out in full: the build drops a shorthand that has no name. */
+.um-film-right{transform-origin:45.4px 30px;transform-box:view-box;animation:um-film-right 9s cubic-bezier(.65,0,.35,1) infinite both;animation-play-state:paused}
+.um-film[data-playing] .um-film-right{animation-play-state:running}
+@keyframes um-film-right{0%,70%,100%{opacity:1;transform:perspective(200px) rotateY(0)}80%,92%{opacity:1;transform:perspective(200px) rotateY(110deg)}84%,88%{opacity:0;transform:perspective(200px) rotateY(180deg)}}
 .um .um-cover-button{position:absolute;inset:0;width:100%}
 .um .um-cover-button:focus-visible{outline-offset:-8px}
 .um-mark-copy{padding-top:clamp(72px,8vw,140px);row-gap:var(--sp-4);align-items:start;font-size:var(--fs-lead)}
