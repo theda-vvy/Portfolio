@@ -51,7 +51,7 @@ export type Project = {
   /** Self-initiated work, shown with a Concept tag. */
   concept?: boolean;
   /** A case study with its own bespoke page instead of the shared template. */
-  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven' | 'voyyo';
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven' | 'voyyo' | 'oseyi' | 'afriforge' | 'punchin' | 'gidigroove' | 'wattflex' | 'nabata';
   /** A silent loop that stands in for the cover on the homepage. */
   coverVideo?: string;
   /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
@@ -784,6 +784,44 @@ export const projects: Project[] = [
   },
   {
     ...shared,
+    slug: 'oseyi-adams',
+    aliases: [],
+    number: '16',
+    title: 'Oseyi Adams',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'oseyi',
+    category: 'Menswear & tailoring',
+    theme: 'pink',
+    year: '2026',
+    summary: 'Identity for a menswear tailor making suits for the days that get remembered.',
+    question: 'How do you dress a tailor?',
+    role: 'Brand identity & guidelines',
+    collaboration: 'Boxless Studio',
+    credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
+    disciplines: ['Visual identity', 'Pattern design', 'Packaging', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/oseyi-adams/cover.webp', width: 1440, height: 1800, alt: 'A smiling man in a wine pinstripe suit and dark glasses on a red poster, with the Oseyi Adams logo across his chest.' },
+    hero: { src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' },
+    identity: { src: '/projects/oseyi-adams/box.webp', width: 3200, height: 1800, alt: 'A wine red sliding box with the logo and a green patterned lining.' },
+    situationTitle: 'Suits for the days that matter.',
+    decisionTitle: 'A horse and a rope.',
+    identityTitle: 'The horse stands inside the O.',
+    story: {
+      situation: 'Oseyi Adams makes suits and formal wear for men, worn at weddings, celebrations and other milestones.',
+      problem: 'The identity had to feel ceremonial and still be easy to live with.',
+      question: 'How do you dress a tailor?',
+      learning: 'People remember what they wore on the days that mattered to them.',
+      decision: 'A horse inside the O carries nobility, discipline and strength. A twisted rope stands for what is handed down.',
+      creativeIdea: 'The horse and the rope become patterns for linings, ties, boxes and a silk scarf.',
+      outcome: 'A logo, colours, three patterns, type, packaging and guidelines.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'The horse stands inside the O.', body: 'The horse and the rope carry the brand from a garment tag to a billboard.', layout: 'wide', media: [{ src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' }] },
+    ],
+  },
+  {
+    ...shared,
     slug: 'voyyo',
     aliases: [],
     number: '15',
@@ -945,7 +983,7 @@ export function isProjectReady(project: Project): boolean {
 export const publishedProjects = projects.filter(isProjectReady);
 
 /** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
-const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'voyyo', 'evoque', 'puddle-and-crumb'];
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'voyyo', 'oseyi-adams', 'evoque', 'puddle-and-crumb'];
 export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
 /** Everything else: still published, but listed quietly after the case studies. */
 export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));

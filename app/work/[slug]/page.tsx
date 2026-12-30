@@ -18,6 +18,7 @@ import { PuddleCase } from '@/components/puddle/puddle-case';
 import { RavenCase } from '@/components/raven/raven-case';
 import { TivaCase } from '@/components/tiva/tiva-case';
 import { VoyyoCase } from '@/components/voyyo/voyyo-case';
+import { OseyiCase } from '@/components/oseyi/oseyi-case';
 
 export function generateStaticParams() {
   return projects.flatMap(project => [project.slug, ...project.aliases].map(slug => ({ slug })));
@@ -43,6 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (project.custom === 'evoque') return <EvoqueCase project={project} next={next} />;
   if (project.custom === 'raven') return <RavenCase project={project} next={next} />;
   if (project.custom === 'voyyo') return <VoyyoCase project={project} next={next} />;
+  if (project.custom === 'oseyi') return <OseyiCase project={project} next={next} />;
   if (project.custom === 'tiva') return <TivaCase project={project} next={next} />;
   if (project.custom === 'puddle') return <PuddleCase project={project} next={next} />;
   if (project.custom === 'schlepp') return <SchleppCase project={project} next={next} />;

@@ -9,9 +9,11 @@ import { NextProject } from '@/components/next-project';
 import { RollFilm } from '@/components/roll/roll-interactive';
 import { Loose } from '@/components/loose';
 import { PauseMotion, Stir } from '@/components/raven/raven-interactive';
+import { Full, half, pictures, Two } from '@/components/show/kit';
 import { Highlight, Spinning, Track, Turning, VoyyoLogo, Wheel } from '@/components/voyyo/voyyo-interactive';
 
 const base = '/projects/voyyo/';
+const Pic = pictures('voyyo');
 
 function Say({ children }: { children: ReactNode }) {
   return <div className="grid-12 rv-say"><h2 data-drift="36">{children}</h2></div>;
@@ -47,7 +49,7 @@ const colours = [
 
 export function VoyyoCase({ project, next }: { project: Project; next?: Project }) {
   return (
-    <main id="main" className="rv vy">
+    <main id="main" className="rv sh vy">
       <Loose />
       <Stir />
       <Spinning />
@@ -82,6 +84,12 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
         <Person who="man" width={2000} height={2315} ground="#7CCEDA" star="#A3E1E9" mark="#17191C" label="Poster: a smiling man in a red T-shirt sits in front of a pale star. There with you." />
       </div>
 
+      <Full><Pic name="outdoor" alt="A large billboard over palm trees: a smiling man with a white beard stands in front of a lilac star. Enhancing independence and well-being on every journey." /></Full>
+      <Two>
+        <Pic name="badge" sizes={half} className="sh-wide" alt="Two staff badges on a black lanyard. A man in a tan jacket stands in front of a lilac star." />
+        <Pic name="sticker" sizes={half} className="sh-wide" alt="A round lilac sticker on a laptop, with There with you written twice around the wheel." />
+      </Two>
+
       <Say>In a sentence, the wheel rolls over the word that matters most and leaves its colour behind.</Say>
       <div className="rv-blocks">
         <div className="vy-line vy-line-sand"><Highlight words={voyyoFriendly} mark={5} label="A friendly face, a helping hand" colour="#FD9999" ink="#17191C" /></div>
@@ -89,6 +97,12 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
       <div className="rv-blocks">
         <figure className="rv-pan" data-stir="0"><img src={`${base}books.webp`} srcSet={`${base}books-s.webp 960w, ${base}books.webp 2000w`} sizes="100vw" width={2000} height={1164} loading="lazy" decoding="async" alt="Two dark grey spiral notebooks with elastic bands, printed with the Voyyo pattern." /></figure>
       </div>
+
+      <Full><Pic name="building" alt="A billboard on the side of an office building about medical deliveries, with one word highlighted in lilac." /></Full>
+      <Two>
+        <Pic name="shirt" sizes={half} className="sh-wide" alt="A pale T-shirt on a washing line: Safe, comfortable transportation." />
+        <Pic name="letter" sizes={half} className="sh-wide" alt="Letterhead and two business cards, one dark and one light, on slatted wood." />
+      </Two>
 
       <Say>The logo stays black or white. The colours around it change with the mood.</Say>
       <div className="rv-blocks rv-three vy-colours">
@@ -99,6 +113,16 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
           </div>
         ))}
       </div>
+
+      <Two>
+        <Pic name="tote" sizes={half} className="sh-wide" alt="A sky blue tote bag with the pattern, on a dark sofa." />
+        <Pic name="bottles" sizes={half} className="sh-wide" alt="Two black water bottles printed with the pattern in dark grey." />
+      </Two>
+      <Full><Pic name="street" alt="Three posters in one frame on a brick wall: a laughing woman, the logo on black, and a smiling woman in sunlight." /></Full>
+      <Two>
+        <Pic name="lanyard" sizes={half} className="sh-wide" alt="White lanyards printed with the logo." />
+        <Pic name="brick" sizes={half} className="sh-wide" alt="A framed billboard on a brick wall with a man in a blue cap taking a photograph of himself." />
+      </Two>
 
       <Say>A minute of film shows how the parts move together.</Say>
       <div className="rv-blocks">
