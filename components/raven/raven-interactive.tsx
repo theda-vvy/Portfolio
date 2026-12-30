@@ -1,7 +1,8 @@
 'use client';
 /* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { ravenParts } from '@/lib/raven-marks';
+import { ravenPath } from '@/lib/raven-marks';
+import { ravenPose } from '@/lib/raven-pose';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paused = (node: Element) => node.closest('main')?.hasAttribute('data-paused') ?? false;
@@ -45,19 +46,14 @@ export function PauseMotion() {
   return <button ref={button} type="button" className="rv-pause" onClick={toggle}>{off ? 'Play motion' : 'Pause motion'}</button>;
 }
 
-/** The raven, jointed. CSS turns its head and lifts its legs. */
-export function Bird({ index = 0 }: { index?: number }) {
-  return (
-    <svg className="rv-bird" viewBox="0 0 87 82" aria-hidden="true" style={{ '--i': index } as CSSProperties}>
-      <path className="rv-bird-back" d={ravenParts.back} /><path className="rv-bird-front" d={ravenParts.front} />
-      <path d={ravenParts.body} /><path className="rv-bird-head" d={ravenParts.head} />
-    </svg>
-  );
+/** One raven. Stir bends its outline to turn the head. */
+export function Bird() {
+  return <svg className="rv-bird" viewBox="0 0 87 82" aria-hidden="true"><path d={ravenPath} /></svg>;
 }
 
 /**
  * Everything on the page that answers the pointer.
- * [data-watch] holds ravens: they turn towards the pointer, hop when it comes close, and look back once it has gone.
+ * [data-watch] holds ravens: their heads follow the pointer, and they look back once it has gone.
  * [data-stir] leans towards the pointer through --px and --py (-1 to 1), and sways a little when left alone.
  */
 export function Stir() {
@@ -66,11 +62,14 @@ export function Stir() {
     const main = mark.current?.closest('main');
     if (!main || reduceMotion()) return;
     const visible = new Set<Element>();
-    const birds = [...main.querySelectorAll<HTMLElement>('[data-watch]')].map((area) => ({ area, birds: [...area.querySelectorAll<SVGElement>('.rv-bird')], busy: 0, next: 0 }));
+    const flocks = [...main.querySelectorAll<HTMLElement>('[data-watch]')].map((area) => ({
+      area, next: 0,
+      birds: [...area.querySelectorAll<SVGElement>('.rv-bird')].map((node, index) => ({
+        node, path: node.querySelector('path')!, pace: 4.6 + ((index * 7) % 5) * 0.7, turn: 0, vt: 0, nod: 0, vn: 0, lean: 0, vl: 0, until: 0, drawn: '',
+      })),
+    }));
     const stirred = [...main.querySelectorAll<HTMLElement>('[data-stir]')].map((node, index) => ({ node, index, own: Number(node.dataset.stir || 0.5), x: 0, y: 0, vx: 0, vy: 0 }));
-    let pointer: { x: number; y: number } | null = null, moved = false, frame = 0, last = 0, time = 0;
-    const hop = (bird: SVGElement) => { bird.dataset.hop = ''; };
-    const landed = (event: AnimationEvent) => { if (event.animationName === 'rv-hop') delete (event.target as SVGElement).dataset.hop; };
+    let pointer: { x: number; y: number } | null = null, frame = 0, last = 0, time = 0;
     const inside = (box: DOMRect) => pointer && pointer.x > box.left && pointer.x < box.right && pointer.y > box.top && pointer.y < box.bottom;
     const tick = (now: number) => {
       frame = visible.size ? requestAnimationFrame(tick) : 0;
@@ -91,50 +90,49 @@ export function Stir() {
         one.node.style.setProperty('--px', one.x.toFixed(4));
         one.node.style.setProperty('--py', one.y.toFixed(4));
       });
-      birds.forEach((group) => {
-        if (!visible.has(group.area)) return;
-        const near = inside(group.area.getBoundingClientRect());
-        if (near && pointer) {
-          group.busy = time + 0.7;
-          if (!moved) return;
-          group.birds.forEach((bird) => {
-            const box = bird.getBoundingClientRect(), dx = pointer!.x - (box.left + box.width / 2), dy = pointer!.y - (box.top + box.height / 2);
-            bird.toggleAttribute('data-ahead', dx > box.width * 0.18);
-            if (Math.abs(dx) < box.width * 0.5 && Math.abs(dy) < box.height * 0.5 && !bird.hasAttribute('data-near')) { hop(bird); bird.setAttribute('data-near', ''); }
-            else if (Math.abs(dx) > box.width * 0.6 || Math.abs(dy) > box.height * 0.6) bird.removeAttribute('data-near');
-          });
-        } else if (group.busy && time > group.busy) {
-          group.busy = 0; group.next = time + 1.6;
-          group.birds.forEach((bird) => { bird.removeAttribute('data-ahead'); bird.removeAttribute('data-near'); });
-        } else if (!group.busy && time > group.next) {
-          // Left alone, a few of them glance ahead or shift their feet, and look back again.
-          group.next = time + 0.75;
-          const some = Math.max(1, Math.round(group.birds.length / 9));
-          group.birds.forEach((bird) => { if (bird.hasAttribute('data-ahead') && Math.random() < 0.55) bird.removeAttribute('data-ahead'); });
-          for (let k = 0; k < some; k += 1) {
-            const bird = group.birds[Math.floor(Math.random() * group.birds.length)];
-            if (Math.random() < 0.7) bird.setAttribute('data-ahead', ''); else hop(bird);
-          }
+      flocks.forEach((flock) => {
+        if (!visible.has(flock.area)) return;
+        const near = inside(flock.area.getBoundingClientRect()), alone = flock.birds.length === 1;
+        if (!near && time > flock.next) {
+          // Left alone, one or two of them glance ahead for a moment.
+          flock.next = time + (alone ? 4 + Math.random() * 3 : 0.7);
+          flock.birds[Math.floor(Math.random() * flock.birds.length)].until = time + 1.3 + Math.random();
         }
+        flock.birds.forEach((bird, index) => {
+          let turn = time < bird.until ? 1 : 0, nod = 0, lean = 0;
+          if (near && pointer) {
+            const box = bird.node.getBoundingClientRect(), dx = (pointer.x - box.left) / box.width - 0.68, dy = (pointer.y - box.top) / box.height - 0.22;
+            const part = Math.max(0, Math.min(1, (dx + 0.2) / 0.75));
+            turn = part * part * (3 - 2 * part);
+            nod = Math.max(-8, Math.min(8, (dy / (Math.abs(dx) + 0.9)) * 8));
+            lean = Math.max(-1.8, Math.min(1.8, dx * 0.8));
+            bird.until = 0;
+          }
+          for (let k = 0; k < steps; k += 1) {
+            bird.vt += (bird.pace ** 2 * (turn - bird.turn) - 2 * bird.pace * bird.vt) * part; bird.turn += bird.vt * part;
+            bird.vn += (30 * (nod - bird.nod) - 11 * bird.vn) * part; bird.nod += bird.vn * part;
+            bird.vl += (16 * (lean - bird.lean) - 8 * bird.vl) * part; bird.lean += bird.vl * part;
+          }
+          const state = `${bird.turn.toFixed(3)} ${bird.nod.toFixed(1)} ${bird.lean.toFixed(2)}`;
+          if (!alone && state === bird.drawn) return;
+          bird.drawn = state;
+          bird.path.setAttribute('d', ravenPose({ turn: bird.turn, nod: bird.nod, lean: bird.lean, breath: alone ? 0.5 - 0.5 * Math.cos(time * 1.5 + index) : 0 }));
+        });
       });
-      moved = false;
     };
     const seen = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
       if (visible.size && !frame) { last = 0; frame = requestAnimationFrame(tick); }
     });
-    [...birds.map(({ area }) => area), ...stirred.map(({ node }) => node)].forEach((node) => seen.observe(node));
-    const move = (event: PointerEvent) => { if (event.pointerType !== 'touch') { pointer = { x: event.clientX, y: event.clientY }; moved = true; } };
-    const scroll = () => { moved = true; };
+    [...flocks.map(({ area }) => area), ...stirred.map(({ node }) => node)].forEach((node) => seen.observe(node));
+    const move = (event: PointerEvent) => { if (event.pointerType !== 'touch') pointer = { x: event.clientX, y: event.clientY }; };
     const leave = () => { pointer = null; };
     window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('scroll', scroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);
-    main.addEventListener('animationend', landed);
     return () => {
       cancelAnimationFrame(frame); seen.disconnect();
-      window.removeEventListener('pointermove', move); window.removeEventListener('scroll', scroll);
-      document.documentElement.removeEventListener('pointerleave', leave); main.removeEventListener('animationend', landed);
+      window.removeEventListener('pointermove', move);
+      document.documentElement.removeEventListener('pointerleave', leave);
     };
   }, []);
   return <span ref={mark} hidden />;

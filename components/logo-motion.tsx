@@ -13,10 +13,10 @@ import { rollLogo } from '@/lib/roll-logo';
 const STEP = 1 / 240;
 
 type Push = { x: number; y: number; dx: number; dy: number };
-export type Motion = { step: (dt: number, time: number) => void; draw: () => void; still: () => boolean; push: (push: Push) => void };
+type Motion = { step: (dt: number, time: number) => void; draw: () => void; still: () => boolean; push: (push: Push) => void };
 
 /** Runs a motion while it is on screen and moving. Pointer positions arrive in the logo's own units. */
-export function useMotion(ref: RefObject<SVGSVGElement | null>, create: (svg: SVGSVGElement) => Motion) {
+function useMotion(ref: RefObject<SVGSVGElement | null>, create: (svg: SVGSVGElement) => Motion) {
   const make = useRef(create);
   useEffect(() => {
     const svg = ref.current, area = svg?.parentElement;
@@ -56,7 +56,7 @@ export function useMotion(ref: RefObject<SVGSVGElement | null>, create: (svg: SV
   }, [ref]);
 }
 
-export const limit = (value: number, most: number) => Math.max(-most, Math.min(most, value));
+const limit = (value: number, most: number) => Math.max(-most, Math.min(most, value));
 const DEGREES = 180 / Math.PI;
 
 /** Where each letter's line is tied: across, down. */
