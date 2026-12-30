@@ -26,12 +26,17 @@
 .wb-frame{will-change:transform;display:block;overflow:hidden;background:var(--soft-grey);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px -30px rgba(0,0,0,.45);transition:transform var(--dur-long) var(--ease)}
 .wb-frame img{display:block;width:100%;height:auto}
 /* Title block tag, pinned to the sheet's lower edge. */
+.wb-tag{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;margin-top:8px;padding:6px 8px;border:1px solid var(--stone);background:var(--background);color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.06em;transition:background var(--dur-short) var(--ease),color var(--dur-short) var(--ease),border-color var(--dur-short) var(--ease)}
+.wb-name{font-family:var(--display);font-weight:600;text-transform:none;letter-spacing:-.01em;font-size:var(--fs-body);color:var(--foreground)}
+.wb-go{display:inline-flex;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-short) var(--ease),transform var(--dur-short) var(--ease)}
 
 /* Hover: the sheet straightens and comes forward, the rest step back. Only the link itself listens for the
    pointer, so a picture that turns under the cursor can't switch its own hover off. */
 .wb-sheet[data-on=true]{z-index:20}
 .wb-sheet[data-on=true] .wb-frame{transform:rotate(calc(var(--r) * -1)) scale(1.035)}
-
+.wb-sheet[data-on=true] .wb-tag{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wb-sheet[data-on=true] .wb-name{color:var(--accent-ink)}
+.wb-sheet[data-on=true] .wb-go{opacity:1;transform:none}
 .wb-board[data-hover=true] .wb-sheet:not([data-on=true]){opacity:.4}
 .wb-sheet[data-off=true]{visibility:hidden;pointer-events:none;transition-delay:0s,0s,0s,0s,var(--glide),0s,0s}
 .wb-link:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
