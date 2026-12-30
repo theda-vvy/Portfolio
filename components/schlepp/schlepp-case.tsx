@@ -122,12 +122,12 @@ export function SchleppCase({ project, next }: { project: Project; next?: Projec
         </SchleppReveal>
       </section>
 
-      <Chapter id="sc-mark" title="From a roof to a mountain." at="right" intro="The first logo was made in 2023 for a young developer. By 2026 Schlepp had completed homes across Lagos and started a hospitality brand and a building management company. The logo no longer looked like the business. People knew the small roof above the letters, so I kept it and built the new mark from it.">
+      <Chapter id="sc-mark" title="From a roof to a mountain." at="right" intro="The first logo was made in 2023 for a brand that has now evolved from only developing homes to hosting guests and looking after buildings too. The logo no longer looked like the business. People knew the small roof above the letters, so I kept it and built the new mark from it.">
         <SchleppEvolution />
         <div className="grid-12 sc-mark"><SchleppConstruction /></div>
         <SchleppReveal className="grid-12 sc-meaning">
           <div><p className="sc-meaning-big">A mountain,</p><p>because it feels solid and lasting, the way people want a building to feel.</p></div>
-          <div><p className="sc-meaning-big">and a path through it,</p><p>because that is a developer’s job: opening up land so people can live on it.</p></div>
+          <div><p className="sc-meaning-big">and a path through it,</p><p>because that is what a property company does: opening up land so people can live on it.</p></div>
         </SchleppReveal>
       </Chapter>
 
