@@ -9,12 +9,13 @@ import { NextProject } from '@/components/next-project';
 import { RollFilm } from '@/components/roll/roll-interactive';
 import { Loose } from '@/components/loose';
 import { RavenLogo } from '@/components/raven/raven-logo';
+import { Posters } from '@/components/raven/raven-posters';
 import { Bird, PauseMotion, RecordStack, Shelf, Stir } from '@/components/raven/raven-interactive';
 
 const base = '/projects/raven-house/';
 function source(name: string) {
   const [width, height, small] = ravenSizes[name];
-  return { src: `${base}${name}.webp`, srcSet: `${base}${name}-s.webp ${small}w, ${base}${name}.webp ${width}w`, width, height };
+  return { src: `${base}${name}.webp`, srcSet: `${base}${name}-s.webp ${small}w, ${width > 1700 ? `${base}${name}-m.webp 1600w, ` : ''}${base}${name}.webp ${width}w`, width, height };
 }
 
 function Pic({ name, alt, sizes = '100vw', first = false }: { name: string; alt: string; sizes?: string; first?: boolean }) {
@@ -22,7 +23,6 @@ function Pic({ name, alt, sizes = '100vw', first = false }: { name: string; alt:
 }
 
 const half = '50vw';
-const third = '(max-width: 700px) 50vw, 33vw';
 /** Wide pictures that are cropped closer on a phone, so they are drawn wider than the screen there. */
 const close = '(max-width: 700px) 150vw, 100vw';
 
@@ -65,7 +65,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
       </header>
 
       <div className="rv-blocks">
-        <figure className="rv-hero rv-close rv-pan" data-stir="0.35"><Pic name="banners" sizes={close} first alt="Three tall banners between white columns: Books passed between hands, The Raven House, and We choose to remember slowly and well." /></figure>
+        <figure className="rv-hero rv-close rv-pan" data-stir="0"><Pic name="banners" sizes={close} first alt="Three tall banners between white columns: Books passed between hands, The Raven House, and We choose to remember slowly and well." /></figure>
       </div>
 
       <Say>Ravens are known for remembering. An archive has the same job.</Say>
@@ -80,7 +80,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
 
       <Say>The bird is cut from straight lines, and its longest edges all sit at 45 degrees. It keeps its shape on a card or on a building.</Say>
       <div className="rv-blocks">
-        <figure className="rv-pan" data-stir="0.35"><Pic name="wall" alt="The raven and the name in dark green letters on a pale plaster wall, under the shadow of leaves." /></figure>
+        <figure className="rv-pan" data-stir="0"><Pic name="wall" alt="The raven and the name in dark green letters on a pale plaster wall, under the shadow of leaves." /></figure>
         <figure className="rv-close rv-close-outline-egungun"><Pic name="outline-egungun" sizes={close} alt="The raven’s outline, very large, running over a photograph of a masquerade in patterned cloth." /></figure>
       </div>
 
@@ -96,7 +96,7 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
         ))}
       </div>
       <div className="rv-blocks">
-        <figure className="rv-close rv-pan" data-stir="0.35"><Pic name="boxes" sizes={close} alt="Three archive boxes stacked: cobalt for the house, green for the library and oxblood for the archive, each with a numbered label." /></figure>
+        <figure className="rv-close rv-pan" data-stir="0"><Pic name="boxes" sizes={close} alt="Three archive boxes stacked: cobalt for the house, green for the library and oxblood for the archive, each with a numbered label." /></figure>
       </div>
 
       <Say>Every record rests on the ones before it, so a picture is always laid on top of something.</Say>
@@ -104,14 +104,14 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
         <RecordStack records={records} />
       </div>
       <div className="rv-blocks rv-two">
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="poster-dancer" sizes={half} alt="Cobalt poster with a dancer in kente, laid over two blue sheets: Observe, Preserve and Interpret Africa’s recorded history and stories." /></figure>
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="poster-man" sizes={half} alt="White poster with a portrait of an older man laid over blue and grey sheets." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="poster-dancer" sizes={half} alt="Cobalt poster with a dancer in kente, laid over two blue sheets: Observe, Preserve and Interpret Africa’s recorded history and stories." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="poster-man" sizes={half} alt="White poster with a portrait of an older man laid over blue and grey sheets." /></figure>
       </div>
       <div className="rv-blocks">
-        <figure className="rv-close rv-pan" data-stir="0.35"><Pic name="billboard" sizes={close} alt="A framed billboard on a tiled wall: A cultural archive and library preserving Africa’s written memory." /></figure>
+        <figure className="rv-close rv-pan" data-stir="0"><Pic name="billboard" sizes={close} alt="A framed billboard on a tiled wall: A cultural archive and library preserving Africa’s written memory." /></figure>
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Three cards form one labelled picture. */}
         <div className="rv-tickets" data-stir="0.7" role="img" aria-label="Three reader’s tickets in cobalt, oxblood and green, sliding over one another on a lime ground.">
-          {['co', 'ox', 'fo'].map((name, index) => <img key={name} src={`${base}ticket-${name}.webp`} width={1000} height={640} alt="" loading="lazy" decoding="async" style={{ '--d': 2 - index } as CSSProperties} />)}
+          {['co', 'ox', 'fo'].map((name, index) => <img key={name} src={`${base}ticket-${name}.webp`} width={2000} height={1280} alt="" loading="lazy" decoding="async" style={{ '--d': 2 - index } as CSSProperties} />)}
         </div>
       </div>
 
@@ -125,36 +125,45 @@ export function RavenCase({ project, next }: { project: Project; next?: Project 
       </div>
       <div className="rv-blocks">
         <figure className="rv-close rv-close-shelf"><Pic name="shelf" sizes={close} alt="A shelf of oxblood archive boxes whose spines form one large pink raven. One box is pulled forward." /></figure>
-        <figure className="rv-pan" data-stir="0.35"><Pic name="printed" alt="A date slip reading Please bring it back, a lime bookplate with the raven’s outline and a bookmark with the TRH monogram." /></figure>
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Separate pieces form one labelled picture. */}
+        <div className="rv-lay rv-lay-print" data-reveal="" data-stir="0" role="img" aria-label="A date slip reading Please bring it back, a lime bookplate with the raven’s outline and a bookmark with the TRH monogram.">
+          <img src={`${base}slip.webp`} width={1800} height={3000} alt="" loading="lazy" decoding="async" style={{ left: '4%', top: '7.6%', width: '31.8%', '--turn': '5deg', '--deep': 0.6, '--i': 0 } as CSSProperties} />
+          <img src={`${base}plate.webp`} width={2000} height={2600} alt="" loading="lazy" decoding="async" style={{ left: '40.5%', top: '14%', width: '32.9%', '--turn': '-3deg', '--deep': 1.1, '--i': 1 } as CSSProperties} />
+          <img src={`${base}mark.webp`} width={840} height={3400} alt="" loading="lazy" decoding="async" style={{ left: '79%', top: '7.4%', width: '13.1%', '--turn': '2deg', '--deep': 1.6, '--i': 2 } as CSSProperties} />
+        </div>
       </div>
 
       <Say>The voice is patient. It speaks to people who came to read.</Say>
       <div className="rv-blocks rv-three rv-hung">
-        <figure data-drift="50" className="rv-tilt" data-stir="0.35"><Pic name="poster-written" sizes="(max-width: 700px) 100vw, 33vw" alt="Oxblood poster with a large pink raven: Someone wrote it down." /></figure>
-        <figure data-drift="-10" className="rv-tilt" data-stir="0.35"><Pic name="poster-slowly" sizes={third} alt="Cobalt poster with an enlarged TRH monogram: Read it slowly." /></figure>
-        <figure data-drift="90" className="rv-tilt" data-stir="0.35"><Pic name="poster-page" sizes={third} alt="Green poster with the raven in outline: Keep the page." /></figure>
+        <Posters />
       </div>
       <div className="rv-blocks">
-        <figure className="rv-pan" data-stir="0.35"><Pic name="bench" alt="A street display beside a photograph of two statesmen in conversation: A library of record and memory." /></figure>
+        <figure className="rv-pan" data-stir="0"><Pic name="bench" alt="A street display beside a photograph of two statesmen in conversation: A library of record and memory." /></figure>
       </div>
       <div className="rv-blocks rv-two">
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="poster-understand" sizes={half} alt="Oxblood poster in pink type: For those who seek to understand." /></figure>
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="poster-readers" sizes={half} alt="Green poster in lime type: For readers, researchers, and the quietly curious." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="poster-understand" sizes={half} alt="Oxblood poster in pink type: For those who seek to understand." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="poster-readers" sizes={half} alt="Green poster in lime type: For readers, researchers, and the quietly curious." /></figure>
       </div>
       <div className="rv-blocks rv-two">
-        <figure className="rv-square rv-pan" data-stir="0.35"><Pic name="pole" sizes={half} alt="Two street banners on a lamp post: History does not disappear. It waits, beside the TRH monogram as a pattern." /></figure>
-        <figure className="rv-square rv-pan" data-stir="0.35"><Pic name="cup" sizes={half} alt="A paper cup wrapped in the TRH monogram in lime and dark green." /></figure>
+        <figure className="rv-square rv-pan" data-stir="0"><Pic name="pole" sizes={half} alt="Two street banners on a lamp post: History does not disappear. It waits, beside the TRH monogram as a pattern." /></figure>
+        <figure className="rv-square rv-pan" data-stir="0"><Pic name="cup" sizes={half} alt="A paper cup wrapped in the TRH monogram in lime and dark green." /></figure>
       </div>
 
       <Say>The first thing on the website is what the place is for.</Say>
       <div className="rv-blocks">
-        <figure className="rv-close rv-pan" data-stir="0.35"><Pic name="imac" sizes={close} alt="The Raven House homepage on a desktop screen: A cultural archive and library preserving Africa’s written memory." /></figure>
-        <figure className="rv-pan" data-stir="0.35"><Pic name="stationery" alt="Letterhead, envelope and cards in cobalt, navy and white." /></figure>
-        <figure className="rv-pan" data-stir="0.35"><Pic name="book" alt="An open book on Fela Kuti beside its green cover, titled Hero or?" /></figure>
+        <figure className="rv-close rv-pan" data-stir="0"><Pic name="imac" sizes={close} alt="The Raven House homepage on a desktop screen: A cultural archive and library preserving Africa’s written memory." /></figure>
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- Separate pieces form one labelled picture. */}
+        <div className="rv-lay rv-lay-desk" data-reveal="" data-stir="0" role="img" aria-label="Letterhead, envelope and cards in cobalt, navy and white.">
+          <img src={`${base}letter.webp`} width={2960} height={4200} alt="" loading="lazy" decoding="async" style={{ left: '7.4%', top: '4.4%', width: '38.9%', '--turn': '0deg', '--deep': 0.5, '--i': 0 } as CSSProperties} />
+          <img src={`${base}envelope.webp`} width={3000} height={1520} alt="" loading="lazy" decoding="async" style={{ left: '51.7%', top: '10.7%', width: '40.9%', '--turn': '0deg', '--deep': 1, '--i': 1 } as CSSProperties} />
+          <img src={`${base}card-b.webp`} width={1800} height={1080} alt="" loading="lazy" decoding="async" style={{ left: '51.7%', top: '74.1%', width: '19.4%', '--turn': '0deg', '--deep': 1.5, '--i': 2 } as CSSProperties} />
+          <img src={`${base}card-a.webp`} width={1800} height={1080} alt="" loading="lazy" decoding="async" style={{ left: '73.2%', top: '74.1%', width: '19.4%', '--turn': '0deg', '--deep': 1.9, '--i': 3 } as CSSProperties} />
+        </div>
+        <figure className="rv-pan" data-stir="0"><Pic name="book" alt="An open book on Fela Kuti beside its green cover, titled Hero or?" /></figure>
       </div>
       <div className="rv-blocks rv-two">
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="shirt" sizes={half} alt="A folded black T-shirt with the circular Raven House seal in green." /></figure>
-        <figure className="rv-tilt" data-stir="0.35"><Pic name="poster-woman" sizes={half} alt="Green poster with a portrait of an elderly woman: Observe, Preserve and Interpret Africa’s recorded history and stories." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="shirt" sizes={half} alt="A folded black T-shirt with the circular Raven House seal in green." /></figure>
+        <figure className="rv-pan rv-reveal" data-reveal="" data-stir="0"><Pic name="poster-woman" sizes={half} alt="Green poster with a portrait of an elderly woman: Observe, Preserve and Interpret Africa’s recorded history and stories." /></figure>
       </div>
 
       <section className="grid-12 rv-about" aria-labelledby="rv-about">

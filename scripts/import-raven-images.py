@@ -6,6 +6,7 @@ renders) are kept in the project files under raven-house/.
 
 Writes public/projects/raven-house/<name>.webp, a 960 px <name>-s.webp and lib/raven-sizes.ts.
 """
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import sys
 from PIL import Image
@@ -45,23 +46,14 @@ FILES = {
     'record-egungun': (TRH, F.format(77), (3660, 700, 6508, 4260)),
     'record-building': (TRH, F.format(67), (0, 960, 2640, 4260)),
     'poster-written': (NEW, 'poster-written.png', None),
-    'poster-slowly': (NEW, 'poster-slowly.png', None),
-    'poster-page': (NEW, 'poster-page.png', None),
     'shelf': (NEW, 'shelf.png', None),
     'boxes': (NEW, 'boxes.png', None),
-    'tickets': (NEW, 'tickets.png', None),
-    'stationery': (NEW, 'stationery.png', None),
-    'printed': (NEW, 'printed.png', None),
-    'spines': (NEW, 'spines.png', None),
-    'ticket-ox': (NEW, 'ticket-ox.png', None),
-    'ticket-fo': (NEW, 'ticket-fo.png', None),
-    'ticket-co': (NEW, 'ticket-co.png', None),
     'wall': (NEW, 'wall.png', None),
 }
 COVER = 'poster-written'
 
-sizes = {}
-for name, (folder, file, box) in FILES.items():
+def prepare(item):
+    name, (folder, file, box) = item
     im = Image.open(folder / file)
     if im.mode in ('RGBA', 'LA', 'P'):
         im = im.convert('RGBA')
@@ -70,15 +62,25 @@ for name, (folder, file, box) in FILES.items():
     im = im.convert('RGB')
     if box:
         im = im.crop(box)
-    limit = (1200, 1500) if name.startswith('record-') else (2800, 1000) if name == 'spines' else (2400, 2000)
+    limit = (1600, 2000) if name.startswith('record-') else (3200, 2900)
     large, small = im.copy(), im.copy()
     large.thumbnail(limit, Image.Resampling.LANCZOS)
     small.thumbnail((960, 1400), Image.Resampling.LANCZOS)
+    if large.width > 1700:
+        im.resize((1600, round(im.height * 1600 / im.width)), Image.Resampling.LANCZOS).save(OUT / f'{name}-m.webp', quality=82, method=5)
     large.save(OUT / f'{name}.webp', quality=84, method=5)
     small.save(OUT / f'{name}-s.webp', quality=80, method=5)
     if name == COVER:
         small.save(OUT / f'{name}-960.webp', quality=80, method=5)
-    sizes[name] = (large.width, large.height, small.width)
+    return name, (large.width, large.height, small.width)
+
+
+with ProcessPoolExecutor(2) as pool:
+    sizes = dict(pool.map(prepare, FILES.items()))
+
+# Flat pieces with type on them are kept at full size, one file each.
+for name in ('spines', 'ticket-ox', 'ticket-fo', 'ticket-co', 'letter', 'envelope', 'card-a', 'card-b', 'slip', 'plate', 'mark'):
+    Image.open(NEW / f'{name}.png').convert('RGB').save(OUT / f'{name}.webp', quality=90, method=6)
 
 share = Image.open(NEW / 'shelf.png').convert('RGB')
 height = round(share.width * 630 / 1200)

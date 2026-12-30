@@ -66,7 +66,7 @@ export function Stir() {
       area, since: 0,
       birds: [...area.querySelectorAll<SVGElement>('.rv-bird')].map((node) => ({ node, ink: 0, drawn: '' })),
     }));
-    const stirred = [...main.querySelectorAll<HTMLElement>('[data-stir]')].map((node, index) => ({ node, index, own: Number(node.dataset.stir || 0.5), x: 0, y: 0, vx: 0, vy: 0 }));
+    const stirred = [...main.querySelectorAll<HTMLElement>('[data-stir]')].map((node, index) => ({ node, index, own: Number(node.dataset.stir || 0.5), x: 0, y: 0, vx: 0, vy: 0, on: 0, drawn: '' }));
     let pointer: { x: number; y: number } | null = null, frame = 0, last = 0, time = 0;
     const inside = (box: DOMRect) => pointer && pointer.x > box.left && pointer.x < box.right && pointer.y > box.top && pointer.y < box.bottom;
     const tick = (now: number) => {
@@ -85,8 +85,13 @@ export function Stir() {
           one.vx += (42 * (tx - one.x) - 8.5 * one.vx) * part; one.x += one.vx * part;
           one.vy += (42 * (ty - one.y) - 8.5 * one.vy) * part; one.y += one.vy * part;
         }
+        one.on += ((near ? 1 : 0) - one.on) * (1 - Math.exp(-dt * 4.5));
+        const drawn = `${one.x.toFixed(4)} ${one.y.toFixed(4)} ${one.on.toFixed(4)}`;
+        if (drawn === one.drawn) return;
+        one.drawn = drawn;
         one.node.style.setProperty('--px', one.x.toFixed(4));
         one.node.style.setProperty('--py', one.y.toFixed(4));
+        one.node.style.setProperty('--on', one.on < 0.0005 ? '0' : one.on.toFixed(4));
       });
       flocks.forEach((flock) => {
         if (!visible.has(flock.area)) return;
@@ -120,12 +125,17 @@ export function Stir() {
       if (visible.size && !frame) { last = 0; frame = requestAnimationFrame(tick); }
     });
     [...flocks.map(({ area }) => area), ...stirred.map(({ node }) => node)].forEach((node) => seen.observe(node));
+    // Pictures that open once, the first time they are properly in view.
+    const opening = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { (entry.target as HTMLElement).dataset.seen = ''; opening.unobserve(entry.target); } });
+    }, { threshold: 0.25 });
+    main.querySelectorAll('[data-reveal]').forEach((node) => opening.observe(node));
     const move = (event: PointerEvent) => { if (event.pointerType !== 'touch') pointer = { x: event.clientX, y: event.clientY }; };
     const leave = () => { pointer = null; };
     window.addEventListener('pointermove', move, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
-      cancelAnimationFrame(frame); seen.disconnect();
+      cancelAnimationFrame(frame); seen.disconnect(); opening.disconnect();
       window.removeEventListener('pointermove', move);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
@@ -169,23 +179,23 @@ export function Shelf() {
 
 export type RavenRecord = { src: string; srcSet?: string; width: number; height: number; alt: string; sheet: string };
 
-/** Records laid one on another. Each new picture covers the last, which turns into the coloured sheet behind it. */
+/** Records laid one on another. One line travels up the pile: below it the new picture is already in place, and the last one has become a coloured sheet. Nothing fades. */
 export function RecordStack({ records }: { records: RavenRecord[] }) {
   const node = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   useFrames(node, () => {
-    let next = 2.6;
-    return { frame(time) { if (time > next) { next = time + 2.6; setStep((value) => value + 1); } } };
+    let next = 2.2;
+    return { frame(time) { if (time > next) { next = time + 3.4; setStep((value) => value + 1); } } };
   });
   const count = records.length;
   return (
-    <div ref={node} className="rv-stack" data-stir="0.5">
-      <div className="rv-stack-pile" data-moved={step > 0 || undefined}>
+    <div ref={node} className="rv-stack" data-stir="0">
+      <div className="rv-stack-pile">
         {records.map((record, index) => {
           const depth = (((step - index) % count) + count) % count;
           return (
-            <div key={record.src} className="rv-sheet" data-depth={depth} aria-hidden={depth > 0 || undefined} style={{ background: record.sheet, '--d': depth } as CSSProperties}>
-              <img src={record.src} srcSet={record.srcSet} sizes="(max-width: 700px) 72vw, 34vw" width={record.width} height={record.height} alt={record.alt} loading="lazy" decoding="async" />
+            <div key={record.src} className="rv-sheet" data-depth={depth} aria-hidden={depth > 0 || undefined} style={{ background: record.sheet, '--d': Math.min(depth, 2) } as CSSProperties}>
+              <img src={record.src} srcSet={record.srcSet} sizes="(max-width: 700px) 72vw, 36vw" width={record.width} height={record.height} alt={record.alt} loading="lazy" decoding="async" />
             </div>
           );
         })}

@@ -801,8 +801,8 @@ export const projects: Project[] = [
     disciplines: ['Visual identity', 'Brand voice', 'Print', 'Signage', 'Website design direction'],
     projectStatus: 'Applications are shown as design presentations.',
     cover: { src: '/projects/raven-house/poster-written.webp', width: 1500, height: 2000, alt: 'Oxblood poster with a large pink raven: Someone wrote it down.' },
-    hero: { src: '/projects/raven-house/banners.webp', width: 2400, height: 1349, alt: 'Three Raven House banners between white columns.' },
-    identity: { src: '/projects/raven-house/boxes.webp', width: 2016, height: 1260, alt: 'Three Raven House archive boxes in cobalt, green and oxblood.' },
+    hero: { src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' },
+    identity: { src: '/projects/raven-house/boxes.webp', width: 3200, height: 2000, alt: 'Three Raven House archive boxes in cobalt, green and oxblood.' },
     situationTitle: 'An archive can feel closed.',
     decisionTitle: 'Three parts, three pairs of colour.',
     identityTitle: 'A raven cut from straight lines.',
@@ -816,7 +816,7 @@ export const projects: Project[] = [
       outcome: 'A mark, monogram, colours, voice, boxes, tickets, posters, signs and a website direction.',
     },
     chapters: [
-      { label: 'Identity', title: 'A raven cut from straight lines.', body: 'The mark, the colours and the stack carry the brand from a box label to a building.', layout: 'wide', media: [{ src: '/projects/raven-house/banners.webp', width: 2400, height: 1349, alt: 'Three Raven House banners between white columns.' }] },
+      { label: 'Identity', title: 'A raven cut from straight lines.', body: 'The mark, the colours and the stack carry the brand from a box label to a building.', layout: 'wide', media: [{ src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' }] },
     ],
   },
   {
