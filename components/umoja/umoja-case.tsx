@@ -6,7 +6,7 @@ import { umojaSource } from '@/lib/umoja-source';
 import { LinkArrow } from '@/components/link-arrow';
 import { Loose } from '@/components/loose';
 import { NextProject } from '@/components/next-project';
-import { Reveal, UmojaClips, UmojaFramed, UmojaHeroShapes, UmojaLens, UmojaLockup, UmojaMarkFilm, UmojaShapes, UmojaVoice } from '@/components/umoja/umoja-interactive';
+import { Reveal, UmojaClips, UmojaFramed, UmojaLens, UmojaLockup, UmojaMarkFilm, UmojaShapes, UmojaVoice } from '@/components/umoja/umoja-interactive';
 
 function Pic({ name, alt, sizes = '100vw' }: { name: string; alt: string; sizes?: string }) {
   const item = umojaSource(name);
@@ -50,6 +50,8 @@ const voices = [
   { word: 'Open', who: 'The day a spa opens', ground: '#A2B09A', ink: '#2B3622', accent: '#F9F2EA' },
 ];
 
+const towels = umojaSource('care-towels');
+
 export function UmojaCase({ project, next }: { project: Project; next?: Project }) {
   return (
     <main id="main" className="um">
@@ -57,23 +59,21 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
       <UmojaClips />
 
       <section className="um-hero" aria-labelledby="um-title">
-        <UmojaHeroShapes />
         <div className="grid-12 um-hero-grid">
           <p className="meta um-hero-back"><a href="/work" className="um-back"><span aria-hidden="true" className="um-back-arrow"><LinkArrow /></span>All work</a></p>
           <h1 id="um-title" className="um-title"><UmojaLockup /></h1>
-          <p className="um-hero-line">A hand,<br />held open.</p>
           <p className="um-lede">Identity for a wellness consultancy and training institute that designs, staffs and runs spas. I built it on a single gesture and the idea that good care is prepared, not installed.</p>
+          <figure className="um-hero-picture"><img src={towels.src} srcSet={towels.srcSet} width={towels.width} height={towels.height} sizes="100vw" alt="Rolled towels, a lit candle and a speckled clay bottle." fetchPriority="high" decoding="async" /></figure>
         </div>
       </section>
 
       <section className="um-held" aria-labelledby="um-idea">
-        <div className="um-held-shape" data-drift="60"><UmojaFramed shape="gather" name="care-hands" alt="A therapist's hands resting on a guest's back." turn sizes="(max-width: 900px) 90vw, 60vw" /></div>
-        <Reveal className="grid-12 um-held-words">
-          <h2 id="um-idea"><span>People do not come for a treatment.</span> <span>They come to be held.</span></h2>
-        </Reveal>
         <Reveal className="grid-12 um-held-copy">
-          <p>Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts, and its institute trains the therapists who work in them.</p>
-          <p>Most of the industry treats a spa as construction: finish the room and the spa is done. Umoja knows the room is the easy part. The hands, the standards and the team are the whole thing, so I built the brand around one line: wellness isn’t installed, it’s prepared.</p>
+          <h2 id="um-idea" className="um-h2">People do not come for a treatment. They come to be held.</h2>
+          <div>
+            <p>Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts, and its institute trains the therapists who work in them.</p>
+            <p>Most of the industry treats a spa as construction: finish the room and the spa is done. Umoja knows the room is the easy part. The hands, the standards and the team are the whole thing, so I built the brand around one line: wellness isn’t installed, it’s prepared.</p>
+          </div>
         </Reveal>
       </section>
 
@@ -84,21 +84,21 @@ export function UmojaCase({ project, next }: { project: Project; next?: Project 
           <p>Umoja means unity in Swahili. I started with one gesture, a hand held open with room inside it, and turned it to meet itself. The two hands are deliberately unequal, because a perfect mirror looked mechanical. Where they meet, the space becomes a heart.</p>
         </Reveal>
         <Spread className="um-worn" items={[
-          { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.', at: 'a', drift: -50 },
-          { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.', at: 'b', drift: 60 },
+          { name: 'pin', alt: 'The mark as an ivory enamel pin on a green jacket.', at: 'a', drift: -30 },
+          { name: 'cap', alt: 'Stacked plum caps embroidered with the shapes and the mark.', at: 'b', drift: 30 },
         ]} />
       </section>
 
       <section className="um-care" aria-labelledby="um-shapes">
         <Reveal className="grid-12 um-care-head">
-          <h2 id="um-shapes" className="um-big">Care takes shape.</h2>
+          <h2 id="um-shapes" className="um-h2">Care takes shape.</h2>
           <p>I drew five open forms, for holding, connection, gathering, guidance and shelter. They can be ceramic, textile or glass, and each one can frame a photograph.</p>
         </Reveal>
         <UmojaShapes />
         <div className="um-frames">
-          <div className="um-frames-hold" data-drift="50"><UmojaFramed shape="hold" name="care-towels" alt="Rolled towels, a candle and a speckled clay bottle." /></div>
-          <div className="um-frames-shelter" data-drift="-40"><UmojaFramed shape="shelter" name="care-candle" alt="Folded towels and a lit candle in a dark room." /></div>
-          <div className="um-frames-connect" data-drift="70"><UmojaFramed shape="connect" name="care-foot" alt="Hands working oil into a guest's foot." /></div>
+          <div className="um-frames-gather" data-drift="30"><UmojaFramed shape="gather" name="care-hands" alt="A therapist's hands resting on a guest's back." sizes="(max-width: 900px) 80vw, 34vw" /></div>
+          <div className="um-frames-shelter" data-drift="-20"><UmojaFramed shape="shelter" name="care-candle" alt="Folded towels and a lit candle in a dark room." sizes="(max-width: 900px) 50vw, 24vw" /></div>
+          <div className="um-frames-connect" data-drift="30"><UmojaFramed shape="connect" name="care-foot" alt="Hands working oil into a guest's foot." sizes="(max-width: 900px) 70vw, 34vw" /></div>
         </div>
       </section>
 

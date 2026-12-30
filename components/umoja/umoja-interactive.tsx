@@ -108,57 +108,16 @@ const materials = ['ceramic', 'textile', 'glass'] as const;
 type Material = (typeof materials)[number];
 
 /**
- * One shape as an object. `step` moves it on through ceramic, textile and glass, starting from the material it is
- * given. All three pictures share the box, so the change reads as one object turning into another.
+ * One shape as an object. `step` moves it on through ceramic, textile and glass. All three pictures share the box, so the change reads as one object turning into another.
  */
-function Shape({ name, step, start = 0, sizes = '40vw', eager = false }: { name: string; step: number; start?: number; sizes?: string; eager?: boolean }) {
+function Shape({ name, step, sizes = '40vw' }: { name: string; step: number; sizes?: string }) {
   return (
     <span className="um-shape">
       {materials.map((material: Material, index) => {
         const image = umojaSource(`3d/${name}-${material}`);
-        return <img key={material} src={image.src} srcSet={image.srcSet} sizes={sizes} width={image.width} height={image.height} alt="" data-on={(step + start) % 3 === index || undefined} loading={eager ? undefined : 'lazy'} decoding="async" draggable={false} />;
+        return <img key={material} src={image.src} srcSet={image.srcSet} sizes={sizes} width={image.width} height={image.height} alt="" data-on={step % 3 === index || undefined} loading="lazy" decoding="async" draggable={false} />;
       })}
     </span>
-  );
-}
-
-const heroShapes = [
-  { name: 'guide', start: 1, depth: 14 },
-  { name: 'hold', start: 0, depth: 34 },
-  { name: 'shelter', start: 2, depth: 22 },
-  { name: 'gather', start: 1, depth: 46 },
-  { name: 'connect', start: 0, depth: 28 },
-];
-
-/** The five shapes, loose in the opening. They float, lean away from the cursor, and change material one at a time. */
-export function UmojaHeroShapes() {
-  const { node, playing } = usePlaying<HTMLDivElement>(0.1);
-  const [beat, setBeat] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(() => setBeat((value) => value + 1), 1500);
-    return () => clearInterval(timer);
-  }, [playing]);
-  useEffect(() => {
-    const element = node.current;
-    const hero = element?.closest('section');
-    if (!element || !hero || !finePointer() || reduceMotion()) return;
-    const move = (event: PointerEvent) => {
-      const box = hero.getBoundingClientRect();
-      element.style.setProperty('--px', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
-      element.style.setProperty('--py', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
-    };
-    hero.addEventListener('pointermove', move);
-    return () => hero.removeEventListener('pointermove', move);
-  }, [node]);
-  return (
-    <div ref={node} className="um-float" data-playing={playing || undefined} aria-hidden="true">
-      {heroShapes.map((shape, index) => (
-        <span key={shape.name} className={`um-float-${shape.name}`} style={{ '--depth': shape.depth, '--i': index } as CSSProperties}>
-          <span className="um-float-bob"><Shape name={shape.name} start={shape.start} step={Math.floor((beat + 4 - index) / 5)} sizes="(max-width: 900px) 50vw, 32vw" eager /></span>
-        </span>
-      ))}
-    </div>
   );
 }
 
@@ -177,24 +136,23 @@ export function UmojaClips() {
 }
 
 /** A photograph held inside one of the shapes. */
-export function UmojaFramed({ shape, name, alt, turn = false, sizes = '50vw' }: { shape: string; name: string; alt: string; turn?: boolean; sizes?: string }) {
+export function UmojaFramed({ shape, name, alt, sizes = '50vw' }: { shape: string; name: string; alt: string; sizes?: string }) {
   const image = umojaSource(name);
   const [, , width, height] = (umojaShapes.find((item) => item.name.toLowerCase() === shape)?.viewBox ?? '0 0 1 1').split(' ').map(Number);
   return (
-    <div className="um-framed" data-turn={turn || undefined} style={{ aspectRatio: `${width} / ${height}`, clipPath: `url(#um-clip-${shape})` }}>
+    <div className="um-framed" style={{ aspectRatio: `${width} / ${height}`, clipPath: `url(#um-clip-${shape})` }}>
       <img src={image.src} srcSet={image.srcSet} sizes={sizes} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
     </div>
   );
 }
 
-/** The mark made in front of you: one hand opens, turns over to meet itself, and the space between them warms. */
+/** The mark made in front of you: one hand opens, then turns over to meet itself. */
 export function UmojaMarkFilm() {
   const { node, playing, paused, setPaused } = usePlaying<HTMLDivElement>(0.3);
   return (
     <div ref={node} className="um-film" data-playing={playing || undefined}>
       {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- An inline SVG drawing needs role="img" for its label. */}
       <svg viewBox="-4 -4 99 58" role="img" aria-label="The Umoja mark: one open hand, turned over to meet itself, with a heart in the space between.">
-        <circle className="um-film-heart" cx="44" cy="40" r="7" />
         <path className="um-film-left" d={umojaLockup.left} />
         <path className="um-film-right" d={umojaLockup.right} />
       </svg>
@@ -235,7 +193,7 @@ export function UmojaVoice({ states, children }: { states: { word: string; who: 
   );
 }
 
-/** The five shapes at full size. One at a time they change from ceramic to textile to glass; a click moves one on. */
+/** The five shapes together. One at a time they change from ceramic to textile to glass; a click moves one on. */
 export function UmojaShapes() {
   const { node, playing } = usePlaying<HTMLUListElement>(0.05);
   const [steps, setSteps] = useState<number[]>(umojaShapes.map((_, index) => index));
@@ -244,16 +202,16 @@ export function UmojaShapes() {
     if (!playing) return;
     let turn = 0;
     const order = [0, 3, 1, 4, 2];
-    const timer = setInterval(() => { next(order[turn % 5]); turn += 1; }, 1100);
+    const timer = setInterval(() => { next(order[turn % 5]); turn += 1; }, 2600);
     return () => clearInterval(timer);
   }, [playing]);
-  const drift = [70, -60, 40, 90, -40];
+  const drift = [20, -20, 30, -10, 20];
   return (
     <ul ref={node} className="um-shapes">
       {umojaShapes.map((shape, index) => (
         <li key={shape.name} className={`um-shapes-${shape.name.toLowerCase()}`} data-drift={drift[index]}>
           <button type="button" aria-label={`${shape.name}, shown in ${materials[steps[index] % 3]}. Show the next material.`} onClick={() => next(index)}>
-            <Shape name={shape.name.toLowerCase()} step={steps[index]} sizes="(max-width: 900px) 60vw, 42vw" />
+            <Shape name={shape.name.toLowerCase()} step={steps[index]} sizes="(max-width: 900px) 45vw, 24vw" />
           </button>
         </li>
       ))}
