@@ -53,73 +53,108 @@ export function VoyyoLogo() {
   );
 }
 
-/** A line of type. The wheel rolls across one word and lays the highlight behind it. The pointer can roll it back and forth. */
-export function Highlight({ words, mark, label, colour, ink, className = '', delay = 0.2 }: { words: Word[]; mark: number; label: string; colour: string; ink: string; className?: string; delay?: number }) {
+/** A block of colour behind some words: left, right, then the top and bottom edge at each end. */
+type Block = { words: number[]; x: [number, number]; top: [number, number]; bottom: [number, number] };
+
+/** The part of a block between two points along it, following its own slope. */
+const cut = ({ x, top, bottom }: Block, from: number, to: number) => {
+  if (to - from < 0.001) return '';
+  const at = (pair: [number, number], p: number) => (pair[0] + (pair[1] - pair[0]) * p).toFixed(2);
+  return `M${at(x, from)} ${at(top, from)}L${at(x, to)} ${at(top, to)}L${at(x, to)} ${at(bottom, to)}L${at(x, from)} ${at(bottom, from)}Z`;
+};
+/** Quick off the mark, soft to stop. */
+const swipe = (t: number) => { const s = t * t * (3 - 2 * t); return s + (1 - (1 - t) ** 3 - s) * t; };
+
+/** A line of type with one block of colour, swiped on like a marker. It goes to whichever words the pointer is on, then back to its own. */
+export function Highlight({ words, block, label, colour, ink, className = '', delay = 0.35 }: { words: Word[]; block: Block; label: string; colour: string; ink: string; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const id = `vy-${label.replace(/\W/g, '')}`;
-  const [left, , right] = words[mark].box, line = words[mark].line;
-  const lines = words.filter((word) => word.line === line);
-  const top = Math.min(...lines.map((word) => word.box[1])), tall = Math.max(...words.map((word) => word.box[3])) / (words.at(-1)!.line + 1);
-  const size = tall * 0.98, y = top - tall * 0.17, start = left - tall * 0.2, wide = right - left + tall * 0.4, r = size / 2;
+  const own = words[block.words[0]].line, gap = words.at(-1)!.line ? (words.at(-1)!.box[1] - words[0].box[1]) / words.at(-1)!.line : 0;
+  const left = Math.min(...block.words.map((index) => words[index].box[0])) - block.x[0];
+  const blocks = words.map((word, index): Block => {
+    if (block.words.includes(index)) return block;
+    const up = (own - word.line) * gap;
+    return { words: [index], x: [word.box[0] - left, word.box[2] + left], top: [block.top[0] - up, block.top[1] - up], bottom: [block.bottom[0] - up, block.bottom[1] - up] };
+  }).filter((one, index, all) => all.indexOf(one) === index);
   const width = Math.max(...words.map((word) => word.box[2])), height = Math.max(...words.map((word) => word.box[3]));
-  const at = (p: number) => `translate(${(start + p * wide + r * p).toFixed(2)} ${(y + r).toFixed(2)}) rotate(${(((p * (wide + r)) / r) * 57.2958).toFixed(2)}) scale(${(r / 71.2).toFixed(4)})`;
   useFrames(ref, (box) => {
-    const svg = box.querySelector('svg')!, wheel = box.querySelector('[data-roll]')!, bands = box.querySelectorAll('[data-band]');
-    let p = 0, v = 0, seen = 0, pointer: number | null = null;
-    const draw = () => { wheel.setAttribute('transform', at(p)); bands.forEach((band) => band.setAttribute('width', Math.max(0, p * wide + (p < 1 ? r * p : 0)).toFixed(2))); };
+    const svg = box.querySelector('svg')!, parts = blocks.map((_, index) => [...box.querySelectorAll(`[data-block="${index}"]`)]);
+    const home = blocks.indexOf(block), state = blocks.map(() => ({ head: 0, tail: 0 }));
+    let seen = 0, away = 0, on: number | null = null;
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return;
-      const frame = svg.getBoundingClientRect();
-      const x = ((event.clientX - frame.left) / frame.width) * (width + size * 1.6) - size * 0.3;
-      pointer = clamp((x - start) / (wide + r));
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      const found = blocks.findIndex((one) => x >= one.x[0] && x <= one.x[1] && y >= one.top[0] && y <= one.bottom[0]);
+      on = found < 0 ? null : found;
     };
-    const leave = () => { pointer = null; };
+    const leave = () => { on = null; };
     box.addEventListener('pointermove', move); box.addEventListener('pointerleave', leave);
-    draw();
+    parts.flat().forEach((part) => part.setAttribute('d', ''));
     box.dataset.run = '';
+    let goal = home;
     return {
       frame(_, dt) {
         const place = box.getBoundingClientRect();
-        if (!seen && (place.top > window.innerHeight * 0.82 || place.bottom < 0)) return;
+        if (!seen && (place.top > window.innerHeight * 0.86 || place.bottom < 0)) return;
         seen += dt;
         if (seen < delay) return;
-        const goal = pointer ?? 1;
-        for (let k = 0; k < 4; k += 1) { v += ((26 * (goal - p) - 9.6 * v) * dt) / 4; p += (v * dt) / 4; }
-        p = clamp(p);
-        draw();
+        away = on === null ? away + dt : 0;
+        if (on !== null) goal = on; else if (away > 0.45) goal = home;
+        state.forEach((one, index) => {
+          const before = one.head + one.tail * 2, step = dt / 0.5;
+          if (index === goal) { if (one.tail) one.tail = Math.max(0, one.tail - step); one.head = Math.min(1, one.head + step); }
+          else if (one.head) { one.tail = Math.min(1, one.tail + step); one.head = Math.min(1, one.head + step); if (one.tail === 1) { one.tail = 0; one.head = 0; } }
+          if (before === one.head + one.tail * 2) return;
+          const d = cut(blocks[index], swipe(one.tail), swipe(one.head));
+          parts[index].forEach((part) => part.setAttribute('d', d));
+        });
       },
       stop() { box.removeEventListener('pointermove', move); box.removeEventListener('pointerleave', leave); },
     };
   });
+  const rest = (one: Block) => (one === block ? cut(one, 0, 1) : '');
   return (
     <div ref={ref} className={`vy-highlight ${className}`}>
-      <svg viewBox={`${-size * 0.3} ${-size * 0.3} ${width + size * 1.6} ${height + size * 0.5}`} role="img" aria-label={label}>
-        <defs><clipPath id={id}><rect data-band="" x={start} y={y} width={wide} height={size} /></clipPath></defs>
-        <rect data-band="" x={start} y={y} width={wide} height={size} fill={colour} />
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+        <defs>{blocks.map((one, index) => <clipPath key={one.words[0]} id={`${id}-${index}`}><path data-block={index} d={rest(one)} /></clipPath>)}</defs>
+        {blocks.map((one, index) => <path key={one.words[0]} data-block={index} d={rest(one)} fill={colour} />)}
         {words.map((word) => <path key={word.box.join()} d={word.d} fill="currentColor" />)}
-        <path d={words[mark].d} fill={ink} clipPath={`url(#${id})`} />
-        <g data-roll="" fill="currentColor" transform={at(1)}>{TURNS.map((turn) => <path key={turn} d={voyyoArm} transform={`rotate(${turn})`} />)}</g>
+        {blocks.map((one, index) => <g key={one.words[0]} clipPath={`url(#${id}-${index})`} fill={ink}>{one.words.map((word) => <path key={word} d={words[word].d} />)}</g>)}
       </svg>
     </div>
   );
 }
 
-/** One V, turned about its centre until it is a wheel. The pointer sets how far. */
+/** The wheel turns a quarter at a time, and at every stop another V has grown out of the hub. Once it is whole it runs free, and the pointer can spin it. */
 export function Turning() {
   const ref = useRef<HTMLDivElement>(null);
   useFrames(ref, (box) => {
-    const arms = [...box.querySelectorAll<SVGGElement>('[data-arm]')];
-    let open = 0, pointer: number | null = null, clock = 0;
-    const move = (event: PointerEvent) => { if (event.pointerType === 'touch') return; const area = box.getBoundingClientRect(); pointer = clamp(((event.clientX - area.left) / area.width - 0.2) / 0.6) * 3; };
-    const leave = () => { pointer = null; clock = open > 1.5 ? 3.4 : 0; };
+    const hub = box.querySelector<SVGGElement>('[data-hub]')!, arms = [...box.querySelectorAll<SVGGElement>('[data-arm]')];
+    let clock = 0, extra = 0, speed = 0, last: { x: number; y: number } | null = null;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      const area = box.getBoundingClientRect(), x = event.clientX - area.left - area.width / 2, y = event.clientY - area.top - area.height / 2;
+      if (last) { const reach = Math.max(x * x + y * y, (area.width * 0.12) ** 2); speed = clamp(speed + ((x * (y - last.y) - y * (x - last.x)) / reach) * 57.3 * 5, -900, 900); }
+      last = { x, y };
+    };
+    const leave = () => { last = null; };
     box.addEventListener('pointermove', move); box.addEventListener('pointerleave', leave);
     return {
       frame(_, dt) {
         clock += dt;
-        const beat = clock % 8;
-        const goal = pointer ?? (beat < 0.8 ? 0 : beat < 3.4 ? ease((beat - 0.8) / 2.6) * 3 : beat < 6.2 ? 3 : (1 - ease((beat - 6.2) / 1.8)) * 3);
-        open += (goal - open) * (1 - Math.exp(-dt * 9));
-        arms.forEach((arm, index) => { arm.style.transform = `rotate(${(Math.min(index, open) * 90).toFixed(2)}deg)`; });
+        const beat = clock % 11.4;
+        // Three quarter turns, each with a pause; then two free turns; then the arms go back in.
+        let turn = 0, grown = 1;
+        for (let k = 0; k < 3; k += 1) { const p = clamp((beat - 0.7 - k * 1.05) / 0.85); turn += ease(p) * 90; grown += ease(clamp(p * 1.15)); }
+        const run = clamp((beat - 4.1) / 3.4); turn += swipe(run) * 720;
+        const back = clamp((beat - 9.4) / 1.6); turn += ease(back) * 90; grown -= ease(back) * 3;
+        speed *= Math.exp(-dt * 1.5);
+        if (Math.abs(speed) < 140) speed += ((settle(extra) - extra) * 26 - speed * 5) * dt;
+        extra += speed * dt;
+        hub.style.transform = `rotate(${(turn + extra).toFixed(2)}deg)`;
+        arms.forEach((arm, index) => { const size = clamp(grown - index); arm.style.transform = `rotate(${90 - index * 90}deg) scale(${size.toFixed(4)})`; });
       },
       stop() { box.removeEventListener('pointermove', move); box.removeEventListener('pointerleave', leave); },
     };
@@ -127,8 +162,10 @@ export function Turning() {
   return (
     <div ref={ref} className="vy-turning">
       <svg viewBox="-100 -100 200 200" role="img" aria-label="The letter V turned four times about its centre, making a wheel.">
-        <g className="vy-ghost">{TURNS.map((turn) => <path key={turn} d={voyyoArm} transform={`rotate(${turn})`} />)}</g>
-        {TURNS.map((turn) => <g key={turn} data-arm="" style={{ transform: `rotate(${turn}deg)` }}><path d={voyyoArm} /></g>)}
+        <g data-hub="">
+          <g className="vy-ghost">{TURNS.map((turn) => <path key={turn} d={voyyoArm} transform={`rotate(${turn})`} />)}</g>
+          {TURNS.map((turn) => <g key={turn} data-arm="" style={{ transform: `rotate(${90 - turn}deg)` }}><path d={voyyoArm} /></g>)}
+        </g>
       </svg>
     </div>
   );

@@ -1,7 +1,7 @@
 /* oxlint-disable next/no-img-element -- Pre-sized static assets with hand-written srcset. */
 /* oxlint-disable next/no-html-link-for-pages -- Native navigation avoids the deployed Vinext client-router failure. */
 /* oxlint-disable jsx-a11y/prefer-tag-over-role -- Layered drawings and photographs form one labelled picture. */
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import type { Project } from '@/lib/portfolio';
 import { voyyoFriendly, voyyoSafe, voyyoStar, voyyoThere, voyyoArm, voyyoWord } from '@/lib/voyyo-marks';
 import { LinkArrow } from '@/components/link-arrow';
@@ -38,6 +38,10 @@ function Person({ who, width, height, label, ground, star, mark, ink = '#fff' }:
   );
 }
 
+/** The blocks of colour, where the guide puts them: pages 24 and 30. The first is a little uneven, as if by hand. */
+const safeBlock: ComponentProps<typeof Highlight>['block'] = { words: [4], x: [-12, 681], top: [198.1, 208.1], bottom: [309.1, 316.6] };
+const handBlock: ComponentProps<typeof Highlight>['block'] = { words: [4, 5], x: [40.1, 454.1], top: [75.2, 75.2], bottom: [149.2, 149.2] };
+
 const colours = [
   { name: 'Lilac', hex: '#CCC3F3', mark: '#17191C' },
   { name: 'Lime', hex: '#D3FB00', mark: '#17191C' },
@@ -63,7 +67,7 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
         <div className="vy-hero">
           <img src={`${base}smile.webp`} srcSet={`${base}smile-s.webp 960w, ${base}smile-m.webp 1600w, ${base}smile.webp 3200w`} sizes="(max-width: 700px) 150vw, 100vw" width={3200} height={1800} fetchPriority="high" decoding="async" alt="An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder." />
           <Lockup />
-          <Highlight words={voyyoSafe} mark={voyyoSafe.length - 1} label="Safe, comfortable and compassionate transportation" colour="#D3FB00" ink="#17191C" delay={2.4} />
+          <Highlight words={voyyoSafe} block={safeBlock} label="Safe, comfortable and compassionate transportation" colour="#D3FB00" ink="#17191C" delay={2} />
         </div>
       </div>
 
@@ -90,9 +94,9 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
         <Pic name="sticker" sizes={half} className="sh-wide" alt="A round lilac sticker on a laptop, with There with you written twice around the wheel." />
       </Two>
 
-      <Say>In a sentence, the wheel rolls over the word that matters most and leaves its colour behind.</Say>
+      <Say>In a sentence, a block of colour goes behind the words that matter most.</Say>
       <div className="rv-blocks">
-        <div className="vy-line vy-line-sand"><Highlight words={voyyoFriendly} mark={5} label="A friendly face, a helping hand" colour="#FD9999" ink="#17191C" /></div>
+        <div className="vy-line vy-line-sand"><Highlight words={voyyoFriendly} block={handBlock} label="A friendly face, a helping hand" colour="#FD9999" ink="#17191C" /></div>
       </div>
       <div className="rv-blocks">
         <figure className="rv-pan" data-stir="0"><img src={`${base}books.webp`} srcSet={`${base}books-s.webp 960w, ${base}books.webp 2000w`} sizes="100vw" width={2000} height={1164} loading="lazy" decoding="async" alt="Two dark grey spiral notebooks with elastic bands, printed with the Voyyo pattern." /></figure>
@@ -137,7 +141,7 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
         <div className="rv-about-text">
           <p>Voyyo is non-emergency medical transportation. It is for people who can’t easily make their own way to a hospital or clinic, and who may not want to travel alone.</p>
           <p>The brand had to look professional enough to trust with someone’s health and still feel like good company. The guide sums it up in three words: There with you.</p>
-          <p>Most of the system comes out of the logo. The V makes the wheel, the gap in the wheel makes the star, and the wheel’s movement lays down the highlight. The type is Hellix, and the photographs are of people looking pleased to see you.</p>
+          <p>Most of the system comes out of the logo. The V makes the wheel, the gap in the wheel makes the star, and the pattern follows the wheel’s arms. The type is Hellix, and the photographs are of people looking pleased to see you.</p>
           <dl>
             <div><dt>Sector</dt><dd>Healthcare transport</dd></div>
             <div><dt>Work</dt><dd>{project.role}</dd></div>

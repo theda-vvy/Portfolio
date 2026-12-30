@@ -1,13 +1,13 @@
 /* Voyyo. Layout is shared with The Raven House (.rv); everything here belongs to the wheel, the star and the highlight. */
 .vy .rv-head h1{color:#17191C}
 .vy-logo svg{display:block;width:min(76vw,400px);height:auto;overflow:visible;fill:currentColor}
-.vy [data-wheel],.vy-fan,.vy [data-arm]{transform-origin:0 0;transform-box:view-box}
+.vy [data-wheel],.vy-fan,.vy [data-hub],.vy [data-arm]{transform-origin:0 0;transform-box:view-box}
 .vy-fan{transform:rotate(var(--turn))}
 @media(prefers-reduced-motion:no-preference){
-  .vy-fan{animation:vy-fan 1s cubic-bezier(.6,0,.15,1) .25s backwards}
-  .vy-roll-home{animation:vy-home 1.5s cubic-bezier(.6,0,.2,1) 1.15s backwards,vy-in .3s ease backwards}
-  .vy-roll-turn{animation:vy-turn 1.5s cubic-bezier(.6,0,.2,1) 1.15s backwards}
-  .vy-behind{animation:vy-behind 1.5s cubic-bezier(.6,0,.2,1) 1.15s backwards}
+  .vy-fan{animation:vy-fan 1.15s cubic-bezier(.5,0,.2,1) .35s backwards}
+  .vy-roll-home{animation:vy-home 1.7s cubic-bezier(.62,0,.16,1) .6s backwards,vy-in .3s ease backwards}
+  .vy-roll-turn{animation:vy-turn 1.7s cubic-bezier(.62,0,.16,1) .6s backwards}
+  .vy-behind{animation:vy-behind 1.7s cubic-bezier(.62,0,.16,1) .6s backwards}
 }
 @keyframes vy-in{from{opacity:0}}
 @keyframes vy-fan{from{transform:rotate(0)}}
@@ -20,10 +20,10 @@
 .vy-hero{position:relative;overflow:hidden;color:#fff;background:#4a3b22}
 .vy .vy-hero>img{aspect-ratio:16/9;object-fit:cover}
 .vy-hero::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(20 16 8/.5))}
-.vy-hero .vy-lockup{position:absolute;z-index:1;top:6%;right:4%;width:17%}
-.vy-hero .vy-highlight{position:absolute;z-index:1;left:3%;bottom:4%;width:55%}
+.vy-hero .vy-lockup{position:absolute;z-index:1;top:10%;right:8%;width:17.5%}
+.vy-hero .vy-highlight{position:absolute;z-index:1;left:8%;bottom:7.5%;width:45.6%}
 .vy-highlight svg{display:block;width:100%;height:auto;overflow:visible}
-@media(prefers-reduced-motion:no-preference) and (scripting:enabled){.vy-highlight:not([data-run]) :is([data-band],[data-roll],[clip-path]){opacity:0}}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){.vy-highlight:not([data-run]) :is([data-block],[clip-path]){opacity:0}}
 
 .vy-turning{display:grid;place-items:center;aspect-ratio:1;background:#D3FB00;fill:#17191C}
 .vy-turning svg{width:78%;height:auto}
@@ -44,7 +44,7 @@
 
 .vy-line{display:grid;place-items:center;padding:clamp(72px,11vw,190px) 6%}
 .vy-line-sand{background:#E1DAC7;color:#17191C}
-.vy-line .vy-highlight{width:min(100%,1300px)}
+.vy-line .vy-highlight{width:min(82%,1080px)}
 
 .vy-colour{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .vy-colour .vy-wheel{width:46%;fill:currentColor;overflow:visible}
@@ -53,7 +53,7 @@
 @media(max-width:700px){
   .vy .vy-hero>img{aspect-ratio:4/5;object-position:36% 50%}
   .vy-hero .vy-lockup{width:32%;top:4.5%}
-  .vy-hero .vy-highlight{width:88%;left:3%;bottom:4%}
+  .vy-hero .vy-highlight{width:82%;left:6.5%;bottom:6%}
   .vy-hero::after{inset:50% 0 0}
   .vy-colours>:first-child{grid-column:auto}
   .vy-track-wide{aspect-ratio:1}

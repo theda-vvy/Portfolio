@@ -854,8 +854,8 @@ export const projects: Project[] = [
       problem: 'It had to look professional enough to trust with someone’s health and still feel like good company.',
       question: 'How do you look trustworthy and still feel like good company?',
       learning: 'People travelling to an appointment want to arrive on time and would rather not be alone.',
-      decision: 'The V of the name turns four times and becomes a wheel. The star, the pattern and the highlight follow from it.',
-      creativeIdea: 'The wheel rolls over the word that matters most and leaves its colour behind.',
+      decision: 'The V of the name turns four times and becomes a wheel. The star and the pattern follow from it.',
+      creativeIdea: 'A block of colour goes behind the words that matter most, like a marker on a page.',
       outcome: 'A logo, colours, pattern, voice, type, guidelines and a one-minute brand film.',
     },
     chapters: [
