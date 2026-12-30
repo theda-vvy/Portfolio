@@ -136,7 +136,7 @@ export function Turning() {
 
 /** The pattern file drives past. It gathers speed with the pointer. */
 export function Track({ ground, colour, lit, span, small, className = '', children }: { ground: string; colour: string; lit: string; span: number; small?: number; className?: string; children?: ReactNode }) {
-  return <div className={`vy-track ${className}`}><Original art={road} label="The road pattern: the arms of the wheel, one after another in two rows." span={span} small={small} from={[60, -2]} ground={ground} ink={colour} lit={lit} light="glow" drift={[22, 0]} push={900} />{children}</div>;
+  return <div className={`vy-track ${className}`}><Original art={road} label="The road pattern: the arms of the wheel, one after another in two rows." span={span} small={small} from={[60, 0.5]} ground={ground} ink={colour} lit={lit} light="glow" drift={[22, 0]} push={900} />{children}</div>;
 }
 
 /** Wheels set in colour. Passing the pointer over one gives it a push, and it rolls to a stop. */
