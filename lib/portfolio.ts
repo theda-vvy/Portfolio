@@ -8,6 +8,10 @@ import schleppProcess from '@/lib/project-assets/schlepp-process.json';
 import evoqueAssets from '@/lib/project-assets/evoque-updated.json';
 import afriforgeAssets from '@/lib/project-assets/afriforge-updated.json';
 
+export type WorkCategory = 'brand' | 'object' | 'experience';
+
+export type BreakdownLayer = { label: string; sentence: string; media: ProjectMedia };
+
 export type ProjectMedia = {
   src: string;
   alt: string;
@@ -42,7 +46,20 @@ export type Project = {
   title: string;
   summary: string;
   category: string;
-  workCategory?: 'brand' | 'website' | 'motion';
+  /** Brand, Product or Experience (stored as 'object'). Defaults to brand. */
+  workCategory?: WorkCategory;
+  /** Self-initiated work, shown with a Concept tag. */
+  concept?: boolean;
+  /** A case study with its own bespoke page instead of the shared template. */
+  custom?: 'roll' | 'aplomb' | 'schlepp' | 'umoja' | 'evoque' | 'puddle' | 'tiva' | 'raven' | 'voyyo' | 'oseyi' | 'afriforge' | 'punchin' | 'gidigroove' | 'wattflex' | 'nabata';
+  /** A silent loop that stands in for the cover on the homepage. */
+  coverVideo?: string;
+  /** Temporary slot filler while the redesign is built. Shown only in preview builds. */
+  placeholder?: { slot: WorkCategory; note: string };
+  /** Per-project heading for the outcome section. */
+  outcomeTitle?: string;
+  /** Only real, permitted quotes. */
+  testimonial?: { quote: string; name: string; role: string };
   disciplines: string[];
   theme: 'lime' | 'blue' | 'pink';
   status: 'draft' | 'published';
@@ -61,6 +78,12 @@ export type Project = {
   identityTitle: string;
   chapters: ProjectChapter[];
   gallery?: ProjectMedia[];
+  /** A short editorial question shown on cards, e.g. on the Work index. */
+  question?: string;
+  /** Chronological comparison, e.g. old mark → proposal → final. */
+  comparison?: { title: string; intro: string; steps: { label: string; media: ProjectMedia; note: string }[] };
+  /** The finished system taken apart, one layer at a time. */
+  breakdown?: BreakdownLayer[];
 };
 
 type Asset = { src: string; width: number; height: number };
@@ -83,8 +106,46 @@ const shared = {
 
 export const projects: Project[] = [
   {
+    slug: 'tiva',
+    aliases: [],
+    number: '13',
+    title: 'Tiva',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'tiva',
+    category: 'Financial infrastructure',
+    theme: 'blue',
+    year: null,
+    summary: 'A brand for the company that helps crypto apps give their users a payment card, so they can spend what they hold on everyday things.',
+    question: 'How do you make a brand for something that works best when nobody notices it?',
+    role: 'Brand and verbal strategy, logo, pattern, illustration, 3D and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David.'],
+    disciplines: ['Brand strategy', 'Verbal strategy', 'Logo', 'Pattern', 'Illustration', '3D and motion'],
+    projectStatus: 'Applications are shown as mockups. Other company marks belong to their owners and do not suggest a partnership.',
+    cover: { src: '/projects/tiva/cover.webp', width: 1600, height: 2000, alt: 'A Tiva poster: Built for how money moves here. Seven currency coins stand in a ring above a yellow and orange strip.' },
+    hero: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' },
+    identity: { src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' },
+    situationTitle: 'Crypto is easy to hold and hard to spend.',
+    decisionTitle: 'Someone has to build the steps.',
+    identityTitle: 'Three steps, climbing from both sides.',
+    story: {
+      situation: 'Most shops do not take crypto. It has to be converted first, and the rate can change while you wait.',
+      problem: 'Tiva removes that step with physical and virtual cards for wallets and exchanges. It works in the background, so the people using it may never notice it.',
+      question: 'How do you make a brand for something that works best when nobody notices it?',
+      learning: 'The brand had to make a hidden part feel solid and easy to trust.',
+      decision: 'The symbol is a staircase reduced to its bars, and the rest of the brand is built from it.',
+      creativeIdea: 'Each step holds up the next one, and Tiva builds the steps.',
+      outcome: 'A symbol, colours, a pattern, illustrations, 3D structures and applications that share one idea.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'Three steps, climbing from both sides.', body: 'The staircase becomes a symbol, the symbol becomes a system, and the system reaches the street.', layout: 'wide', media: [{ src: '/projects/tiva/hero.webp', width: 1600, height: 1000, alt: 'Four translucent Tiva cards on pale blue.' }] },
+    ],
+  },
+  {
     ...shared,
     slug: 'schlepp',
+    custom: 'schlepp',
     aliases: ['project-01'],
     number: '01',
     title: 'Schlepp',
@@ -92,10 +153,9 @@ export const projects: Project[] = [
       'Bringing property, hospitality and everyday care under one clear promise.',
     category: 'Property & hospitality',
     role: 'Visual identity & guidelines',
-    credits: ['Oluwaseyi David · Visual identity and guidelines', 'Boxless Studio · Verbal identity'],
+    credits: ['Oluwaseyi David · Visual identity and guidelines, 2026', 'David ’Tobi Oyawoye · Strategy and design direction', 'Rasaq Ganiyu · Design, 2023', 'Boxless Studio · Verbal identity'],
     theme: 'lime',
     disciplines: [
-      'Brand strategy',
       'Brand architecture',
       'Visual identity',
       'Guidelines',
@@ -105,6 +165,22 @@ export const projects: Project[] = [
     cover: media(schleppAssets['application-2'], 'Schlepp billboard with a brick-red message panel and a warm architectural photograph.'),
     hero: media(schleppAssets['header'], 'Wide Schlepp billboard reading Life Looks Better Here beside a warmly lit property.'),
     identity: media(schleppProcess['previous-logo'], 'Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent.', 'The previous identity · The starting point for the rebrand.'),
+    question: 'What could a property brand keep as it moved into hospitality?',
+    outcomeTitle: 'One promise across property, hospitality and care.',
+    comparison: {
+      title: 'What was worth keeping?',
+      intro: 'The roof accent in the old wordmark was the thread. It connected the new identity to the one customers already knew.',
+      steps: [
+        { label: 'Existing wordmark', media: media(schleppProcess['previous-logo'], 'Previous Schlepp identity: a bold lowercase wordmark with a black and orange roof accent.'), note: 'The roof sat inside the name.' },
+        { label: 'Final lockups', media: media(schleppAssets['17-logo-lockups'], 'Final Schlepp symbol and wordmark shown in five lockup arrangements.'), note: 'The final mark, an opened mountain with a path through it, stands alone or beside the name.' },
+      ],
+    },
+    breakdown: [
+      { label: 'Mark', sentence: 'The symbol works alone or beside the name, so one identity fits a small sign and a billboard.', media: media(schleppAssets['17-logo-lockups'], 'Final Schlepp symbol and wordmark lockups.') },
+      { label: 'Recognition', sentence: 'The same mark holds on evergreen, midnight and brick, so it stays recognisable in every setting.', media: media(schleppAssets['19-logo-on-grounds'], 'Schlepp logo on evergreen, midnight blue and brick backgrounds.') },
+      { label: 'Colour', sentence: 'Evergreen anchors the brand. Orange marks actions across every service.', media: media(schleppAssets['23-colour-palette'], 'Schlepp colour palette with evergreen, midnight slate, brick, clay, orange and warm neutrals.') },
+      { label: 'Application', sentence: 'Warm photography and short messages carry the same promise into campaigns.', media: media(schleppAssets['header'], 'Schlepp billboard reading Focus on Life above a lit rooftop pool.') },
+    ],
     situationTitle: 'A new audience. A more premium expression.',
     decisionTitle: 'From choosing a place to focusing on life.',
     identityTitle: 'Start with something familiar.',
@@ -114,18 +190,10 @@ export const projects: Project[] = [
       question: 'How could the brand express both a place to live and the care that makes living easier?',
       learning: 'The ambition went beyond helping people find a property. It was about taking care of what surrounds where they live, so they have more time and attention for life itself.',
       decision: 'Boxless Studio developed the verbal identity around “Focus on Life”. I translated that idea into the visual identity: a system that connects property, hospitality and everyday care.',
-      creativeIdea: 'The roof accent gave the exploration a connection to the existing identity. The proposal brought it out of the wordmark and explored how it could work as a symbol in its own right.',
+      creativeIdea: 'The roof in the old wordmark was the part people knew. The new mark keeps its angle, brings it out of the name and opens it into a mountain.',
       outcome: 'The final guidelines bring the mark, colour, typography and voice into one system. They cover the main brand, its related services and room for a future addition. The applications shown here demonstrate the intended use of that system; they are design presentations, not evidence of a live rollout.',
     },
     chapters: [
-      {
-        label: 'The exploration', presentation: 'inset',
-        title: 'Give the roof its own presence.',
-        body: 'One proposal route developed the two-part roof into an independent symbol. In the final guidelines, the mark is described as an opened mountain: a form that suggests permanence, with a path through it.',
-        layout: 'wide', media: [
-          media(schleppProcess['roof-exploration'], 'Proposal exploration showing the roof accent developed into a standalone two-part symbol with bevelled edges.', 'Proposal exploration · One of three routes presented.'),
-        ],
-      },
       {
         label: 'The final identity', presentation: 'inset',
         title: 'One mark, different ways to use it.',
@@ -184,11 +252,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'evoque', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
+    ...shared, custom: 'evoque', slug: 'evoque', question: 'How can an experience agency change the mood without losing its identity?', aliases: ['project-02', '5fourteen'], number: '02', title: 'EVOQUE',
     summary: 'An identity for an experience agency that starts with what people should feel.',
     category: 'Experiential agency', theme: 'pink',
-    role: 'Brand identity & guidelines', collaboration: 'Independent work', credits: ['Oluwaseyi David · Independent work'],
-    disciplines: ['Visual identity', 'Brand guidelines'],
+    role: 'Verbal and visual identity, guidelines', collaboration: 'Independent work', credits: ['Oluwaseyi David · Verbal and visual identity, guidelines · Independent work'],
+    disciplines: ['Verbal identity', 'Visual identity', 'Brand guidelines'],
     projectStatus: 'Brand identity and guidelines. Applications shown as design mockups.',
     cover: media(evoqueAssets['cover'], 'Olive and lime EVOQUE wordmark repeated across a printed cover.'),
     hero: media(evoqueAssets['18665'], 'EVOQUE wing symbol and rounded-square container.'), hideHero: true,
@@ -230,7 +298,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    ...shared, slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
+    ...shared, custom: 'afriforge', slug: 'afriforge', aliases: ['project-03'], number: '03', title: 'Afriforge',
     summary: 'An identity for a business helping African founders build companies that last.',
     category: 'Founder support', theme: 'pink',
     disciplines: ['Brand direction', 'Verbal identity', 'Visual identity', 'Guidelines'],
@@ -241,6 +309,7 @@ export const projects: Project[] = [
     situationTitle: 'Helping founders build for the long term.',
     decisionTitle: 'Start with strong foundations.',
     identityTitle: 'A mark made from connected parts.',
+    outcomeTitle: 'One idea, from a poster to a T-shirt.',
     story: {
       situation: 'Afriforge helps African founders build stronger businesses. The identity needed to communicate that support clearly and give the brand a recognisable presence.',
       problem: 'Words like support and growth can mean almost anything. The challenge was to show what Afriforge stands for without relying on generic business imagery.',
@@ -282,6 +351,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'punchin',
+    custom: 'punchin',
     title: 'Punchin’',
     category: 'Food & drink',
     theme: 'lime',
@@ -299,6 +369,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · Independent work'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'Room for every flavour.',
     story: {
       situation:
         'Punchin’ is a Caribbean-inspired punch mixer brand built around the pleasure of sharing a drink. Its ready-to-serve format brings the craft of punch into an easier, more spontaneous setting.',
@@ -353,6 +424,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gidigroove',
+    custom: 'gidigroove',
     title: 'Gidigroove',
     category: 'Culture & experiences',
     theme: 'pink',
@@ -370,6 +442,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'From street posters to phone screens.',
     story: {
       situation:
         'Gidigroove connects people with the culture, events and experiences of Lagos. The platform makes room for locals, visitors and the diaspora, bringing discovery and practical support into the same experience.',
@@ -433,14 +506,15 @@ export const projects: Project[] = [
   },
   {
     slug: 'wattflex',
+    custom: 'wattflex',
     title: 'WATTFLEX',
     category: 'Lifestyle & appliances',
     theme: 'blue',
     collaboration: 'Boxless Studio · Logo by Pentifier',
     summary: 'Raising expectations for the things we use every day.',
-    situationTitle: 'Everyday should still be considered.',
+    situationTitle: 'A brand for everyday products.',
     decisionTitle: 'Make quality easy to recognise.',
-    identityTitle: 'Energy that carries through the system.',
+    identityTitle: 'It starts with the wave in the logo.',
     aliases: [],
     number: '06',
     status: 'published',
@@ -453,6 +527,7 @@ export const projects: Project[] = [
     ],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'The wave now runs through all of it.',
     story: {
       situation:
         'WATTFLEX is a lifestyle product brand spanning lighting, small appliances and everyday essentials. Its positioning brings durability, appearance and useful performance together for the Nigerian market.',
@@ -487,13 +562,13 @@ export const projects: Project[] = [
         media: [
           media(
             wattflexAssets.pattern,
-            'WATTFLEX \u2014 pattern design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Repeating WATTFLEX wave pattern in black and grey.',
+            'The wave as a pattern.',
           ),
           media(
             wattflexAssets.packaging,
-            'WATTFLEX \u2014 packaging design presentation.',
-            'Design presentation from the brand guidelines.',
+            'WATTFLEX blender box with a clear product name and photo.',
+            'Blender packaging.',
           ),
         ],
       },
@@ -505,13 +580,13 @@ export const projects: Project[] = [
         media: [
           media(
             wattflexAssets.campaign,
-            'WATTFLEX \u2014 campaign design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Three WATTFLEX posters on a wall as someone walks past.',
+            'Street posters.',
           ),
           media(
             wattflexAssets.tote,
-            'WATTFLEX \u2014 tote design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Yellow WATTFLEX tote bag hanging on a wooden chair.',
+            'Tote bag.',
           ),
         ],
       },
@@ -519,6 +594,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nabata',
+    custom: 'nabata',
     title: 'Nabata',
     category: 'Fashion & culture',
     theme: 'lime',
@@ -536,6 +612,7 @@ export const projects: Project[] = [
     credits: ['Oluwaseyi David · Independent work'],
     projectStatus:
       'Brand identity and guidelines. Applications shown as design presentations.',
+    outcomeTitle: 'The welcome carries through.',
     story: {
       situation:
         'Nabata is a contemporary African fashion house rooted in culture, storytelling and wholeness. The brand’s starting point is a welcome: clothing that receives the person wearing it.',
@@ -567,13 +644,13 @@ export const projects: Project[] = [
         media: [
           media(
             nabataAssets.pattern,
-            'Nabata \u2014 pattern design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Repeating Nabata compound pattern.',
+            'The compound pattern.',
           ),
           media(
             nabataAssets.fold,
-            'Nabata \u2014 fold design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Nabata artwork made of overlapping folds.',
+            'The overlapping folds.',
           ),
         ],
       },
@@ -585,20 +662,284 @@ export const projects: Project[] = [
         media: [
           media(
             nabataAssets.editorial,
-            'Nabata \u2014 editorial design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Nabata lookbook with a portrait on the cover.',
+            'Lookbook.',
           ),
           media(
             nabataAssets.campaign,
-            'Nabata \u2014 campaign design presentation.',
-            'Design presentation from the brand guidelines.',
+            'Two Nabata campaign portraits in patterned clothing.',
+            'Campaign portraits.',
           ),
         ],
       },
     ],
   },
   {
-    ...shared, status: 'draft', slug: 'woma', aliases: [], number: '08', title: 'WOMA', workCategory: 'website',
+    slug: 'roll',
+    aliases: [],
+    number: '09',
+    title: 'ROLL',
+    status: 'published',
+    concept: true,
+    workCategory: 'object',
+    custom: 'roll',
+    category: 'Desk objects',
+    theme: 'blue',
+    year: '2026',
+    summary: 'A screenless desk controller for music and light. One aluminium roller, under your hand.',
+    role: 'Product, brand, motion & website',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Self-initiated concept'],
+    disciplines: ['Product concept & CMF', '3D build & look-dev', 'Brand', 'Packaging', 'Motion', 'Website UX'],
+    projectStatus: 'Self-initiated concept.',
+    cover: { src: '/projects/roll/v3/cover-clear-breathe-poster.jpg', width: 1080, height: 1350, alt: 'ROLL in a clear shell on graphite, opening and closing to show the roller, board and glow inside.' },
+    coverVideo: '/projects/roll/v3/cover-clear-breathe.mp4',
+    hero: { src: '/projects/roll/cut-hero.webp', width: 2000, height: 1032, alt: 'ROLL in three-quarter view: a ribbed aluminium roller in a pale stadium-shaped base with an orange glow line.' },
+    identity: { src: '/projects/roll/cut-top.webp', width: 1600, height: 683, alt: 'ROLL from above, the roller sitting in its well.' },
+    situationTitle: 'Every small change goes through glass.',
+    decisionTitle: 'The interaction is the form.',
+    identityTitle: 'The roll, the glow and the line.',
+    story: {
+      situation: 'ROLL started as a family, Tactile Objects, not as a product. I collected six reference objects and decoded what they shared into eight rules.',
+      problem: 'Every small change at a desk now goes through glass: unlock, find the app, drag, lose the thought.',
+      question: 'What if every small change at a desk went back under your hand?',
+      learning: 'A roller explains itself the moment you touch it, and it carries the texture rule better than anything else on the list.',
+      decision: 'Roll for volume or brightness, click to pause, hold 2 seconds to switch between music and light, flick to skip.',
+      creativeIdea: 'The detent became the motion beat and the website’s scroll. The glow became the only colour in the brand. The line, traced from the 3D model, became the packaging, the posters and the x-ray animations.',
+      outcome: 'A fully rendered product, a brand, a motion system and a landing page, all grown from three features of the object.',
+    },
+    chapters: [
+      { label: 'Product design', title: 'Read by a finger or by light.', body: 'ROLL is 160 × 64 × 37 mm, about the size of a glasses case.', layout: 'wide', media: [{ src: '/projects/roll/cut-hero.webp', width: 2000, height: 1032, alt: 'ROLL in three-quarter view.' }] },
+    ],
+  },
+  {
+    slug: 'aplomb',
+    aliases: [],
+    number: '10',
+    title: 'APLOMB',
+    status: 'published',
+    concept: true,
+    workCategory: 'object',
+    custom: 'aplomb',
+    category: 'Lifting drones',
+    theme: 'blue',
+    year: '2026',
+    summary: 'A family of three lifting drones, each designed around a cargo pod that hangs on a line beneath it.',
+    role: 'Industrial design, CG build, brand & motion',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Self-initiated concept'],
+    disciplines: ['Concept & sketching', 'Industrial design', 'Detail & mechanism design', 'CG build & look-dev', 'Brand expression', 'Motion'],
+    projectStatus: 'Self-initiated concept. Payloads, sizes and battery figures are design intent, not engineered or certified.',
+    cover: { src: '/projects/aplomb/current/low150.webp', width: 1200, height: 1500, alt: 'The APLOMB 150 in the air, lowering its cargo pod on an orange line.' },
+    hero: { src: '/projects/aplomb/product_design/aplomb-06-400-editorial.webp', width: 1600, height: 1067, alt: 'The APLOMB 400 standing on a cool blue editorial ground.' },
+    identity: { src: '/projects/aplomb/current/family.webp', width: 2400, height: 960, alt: 'The three APLOMB aircraft side by side in the studio.' },
+    situationTitle: 'Start with the load.',
+    decisionTitle: 'Unify through the interface.',
+    identityTitle: 'Orange means touch here.',
+    story: {
+      situation: 'APLOMB started from a question about cargo drones: what if the cargo were the main character?',
+      problem: 'Six concepts each held the load in a different way, and they needed to become one family without looking styled alike.',
+      question: 'What if the cargo were the main character?',
+      learning: 'The concepts that differed most were the ones that differed in how they held the load.',
+      decision: 'Halo, Crane and Tandem became a small, medium and large family, unified by a shared hitch, dock ring and fan module.',
+      creativeIdea: 'Orange is reserved for what a person touches or must notice, and the brand uses the same orange, so the accent always points at something real.',
+      outcome: 'Three fully detailed 1:1 aircraft with pods, line drawings, studio and editorial photography, marketing cutouts, motion clips and seamless loops.',
+    },
+    chapters: [
+      { label: 'Product design', title: 'Three sizes, one language.', body: 'Three aircraft at real 1:1 scale, drawn from one set of rules.', layout: 'wide', media: [{ src: '/projects/aplomb/current/low150.webp', width: 1200, height: 1500, alt: 'The 150 lowering its pod on the line.' }] },
+    ],
+  },
+  {
+    slug: 'umoja',
+    aliases: [],
+    number: '11',
+    title: 'Umoja',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'umoja',
+    category: 'Wellness consultancy & training',
+    theme: 'pink',
+    year: null,
+    summary: 'A wellness consultancy and training institute, given one identity built on a single gesture: a hand, held open.',
+    role: 'Brand identity & guidelines',
+    collaboration: 'Boxless Studio',
+    credits: ['Oluwaseyi David · Brand identity and guidelines', 'Boxless Studio · Verbal identity'],
+    disciplines: ['Brand foundation', 'Visual identity', 'Graphic & 3D language', 'Guidelines'],
+    projectStatus: 'Brand guidelines. Applications shown as design presentations.',
+    cover: { src: '/projects/umoja/post-standard-glass.webp', width: 1629, height: 2000, alt: 'Umoja poster in Deep Olive reading Good care is not a luxury. It is a standard, with a glass hook shape and the Be Still badge.' },
+    hero: { src: '/projects/umoja/campaign-hands.webp', width: 2000, height: 1250, alt: 'Umoja campaign: Building knowledge into practice beside a therapist\u2019s hands at work.' },
+    identity: { src: '/projects/umoja/prospectus-sage.webp', width: 1417, height: 2000, alt: 'Umoja institute prospectus cover.' },
+    question: 'How do you brand a spa company when the people matter more than the room?',
+    situationTitle: 'Wellness is installed.',
+    decisionTitle: 'Prepared, as one.',
+    identityTitle: 'One open hand, mirrored.',
+    story: {
+      situation: 'Umoja designs, builds, staffs, trains and runs spas for hotel groups, developers and resorts, and trains the therapists who work in them.',
+      problem: 'Most spas are treated as construction. The room gets finished; the hands, standards and team are left to chance.',
+      question: 'How do you brand a spa company when the people matter more than the room?',
+      learning: 'People do not come for a treatment. They come to be held.',
+      decision: 'Be Still: an instruction to the guest, the owner and the therapist, only credible because the work was done.',
+      creativeIdea: 'One open hand, mirrored, with a heart in the space between. Five open shapes carry the same care into graphics, image masks and 3D objects.',
+      outcome: 'A brand foundation, identity, colour, type, graphic and 3D language, and applications across stationery, learning, campaigns and merchandise.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'One open hand, mirrored.', body: 'The symbol begins as one gesture and turns to meet itself.', layout: 'wide', media: [{ src: '/projects/umoja/campaign-hands.webp', width: 2000, height: 1250, alt: 'Umoja campaign.' }] },
+    ],
+  },
+  {
+    ...shared,
+    slug: 'oseyi-adams',
+    aliases: [],
+    number: '16',
+    title: 'Oseyi Adams',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'oseyi',
+    category: 'Menswear & tailoring',
+    theme: 'pink',
+    year: '2026',
+    summary: 'Identity for a menswear tailor making suits for the days that get remembered.',
+    question: 'How do you dress a tailor?',
+    role: 'Brand identity & guidelines',
+    collaboration: 'Boxless Studio',
+    credits: ['Oluwaseyi David · In collaboration with Boxless Studio'],
+    disciplines: ['Visual identity', 'Pattern design', 'Packaging', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/oseyi-adams/cover.webp', width: 1112, height: 1064, alt: 'A smiling man in a wine pinstripe suit and dark glasses on a red poster, with the Oseyi Adams logo across his chest.' },
+    hero: { src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' },
+    identity: { src: '/projects/oseyi-adams/box.webp', width: 3200, height: 1800, alt: 'A wine red sliding box with the logo and a green patterned lining.' },
+    situationTitle: 'Suits for the days that matter.',
+    decisionTitle: 'A horse and a rope.',
+    identityTitle: 'The horse stands inside the O.',
+    story: {
+      situation: 'Oseyi Adams makes suits and formal wear for men, worn at weddings, celebrations and other milestones.',
+      problem: 'The identity had to feel ceremonial and still be easy to live with.',
+      question: 'How do you dress a tailor?',
+      learning: 'People remember what they wore on the days that mattered to them.',
+      decision: 'A horse inside the O carries nobility, discipline and strength. A twisted rope stands for what is handed down.',
+      creativeIdea: 'The horse and the rope become patterns for linings, ties, boxes and a silk scarf.',
+      outcome: 'A logo, colours, three patterns, type, packaging and guidelines.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'The horse stands inside the O.', body: 'The horse and the rope carry the brand from a garment tag to a billboard.', layout: 'wide', media: [{ src: '/projects/oseyi-adams/window.webp', width: 3200, height: 1800, alt: 'A lit street window at night with a man in a wine pinstripe suit behind the Oseyi Adams logo.' }] },
+    ],
+  },
+  {
+    ...shared,
+    slug: 'voyyo',
+    aliases: [],
+    number: '15',
+    title: 'Voyyo',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'voyyo',
+    category: 'Healthcare transport',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a transport service that takes people to and from medical appointments.',
+    question: 'How do you look trustworthy and still feel like good company?',
+    role: 'Brand identity and motion',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and motion'],
+    disciplines: ['Visual identity', 'Brand voice', 'Motion', 'Guidelines'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/voyyo/cover.webp', width: 1600, height: 2000, alt: 'Lilac Voyyo poster: a woman in a pink headwrap laughs in front of a pale star. There with you.' },
+    hero: { src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' },
+    identity: { src: '/projects/voyyo/phone.webp', width: 2000, height: 2000, alt: 'The Voyyo wheel as an app icon on a phone.' },
+    situationTitle: 'Getting there can be the hard part.',
+    decisionTitle: 'One letter makes everything.',
+    identityTitle: 'A V that turns into a wheel.',
+    story: {
+      situation: 'Voyyo is non-emergency medical transportation for people who can’t easily make their own way to a hospital or clinic.',
+      problem: 'It had to look professional enough to trust with someone’s health and still feel like good company.',
+      question: 'How do you look trustworthy and still feel like good company?',
+      learning: 'People travelling to an appointment want to arrive on time and would rather not be alone.',
+      decision: 'The V of the name turns four times and becomes a wheel. The star and the pattern follow from it.',
+      creativeIdea: 'A block of colour goes behind the words that matter most, like a marker on a page.',
+      outcome: 'A logo, colours, pattern, voice, type, guidelines and a one-minute brand film.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A V that turns into a wheel.', body: 'The wheel, the star and the highlight carry the brand from an app icon to a poster.', layout: 'wide', media: [{ src: '/projects/voyyo/smile.webp', width: 3200, height: 1800, alt: 'An older woman with grey curls and round glasses smiles as someone rests a hand on her shoulder.' }] },
+    ],
+  },
+  {
+    slug: 'the-raven-house',
+    aliases: ['trh', 'raven-house'],
+    number: '14',
+    title: 'The Raven House',
+    status: 'published',
+    workCategory: 'brand',
+    custom: 'raven',
+    category: 'Arts & culture',
+    theme: 'blue',
+    year: null,
+    summary: 'Identity for a cultural archive and library that preserves Africa’s written memory.',
+    question: 'How do you make an archive serious about its records and warm to its readers?',
+    role: 'Brand identity and art direction',
+    collaboration: '',
+    credits: ['Oluwaseyi David · Brand identity and art direction'],
+    disciplines: ['Visual identity', 'Brand voice', 'Print', 'Signage', 'Website design direction'],
+    projectStatus: 'Applications are shown as design presentations.',
+    cover: { src: '/projects/raven-house/poster-written.webp', width: 1500, height: 2000, alt: 'Oxblood poster with a large pink raven: Someone wrote it down.' },
+    hero: { src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' },
+    identity: { src: '/projects/raven-house/boxes.webp', width: 3200, height: 2000, alt: 'Three Raven House archive boxes in cobalt, green and oxblood.' },
+    situationTitle: 'An archive can feel closed.',
+    decisionTitle: 'Three parts, three pairs of colour.',
+    identityTitle: 'A raven cut from straight lines.',
+    story: {
+      situation: 'The Raven House is a cultural archive and library that observes, preserves and interprets Africa’s recorded history and stories.',
+      problem: 'It needed to be serious about the records and warm towards the person who came to read them.',
+      question: 'How do you make an archive serious about its records and warm to its readers?',
+      learning: 'Ravens are known for remembering. An archive has the same job.',
+      decision: 'The house, the library and the archive each have a dark colour and one that speaks on top of it.',
+      creativeIdea: 'Every record rests on the ones before it, so pictures are laid over sheets of colour.',
+      outcome: 'A mark, monogram, colours, voice, boxes, tickets, posters, signs and a website direction.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A raven cut from straight lines.', body: 'The mark, the colours and the stack carry the brand from a box label to a building.', layout: 'wide', media: [{ src: '/projects/raven-house/banners.webp', width: 3200, height: 1799, alt: 'Three Raven House banners between white columns.' }] },
+    ],
+  },
+  {
+    ...shared,
+    slug: 'puddle-and-crumb',
+    aliases: ['puddle'],
+    number: '12',
+    title: 'Puddle & Crumb',
+    status: 'published',
+    workCategory: 'brand',
+    concept: true,
+    custom: 'puddle',
+    category: 'Bakery & coffee shop · Concept',
+    theme: 'blue',
+    year: null,
+    summary: 'A brand identity for a family bakery on the Whitby coast, built around a duck in yellow wellies and one idea: bad weather is the best reason to go to the bakery.',
+    question: 'What if rain was the best reason to go out for a pastry?',
+    role: 'Strategy, verbal and visual identity, illustration, website',
+    collaboration: 'Self-initiated',
+    credits: ['Oluwaseyi David · Strategy, verbal identity, logo, mascot, illustration system, patterns, image masks and website'],
+    disciplines: ['Strategy', 'Verbal identity', 'Logo', 'Mascot', 'Illustration system', 'Patterns', 'Image masks', 'Website'],
+    projectStatus: 'Self-initiated concept. Puddle & Crumb is not a real business.',
+    cover: { src: '/projects/puddle-and-crumb/cover.webp', width: 1600, height: 2000, alt: 'Puddle, a duck in yellow wellies, stomping through a puddle on Welly Yellow.' },
+    hero: { src: '/projects/puddle-and-crumb/il/04-website/hero-stomp.webp', width: 900, height: 900, alt: 'Puddle stomping through a puddle with a croissant under her wing.' },
+    identity: { src: '/projects/puddle-and-crumb/mock/instagram-post-17.webp', width: 1800, height: 2250, alt: 'Two Puddle & Crumb menus with Puddle by the oven and on her swing.' },
+    situationTitle: 'Every seaside bakery looks the same.',
+    decisionTitle: 'Biscuit Weather.',
+    identityTitle: 'A duck who loves the rain.',
+    story: {
+      situation: 'Puddle & Crumb is a fictional family bakery and coffee shop in Whitby, established in 1952.',
+      problem: 'Seaside bakeries tend to look the same, and in Whitby wet days empty the high street.',
+      question: 'What if rain was the best reason to go out for a pastry?',
+      learning: 'The weather is the one thing every visitor has in common.',
+      decision: 'Biscuit Weather treats a grey, drizzly day as the right moment for a pastry and a hot drink. Rain again? Brilliant.',
+      creativeIdea: 'Puddle, a duck in yellow wellies who loves rain, gives the idea a face, with patterns, masks and shapes taken from the craft of baking.',
+      outcome: 'One idea that runs through the tagline, the character, the finishes, the patterns and an order-first website.',
+    },
+    chapters: [
+      { label: 'Identity', title: 'A duck who loves the rain.', body: 'Puddle gives the idea a face and carries the tone.', layout: 'wide', media: [{ src: '/projects/puddle-and-crumb/il/04-website/hero-stomp.webp', width: 900, height: 900, alt: 'Puddle stomping through a puddle.' }] },
+    ],
+  },
+  {
+    ...shared, status: 'draft', slug: 'woma', aliases: [], number: '08', title: 'WOMA', workCategory: 'experience',
     summary: 'A considered home for interiors, furniture and art.', category: 'Interiors, furniture & art', theme: 'pink',
     role: 'Website design', collaboration: '', credits: ['Oluwaseyi David'],
     disciplines: ['Website design', 'UI design'], projectStatus: 'Website design presentation. Screens show proposed layouts; launch status is unconfirmed.',
@@ -644,12 +985,33 @@ export function isProjectReady(project: Project): boolean {
   );
 }
 export const publishedProjects = projects.filter(isProjectReady);
+
+/** The projects told in depth, each with its own page design. They lead everywhere, in this order. */
+const lead = ['tiva', 'roll', 'aplomb', 'schlepp', 'umoja', 'the-raven-house', 'voyyo', 'oseyi-adams', 'evoque', 'puddle-and-crumb'];
+export const caseStudies = lead.flatMap((slug) => publishedProjects.filter((project) => project.slug === slug));
+/** Everything else: still published, but listed quietly after the case studies. */
+export const earlierWork = publishedProjects.filter((project) => !lead.includes(project.slug));
+/** Case studies lead to one another, and earlier work leads back to them. */
+export function nextProject(project: Project) {
+  const at = caseStudies.indexOf(project);
+  return caseStudies[(at >= 0 ? at + 1 : earlierWork.indexOf(project)) % caseStudies.length];
+}
+
+/** Preview builds show placeholder slots; the public build never files a project under a discipline it doesn't belong to. */
+export const isPreviewBuild = process.env.PORTFOLIO_PUBLIC_BUILD !== 'true';
+
+export function displayCategory(project: Project): WorkCategory {
+  if (isPreviewBuild && project.placeholder) return project.placeholder.slot;
+  return project.workCategory ?? 'brand';
+}
+
+export function isWebsiteCase(project: Project) {
+  return project.disciplines.includes('Website design');
+}
 export function findProject(slug: string) {
   return projects.find(
     (project) => project.slug === slug || project.aliases.includes(slug),
   );
 }
 
-export const featuredProjects = publishedProjects.filter((project) =>
-  ['schlepp', 'evoque', 'afriforge'].includes(project.slug),
-);
+export const categoryLabels: Record<WorkCategory, string> = { brand: 'Brand', object: 'Product', experience: 'Experience' };

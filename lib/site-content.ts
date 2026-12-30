@@ -6,66 +6,91 @@ export const founder = {
   bookingUrl: 'https://calendly.com/hello-oluwaseyidavid/30min',
   city: 'Lagos',
   country: 'Nigeria',
-  role: 'Independent Designer and Strategist',
-  // Verified URL of the existing Sites deployment. This revision remains local.
+  role: 'Art Director',
+  shortRole: 'Art director',
   siteUrl: 'https://oluwaseyidavid.com',
-  portrait: { src: '/images/oluwaseyi-david.jpg', alt: 'Oluwaseyi David wearing a brown cap and a blue striped shirt.', width: 2581, height: 3936 },
+  portrait: { src: '/images/about/portrait.webp', alt: 'Oluwaseyi David on a terrace in a brown cap and a pale blue shirt, holding a red iced drink.', width: 1200, height: 1500 },
   portraitPlaceholder: '[PORTRAIT]',
-  socialLinks: [] as { label: string; url: string }[],
+  socialLinks: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/oluwaseydavid/' }] as { label: string; url: string }[],
 };
 
 export const navigation = [
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
-  { label: 'Approach', href: '/about#approach' },
   { label: 'Musings', href: '/musings' },
+  { label: 'CV', href: '/hire' },
   { label: 'Contact', href: '/contact' },
 ];
 
+export const letsTalk = { label: 'Let’s talk', href: '/contact' };
+
 export const content = {
   positioning:
-    'I help growing businesses become easier to understand, trust and choose.',
+    'I listen first. Then we work out how it should look and feel.',
   description:
-    'Independent designer and strategist based in Lagos, working across brand strategy, identity, illustration, motion and digital experiences.',
+    'Art director in Lagos, working closely with people on how their brands, products and campaigns look and feel.',
   hero: {
     headline: 'You’ve put a lot into this.',
     emphasis: 'Let’s help people see it.',
-    supporting: `I’m ${founder.name}, an independent designer and strategist in Lagos. I help founders clarify what they mean, express it properly and carry it across identity, digital and everything in between.`,
+    supporting: `I’m ${founder.name}, an art director in Lagos. I help founders clarify what they mean, express it properly and carry it across identity, digital and everything in between.`,
   },
   introduction: {
     headline: 'Sometimes the business is good, but people cannot see it yet.',
     body: 'The message is unclear. The identity says one thing. The website says another. Or the business has simply outgrown the version people still meet. That is usually where I come in.',
   },
   about: {
-    introduction: `I’m ${founder.name}, an independent designer and strategist working from Lagos.`,
+    introduction: 'I’m Oluwaseyi. I’m an art director, and I work from Lagos.',
     paragraphs: [
       'You know your business from the inside. I bring a fresh pair of eyes, thoughtful questions and the care to understand what you’ve built before suggesting what should change.',
-      'We work together to find a direction, then I turn it into an identity, website or experience that feels right for your business and the people you want to reach. I lead the work and bring in trusted specialists when we need them.',
+      'We agree on a direction together. From there I look after the pictures, the type, the colour and the way it moves. I make the key pieces myself, and bring in people I trust when a project needs them.',
     ],
-    mien: 'Mien is the independent studio I’m building around the kind of work I want to do more of: thoughtful strategy, distinctive identity and digital experiences that help good businesses communicate with greater clarity.',
     personal:
       'Away from the screen, I value good conversations, community, family, time alone and the kind of observation that usually becomes useful later.',
   },
+  // The three disciplines of the practice.
   capabilities: [
     {
-      title: 'Strategy',
-      body: 'Positioning, research, brand direction and verbal identity.',
+      title: 'Brand',
+      body: 'Visual identity and guidelines, with the strategy, naming and words behind them.',
     },
     {
-      title: 'Identity',
-      body: 'Visual identity, art direction and brand systems.',
+      title: 'Product',
+      body: 'Product concepts, furniture, 3D and the images that show how something works.',
     },
     {
-      title: 'Digital',
-      body: 'Web design, interactive direction and development.',
+      title: 'Experience',
+      body: 'Campaigns, films and motion, websites and digital experiences.',
+    },
+  ],
+  // Three ways to work together, written as situations. No prices on the site.
+  offers: [
+    {
+      id: 'art-direction',
+      title: 'Art direction',
+      situation: 'We know what we want to say, but not how it should look.',
+      body: 'We talk until the feeling is clear. Then I shape the look, make the key pieces and stay close while your team builds the rest.',
+      example: { label: 'See EVOQUE', href: '/work/evoque' },
+      discipline: 'experience',
     },
     {
-      title: 'Expression',
-      body: 'Illustration, motion, campaign thinking and launch applications.',
+      id: 'brand-development',
+      title: 'Brand development',
+      situation: 'Our business has changed.',
+      body: 'I’ll work out what people already recognise, what’s getting in the way and what needs to change. You get a direction, an identity and guidelines your team can use.',
+      example: { label: 'See the Schlepp rebrand', href: '/work/schlepp' },
+      discipline: 'brand',
+    },
+    {
+      id: 'product-launches',
+      title: 'Product launches',
+      situation: 'We need to show how this works.',
+      body: 'I plan the sequence of images that introduces a product, from the first view to the detail that explains it. That can include packaging, 3D imagery or a launch page.',
+      example: { label: 'Talk about a launch', href: '/contact' },
+      discipline: 'object',
     },
   ],
   capabilityNote:
-    'Some projects need the complete system. Others need one important part to work much harder. I shape the scope around the problem.',
+    'Some projects need everything. Others need one thing done well. I plan the work around what you need.',
   approach: [
     {
       title: 'Talk it through.',
@@ -77,19 +102,12 @@ export const content = {
     },
     {
       title: 'Make it real.',
-      body: 'I turn the direction into words, an identity and the things you need. We look at the work together and refine it.',
+      body: 'I make the key pieces and look after the rest, so it all feels like one brand. We look at the work together and refine it.',
     },
     {
       title: 'Put it to work.',
       body: 'You leave with the files and guidance to use the brand confidently, from your website to everyday communication.',
     },
-  ],
-  relationship: [
-    'I ask before I prescribe.',
-    'I explain why a decision matters.',
-    'I prefer honest conversations to impressive presentations.',
-    'I keep the next step clear.',
-    'When a project needs another specialist, I build the right team around it.',
   ],
   contact: {
     headline: 'Tell me what you’re building.',

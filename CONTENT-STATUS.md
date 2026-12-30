@@ -2,7 +2,7 @@
 
 ## Confirmed personal information
 - Oluwaseyi David · hello@oluwaseyidavid.com
-- Independent designer and strategist in Lagos, Nigeria, building Mien.
+- Art director in Lagos, Nigeria, building Mien.
 - Existing portfolio design, navigation and founder copy retained.
 
 ## Included projects

@@ -1,6 +1,6 @@
 # Oluwaseyi David — Portfolio
 
-Personal portfolio for Oluwaseyi David, an independent designer and strategist based in Lagos.
+Personal portfolio for Oluwaseyi David, an art director based in Lagos.
 
 Includes case studies for Schlepp, 5fourteen, and Afriforge, created in collaboration with Boxless Studio.
 

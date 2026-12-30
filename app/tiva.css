@@ -1,0 +1,290 @@
+/* Tiva case study. A brand guide on white: two columns, short notes, one idea per picture, and small answers to scroll and pointer. */
+.tv{
+  --peri:#8991F4;--orange:#FFA41B;--yellow:#F7D53C;--sky:#73BBFF;--night:#1D1C18;--cream:#FFFDF4;--soft:#F4F4F3;--lilac:#C2C4E0;--quiet:#65645F;
+  --settle:cubic-bezier(.2,0,0,1);--gap:clamp(12px,1.7vw,28px);--room:clamp(130px,17vw,330px);--air:clamp(56px,7vw,136px);
+  background:#fff;color:var(--night);font-family:var(--display);font-size:clamp(17px,1.25vw,20px);line-height:1.5;letter-spacing:-.015em;overflow:clip;
+}
+:where(.tv) :where(p,h1,h2,h3,ul,dl,dd,figure){margin:0;padding:0;list-style:none}
+:where(.tv) :where(img,video,svg){display:block}
+.tv h1,.tv h2{font-family:var(--display);font-weight:400}
+.tv a:focus-visible,.tv button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Opening */
+.tv-top{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);padding:clamp(120px,11vw,200px) var(--grid-margin) clamp(40px,4vw,76px);align-items:end}
+.tv-back{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:16px;margin-bottom:clamp(56px,7vw,130px)}
+.tv-back span{display:inline-flex;transform:rotate(-135deg)}
+.tv-top h1 svg{display:block;overflow:visible;width:clamp(210px,25vw,460px);height:auto}
+.tv-scope{display:grid;grid-template-columns:repeat(4,1fr);gap:24px var(--gap);margin:clamp(28px,3vw,48px) var(--grid-margin) 0}
+.tv-scope dt{color:var(--quiet);margin-bottom:.2em}
+.tv-top>div{display:flex;justify-content:space-between;align-items:end;gap:32px}
+.tv-top>div p{max-width:23em;font-size:clamp(19px,1.55vw,26px);line-height:1.35;letter-spacing:-.025em}
+.tv-toggle{flex:none;border:0;background:none;color:var(--quiet);font:inherit;font-size:16px;padding:10px 0;margin-bottom:-6px;cursor:pointer}
+.tv-toggle:hover{color:var(--night)}
+
+@media(prefers-reduced-motion:no-preference){
+  .tv-top>div{animation:tv-up 1.1s var(--settle) backwards}
+  .tv-top>div{animation-delay:.12s}
+  .tv-cover{animation:tv-step-in 1.3s var(--settle) .2s backwards}
+}
+/* The logo builds itself: stairs, the turn, the letters, the dot. Then a small repeat every eight seconds. */
+@media(prefers-reduced-motion:no-preference){
+  .tv-stair,.tv-half{transform-origin:17.05px 19.31px}
+  html:not([data-tiva-motion=off]) .tv-stair{animation:tv-stair .7s var(--settle) calc(.25s + var(--n) * .13s) backwards}
+  html:not([data-tiva-motion=off]) .tv-half{animation:tv-turn .95s cubic-bezier(.6,0,.15,1) 1.15s backwards,tv-turn-again 8s 6s infinite}
+  html:not([data-tiva-motion=off]) .tv-letter{animation:tv-letter .8s var(--settle) calc(1.65s + var(--n) * .07s) backwards}
+  html:not([data-tiva-motion=off]) .tv-dot{transform-origin:59.15px 5.8px;animation:tv-drop .85s linear 2.1s backwards,tv-hop 8s 6s infinite}
+}
+@keyframes tv-stair{from{opacity:0;transform:translateX(-7px)}40%{opacity:1}}
+@keyframes tv-turn{0%{opacity:0;transform:translate(-.4px,-3.83px) scaleY(-1)}25%{opacity:1;transform:translate(-.4px,-3.83px) scaleY(-1)}}
+@keyframes tv-turn-again{
+  0%,17%,to{transform:none;animation-timing-function:cubic-bezier(.6,0,.15,1)}
+  6%,11%{transform:translate(-.4px,-3.83px) scaleY(-1);animation-timing-function:cubic-bezier(.6,0,.15,1)}
+}
+@keyframes tv-letter{from{transform:translateY(31px)}}
+@keyframes tv-drop{
+  0%{opacity:0;transform:translateY(-13px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  15%{opacity:1}
+  42%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}
+  66%{transform:translateY(-3.6px);animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+  88%,to{transform:none}
+}
+@keyframes tv-hop{
+  0%,15%,22%,to{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}
+  18.5%{transform:translateY(-4px);animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+}
+@keyframes tv-up{from{opacity:0;transform:translateY(28px)}}
+
+/* The cover: a 4 by 5 poster on its own ground, measured in hundredths of its width */
+.tv-cover{background:#F7F7F7;overflow:hidden;display:grid;place-items:center;padding:clamp(0px,1.5vw,28px) 0}
+.tv-cover>div{position:relative;width:min(100%,clamp(560px,54vw,980px));aspect-ratio:4/5;container-type:inline-size}
+.tv-cover>div>*{position:absolute}
+.tv-cover p{left:9.35%;top:5.25%;font-size:5.98cqw;line-height:1;letter-spacing:-.004em}
+.tv-cover>div>svg:first-of-type{inset:0;width:100%;height:100%}
+.tv-cover .tv-logo{left:10.55%;top:86.3%;width:14.1%;height:auto;color:#fff}
+.tv-cover span{right:10.9%;top:86.8%;color:#fff;font-size:2.52cqw;line-height:1.2;letter-spacing:.008em}
+.tv-cover .tv-cut{left:-3.06%;top:9.3%;width:106.3%}
+
+/* Rhythm */
+.tv-part{padding-top:var(--room);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.tv-note{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--gap);padding:0 var(--grid-margin) var(--air)}
+.tv-note>p{color:var(--quiet)}
+.tv-note>div{max-width:34em;display:grid;gap:1.1em}
+.tv-note h2{font-size:clamp(28px,2.7vw,50px);line-height:1.12;letter-spacing:-.04em;max-width:12.5em;margin-bottom:.35em;text-wrap:balance}
+.tv-note dl{display:grid;gap:1.6em}
+.tv-note dt{margin-bottom:.15em}
+.tv-note dd,.tv-note h2~p{color:#4B4A45}
+.tv-part>.tv-steps+.tv-note{padding-top:var(--air)}
+.tv-film,.tv-part>.tv-pic,.tv-two,.tv-colours,.tv-cards,.tv-cover,.tv-vault,.tv-spread,.tv-steps,.tv-drawings,.tv-stickers{margin-inline:var(--grid-margin)}
+.tv-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+
+.tv-part>.tv-film:last-child{margin-top:0}
+
+/* Pairs sit half a step apart, like the two sides of the symbol */
+.tv-two[data-step]{align-items:start}
+.tv-two[data-step=""]>:last-child{margin-top:clamp(40px,9vw,170px)}
+.tv-two[data-step=up]>:first-child{margin-top:clamp(40px,9vw,170px)}
+
+/* Pictures */
+.tv-part>.tv-pic.tv-after{margin-top:var(--air)}
+.tv-pic{overflow:hidden;background:var(--soft)}
+.tv-pic img{width:100%;height:auto}
+.tv-part>.tv-pic.tv-wide{margin-inline:0}
+.tv-wide img{max-height:104vh;object-fit:cover}
+.tv-two .tv-pic{aspect-ratio:4/3}
+.tv-two .tv-pic img{height:100%;object-fit:cover}
+.tv-pic[data-tone=lilac]{background:var(--lilac)}
+.tv-film{position:relative;overflow:hidden;background:var(--soft)}
+.tv-film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-panel{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.tv-panel[data-tone=peri]{background:var(--peri);color:var(--cream)}
+.tv-panel>svg{width:44%;height:auto}
+.tv-grid-panel>svg{width:66%;fill:var(--night)}
+.tv-grid-panel rect{transform:translateX(calc(var(--mx,0) * var(--k) * 1.5px))}
+.tv-grid-panel g{fill:none;stroke:#B9B8B2;stroke-width:.14;stroke-dasharray:.9 .7}
+
+/* Logo loop */
+.tv-steps{background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.tv-steps .tv-cut{width:min(100%,1500px)}
+
+/* Colour */
+/* Three rows, each split in a different place, so the edge between them climbs. A colour opens when the pointer is on it. */
+.tv-colours{display:flex;flex-wrap:wrap}
+.tv-colours li{flex:1 1 36%;height:clamp(150px,21vw,420px);padding:clamp(14px,1.5vw,26px);display:flex;justify-content:space-between;align-items:end;font-size:16px;transition:flex-grow .9s var(--settle)}
+.tv-colours li:nth-child(2){flex-grow:2.6}.tv-colours li:nth-child(5){flex-grow:2.6}
+@media(hover:hover){.tv-colours li:hover{flex-grow:5}}
+.tv-colours li[data-ink=light]{color:var(--cream)}
+.tv-colours li:nth-child(5){box-shadow:inset 0 0 0 1px rgb(29 28 24/.08)}
+.tv-cards{background:var(--soft);aspect-ratio:16/8.6;position:relative}
+.tv-cards>div{--w:34%;position:absolute;width:var(--w);aspect-ratio:725/445;left:27%;top:21%;border-radius:clamp(8px,1.6vw,30px);container-type:inline-size;overflow:hidden;color:#fff;background:var(--orange);transform:translate(calc((var(--mx,0) - .15) * 7%),calc(var(--my,0) * 7%))}
+.tv-cards>div:nth-child(2){left:33%;top:31%;background:#1E1C19;transform:translate(calc(var(--mx,0) * 16%),calc(var(--my,0) * 16%))}
+.tv-cards>div:nth-child(3){left:39%;top:41%;background:#B4BAFF;transform:translate(calc(var(--mx,0) * 26%),calc(var(--my,0) * 26%))}
+.tv-cards svg{position:absolute;inset:0;width:100%;height:100%;fill:#3A3835}
+.tv-cards>div:nth-child(3) svg{fill:#CBCFFF}
+.tv-cards span,.tv-cards b{position:absolute;left:8.6cqw;top:8.4cqw;font-size:8.8cqw;line-height:1;letter-spacing:-.04em}
+.tv-cards span:nth-of-type(2){top:auto;bottom:7.6cqw;font-size:3.6cqw;letter-spacing:0}
+.tv-cards b{left:auto;top:auto;right:5.6cqw;bottom:7.2cqw;font-size:10cqw;font-style:italic;font-weight:800;color:#000;letter-spacing:-.03em}
+
+/* Pattern */
+.tv-pattern{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--orange)}
+.tv-pattern svg{position:absolute;left:-26%;top:-22%;width:150%;height:auto;fill:var(--yellow);animation:tv-step 7s linear infinite paused;will-change:transform}
+.tv-pattern[data-live] svg{animation-play-state:running}
+@keyframes tv-step{to{transform:translate(10%,.7575%)}}
+.tv-band-panel{align-items:end;justify-items:stretch;padding:6%}
+.tv-band{position:relative;height:clamp(34px,4.1vw,76px);overflow:hidden;background:var(--peri);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding-inline:4%;font-size:clamp(11px,.95vw,17px)}
+.tv-band>svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:var(--sky)}
+.tv-band path{animation:tv-along 5s linear infinite paused}
+.tv-band>svg:nth-child(2) path{animation:none}
+.tv-band[data-live] path{animation-play-state:running}
+@keyframes tv-along{to{transform:translate(-145.22px,-11px)}}
+.tv-band>svg:nth-child(2){position:relative;height:42%;width:auto}
+.tv-band>span{position:relative}
+
+/* Illustrations */
+.tv-drawings{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(48px,7vw,130px) clamp(40px,8vw,150px);padding:clamp(20px,3vw,60px) 5vw clamp(60px,8vw,150px)}
+.tv-draw>div{aspect-ratio:1;display:grid;place-items:center}
+.tv-draw svg{width:100%;height:100%;fill:var(--peri)}
+.tv-draw path{animation:tv-draw 11s linear calc(var(--n) * 60ms + var(--d)) infinite backwards paused}
+.tv-draw[data-live] path{animation-play-state:running}
+[data-tiva-motion=off] .tv-draw path{animation:none}
+@keyframes tv-draw{0%{opacity:0}3%,66%{opacity:1}71%,100%{opacity:0}}
+.tv-stickers{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);padding:clamp(40px,6vw,110px) 6vw;gap:7vw;align-items:center}
+.tv-stickers img{width:100%;aspect-ratio:1;object-fit:contain;transform:translate(calc(var(--mx,0) * var(--k) * 5%),calc(var(--my,0) * 5%)) rotate(calc(var(--mx,0) * 9deg + var(--k) * var(--my,0) * 4deg))}
+
+/* Applications */
+.tv-world{--far:clamp(88px,11vw,220px);gap:var(--far)}
+.tv-world>.tv-note{padding-bottom:0}
+/* Posters among the pictures, on twelve columns with a lot left empty */
+.tv-spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.tv-spread>*{grid-column:var(--col);margin-top:calc(var(--drop,0) * 1vw)}
+.tv-say{margin:0 var(--grid-margin) calc(var(--far) * -.45) calc(50% + var(--gap) / 2);max-width:22em;color:#4B4A45}
+.tv-poster{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in;perspective:1400px;touch-action:manipulation}
+.tv-sheet{display:block;position:relative;overflow:hidden;background:var(--soft);transform:rotateX(calc(var(--my,0) * -5deg)) rotateY(calc(var(--mx,0) * 7deg));box-shadow:0 0 0 rgb(29 28 24/0);transition:box-shadow .6s var(--settle)}
+.tv-sheet>img{width:100%;height:auto}
+.tv-sheet>span{position:absolute;inset:0;display:block;opacity:0;transition:opacity .25s .55s}
+.tv-sheet>span img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--settle)}
+@media(hover:hover){
+  .tv-poster:hover .tv-sheet{box-shadow:0 2.4vw 4.4vw -1.6vw rgb(29 28 24/.26)}
+  .tv-poster[data-ready]:hover .tv-sheet>span{opacity:1;transition:opacity .12s}
+  .tv-poster[data-ready]:hover .tv-sheet>span img:nth-child(2){transform:translate(calc(var(--mx,0) * 2.6%),calc(var(--my,0) * 2.6%)) scale(1.075)}
+  .tv-poster[data-ready]:hover .tv-sheet>span img:nth-child(3){transform:translate(calc(var(--mx,0) * -.7%),calc(var(--my,0) * -.7%))}
+  .tv-poster[data-ready][data-drawn]:hover .tv-sheet>span img:nth-child(2){transform:translate(calc(var(--mx,0) * 1.4%),calc(var(--my,0) * 1.4%));animation:tv-redraw 1.5s cubic-bezier(.6,0,.2,1)}
+}
+@keyframes tv-redraw{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+html:has(.tv-view[open]){overflow:hidden}
+.tv-view img{view-transition-name:tv-poster}
+::view-transition-group(tv-poster){animation-duration:.62s;animation-timing-function:cubic-bezier(.2,0,0,1)}
+::view-transition-old(tv-poster),::view-transition-new(tv-poster){height:100%;width:100%}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* Coins and cards with nothing behind them */
+.tv-cut{position:relative}
+.tv-cut>*{position:absolute;inset:0;width:100%;height:100%}
+.tv-cut canvas{opacity:0}
+.tv-cut canvas[data-on]{opacity:1}
+.tv-cut:has(canvas[data-on])>img{visibility:hidden}
+.tv-cut-big{width:96%;margin-left:2%}
+.tv-pic+.tv-cut-big{margin-top:var(--air)}
+.tv-cut-mid{width:76%;margin:var(--air) auto 0}
+.tv-cut-solo{width:min(58%,1000px);margin-inline:auto}
+.tv-behind{margin-top:-4vw}
+.tv-behind .tv-cut{margin-bottom:-1px}
+.tv-behind .tv-pic{position:relative}
+.tv-terrace{position:relative;width:min(74%,1300px);aspect-ratio:1/.86;margin:0 auto;overflow:visible}
+.tv-terrace img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.tv-terrace img:not(:first-child){will-change:transform;translate:calc(var(--mx,0) * var(--k) * 1%) calc(var(--my,0) * var(--k) * .8%);animation:tv-hang calc(4.4s + var(--k) * .9s) ease-in-out calc(var(--k) * -1.3s) infinite alternate paused}
+.tv-terrace[data-live] img{animation-play-state:running!important}
+@keyframes tv-hang{from{transform:translateY(-1.5%)}to{transform:translateY(1.7%)}}
+
+.tv-view{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--night);font:inherit}
+.tv-view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+.tv-view::backdrop{background:#fff}
+.tv-view img{align-self:center;width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 116px);margin-top:20px}
+.tv-view>div{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.4vw,40px);padding:14px 16px 20px;font-size:16px}
+.tv-view p{min-width:5.2em;color:var(--quiet);font-variant-numeric:tabular-nums}
+.tv-view button{border:0;background:none;font:inherit;color:inherit;padding:10px 0;cursor:pointer}
+.tv-view button:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+
+/* The vault layout, moving */
+.tv-vault{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--orange);container-type:inline-size}
+.tv-vault>svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:#F4D53B}
+.tv-vault>svg:first-child path{animation:tv-along 9s linear infinite paused}
+.tv-vault[data-live]>svg:first-child path{animation-play-state:running}
+.tv-vault>div{position:absolute;left:44.4%;top:10.2%;width:43.1%;aspect-ratio:590.5/600}
+.tv-vault>div svg{fill:#724500}
+.tv-vault>p{position:absolute;left:6.2%;top:12.2%;font-size:4.42cqw;line-height:.97;letter-spacing:-.045em}
+.tv-vault>p span{display:block;color:#fff}
+html .tv-vault>svg:last-child path{animation:none}
+.tv-vault>svg:last-child{position:absolute;left:6.2%;bottom:14.6%;width:9.7%;height:auto;fill:#fff}
+
+/* Banners passing by */
+.tv-reel{overflow:hidden}
+.tv-reel>div{display:flex;width:max-content;animation:tv-pass 64s linear infinite paused}
+.tv-reel[data-live]>div{animation-play-state:running}
+.tv-reel:hover>div,.tv-reel:focus-visible>div{animation-play-state:paused}
+.tv-reel img{height:clamp(150px,20.5vw,410px);width:auto;margin-right:var(--gap);background:var(--soft)}
+@keyframes tv-pass{to{transform:translateX(-50%)}}
+.tv-reel img{box-shadow:inset 0 0 0 1px rgb(29 28 24/.06)}
+.tv-paper{background:var(--soft);padding:8vw 12vw;gap:6vw;align-items:center}
+.tv-paper img{width:100%;height:auto}
+.tv-paper>div{display:grid;gap:6vw}
+
+/* Close */
+.tv-end{padding-top:var(--room);display:grid;gap:clamp(20px,2.4vw,44px)}
+.tv-field{position:relative;height:min(56vw,100svh);overflow:hidden;background:var(--peri)}
+.tv-field canvas{position:absolute;inset:0;width:100%;height:100%}
+.tv-field h2{position:absolute;left:var(--grid-margin);bottom:clamp(24px,3.2vw,64px);font-size:clamp(56px,10vw,200px);line-height:.9;letter-spacing:-.06em;pointer-events:none}
+.tv-end>p{max-width:25em;color:#4B4A45;margin:0 var(--grid-margin) 0 calc(50% + var(--gap) / 2)}
+.tv-foot{margin:var(--room) var(--grid-margin) var(--air);display:grid;grid-template-columns:1fr 1fr;gap:40px var(--gap);align-items:end}
+.tv-foot p{font-size:16px;color:var(--quiet);max-width:32em;grid-column:2;grid-row:1}
+.tv-foot a{display:inline-flex;gap:10px;align-items:center;justify-self:start;font-size:clamp(20px,1.6vw,28px);letter-spacing:-.03em;line-height:1.2}
+.tv .tv-next{background:var(--soft);color:var(--night)}
+
+/* Arriving, once. Pictures come up in two halves, one step apart. */
+[data-come=wait]{opacity:0}
+[data-come=in]{animation:tv-step-in 1.2s var(--settle) backwards}
+.tv-note [data-come=in],.tv-say[data-come=in],.tv-cut[data-come=in],.tv-terrace[data-come=in]{animation:tv-up 1s var(--settle) backwards}
+.tv-note p[data-come=in],.tv-note dl[data-come=in]{animation-delay:.1s}
+.tv-two>:last-child[data-come=in]{animation-delay:.12s}
+@keyframes tv-step-in{0%{opacity:0;clip-path:polygon(0 22%,50% 22%,50% 34%,100% 34%,100% 100%,0 100%)}35%{opacity:1}55%{clip-path:polygon(0 0,50% 0,50% 9%,100% 9%,100% 100%,0 100%)}100%{clip-path:polygon(0 0,50% 0,50% 0,100% 0,100% 100%,0 100%)}}
+
+/* A small drift while the page moves */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  html:not([data-tiva-motion=off]) .tv-cards>div:first-child{animation:tv-spread-a linear both;animation-timeline:view()}
+  html:not([data-tiva-motion=off]) .tv-cards>div:nth-child(3){animation:tv-spread-b linear both;animation-timeline:view()}
+}}
+@keyframes tv-spread-a{from{translate:16% 22%}60%,to{translate:0 0}}
+@keyframes tv-spread-b{from{translate:-16% -22%}60%,to{translate:0 0}}
+
+@media(max-width:760px){
+  .tv{--gap:12px;--room:128px;--air:48px}
+  .tv-top{grid-template-columns:1fr;gap:28px;padding-top:104px}
+  .tv-back{margin-bottom:28px}
+  .tv-top>div{flex-direction:column;align-items:start;gap:8px}
+  .tv-scope{grid-template-columns:1fr 1fr}
+  .tv-note{grid-template-columns:1fr;gap:12px}
+  .tv-two{grid-template-columns:1fr}
+  .tv-two>div:empty{display:none}
+  .tv-film{aspect-ratio:5/4!important}
+  .tv-two[data-step]>:nth-child(n){margin-top:0}
+  .tv-spread{grid-template-columns:1fr 1fr;row-gap:36px}.tv-spread>*{grid-column:auto;margin-top:0}.tv-spread>:nth-child(even){margin-top:14vw}
+  .tv-spread>.tv-pic,.tv-spread>.tv-cut{grid-column:1/-1;margin-top:0}
+  .tv-say{margin-left:var(--grid-margin)}
+  .tv-cut-big{width:100%;margin-left:0}.tv-cut-mid{width:auto;margin-inline:var(--grid-margin)}.tv-cut-solo{width:92%}.tv-terrace{width:108%;margin-left:-4%}
+  .tv-field{height:118vw}.tv-end>p{margin-left:var(--grid-margin)}
+  .tv-steps{padding:16vw 0}.tv-steps .tv-cut{width:112%;margin-inline:-6%}
+  .tv-cards{aspect-ratio:1/1}.tv-cards>div{--w:58%;left:10%;top:22%}.tv-cards>div:nth-child(2){left:21%;top:33%}.tv-cards>div:nth-child(3){left:32%;top:44%}
+  .tv-colours li{height:44vw;padding:12px;flex-direction:column;align-items:start;justify-content:end}
+  .tv-colours li:nth-child(2),.tv-colours li:nth-child(5){flex-grow:1.9}
+  .tv-drawings{grid-template-columns:1fr 1fr;gap:44px 32px;padding-inline:0}
+  .tv-stickers{gap:24px;padding:36px 24px}
+  .tv-paper{padding:32px;gap:24px}.tv-paper>div{gap:24px}
+  .tv-foot{grid-template-columns:1fr}.tv-foot p{grid-column:1;grid-row:auto}
+}
+
+/* Without motion every drawing is complete and the cards are already standing. */
+@media(prefers-reduced-motion:reduce){
+  .tv-pattern svg,.tv-draw path,.tv-band path,.tv-reel>div,.tv-vault path{animation:none!important}
+  .tv-terrace img{animation:none!important}
+  .tv-reel{overflow-x:auto;margin-inline:var(--grid-margin)}.tv-reel img[aria-hidden]{display:none}
+  .tv-toggle,.tv-film video{display:none}
+}

@@ -1,0 +1,169 @@
+/* The Raven House. The page stays out of the way: white ground, one column, narrow gutters, pictures at full width,
+   and one sentence at a time set to the right between them. All the colour belongs to the brand. */
+.rv{--gap:clamp(8px,.9vw,14px);--say:clamp(26px,calc(1.6vw + 20px),60px);background:#fff;color:#111;overflow:clip}
+:where(.rv) figure{margin:0;min-width:0}
+:where(.rv) p{margin:0}
+:where(.rv) img,:where(.rv) video{display:block;width:100%;height:auto}
+
+/* Opening, set like the other case studies: logo on the left, one short text on the right, one picture below. */
+.rv-head{align-items:end;padding-top:clamp(28px,3vw,48px);padding-bottom:clamp(40px,4.6vw,76px)}
+.rv-head-back{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(56px,7vw,116px)}
+.rv-back{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;min-height:44px}
+.rv-back span{display:inline-flex;transform:rotate(-135deg)}
+.rv .rv-pause{min-height:44px;padding:0;border:0;background:none;color:#666;font:inherit;cursor:pointer}
+.rv .rv-pause:hover{color:#111}
+.rv-head h1{grid-column:1/7;margin:0;line-height:0;color:#00362C}
+.rv-logo{width:min(80vw,430px);height:auto;overflow:visible}
+.rv-logo-ink{fill:currentColor;opacity:var(--filled,1)}
+.rv-logo-line{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:1.05 2;opacity:calc(1 - var(--filled,1))}
+@media(prefers-reduced-motion:no-preference){
+  .rv-logo:not([data-ready]) .rv-logo-line{animation:rv-draw 1.1s cubic-bezier(.45,.05,.25,1) calc(1.3s + var(--i)*70ms) both,rv-lift .7s ease 3.1s both}
+  .rv-logo:not([data-ready]) .rv-logo-ink{animation:rv-ink .8s ease calc(2.35s + var(--i)*45ms) both}
+  .rv-logo:not([data-ready]) .rv-logo-bird .rv-logo-line{animation:rv-draw 2.3s cubic-bezier(.45,.05,.25,1) .3s both,rv-lift .7s ease 3.1s both}
+  .rv-logo:not([data-ready]) .rv-logo-bird .rv-logo-ink{animation:rv-ink 1s ease 2.3s both}
+}
+@keyframes rv-draw{from{stroke-dashoffset:1.06}to{stroke-dashoffset:0}}
+@keyframes rv-ink{from{opacity:0}}
+@keyframes rv-lift{from{opacity:1}to{opacity:0}}
+.rv-deck{grid-column:8/13;font-size:var(--fs-lead);line-height:1.45}
+
+.rv-bird{display:block;overflow:visible;fill:currentColor;fill-opacity:var(--filled,1);stroke:currentColor;stroke-width:.7;stroke-linejoin:round}
+.rv-flock .rv-bird{--filled:0;stroke-width:1.1}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .rv-bird path{stroke-dasharray:1.05 2;stroke-dashoffset:1.06}
+  [data-watch]:not([data-drawn]) .rv-bird{--filled:0}
+  [data-drawn] .rv-bird path{animation:rv-draw 1.9s cubic-bezier(.45,.05,.25,1) calc(var(--i)*35ms) forwards}
+}
+
+.rv-flock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-content:space-evenly;justify-items:center;aspect-ratio:16/9;padding:2.5% 3%;background:#00362C;color:#7ABD20}
+.rv-flock .rv-bird{width:58%}
+
+/* Things that lean towards the pointer. --px and --py run from -1 to 1. */
+.rv-pan{overflow:hidden}
+.rv-pan img{transform:scale(calc(1 + var(--on,0)*.05)) translate(calc(var(--on,0)*var(--px,0)*-2%),calc(var(--on,0)*var(--py,0)*-2%))}
+
+/* Flat pieces laid on a surface, each its own picture so the type stays sharp. */
+.rv-lay{position:relative;aspect-ratio:8/5;overflow:hidden}
+.rv-lay-desk{background:#0A2F92}
+.rv-lay-print{background:#0A4438}
+.rv .rv-lay img{position:absolute;box-shadow:0 1px 2px rgb(0 10 30/.3),0 .7vw 1.6vw rgb(0 10 30/.22);transform:rotate(var(--turn));translate:calc(var(--on,0)*var(--px,0)*var(--deep)*-9px) calc(var(--on,0)*var(--py,0)*var(--deep)*-7px)}
+
+/* Posters */
+.rv-poster{overflow:hidden}
+.rv-poster svg{display:block;width:100%;height:auto}
+.rv-poster-line,.rv-type-line{stroke-dasharray:1.05 2;stroke-linejoin:round}
+.rv-type-line{fill:none;stroke-width:3.5;opacity:0}
+.rv-cover{display:none}
+.rv-read-along{transform:translateX(calc(var(--px,0)*-460px))}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .rv-cover{display:inline}
+  .rv-poster:not([data-open]) .rv-type-ink{opacity:0}
+  .rv-poster:not([data-open]) :is(.rv-poster-line,.rv-type-line){stroke-dashoffset:1.06}
+  .rv-poster[data-open] .rv-poster-line{transition:stroke-dashoffset 2s cubic-bezier(.5,0,.2,1) .2s}
+  /* Written: every letter is drawn, then inked, while the raven fills from the ground up. */
+  .rv-poster-written:not([data-open]) .rv-flood{transform:translateY(1200px)}
+  .rv-poster-written[data-open] .rv-flood{transition:transform 1.7s cubic-bezier(.7,0,.15,1) 1.3s}
+  .rv-poster-written[data-done] .rv-flood{transition:transform 1.1s cubic-bezier(.6,0,.15,1)}
+  .rv-poster-written[data-open] .rv-type-line{opacity:1;transition:stroke-dashoffset .8s ease-in-out calc(.35s + var(--i)*75ms)}
+  .rv-poster-written[data-open] .rv-type-ink{transition:opacity .5s ease calc(.95s + var(--i)*75ms)}
+  .rv-poster-written[data-done]:hover .rv-flood{transform:translateY(1200px)}
+  /* Slowly: the letters pass the way an eye reads them, one word at a time. */
+  .rv-poster-slowly:not([data-open]) .rv-read{transform:translateX(2650px)}
+  .rv-poster-slowly[data-open] .rv-read{transition:transform 3.3s cubic-bezier(.25,.6,.15,1) .1s}
+  .rv-poster-slowly[data-open] .rv-type-ink{transition:opacity .9s ease calc(.5s + var(--w)*.75s)}
+  /* Page: raven-posters.tsx turns the cover, and the bird is drawn underneath. */
+  .rv-poster-page[data-open] .rv-poster-line{transition-delay:.9s}
+  .rv-poster-page[data-open] .rv-type-ink{transition:opacity .6s ease calc(.9s + var(--w)*.2s)}
+
+  .rv-reveal:not([data-seen]) img{clip-path:inset(100% 0 0 0);scale:1.1}
+  .rv-reveal[data-seen] img{clip-path:inset(0);transition:clip-path 1.2s cubic-bezier(.76,0,.18,1),scale 1.6s cubic-bezier(.2,.7,.1,1)}
+  .rv .rv-lay:not([data-seen]) img{opacity:0;transform:translateY(9%) rotate(calc(var(--turn) + 1.5deg))}
+  .rv .rv-lay[data-seen] img{transition:opacity .5s ease calc(var(--i)*130ms),transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*130ms)}
+}
+.rv-tickets{position:relative;aspect-ratio:16/10;overflow:hidden;background:#7ABD20}
+.rv .rv-tickets img{position:absolute;width:58%;left:21%;top:22%;box-shadow:0 1.2vw 3vw rgb(0 30 20/.28);
+  transform:translate(calc((var(--d) - 1)*(9% + var(--px,0)*13%)),calc((var(--d) - 1)*(-13% + var(--py,0)*15%))) rotate(calc((var(--d) - 1)*var(--px,0)*7deg))}
+
+/* The shelf: one picture cut into fourteen spines. */
+.rv-shelf{position:relative;overflow:hidden;background:linear-gradient(#1d0704,#3a0c05 70%,#2a0803)}
+.rv-shelf::after{content:'';position:absolute;inset:auto 0 0;height:7%;background:#E5DCCB}
+.rv-shelf-row{display:flex;gap:2px;padding-top:6.5%;margin-bottom:2.2%}
+.rv-spine{flex:1;aspect-ratio:300/1500;background:url('/projects/raven-house/spines.webp') 0 0/1400% 100%;box-shadow:inset 3px 0 4px -2px rgb(255 190 170/.28),inset -5px 0 7px -3px rgb(30 0 0/.55);border-radius:2px 2px 0 0;will-change:transform}
+
+.rv-blocks{display:grid;gap:var(--gap);padding-inline:var(--grid-margin)}
+.rv-blocks+.rv-blocks{margin-top:var(--gap)}
+.rv-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv-square{aspect-ratio:1}
+.rv-square img{height:100%;object-fit:cover}
+.rv-panel{position:relative;display:grid;place-items:center;overflow:hidden}
+
+.rv-say{padding-block:clamp(72px,8vw,136px)}
+.rv-say h2{grid-column:7/13;font-family:var(--display);font-weight:500;font-size:var(--say);line-height:1.16;letter-spacing:-.025em;margin:0;text-wrap:pretty}
+
+.rv-lockup{background:#396DEF;fill:#fff;color:#fff;align-content:center;justify-items:center;row-gap:clamp(20px,2.6vw,44px)}
+.rv-lockup .rv-bird{width:24%}
+.rv-lockup .rv-word{width:52%}
+.rv-film video{aspect-ratio:1;object-fit:cover}
+
+.rv-crop{background:#73170A;fill:#E48FD1}
+.rv-crop .rv-monogram{width:210%;max-width:none;justify-self:start;margin-left:-62%;transform:translateX(calc(var(--px,0)*-14%)) translateY(calc(var(--py,0)*6%))}
+
+.rv-pair{background:var(--ground);color:var(--ink);padding:clamp(18px,1.8vw,30px);display:flex;flex-direction:column;min-height:clamp(440px,46vw,780px)}
+.rv-pair-mark{flex:1;display:grid;place-items:center;padding-block:32px;color:var(--mark)}
+.rv-pair-mark .rv-bird{width:62%}
+.rv-pair h3{font-family:var(--display);font-weight:500;font-size:var(--fs-h3);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.rv-pair p{line-height:1.45;max-width:32ch}
+.rv-pair .meta{margin-top:20px;color:inherit}
+
+/* The stack: depth 0 is the picture, the two behind it keep only their colour. A single edge wipes upwards and everything keeps time with it. */
+.rv-stack{--move:1.15s cubic-bezier(.76,0,.18,1);position:relative;background:#F1F0EC;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.rv-stack-pile{position:relative;height:74%;aspect-ratio:4/5;translate:-9% 7%}
+.rv-sheet{position:absolute;inset:0;overflow:hidden;clip-path:inset(0);translate:calc(var(--d)*var(--on,0)*var(--px,0)*4%) calc(var(--d)*var(--on,0)*var(--py,0)*3%)}
+.rv-sheet img{width:100%;height:100%;object-fit:cover}
+.rv-sheet[data-depth='0']{z-index:5;transition:clip-path var(--move)}
+.rv-sheet[data-depth='1']{z-index:4;transform:translate(9%,-7.2%);transition:transform var(--move)}
+.rv-sheet[data-depth='2']{z-index:3;transform:translate(18%,-14.4%);transition:transform var(--move)}
+.rv-sheet[data-depth='3']{z-index:2;transform:translate(18%,-14.4%)}
+.rv-sheet[data-depth='4']{z-index:1;clip-path:inset(100% 0 0)}
+.rv-sheet:not([data-depth='0']) img{clip-path:inset(0 0 100%)}
+.rv-sheet[data-depth='1'] img{transition:clip-path var(--move)}
+.rv-sheet[data-depth='0'] img{clip-path:inset(0);transition:scale 1.5s cubic-bezier(.2,.7,.1,1)}
+.rv-sheet[data-depth='4'] img{clip-path:inset(0);scale:1.12}
+
+.rv-about{padding-block:clamp(96px,10vw,176px) clamp(80px,8vw,136px)}
+.rv-about h2{grid-column:1/6;font-family:var(--display);font-weight:500;font-size:var(--say);line-height:1.16;letter-spacing:-.025em;margin:0}
+.rv-about-text{grid-column:7/13;display:grid;gap:20px;font-size:var(--fs-lead);line-height:1.6}
+.rv-about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--grid-gap);margin:36px 0 20px;font-size:var(--fs-body);line-height:1.45}
+.rv-about dt{color:#666}
+.rv-about dd{margin:0}
+
+@media(max-width:1000px){
+  .rv-say h2{grid-column:5/13}
+  .rv-about h2{grid-column:1/5}
+  .rv-about-text{grid-column:5/13}
+  .rv-pair{min-height:clamp(380px,56vw,560px)}
+}
+.rv-hung{margin-block:clamp(40px,5vw,90px)!important}
+@media(max-width:900px){.rv-head h1,.rv-deck{grid-column:1/-1}.rv-deck{margin-top:32px;max-width:40ch}}
+/* Phone: pictures run edge to edge, wide ones are cropped closer, posters stay in pairs and the colours become rows. */
+@media(max-width:700px){
+  .rv-blocks{padding-inline:0}
+  .rv-say h2,.rv-about h2,.rv-about-text{grid-column:1/-1}
+  .rv-about h2{margin-bottom:28px}
+  .rv-apart{grid-template-columns:minmax(0,1fr)}
+  .rv-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-three>:first-child,.rv-pair{grid-column:1/-1}
+  .rv-close img{aspect-ratio:5/4;object-fit:cover}
+  .rv-close-shelf img{aspect-ratio:1;object-position:48% 50%}
+  .rv-close-outline-egungun img{object-position:88% 50%}
+  .rv-pair{min-height:0;display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:24px;align-content:center;padding:32px var(--grid-margin)}
+  .rv-pair-mark{grid-row:1/4;padding-block:0}
+  .rv-pair-mark .rv-bird{width:100%}
+  .rv-stack{aspect-ratio:1}
+  .rv-flock{grid-template-columns:repeat(4,minmax(0,1fr));aspect-ratio:1;padding:4%}
+  .rv-flock .rv-bird:nth-child(n+17){display:none}
+  .rv-shelf-row{width:170%;margin-left:-35%;padding-top:11%}
+  .rv .rv-tickets img{width:66%;left:17%}
+}
+@media(prefers-reduced-motion:reduce){.rv-pause{display:none}}

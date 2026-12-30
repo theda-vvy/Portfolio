@@ -23,3 +23,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Fonts
+
+Self-hosted from the Fontsource packages (latin subsets), each under the SIL Open Font License 1.1. License texts are in `public/fonts/`.
+
+- Instrument Sans, The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+- Manrope, The Manrope Project Authors (https://github.com/googlefonts/manrope)
+- Grenze Gotisch, The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+- Inter Tight, The Inter Project Authors (https://github.com/rsms/inter-tight)
+- JetBrains Mono, The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+- Figtree, The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+Colus (Puddle & Crumb case study) by Svet Simov, published by Fontfabric as a free font: https://www.fontfabric.com/fonts/colus/

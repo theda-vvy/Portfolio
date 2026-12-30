@@ -8,16 +8,15 @@ function Artwork({ media, eager = false, sizes }: { media: ProjectMedia; eager?:
   </picture>;
 }
 
-export function ProjectCover({ project, large = false }: { project: Project; large?: boolean }) {
+export function ProjectCover({ project, large = false, natural = false }: { project: Project; large?: boolean; natural?: boolean }) {
   const media = large ? project.hero : project.cover;
-  return <div className={`project-cover project-artwork ${project.theme} ${large ? 'cover-large' : ''}`}>
-    <Artwork media={{ ...media, fit: large ? 'contain' : 'cover' }} eager={large} sizes={large ? '100vw' : '(max-width: 700px) 100vw, 65vw'} />
+  return <div className={`project-cover project-artwork ${project.theme} ${large ? 'cover-large' : ''} ${natural ? 'cover-natural' : ''}`}>
+    <Artwork media={{ ...media, fit: large || natural ? 'contain' : 'cover' }} eager={large} sizes={large ? '100vw' : '(max-width: 700px) 100vw, 65vw'} />
   </div>;
 }
 
 export function ProjectFigure({ media, className = '' }: { media: ProjectMedia; className?: string }) {
   return <figure className={`project-figure ${media.presentation === 'compact' ? 'figure-compact' : ''} ${className}`}>
     <Artwork media={media} sizes={className.includes('paired-figure') ? '(max-width: 700px) 100vw, 50vw' : '100vw'} />
-    {media.caption && <figcaption className="media-caption">{media.caption}</figcaption>}
   </figure>;
 }
