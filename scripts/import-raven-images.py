@@ -52,6 +52,10 @@ FILES = {
     'tickets': (NEW, 'tickets.png', None),
     'stationery': (NEW, 'stationery.png', None),
     'printed': (NEW, 'printed.png', None),
+    'spines': (NEW, 'spines.png', None),
+    'ticket-ox': (NEW, 'ticket-ox.png', None),
+    'ticket-fo': (NEW, 'ticket-fo.png', None),
+    'ticket-co': (NEW, 'ticket-co.png', None),
     'wall': (NEW, 'wall.png', None),
 }
 COVER = 'poster-written'
@@ -66,7 +70,7 @@ for name, (folder, file, box) in FILES.items():
     im = im.convert('RGB')
     if box:
         im = im.crop(box)
-    limit = (1200, 1500) if name.startswith('record-') else (2400, 2000)
+    limit = (1200, 1500) if name.startswith('record-') else (2800, 1000) if name == 'spines' else (2400, 2000)
     large, small = im.copy(), im.copy()
     large.thumbnail(limit, Image.Resampling.LANCZOS)
     small.thumbnail((960, 1400), Image.Resampling.LANCZOS)
