@@ -212,7 +212,7 @@ body:has(.hx) .site-header .lagos-clock{display:none}
 .caliper-links{pointer-events:auto;display:flex;align-items:center;gap:clamp(24px,2.8vw,48px);height:var(--header-row)}
 .caliper-links a{display:inline-flex;align-items:baseline;gap:8px;padding-block:10px;font-family:var(--display);font-weight:500;font-size:16px;line-height:1;color:var(--muted-foreground);transition:color var(--dur-short) var(--ease)}
 .caliper-links a:hover,.caliper-links a:focus-visible,.caliper-links a[aria-current=page]{color:var(--foreground)}
-.caliper-index{font-size:11px;line-height:1;color:var(--stone)}
+.caliper-index{font-size:11px;line-height:1;color:#74706a}
 .caliper-links a[aria-current=page] .caliper-index{color:var(--foreground)}
 .caliper-scale{position:relative;justify-self:stretch;width:auto;margin-inline:calc(-1 * var(--gutter));height:15px;overflow:hidden;border-top:1px solid var(--tick)}
 /* Vernier: nine-tenths the pitch of the rule above, sliding as the page scrolls. */

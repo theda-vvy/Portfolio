@@ -108,7 +108,7 @@
 .roll-table tbody tr{border-bottom:1px solid var(--rule);cursor:default;transition:background var(--dur-short) var(--ease)}
 .roll-table td,.roll-table tbody th{padding:14px 12px 14px 0;vertical-align:top;text-align:left}
 .roll-table tbody th{font-weight:600;white-space:nowrap}
-.roll-table td:last-child{color:var(--muted)}
+.roll-table td:last-child{color:color-mix(in srgb,var(--graphite) 78%,transparent)}
 .roll-table tbody tr[data-on=true]{background:color-mix(in srgb,var(--graphite) 6%,transparent)}
 .roll-table tbody tr[data-on=true] th{color:var(--signal)}
 .roll-table tbody tr:focus-visible{outline:2px solid var(--graphite);outline-offset:-2px}
@@ -269,7 +269,7 @@
 .roll-table tbody tr{border-bottom:0}
 .roll-table tbody tr[data-on=true]{background:none}
 .roll-table tbody th{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.7vw,46px);line-height:1;letter-spacing:-.035em;padding-right:28px}
-.roll-table tbody td{transition:opacity .4s ease;opacity:.6}
+.roll-table tbody td{transition:opacity .4s ease;opacity:.82}
 .roll-table tbody tr[data-on=true] td{opacity:1}
 .roll-pillars{display:block}
 .roll-pillars li{border-top:0;padding:0;font-size:clamp(34px,7vw,124px);line-height:1.04;letter-spacing:-.05em;width:fit-content}

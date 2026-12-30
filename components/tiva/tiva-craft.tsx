@@ -255,7 +255,8 @@ export function Reel() {
   const ref = useRef<HTMLDivElement>(null);
   useLive(ref);
   return (
-    <div ref={ref} className="tv-reel" role="group" aria-label="Wide banners"><div>
+    /* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- With reduced motion this row scrolls sideways, so the keyboard has to reach it. */
+    <div ref={ref} className="tv-reel" role="group" tabIndex={0} aria-label="Wide banners"><div>
       {[0, 1].map(copy => BANNERS.map(banner => <img key={`${copy}${banner.name}`} src={`${ROOT}/app/${banner.name}.webp`} srcSet={`${ROOT}/app/${banner.name}-s.webp 1000w, ${ROOT}/app/${banner.name}.webp 1600w, ${ROOT}/app/${banner.name}-l.webp 2400w`} sizes="(max-width: 760px) 110vw, 72vw" alt={copy ? '' : banner.alt} aria-hidden={copy ? true : undefined} style={{ aspectRatio: banner.ratio }} loading="lazy" decoding="async" />))}
     </div></div>
   );

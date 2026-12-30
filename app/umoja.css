@@ -7,7 +7,7 @@
   --glyphic:'Faculty Glyphic',Georgia,serif;
   --ease:cubic-bezier(.22,1,.36,1);
   --um-section:clamp(120px,13vw,224px);--um-gap:clamp(64px,7vw,128px);
-  --rule:color-mix(in srgb,currentColor 18%,transparent);--muted:color-mix(in srgb,currentColor 62%,transparent);
+  --rule:color-mix(in srgb,currentColor 18%,transparent);--muted:color-mix(in srgb,currentColor 74%,transparent);
   background:var(--ivory);color:var(--plum);
 }
 

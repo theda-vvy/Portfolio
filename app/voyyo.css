@@ -48,7 +48,7 @@
 
 .vy-colour{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .vy-colour .vy-wheel{width:46%;fill:currentColor;overflow:visible}
-.vy-colour .meta{position:absolute;left:clamp(14px,1.4vw,24px);bottom:clamp(12px,1.3vw,22px);color:inherit;line-height:1.5}
+.vy-colour .meta{position:absolute;left:clamp(14px,1.4vw,24px);bottom:clamp(12px,1.3vw,22px);color:var(--label,inherit);line-height:1.5}
 
 @media(max-width:700px){
   .vy .vy-hero>img{aspect-ratio:4/5;object-position:36% 50%}

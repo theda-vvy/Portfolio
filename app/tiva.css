@@ -220,7 +220,7 @@ html .tv-vault>svg:last-child path{animation:none}
 .tv-reel{overflow:hidden}
 .tv-reel>div{display:flex;width:max-content;animation:tv-pass 64s linear infinite paused}
 .tv-reel[data-live]>div{animation-play-state:running}
-.tv-reel:hover>div{animation-play-state:paused}
+.tv-reel:hover>div,.tv-reel:focus-visible>div{animation-play-state:paused}
 .tv-reel img{height:clamp(150px,20.5vw,410px);width:auto;margin-right:var(--gap);background:var(--soft)}
 @keyframes tv-pass{to{transform:translateX(-50%)}}
 .tv-reel img{box-shadow:inset 0 0 0 1px rgb(29 28 24/.06)}

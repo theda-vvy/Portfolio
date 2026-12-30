@@ -295,7 +295,7 @@ export function RollReel({ items }: { items: ReelItem[] }) {
 
   return (
     <div ref={outer} className="roll-reel" data-pinned={pinned}>
-      <div className="roll-reel-stage">
+      <div className="roll-reel-stage" {...(pinned ? {} : { tabIndex: 0, role: 'group', 'aria-label': 'Posters, scroll sideways' })}>
         <div ref={track} className="roll-reel-track">
           {items.map((item) => (
             <figure key={item.src} className="roll-reel-item" onPointerMove={tilt} onPointerLeave={rest}>

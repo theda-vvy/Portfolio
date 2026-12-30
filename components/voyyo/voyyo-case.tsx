@@ -111,7 +111,7 @@ export function VoyyoCase({ project, next }: { project: Project; next?: Project 
       <Say>The logo stays black or white. The colours around it change with the mood.</Say>
       <div className="rv-blocks rv-three vy-colours">
         {colours.map((colour) => (
-          <div key={colour.hex} className="vy-colour" data-spin="" style={{ background: colour.hex, color: colour.mark }}>
+          <div key={colour.hex} className="vy-colour" data-spin="" style={{ background: colour.hex, color: colour.mark, '--label': colour.hex === '#17191C' ? '#ffffff' : '#17191C' } as React.CSSProperties}>
             <Wheel />
             <p className="meta">{colour.name}<br />{colour.hex}</p>
           </div>
